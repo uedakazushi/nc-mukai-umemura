@@ -1,8 +1,8 @@
 # 非可換 Mukai–Umemura 三様体
 
-2026-12-05 / v0.3
+2026-12-05 / v0.4
 
-**最初に [現行研究方針](00_research_plan.md) を読む。** 本研究は、Mukai–Umemura 三様体の既知の Jordanian 量子化を出発点として、導来圏の剛性、AS-regular Z 代数の変形成分、二十面体中心の構造を研究する。
+**最初に [現行研究方針](00_research_plan.md) を読む。最優先目標は、genus 12 の prime Fano 三様体の Faenzi 型と同じ数値型を持つ AS-regular Z 代数の全分類である。** 添字を保つ同型を最初の分類関係とし、全対象を覆う構成、AS 条件、同型判定、全成分と交差を目指す。Mukai–Umemura 三様体の既知の Jordanian 量子化、導来圏の剛性、二十面体中心の成果を分類の入力として保持する。
 
 主原稿は日本語 LuaLaTeX の [papers/nc-mukai-umemura.tex](papers/nc-mukai-umemura.tex)。正本はこのリポジトリの `main`。本稿は公表用研究草稿であり、ポータル掲載・arXiv・投稿・受理は未実施である。
 
