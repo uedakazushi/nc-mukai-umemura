@@ -1,0 +1,395 @@
+% !TEX root = ../nc-mukai-umemura.tex
+\section{有限次元の導来模型と量子化後の剛性}\label{der:section}
+
+本節では切断環とは別に有限次元代数を量子化する．
+その利点は，滑らかさを有限長の両側射影解消で証明でき，
+Hochschild コホモロジーを小さい複体の厳密な階数計算に還元できることである．
+最後に得られる剛性は，切断環の量子化の存在とは異なる結論である．
+一方，本節の圏と切断環の $\qgr$ の導来圏の同値はまだ証明していない．
+
+\subsection{Faenzi の同変 tilting 束}
+
+$V_d=\Sym^d\mathbb C^2$ と置く．
+Faenzi の記法で，$\mathcal E,\mathcal U,\mathcal Q^\vee$ はそれぞれ
+階数 $2,3,4$ のベクトル束である．
+
+\begin{proposition}[既知の幾何学的入力]\label{der:tilting}
+MU 三様体 $X$ 上の列
+\[
+ (T_0,T_1,T_2,T_3)
+ =(\mathcal E,\mathcal U,\mathcal Q^\vee,\mathcal O_X)
+\]
+は $\SL_2$ 同変な完全強例外列である．従って
+$T=\bigoplus_{i=0}^3T_i$ は同変 tilting 束である．
+\end{proposition}
+
+\begin{proof}
+強例外性は \cite[Lemma 7.1]{Faenzi04}，MU における同変な対角解消は
+同論文 Proposition 8.3 による．後者は同論文 Theorem 7.2 の一般的な
+$V_{22}$ に対する対角解消を MU において直接確認しており，
+特殊な MU を一般性の仮定から除外する必要はない．
+この適用で用いるのは，Proposition 8.3 の証明が同論文の完全列 (8) を
+MU の $\SL_2$ 表現に分解して直接確認していることである．
+従って，この列から作られる Proposition 6.4 と Lemma 6.7 の自然な完全列，
+および Corollary 6.8 と Lemma 7.1 の計算は MU においても使える．
+また $\S8.2$ は MU の双対二次式の net において必要な自由解消の形が
+保たれることを確認している．一般点での消滅を特殊化だけで推論しているのではない．
+対角解消の第一因子がこの四束なので，列の完全性が従う．
+同論文 \S8.2 は束の構成に現れる表現を
+$A=V_3$, $B=V_2$, $V=V_6$, $V^{2,3}=V_7$ と同定し，
+Proposition 8.3 はすべての射の同変性を与える．
+\end{proof}
+
+以下では道の積を左から右へ読むため
+\[
+ B=\End_X(T)^{\mathrm{op}}
+\]
+と置く．従って $\Hom_X(T_i,T_j)$ の元と
+$\Hom_X(T_j,T_k)$ の元の積は $i$ から $k$ への合成である．
+$\Perf_{\mathrm l}(B)$ は完全\emph{左} $B$ 加群の dg 圏を表す．
+この規約で
+\[
+ \mathbf R\Hom_X(T,-):\operatorname{Perf}(X)
+ \xrightarrow{\sim}\Perf_{\mathrm l}(B)
+\]
+である．$B$ の四つの単位冪等元を $e_i$ と書く．
+同変構造は各直和因子を保つため，すべての $e_i$ を固定する．
+
+\subsection{四十一次元の積の表示}
+
+\begin{proposition}\label{der:table}
+代数 $B$ の対角成分は $\mathbb C^4$，対角より下の成分は零であり，
+対角より上の成分は次の表で与えられる．
+\begin{equation}\label{der:hom-table}
+\begin{array}{c|cccc}
+ \Hom(T_i,T_j)&j=0&j=1&j=2&j=3\\ \hline
+ i=0&V_0&V_3&V_5\oplus V_1&V_7\\
+ i=1&0&V_0&V_2&V_6\\
+ i=2&0&0&V_0&V_6\\
+ i=3&0&0&0&V_0
+\end{array}
+\end{equation}
+特に $\dim B=41$ である．
+\end{proposition}
+
+\begin{proof}
+連続する成分は \cite[Lemma 6.1]{Faenzi04} と $\S8.2$ による．
+$\Hom(\mathcal U,\mathcal O)=V_6$ は Grassmann 模型の普遍束から従い，
+$\Hom(\mathcal E,\mathcal O)=V_7$ は同論文 Lemma 6.3 と $\S8.2$ による．
+残る成分は同論文 Remark 6.5 と Corollary 6.8 の自然な表示
+\[
+ \Hom(\mathcal E,\mathcal Q^\vee)
+ =\operatorname{coker}\bigl(\psi:V_3\longrightarrow V_3\otimes V_2\bigr)
+\]
+を用いる．$\psi$ は非零同変写像なので，
+$V_3\otimes V_2=V_5\oplus V_3\oplus V_1$ の $V_3$ 成分への同型である．
+\end{proof}
+
+二元形式の transvectant を，正規化係数を付けずに
+\begin{equation}\label{der:transvectant}
+ \mathcal T_r(f,g)
+ =\sum_{s=0}^r(-1)^s\binom rs
+ \frac{\partial^rf}{\partial x^{r-s}\partial y^s}
+ \frac{\partial^rg}{\partial x^s\partial y^{r-s}}
+\end{equation}
+とする．$f\in V_m$, $g\in V_n$ なら
+$\mathcal T_r(f,g)\in V_{m+n-2r}$ である．
+
+\begin{proposition}[積の完全な表示]\label{der:multiplication}
+表 \eqref{der:hom-table} の同変同型を適切に選ぶと，
+冪等元による積以外の非零積は次の四種類になる．
+\begin{align}
+ m_{012}(a,b)&=(ab,\mathcal T_2(a,b)),
+   &&a\in V_3,\ b\in V_2,\label{der:m012}\\
+ m_{123}(b,c)&=\mathcal T_1(b,c),
+   &&b\in V_2,\ c\in V_6,\label{der:m123}\\
+ m_{013}(a,f)&=\mathcal T_1(a,f),
+   &&a\in V_3,\ f\in V_6,\label{der:m013}\\
+ m_{023}((d_5,d_1),c)
+   &=\frac3{10}\mathcal T_2(d_5,c)-\frac92d_1c,
+   &&d_i\in V_i,\ c\in V_6.\label{der:m023}
+\end{align}
+これらは有理数上で $B$ を定義する．
+\end{proposition}
+
+\begin{proof}
+合成 $m_{012}$ は Proposition~\ref{der:table} の余核への自然な全射である．
+従ってその $V_5$ と $V_1$ 成分はどちらも非零であり，各成分の基底の
+スカラーを選んで \eqref{der:m012} とできる．
+$m_{123}$ は \cite[Theorem 4.5, map $\ell_3$]{Faenzi04} の全射に対応する．
+また $m_{013}$ は同論文 (33) の双対の全射に対応する．
+それぞれ標的表現の重複度は一なので，標的の同型を選んで
+\eqref{der:m123}, \eqref{der:m013} とできる．
+
+残る射は同変性により
+$\alpha\mathcal T_2(d_5,c)+\beta d_1c$ の形である．
+結合律は二元形式の恒等式
+\begin{equation}\label{der:assoc-identity}
+ \mathcal T_1(a,\mathcal T_1(b,c))
+ =\frac3{10}\mathcal T_2(ab,c)
+  -\frac92\mathcal T_2(a,b)c
+\end{equation}
+に帰着する．この恒等式は \eqref{der:transvectant} を展開し，
+$\deg a=3$, $\deg b=2$, $\deg c=6$ に対する Euler の等式を使えば得られる．
+また二つの右辺の同変写像は一次独立なので係数は一意である．
+再現コードは三つの単項式基底の全 $4\cdot3\cdot7=84$ 組について
+\eqref{der:assoc-identity} を有理数演算で確認する．
+四頂点の厳密な増加列の長さは高々四なので，これ以外の非自明な
+三重積の結合律は存在しない．従って表示は積をすべて決定する．
+\end{proof}
+
+\subsection{全パラメーターで滑らかかつ固有な圏}
+
+各 $V_d$ 上に
+\[
+ H(x^{d-i}y^i)=(d/2-i)x^{d-i}y^i,
+ \qquad E(x^{d-i}y^i)=i x^{d-i+1}y^{i-1}
+\]
+を作用させ，$H(e_i)=E(e_i)=0$ とする．
+transvectant の同変性から $H,E$ は $B$ の導分で，$[H,E]=E$ である．
+一般に $H$ の固有値は半整数だが，Jordanian 積に支障はない．
+有限次元性より $E$ は $B$ 全体で冪零である．
+\begin{equation}\label{der:star}
+ a\star_t b=\sum_{n\geq0}\frac{t^n}{n!}
+ H(H+1)\cdots(H+n-1)(a)\,E^n(b)
+\end{equation}
+によって $B_t=(B\otimes\mathbb C[t],\star_t)$ を定義する．
+積の右辺は元の非可換な $B$ の積である．
+UDF は可換性を必要としないので，これは結合的な代数になる．
+各入力について有限和であり，$B_t$ は階数 $41$ の有限自由
+$\mathbb C[t]$ 加群である．
+
+\begin{theorem}\label{der:smooth-proper}
+$\Perf_{\mathrm l}(B_t)$ は $\mathbb A^1$ 上の滑らかかつ固有な dg 圏の族である．
+各複素ファイバーは完全強例外列を四つの対象から持ち，
+対応する有限次元代数の大域次元は高々 $3$ である．
+中央ファイバーは $\operatorname{Perf}(X)$ と同値である．
+一次変形類は，同変 Morita 同型と HKR 同型の下で $H\wedge E$ に対応する．
+逆代数に関する符号規約を逆に取る場合は $t\mapsto-t$ により同じ指定類を得る．
+\end{theorem}
+
+\begin{proof}
+$S_t=\bigoplus_i\mathbb C[t]e_i$ とし，$J_t$ を対角外成分の直和とする．
+冪等元が $H,E$ で消えることから，式 \eqref{der:star} は冪等元との積を変えず，
+すべての成分とその向きを保つ．従って $B_t=S_t\oplus J_t$ は
+$S_t$ 上の増大代数である．相対正規化 bar 解消の項は
+\[
+ P_n=B_t\otimes_{S_t}J_t^{\otimes_{S_t}n}\otimes_{S_t}B_t.
+\]
+厳密に増加する四頂点の列しか現れないので $n\geq4$ では $P_n=0$ である．
+各 $J_t$ 成分は有限自由な $\mathbb C[t]$ 加群であるため，$P_n$ は
+$B_te_i\otimes_{\mathbb C[t]}e_jB_t$ の有限直和であり，
+$B_t\otimes_{\mathbb C[t]}B_t^{\mathrm{op}}$ 上有限生成射影である．
+bar 微分と増大写像は
+\[
+ 0\longrightarrow P_3\longrightarrow P_2\longrightarrow P_1
+ \longrightarrow P_0\longrightarrow B_t\longrightarrow0
+\]
+を解消にする．正確性は $S_t$ に分裂した通常の正規化 bar の縮約による．
+従って対角両側加群は完全で，族は相対的に滑らかである．
+$B_t$ 自身が基底上有限自由であることが相対固有性を与える．
+この解消は任意の基底変換後にも同じ構成であり，特に全ファイバーに適用できる．
+四つの左射影加群 $B_te_i$ は対角の自己準同型環が $\mathbb C[t]$ で，
+逆向きの Hom が消え，高次 Ext も消える．その直和は自由加群 $B_t$ なので完全である．
+複素ファイバー上では，同じ bar 解消を任意の加群にテンソルすると
+長さ高々三の射影解消を得る．
+
+最後に一次の Hochschild cocycle は $C_1(a,b)=H(a)E(b)$ であり，
+これは導分の cup 積 $[H]\smile[E]$ である．
+同変 tilting 同値は群の作用を保ち，従ってその無限小作用による
+$\HH^1$ の元を対応させる．Morita 同型は cup 積を保つため，
+幾何学側の類は二つの大域ベクトル場の積，すなわち HKR の下で
+$H\wedge E$ となる．これは $H^1(T_X)$ 成分を加える構成ではない．
+\end{proof}
+
+\begin{remark}[$\mathbb G_m$ 上での代数的な自明化]\label{der:isotrivial}
+この族は $t\ne0$ の上で代数の族として自明になる．実際，補助的な導分
+\[
+ H'=H+\operatorname{ad}(e_0/2)
+\]
+を考える．$0\to j$ の Hom 成分では $H$ の半整数重みに $1/2$ が加わり，
+他の成分ではもともと整数重みである．従って $H'$ の全固有値は整数であり，
+その重み分解から $B$ の代数的な $\mathbb G_m$ 作用 $\gamma_s$ が得られる．
+$H'$ は $H$ と可換で，$[H',E]=E$ だから
+\[
+ \gamma_s(a\star_t b)
+ =\gamma_s(a)\star_{st}\gamma_s(b).
+\]
+従って $\gamma_{t^{-1}}$ は
+\[
+ B_t\otimes_{\mathbb C[t]}\mathbb C[t,t^{-1}]
+ \simeq B_1\otimes_{\mathbb C}\mathbb C[t,t^{-1}]
+\]
+という同型を与える．この自明化は，中央ファイバー $B_0$ への延長を
+主張するものではない．
+\end{remark}
+
+\begin{remark}\label{der:scope}
+Theorem~\ref{der:smooth-proper} は同変 tilting 束と directed 代数に対する
+標準的な bar 解消の帰結である．これだけで
+$\Perf_{\mathrm l}(B_\tau)\simeq D^b(\qgr A_\tau)$，
+反標準次数シフトと逆 Serre 関手の一致，あるいは指定した意味での
+非可換 Fano 性を結論しない．これらは比較定理を必要とする独立の課題である．
+\end{remark}
+
+\subsection{Hochschild コホモロジーの厳密な階数計算}
+
+\begin{theorem}[非零量子化の剛性]\label{der:rigidity}
+任意の $\tau\in\mathbb C^\times$ に対し
+\[
+ \dim\HH^i(B_\tau)=
+ \begin{cases}
+  1&i=0,1,\\
+  0&i=2,\\
+  4&i=3,\\
+  0&i\geq4.
+ \end{cases}
+\]
+特に $B_\tau$，従ってその完全加群 dg 圏は形式的な変形について剛性を持つ．
+この主張は以下の有限体上の小行列式証明書と，標数零への階数比較による．
+\end{theorem}
+
+\begin{proof}
+まず $\tau=1$ とする．$S=\mathbb C^4$ は分離的なので，
+相対正規化 Hochschild cochain 複体
+\[
+ C^n=\Hom_{S\text{-}S}(J^{\otimes_S n},B_1)
+\]
+は通常の Hochschild コホモロジーを計算する．
+$n\geq4$ では $C^n=0$ で，表 \eqref{der:hom-table} から
+\begin{align*}
+ \dim C^0&=4,\\
+ \dim C^1&=4^2+3^2+7^2+8^2+7^2+8^2=251,\\
+ \dim C^2&=(4\cdot3)\cdot8+(4\cdot7)\cdot8
+              +(8\cdot7)\cdot8+(3\cdot7)\cdot7=915,\\
+ \dim C^3&=(4\cdot3\cdot7)\cdot8=672.
+\end{align*}
+微分は
+\begin{align*}
+ (\delta f)(a_1,\ldots,a_{n+1})
+ ={}&a_1\star f(a_2,\ldots,a_{n+1})\\
+ &+\sum_{i=1}^n(-1)^i
+ f(a_1,\ldots,a_i\star a_{i+1},\ldots,a_{n+1})\\
+ &+(-1)^{n+1}f(a_1,\ldots,a_n)\star a_{n+1}
+\end{align*}
+である．係数はすべて有理数である．
+
+再現コード \texttt{scripts/compute\_hochschild.py} は
+式 \eqref{der:transvectant}--\eqref{der:star} から三つの微分行列を生成する．
+まず元の積と $\tau=1$ の積の全 $84$ 個の非自明な結合律を有理数上で確認し，
+$H,E$ の導分性を全 $41^2=1681$ 個の基底の積で確認する．
+次に素数 $p=1009$ で係数を還元し，次の小行列式を得る．
+\[
+\begin{array}{c|c|c|c}
+\text{微分}&\text{行列サイズ}&\text{小行列式の次数}&\det\pmod {1009}\\ \hline
+\delta^1&915\times251&247&370\\
+\delta^2&672\times915&668&243
+\end{array}
+\]
+選んだ行・列は
+\texttt{certificates/hochschild\_t1\_mod1009.json}
+に保存されている．同スクリプトの証明書検査は行列を再生成し，
+記載した二つの正方小行列の行列式を階数探索とは別に再計算する．
+従って標数零でも
+\[
+ \operatorname{rank}\delta^1\geq247,
+ \qquad \operatorname{rank}\delta^2\geq668.
+\]
+一方，結合律から $\delta^2\delta^1=0$ であるため
+\[
+ \operatorname{rank}\delta^1+\operatorname{rank}\delta^2
+ \leq\dim C^2=915.
+\]
+下界の和が $247+668=915$ なので両下界は等号であり，
+$\HH^2(B_1)=0$ が標数零で従う．
+四頂点が連結であることから $\operatorname{rank}\delta^0=3$ なので，
+他の次数も主張の値になる．
+
+$\SL_2$ の対角元 $g_s=\operatorname{diag}(s,s^{-1})$ は
+$H$ を固定し，$E$ を $s^2E$ に移す．従って
+$B_\tau\simeq B_{s^2\tau}$ であり，複素数上の任意の非零
+$\tau$ で $B_\tau\simeq B_1$ となる．最後に $\HH^2=0$ ならば，
+形式変形の最初の非零係数は Hochschild coboundary であり座標変換で消せる．
+これを小拡大について帰納して形式的剛性を得る．
+\end{proof}
+
+\begin{remark}\label{der:verification-status}
+この証明の計算部分は浮動小数点近似を使わない．
+有理数による積の確認，素数 $1009$ 上の消去法，
+小行列式証明書の再検査は実行済みである．
+幾何学的同定は Propositions~\ref{der:tilting}--\ref{der:multiplication} の
+文献比較と証明による．形式証明器による検証は行っていない．
+対照として $t=0$ の同じ計算は階数 $(3,245,658)$，
+コホモロジー次元 $(1,3,12,14)$ を与え，幾何学側の HKR 計算と一致する．
+この対照計算だけを幾何学的同定の証明に用いてはいない．
+\end{remark}
+
+\begin{proposition}\label{der:outer-derivation}
+$\tau\ne0$ において
+\[
+ D_\tau=-\tau^{-1}\log(1-\tau E)
+ =\sum_{n\geq1}\frac{\tau^{n-1}}nE^n
+\]
+は有限和で定義される導分であり，$\HH^1(B_\tau)$ を生成する．
+\end{proposition}
+\begin{proof}
+$EH^{\overline n}=(H-1)^{\overline n}E$ と
+$(H-1)^{\overline n}-H^{\overline n}=-nH^{\overline{n-1}}$ から
+\[
+ E(a\star b)=E(a)\star b+a\star E(b)-\tau E(a)\star E(b)
+\]
+が従う．従って $1-\tau E$ は単冪な代数自己同型であり，
+その対数は導分である．$D_\tau$ は $e_i$ を固定する．
+もし内的導分ならばその生成元は全 $e_i$ と可換なので $S$ に属し，
+各 Hom 成分上スカラーで作用する．しかし $D_\tau$ は
+$\Hom(T_0,T_1)=V_3$ 上で非零冪零作用を持つので内的ではない．
+Theorem~\ref{der:rigidity} より $\HH^1$ は一次元なので結論を得る．
+\end{proof}
+
+\begin{corollary}[可換 Fano 三様体による実現の不存在]\label{der:nongeometric}
+$\tau\ne0$ に対し，$\Perf_{\mathrm l}(B_\tau)$ は
+いかなる滑らかな可換複素 Fano 三様体 $Y$ の $D^b(\operatorname{coh}Y)$ とも
+同値ではない．
+\end{corollary}
+\begin{proof}
+directed 代数の相対正規化 Hochschild homology 複体では，
+正次数の鎖は非自明な有向閉路を必要とするので零である．
+従って $\HH_0(B_\tau)=\mathbb C^4$，$i\ne0$ では $\HH_i(B_\tau)=0$ である．
+もしそのような $Y$ が存在すれば，HKR と Fano の消滅定理から
+$h^{2,1}(Y)=0$ かつ $4=2+2\rho(Y)$，従って $\rho(Y)=1$ となる．
+Fano 三様体の分類により候補は $\mathbb P^3,Q^3,V_5,V_{22}$ の四型である
+\cite[Introduction]{Faenzi04}．
+しかしそれぞれの $\HH^2$ の次元は $45,35,21$，および
+$9+h^0(Y,T_Y)\geq9$ である \cite[Appendix A]{BFT21}．
+いずれも Theorem~\ref{der:rigidity} の $\HH^2(B_\tau)=0$ に反する．
+\end{proof}
+
+\subsection{可換方向との混合高次障害}
+
+Donaldson の同変 slice の計算 \cite[\S5.3]{Donaldson08b} と
+\cite[Appendix A]{BFT21} により
+\[
+ \HH^1(X)=V_2,\qquad
+ \HH^2(X)=V_8\oplus V_2,\qquad
+ \HH^3(X)=V_{12}\oplus V_0.
+\]
+ここで $V_8=H^1(T_X)$ は可換な複素構造の変形，
+$V_2=H^0(\wedge^2T_X)$ は bivector の方向である．
+二次障害は $V_2$ 上の冪零錐の二次式で，混合二次項は
+$H^1(\wedge^2T_X)=0$ により消える．
+
+Theorem~\ref{der:rigidity} は，非零量子化の形式近傍には
+これらの可換方向が変形として残らないことを示す．
+さらに次節では，この階数計算と Proposition~\ref{der:outer-derivation} を用い，
+$t$ 進 Hochschild スペクトル系列の二次微分
+$d_2:V_8\to V_{12}$ が非零の Cartan 積であることを証明する．
+従って，$\mu\in V_8$, $\pi\in V_2$ に対する
+\[
+ V_8\otimes\Sym^2 V_2\longrightarrow V_{12},
+ \qquad (\mu,\pi^2)\longmapsto \mu\cdot\operatorname{pr}_{V_4}(\pi^2)
+\]
+という型の混合高次障害の非消滅は，この内在的な微分を通じて検出される．
+ただし最小 $L_\infty$ 模型の具体的な正規化と係数の決定，および
+$\Sym^2V_8\otimes V_2\to V_{12}$ 型の項を含む全 Kuranishi 写像の計算は残る．
+有限次元の明示積 \eqref{der:m012}--\eqref{der:m023} は，
+これらの高次演算と可換・非可換成分の接合を計算するための入力を与える．

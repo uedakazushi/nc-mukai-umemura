@@ -1,0 +1,211 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[unicode,pdfusetitle,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{assumption}[theorem]{仮定}
+\newtheorem{example}[theorem]{例}
+\newtheorem{conjecture}[theorem]{予想}
+\newtheorem{question}[theorem]{問題}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\kk}{\mathbb C}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\HH}{HH}
+\DeclareMathOperator{\Perf}{Perf}
+\DeclareMathOperator{\qgr}{qgr}
+\DeclareMathOperator{\gr}{gr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\coh}{coh}
+\DeclareMathOperator{\diver}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Db}{\mathrm D^{\mathrm b}}
+\newcommand{\Aone}{\mathbb A^1}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\slg}{\mathfrak{sl}_2}
+\newcommand{\PaperDate}{2026年12月5日}
+\newcommand{\PaperVersion}{0.1}
+\title{Mukai--Umemura 三様体の量子化：\texorpdfstring{\\}{ }導来模型の剛性と二十面体中心}
+\author{}
+\date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Mukai--Umemura 三様体の Jordanian 量子化は Pym により既に指摘されている。
+本稿はこの存在を出発点として、次数付き切断環と有限次元の導来模型を具体化する。
+Faenzi の同変完全強例外列から得られる41次元代数の量子化について、
+相対 bar 解消で全パラメーターの smooth proper 性を示し、
+非零ファイバーの Hochschild コホモロジーの次元が $(1,1,0,4)$ となることを
+有限体の階数証明を用いて示す。さらに重みと外的導分の持上げを用い、
+量子化方向のスペクトル系列の二次微分が
+$\Sym^8\kk^2\to\Sym^{12}\kk^2$ の非零 Cartan 積であることを示す。
+また反標準切断環の最高重み環を求め、次数導分による Euler 補正模型の中心に
+重さ $(6,10,15)$ の $E_8$ 不変式環が現れることを示す。
+既知の universal deformation formula、中心の一般定理、
+可換側の不変式論と本稿での特殊化を区別する。
+二つの量子化の有限パラメーターでの導来比較、内在的な Serre 偏極、
+全非可換変形の分類は未解決である。
+\end{abstract}
+\tableofcontents
+
+\section{序論}
+\label{sec:introduction}
+
+\subsection{研究対象と問題}
+基礎体を $\kk=\mathbb C$ とし、$X$ を Mukai--Umemura 三様体とする。
+$X$ は指数1、種数12、$(-K_X)^3=22$ の滑らかな Fano 三様体であり、
+$G=\PGL_2$ の開軌道 $G/A_5$ を含む。
+反標準束の切断環を
+\[
+ R=\bigoplus_{m\geq0}H^0(X,-mK_X)
+\]
+とする。$R_1=\kk z\oplus\Sym^{12}\kk^2$ であり、不変切断 $z$ の零因子が
+開軌道の境界である。これらの幾何学的入力には
+Mukai--Umemura の原構成と Donaldson の明示的な解説を用いる
+\cite{MU83,Donaldson07}。
+
+非零 Poisson 構造はすべて、$\slg$ の中の
+$[H,E]=E$ を満たす半単純元 $H$ と冪零元 $E$ により $H\wedge E$ と書ける。
+Coll--Gerstenhaber--Giaquinto の公式は、これを量子化する積を与える。
+本稿の問いは、量子化の存在の先にある幾何、すなわち
+「量子化された圏はどれほど変形できるか」および
+「二十面体対称性がどの中心・境界・偏極に残るか」である。
+
+\subsection{先行研究との関係}
+Poisson 構造の分類は Loray--Pereira--Touzet
+\cite[Theorem 8.1, Theorem 9.1]{LPT13} による。
+多重ベクトル場のコホモロジーは
+Belmans--Fatighenti--Tanturri\cite[Appendix A, MM1.10]{BFT21} により計算される。
+射影化した非零 Poisson 錐は $\PP^1$ であり、自己同型を割った軌道が一つである。
+この二つを混同しない。
+
+一般的な変形公式は \cite{CGG89,GZ98} に遡る。
+さらに Pym\cite[\S4, Example 4.4]{Pym15} は
+\emph{Mukai--Umemura 三様体そのものの量子化}を明記しており、
+同じ節で同変層の量子化を構成する。
+従って本稿の切断環の代数化を新しい存在定理として位置付けない。
+Lecoutre--Sierra\cite{LS19} と Beck--Lecoutre\cite{BL26} は、
+solvable pair による環の中心、局所化、自己同型、
+多項式環の場合のホモロジー的性質を詳細に扱っている。
+本稿の中心計算はこれらの一般結果と整合し、MU 固有の不変式で具体化する。
+
+導来側の入力は Faenzi\cite[Lemma 7.1, Proposition 8.3]{Faenzi04} の
+同変完全強例外列である。Proposition 8.3 を使うことで、
+一般の $V_{22}$ だけに対する結果を特殊な MU へ無条件に拡張する問題を避ける。
+本稿はその自己準同型代数の積を transvectant で固定し、
+量子化後の Hochschild 複体を再現可能な有限線型代数へ落とす。
+計算機補助証明の入力と出力を第\ref{der:section}節に記す。
+
+可換側の最高重み環は Klein の二十面体不変式と
+Prokhorov の Hessian・Jacobian 共変式\cite{Prokhorov92,Nash14} に基づく。
+一般の complexity-one $\SL_2$ 多様体の Cox 環に関する
+V\'ezier\cite{Vezier20a,Vezier20b} の理論とも関連する。
+従って最高重み環の提示だけを新規性の根拠にせず、
+Euler 補正した量子化の中心および Zhang 同値との関係を明示する。
+
+Loginov--Orlov の最近の Fano minifold の研究
+\cite{Orlov26,LoginovOrlov26a,LoginovOrlov26b} は、
+本稿の smooth proper な圏より強い、Serre 関手からの反標準環と
+幾何的 helix を問題にする。本稿ではその追加条件の成立を主張しない。
+文献比較の確認範囲と未確認の先行性は研究ノートに明記している。
+
+\subsection{二つの模型と主張の確実性}
+次数付き代数の族を $A_t$、例外列の有限次元代数の族を $B_t$ と書く。
+両者は $t=0$ においてそれぞれ $R$ と MU の tilting 代数を与え、
+Poisson 方向に対応する一次変形を持つ。
+しかし、この事実だけから非零 $t$ で
+$\Db(\qgr A_t)\simeq\Perf(B_t)$ とは結論しない。
+
+本稿での主要な結論は次の四つである。
+\begin{enumerate}
+\item $A_t$ は全 $\Aone$ 上の平坦・有限生成・strongly Noetherian な
+次数付き代数である。次数導分による補正は Zhang twist であり、
+射影圏の同値を保ちながら中心を変える。
+\item Euler 補正模型の非零ファイバーの中心は
+\[
+ \kk[P,Q,W]/(W^2+Q^3+P^5),\qquad
+ \deg(P,Q,W)=(6,10,15)
+\]
+となる。この中心と開軌道の $(2,3,5)$ 商の関係を具体化する。
+\item $B_t$ は全 $\Aone$ 上で smooth proper であり、非零ファイバーでは
+$\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる。
+この計算機補助証明から形式的剛性と、滑らかな可換 Fano 三様体の
+導来圏による実現の不存在を得る。
+\item 量子化方向の Hochschild スペクトル系列の
+$d_2:V_8\to V_{12}$ は非零の Cartan 積である。
+従って複素構造方向は二次の量子化係数で障害を受ける。
+この結果は全 Kuranishi 写像の決定とは区別する。
+\end{enumerate}
+環の一般的性質の証明、幾何学的な入力、有限体での階数検証、
+先行研究上の優先権は別の論点である。
+本稿は初期の公表用研究草稿であり、独立の人手による全体監査と
+新規性の最終確認を終えたものではない。
+
+\input{sections/algebraization}
+\input{sections/derived}
+\input{sections/mixed-obstruction}
+\input{sections/icosahedral}
+
+\section{残る構造問題}
+\label{sec:questions}
+
+\subsection{切断環と導来模型の比較}
+同変束の量子化\cite[\S4]{Pym15} は、例外列の各束から次数付き加群を作る。
+残る課題は、非零パラメーターでの Ext 消滅、生成、自己準同型代数の同定を
+同時に証明することである。可換側の対角解消をそのまま書き換えるだけでは、
+非可換な左右作用の適合性を検証したことにならない。
+この比較が得られれば、有限次元模型での剛性を
+切断環の射影圏へ移すことができる。
+
+\subsection{Serre 偏極と Euler 補正}
+Euler 補正模型は滑らかな反標準 cone 上で unimodular である。
+一方、cone の頂点は特異であるから、多項式環に対する
+Calabi--Yau の定理を直接適用することはできない。
+内在的な反標準関手 $S^{-1}[3]$ と次数シフトの関係を定め、
+その切断環が補正模型と一致するかを調べる必要がある。
+中心の $E_8$ 提示だけから、この一致や Fano 性を推論しない。
+
+\subsection{混合変形と高次障害}
+第\ref{der:section}節の剛性は、可換 MU の複素構造方向が
+非零量子化の形式近傍に残らないことを示す。
+続く混合障害の節では、二次の接錐に現れない情報を担う
+$d_2:V_8\to V_{12}$ の非消滅まで決定する。
+しかし最小 $L_\infty$ 模型の全演算と可換・非可換成分の接合は未決定である。
+相対 Hochschild 複体を用いて、具体的な cocycle 基底と縮約を構成し、
+$\mu^2\pi$ 型の項も含めた三次以上の Kuranishi 写像を計算する必要がある。
+一つの混合項の非消滅を全形式局所モジュライの分類と混同しない。
+
+\subsection{中心から境界・orbifold へ}
+分数体の中心 $\kk(J)$ だけでは、二十面体商の三つの分岐次数を記録できない。
+重み付き $E_8$ 中心、正規切断 $z$、境界の導手、点対象の組を用いて、
+$(2,3,5)$ の stack 的情報を圏から回復することを目指す。
+Pym\cite[Example 4.5]{Pym15} が提案した Painlev\'e VI と量子化された
+同変束との関係は、この整モデルと比較対象を確定してから扱う。
+
+\bibliographystyle{alpha}
+\bibliography{references}
+\end{document}

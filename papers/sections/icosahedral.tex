@@ -1,0 +1,402 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{二十面体不変式と中心}
+\label{ico:section}
+
+本節では $X$ の反標準切断環を $R$ とし，
+$G=\PGL_2(\kk)$ の作用を固定する．
+$U\subset G$ は $E$ に対応する一パラメーター冪単群，
+$B\subset G$ は $H,E$ を含む Borel 部分群である．
+$[H,E]=E$ と規格化し，$H$ の最高重みは非負整数とする．
+次数導分を $D|_{R_m}=m\operatorname{id}_{R_m}$ と書く．
+$A^{(\lambda)}_\tau$ は $H+\lambda D,E$ とパラメーター
+$\tau\in\kk$ により定まる Jordanian 積を持つ代数を表す．
+とくに $A^{(0)}_\tau$ は群作用の自然な持上げであり，
+$A^{(-1)}_\tau$ は Euler 補正した持上げである．
+
+\subsection{最高重み環の表示}
+
+$G$-不変な反標準切断を $z\in R_1$ と選ぶ．
+Mukai--Umemura の構成では
+\[
+ X\setminus(z=0)=G/A_5,
+ \qquad R_1\simeq\kk z\oplus\Sym^{12}\kk^2.
+\]
+この開軌道と反標準埋込みについては
+\cite{MU83,Donaldson07} を用いる．
+二十面体の二重被覆を $\widetilde A_5\subset\SL_2(\kk)$ と書くと，
+Klein の不変式環は，生成元を非零定数倍して
+\begin{equation}
+ \kk[s,t]^{\widetilde A_5}
+   =\kk[F,G_0,T]/(T^2+G_0^3+F^5)
+ \label{ico:klein}
+\end{equation}
+と表せる．二変数多項式としての次数はそれぞれ $12,20,30$ である．
+これは $T^2+G_0^3-1728F^5=0$ という標準的な規格化と
+複素スカラーによる座標変換で同値である
+\cite[\S 2]{Nash14}\cite[Theorem 3.3]{Fisher12}．
+以下では群 $G$ と混同しないよう二十次不変式を $G_0$ と書く．
+
+\begin{theorem}[最高重み環]
+\label{ico:highest-ring}
+$R^U=\ker E$ には同次生成元 $z,f,g,h$ が存在し，
+\begin{equation}
+ R^U\simeq\kk[z,f,g,h]/(h^2+g^3+zf^5).
+ \label{ico:highest-presentation}
+\end{equation}
+通常次数と $H$-重みは
+\[
+\begin{array}{c|rrrr}
+ &z&f&g&h\\ \hline
+ \text{通常次数}&1&1&2&3\\
+ H\text{-重み}&0&6&10&15
+\end{array}
+\]
+である．$z\ne0$ 上では
+\[
+ F=f/z,\qquad G_0=g/z^2,\qquad T=h/z^3
+\]
+が \eqref{ico:klein} の生成元に一致するよう選べる．
+\end{theorem}
+
+\begin{proof}
+まず $\SL_2$ の座標環において，左からの上三角冪単群の不変式は
+行列の一方の行の二つの成分で生成される．
+実際，その一方の成分を逆にすれば作用には slice が存在し，
+不変式は残る二成分の多項式である．二成分のそれぞれを逆にした
+二つの表示の共通部分を取れば，分母のない二変数多項式環を得る．
+右からの $\widetilde A_5$ の作用は左 $U$-作用と可換なので，
+\[
+ \kk[G/A_5]^U\simeq\kk[s,t]^{\widetilde A_5}.
+\]
+関数への作用と最高重みの向きを合わせると，
+$F,G_0,T$ の $H$-重みは $6,10,15$ となる．
+
+反標準埋込みを定める十二次二元形式の最高重み係数が
+$f=zF\in R_1$ を与える．その Hessian は元の係数について二次，
+二元形式として二十次の共変式であり，
+元の形式と Hessian の Jacobian は係数について三次，
+二元形式として三十次の共変式である．従って
+\[
+ g=z^2G_0\in R_2,\qquad h=z^3T\in R_3
+\]
+を得る．これらの共変式の次数と同変性は古典的不変式論の事実であり，
+Mukai--Umemura 軌道への適用も \cite[p.~225]{Prokhorov92}
+に明記されている．
+式 \eqref{ico:klein} を $z^6$ 倍すると
+$h^2+g^3+zf^5=0$ を得る．
+
+候補環を $S=\kk[z,f,g,h]/(h^2+g^3+zf^5)$ とする．
+$S$ は整域であり，$z$ を逆にすると
+\[
+ S[z^{-1}]
+ \simeq\kk[z,z^{-1},F,G_0,T]/(T^2+G_0^3+F^5)
+ \hookrightarrow R[z^{-1}]
+\]
+となる．従って $S\to R^U$ は単射である．
+関係式が $h$ について monic なので，$S$ の基底は
+\[
+ z^a f^b g^c h^d,
+ \qquad a,b,c\ge0,\quad d\in\{0,1\}
+\]
+で与えられる．この元の通常次数は $a+b+2c+3d$，
+$H$-重みは $6b+10c+15d$ である．
+
+有限次元 $G$-表現 $R_m$ は完全可約である．
+同じ重みの独立な最高重みベクトルは独立な既約直和因子を生成するので，
+上の単項式が生成する $G$-部分加群の Hilbert 級数は
+\[
+ \sum_{\substack{a,b,c\ge0\\d=0,1}}
+ (12b+20c+30d+1)q^{a+b+2c+3d}.
+\]
+ここで
+\[
+ \Theta(q,v)=
+ \frac{1+q^3v^{15}}{(1-q)(1-qv^6)(1-q^2v^{10})}
+\]
+と置けば，この級数は直接の微分計算により
+\begin{equation}
+ \left.(1+2v\partial_v)\Theta(q,v)\right|_{v=1}
+  =\frac{1+10q+10q^2+q^3}{(1-q)^4}
+ \label{ico:hilbert-identity}
+\end{equation}
+に等しい．一方，$(-K_X)^3=22$，$(-K_X)c_2(X)=24$ と
+Riemann--Roch および Kodaira 消滅から
+\[
+ \dim R_m=\frac{11}{6}m(m+1)(2m+1)+2m+1,
+\]
+従って $R$ の Hilbert 級数も \eqref{ico:hilbert-identity} の右辺である．
+すべての次数で既に $R_m$ 全体の次元を尽くしているから，
+これ以外の最高重みベクトルはなく，$S=R^U$ である．
+\end{proof}
+
+\subsection{自然な持上げと Euler 補正模型の中心}
+
+中心の計算に用いる一般原理は \cite[Lemma 2.9]{BL26} の場合に含まれる．
+符号と適用条件を明確にするため，本例で必要な形を証明する．
+
+\begin{lemma}
+\label{ico:center-criterion}
+整域 $C$ に導分 $K,E$ が作用し，$[K,E]=E$，$E$ は局所冪零とする．
+$Ef=0$，$Kf=\kappa f$，$f\ne0$，$\kappa\ne0$ を満たす元 $f$ と，
+$Ex_1=f$ を満たす元 $x_1$ が存在すると仮定する．
+$\tau\ne0$ に対し，Jordanian 積を持つ $C$ の中心は
+$\ker E\cap\ker K$ である．
+\end{lemma}
+
+\begin{proof}
+中心元を $b$ とする．$Ef=0$ から
+\[
+ f\star b=f(1-\tau E)^{-\kappa}(b),
+ \qquad b\star f=bf.
+\]
+従って $((1-\tau E)^{-\kappa}-1)b=0$ である．
+この作用素は $\kappa\tau E$ と，定数項が $1$ である $E$ の級数との積である．
+$b$ が生成する有限次元の $E$-巡回部分空間では後者は可逆であり，
+級数も有限和となる．従って $Eb=0$ である．
+さらに $E^2x_1=0$ を用いると
+\[
+ b\star x_1-x_1\star b=\tau K(b)f.
+\]
+整域性より $K(b)=0$ を得る．逆の包含は積の公式から直ちに従う．
+\end{proof}
+
+\begin{theorem}[二つの中心]
+\label{ico:e8-center}
+$\tau\ne0$ とする．自然な持上げの中心は
+\[
+ Z(A^{(0)}_\tau)=\kk[z]
+\]
+である．Euler 補正模型の中心は
+\begin{equation}
+ Z(A^{(-1)}_\tau)
+  =\kk[p,q,r]/(r^2+q^3+p^5),
+ \qquad
+ p=z^5f,\quad q=z^8g,\quad r=z^{12}h,
+ \label{ico:e8-center-equation}
+\end{equation}
+であり，中心の通常次数は $\deg(p,q,r)=(6,10,15)$ である．
+特に後者の中心は $E_8$ 型 Kleinian 曲面の座標環である．
+\end{theorem}
+
+\begin{proof}
+$\Sym^{12}\kk^2\subset R_1$ から，$f$ と $Ex_1=f$ を満たす
+$x_1\in R_1$ を取れる．$H(f)=6f$，$(H-D)(f)=5f$ なので，
+いずれにも補題 \ref{ico:center-criterion} が適用できる．
+定理 \ref{ico:highest-ring} の単項式基底において，
+$H$-重みが $0$ であるものは $z^a$ に限られる．
+これが最初の主張を与える．
+
+$H-D$ の重みが $0$ であるための条件は
+\[
+ 6b+10c+15d=a+b+2c+3d,
+ \quad\text{すなわち}\quad a=5b+8c+12d
+\]
+である．従って中心は $p,q,r$ で生成され，基底は
+$p^bq^cr^d$，$b,c\ge0$，$d\in\{0,1\}$ となる．
+これらは $E$ の核にあるので，中心上の積は元の可換積そのものである．
+また
+\[
+ r^2+q^3+p^5=z^{24}(h^2+g^3+zf^5)=0.
+\]
+基底の独立性により他の関係式はない．
+\end{proof}
+
+\begin{remark}
+\label{ico:center-scope}
+この二つの表示は，同じ射影 Poisson 構造の持上げを変更すると
+通常の次数付き代数の中心が大きく変わることを示す．
+さらに $K=H-5D$ とすれば，$z,f,g,h$ の $K$-重みは
+$(-5,1,0,0)$ である．補題 \ref{ico:center-criterion} を再び適用でき，
+基底 $z^af^bg^ch^d$ の重み零条件は $b=5a$ となる．
+従って中心は $zf^5,g,h$ で生成されるが，
+$zf^5=-(h^2+g^3)$ を消去すると
+\[
+ Z(A^{(-5)}_\tau)=\kk[g,h],\qquad \deg(g,h)=(2,3)
+\]
+を得る．ここで $g,h$ の代数的独立性は最高重み環の表示から従う．
+これらの代数は Zhang twist により同値な射影圏を与えるため，
+通常の中心はその射影圏だけの不変量ではない．特に
+$Z(A^{(-1)}_\tau)$ が既に射影圏だけから内在的に復元された，
+あるいは Euler 補正模型が所定の Serre 反標準環である，
+という結論はここでは主張しない．
+中心の一般原理は \cite{BL26}，二十面体不変式は古典的であり，
+本定理はそれらの MU に対する具体化である．
+この具体的な表示の独立した先行性は未確認である．
+\end{remark}
+
+\subsection{開軌道上の Ore 表示と Weyl 斜体}
+
+$\tau\ne0$ を固定し，
+\[
+ \mathcal B_\tau=(A^{(0)}_\tau[z^{-1}])_0
+\]
+と置く．これは $\kk[G/A_5]$ の Jordanian 変形である．
+一般的な局所 slice と Ore 拡大の対応は
+\cite[Proposition 2.33]{BL26} にある．
+以下では二十面体不変式を用いて，この対応をさらに明示する．
+単位的 Noether 整域 $C$ の商斜体を $Q(C)$，
+体 $L$ 上の第一 Weyl 代数の商斜体を $\mathcal D_1(L)$ と書く．
+
+\begin{theorem}[三点を除いた量子化の表示]
+\label{ico:ore-weyl}
+$F,G_0,T$ を \eqref{ico:klein} の不変式とし，
+\[
+ J=G_0^3/F^5,\qquad u=FG_0/T
+\]
+と置く．$FG_0T$ は $\mathcal B_\tau$ の非零正規元であり，
+その Ore 局所化には同型
+\begin{equation}
+ \mathcal B_\tau[(FG_0T)^{-1}]
+ \simeq
+ \kk[J,J^{-1},(1+J)^{-1}]\otimes_\kk
+ \mathcal D(\mathbf G_m)
+ \label{ico:open-differential}
+\end{equation}
+がある．ここで
+\[
+ \mathcal D(\mathbf G_m)
+ =\kk\langle u,u^{-1},\partial\rangle/
+ (uu^{-1}-1,u^{-1}u-1,\partial u-u\partial-1)
+\]
+である．従って
+\begin{align*}
+ Q(\mathcal B_\tau)&\simeq\mathcal D_1(\kk(J)),\qquad
+ Z(Q(\mathcal B_\tau))=\kk(J),\\
+ Q(A^{(0)}_\tau)&\simeq\mathcal D_1(\kk(z,J)),\qquad
+ Z(Q(A^{(0)}_\tau))=\kk(z,J).
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+$E$ の核にある $H$-重み $\alpha$ の非零元 $a$ について
+\[
+ a\star b=a(1-\tau E)^{-\alpha}(b),\qquad b\star a=ba
+\]
+である．$E$ は局所冪零なので $(1-\tau E)^{-\alpha}$ は可逆である．
+この式と結合性から，$a$ に付随する正規化自己同型を得る．
+従って $F,G_0,T$ とその積は非零正規元であり，その冪による局所化が存在する．
+$E$ は $F$ の逆元にも作用し，局所冪零性を保つ．
+
+補題 \ref{ico:center-criterion} で選んだ $x_1$ に対し，
+$y=x_1/f$ と置けば
+\[
+ Ey=1,\qquad Hy=-y.
+\]
+これは $\kk[G/A_5][F^{-1}]$ の元である．
+局所冪零導分の slice による Taylor 展開から
+\[
+ \kk[G/A_5][F^{-1}]=S[y],\qquad
+ S=\kk[F,G_0,T,F^{-1}]/(T^2+G_0^3+F^5)
+\]
+を得る．実際，$\sum_{n\ge0}(-y)^nE^n(a)/n!$ は $E$-不変であり，
+この有限和を用いて各元を $S[y]$ に展開できる．
+$S$ 上の変形積は可換積に等しく，積の公式は
+\[
+ y\star s-s\star y=-\tau H(s)\qquad(s\in S)
+\]
+を与える．$y$ の $\star$-冪は通常冪に関して先頭係数 $1$ の三角変換なので，
+\[
+ \mathcal B_\tau[F^{-1}]\simeq S[y;-\tau H].
+\]
+
+さらに $G_0,T$ を逆にする．Klein の関係式から
+\begin{equation}
+ F=-\frac{u^6(1+J)^3}{J^2},\qquad
+ G_0=-\frac{u^{10}(1+J)^5}{J^3},\qquad
+ T=\frac{u^{15}(1+J)^8}{J^5}.
+ \label{ico:rational-inverse}
+\end{equation}
+従って
+\[
+ S[(G_0T)^{-1}]
+ =\kk[J,J^{-1},(1+J)^{-1},u,u^{-1}].
+\]
+この環上で $H(J)=0$，$H(u)=u$ であるから，
+Ore 関係式は $[y,u]=-\tau u$ である．
+$\partial=-\tau^{-1}u^{-1}y$ と置くと $[\partial,u]=1$ となり，
+\eqref{ico:open-differential} を得る．
+
+商斜体の同型は局所化から従う．$z$ は中心的な次数 $1$ の元なので
+$A^{(0)}_\tau[z^{-1}]=\mathcal B_\tau[z,z^{-1}]$ である．
+最後に，標数 $0$ の体 $L$ に対し $\mathcal D_1(L)$ の中心は $L$ である．
+これを見るには，最高次数項から逆元を逐次構成して商斜体を
+$L(u)((\partial^{-1}))$ という形式的擬微分作用素環に埋め込む．
+$u$ と可換な元の展開では $[\partial^n,u]=n\partial^{n-1}$ により
+$\partial$ の非零冪の係数がすべて消える．残る $L(u)$ の元が
+$\partial$ とも可換であることはその導関数が $0$ であることに等しく，
+その元は $L$ に属する．
+\end{proof}
+
+\begin{proposition}
+\label{ico:corrected-division}
+Euler 補正模型についても
+\[
+ Q(A^{(-1)}_\tau)\simeq
+ \mathcal D_1(\operatorname{Frac}(Z(A^{(-1)}_\tau)))
+\]
+である．その中心体は，$w=zu$ と置けば $\kk(J,w)$ と表せる．
+\end{proposition}
+
+\begin{proof}
+$z$ は補正模型でも $E$-不変な $H-D$-固有元であり，非零正規元である．
+$z$ と $f$ を逆にした同じ slice 表示で，係数体は
+$\kk(z,J,u)$，Ore 導分は $-\tau(H-D)$ となる．
+この導分は $J,w=zu$ を消し，$u$ を $-\tau u$ に写す．
+従って前定理と同じ置換によって Weyl 斜体を得る．
+また中心生成元について
+\[
+ J=q^3/p^5,\qquad w=pq/r
+\]
+であり，\eqref{ico:rational-inverse} を $z$ の適切な冪で掛ければ
+$p,q,r\in\kk(J,w)$ を得る．従って中心体は正確に $\kk(J,w)$ である．
+\end{proof}
+
+\subsection{葉の商と三つの例外的重複度}
+
+\begin{proposition}
+\label{ico:leaf-orbifold}
+開軌道 $X^\circ=G/A_5$ 上の $\pi=H\wedge E$ の
+シンプレクティック葉は $B$-軌道である．その商写像は正則写像
+\[
+ q:X^\circ\longrightarrow B\backslash G/A_5
+       \simeq\mathbf P^1/A_5\simeq\mathbf P^1
+\]
+であり，葉の商スタックは $[\mathbf P^1/A_5]$ である．
+$J$ を上の座標としたとき，例外的な値 $0,-1,\infty$ における
+スキーム論的ファイバーの重複度は順に $3,2,5$ である．
+その被約部分はそれぞれ $B/\boldsymbol\mu_3$，
+$B/\boldsymbol\mu_2$，$B/\boldsymbol\mu_5$ と同型であり，
+一般の葉は $B$ と同型である．
+\end{proposition}
+
+\begin{proof}
+$G$-作用の固定部分群は有限なので，開軌道上で $H,E$ は各点で一次独立である．
+従って $\pi$ の階数は常に $2$，その像分布は $B$-軌道の接分布に等しい．
+$B$ は連結であるから，葉は正確に $B$-軌道となる．
+左剰余の商 $G\to B\backslash G\simeq\mathbf P^1$ と
+$A_5$ による有限商を合成すると，右 $A_5$-作用を通じて $q$ が降下する．
+左 $B$-作用と右 $A_5$-作用が可換であることから，
+商スタックも $[\mathbf P^1/A_5]$ と同一視できる．
+
+二十面体作用の非自明な固定部分群は，頂点，辺の中点，面の中心の
+三軌道に対応する巡回群であり，その位数は $5,2,3$ である
+\cite[\S 5]{DoyleMcMullen89}．
+これらの軌道は順に $F=0$，$T=0$，$G_0=0$ なので，
+$J$ の値は $\infty,-1,0$ となる．
+対応する葉の固定部分群は $B\cap gA_5g^{-1}$ であり，
+これらの巡回群に一致する．
+
+最後に $G\to G/A_5$ は有限エタールである．
+$q$ をこれに沿って引き戻すと，滑らかな写像
+$G\to\mathbf P^1$ と分岐被覆
+$\mathbf P^1\to\mathbf P^1/A_5$ の合成になる．
+後者の分岐指数 $3,2,5$ はファイバーの Cartier 因子としての
+重複度に等しく，有限エタール降下によって $q$ でも同じ重複度となる．
+\end{proof}
+
+\begin{remark}
+定理 \ref{ico:ore-weyl} は三つの例外的な値を除いた局所化の明示表示である．
+中心体 $\kk(J)$ だけでは，この三点や重複度 $(2,3,5)$ は記録されない．
+これらを非可換射影圏，正規反標準切断，または整な中心模型から
+内在的に復元することは，本節の表示定理とは別の研究課題である．
+\end{remark}

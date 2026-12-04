@@ -1,0 +1,192 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{Jordanian 量子化と偏極の変更}
+\label{sec:algebraization}
+
+\subsection{Poisson 錐と積の規約}
+標準基底 $h,e,f\in\slg$ を $[h,e]=2e$、$[h,f]=-2f$、$[e,f]=h$ とする。
+開軌道の固定部分群が有限であり、$h^0(\wedge^2T_X)=3$ なので、
+作用写像 $\wedge^2\slg\to H^0(X,\wedge^2T_X)$ は同型である。
+\[
+ \pi=a h\wedge e+b h\wedge f+c e\wedge f
+ \quad\Longrightarrow\quad
+ [\pi,\pi]=2(c^2-4ab)h\wedge e\wedge f.
+\]
+従って Poisson 錐は $c^2=4ab$ である。
+括弧写像 $\wedge^2\slg\to\slg$ により冪零錐に移り、
+非零部分は一つの $G$-軌道となる。任意の非零 $\pi$ に対し
+$\pi=H\wedge E$、$[H,E]=E$ と選べ、$H$ は $h/2$ の共役、
+$E$ は冪零である。零 Poisson 構造には定数族を用いる。
+
+\begin{proposition}[既知の universal deformation formula の適用]
+\label{alg:udf}
+$C$ を単位的結合 $\kk$-代数とし、$H,E$ をその導分とする。
+$[H,E]=E$、$H$ が半単純、$E$ が局所冪零と仮定する。
+\begin{equation}
+ a\star_t b=
+ \sum_{n\geq0}\frac{t^n}{n!}H^{\overline n}(a)E^n(b),
+ \qquad H^{\overline n}=H(H+1)\cdots(H+n-1)
+ \label{alg:star}
+\end{equation}
+は $C[t]$ 上の結合的な $\kk[t]$-双線型積である。
+ここで $H^{\overline0}=1$ とし、右辺の積の順序は表示通りとする。
+単位は元の $1$ であり、$t$ は中心に属する。
+\end{proposition}
+
+\begin{proof}
+$E$ の局所冪零性から各入力に対する和は有限である。
+$H$-固有ベクトル $a,b,c$ のうち $a,b$ の重みを $\alpha,\beta$ とする。
+$E^p(b)$ の重みは $\beta+p$ である。
+$(a\star b)\star c$ での $t^{p+q}aE^p(b)E^q(c)$ の係数は
+\[
+ \frac{\alpha^{\overline p}}{p!}
+ \frac{(\alpha+\beta+p)^{\overline q}}{q!}.
+\]
+一方 $a\star(b\star c)$ での同じ係数は Leibniz 則により
+\[
+ \frac{\alpha^{\overline p}}{p!}
+ \sum_{s=0}^q
+ \frac{(\alpha+p)^{\overline s}}{s!}
+ \frac{\beta^{\overline{q-s}}}{(q-s)!}.
+\]
+上昇階乗の Vandermonde 恒等式により一致する。
+この計算は元の $C$ の可換性を用いない。
+$H(1)=E(1)=0$ より単位の主張も従う。
+\end{proof}
+
+この公式の一般的な背景は \cite{CGG89,GZ98,Pym15,BL26} にある。
+本稿では符号・反対環の規約に依存しないよう、結合性を直接確認した。
+可換な $C$ では
+\[
+ \left.\frac{a\star_t b-b\star_t a}{t}\right|_{t=0}
+ =H(a)E(b)-E(a)H(b)
+\]
+であり、$H\wedge E$ の量子化となる。
+
+\subsection{反標準切断環への適用と有限性}
+$R_m$ は有限次元の有理 $G$-表現である。従って $H$ は半単純、
+$E$ は各 $R_m$ で冪零であり、命題\ref{alg:udf} が適用できる。
+次数導分 $D|_{R_m}=m$ を置き、$\lambda\in\kk$ に対し
+\[
+ H_\lambda=H+\lambda D,\qquad
+ A^{(\lambda)}=(R[t],\star_{t,H_\lambda,E})
+\]
+と定義する。$[D,E]=0$ なので $[H_\lambda,E]=E$ である。
+ファイバーを $A^{(\lambda)}_\tau=A^{(\lambda)}/(t-\tau)$ と書く。
+
+\begin{proposition}
+\label{alg:finiteness}
+すべての $\lambda$ に対し $A^{(\lambda)}$ は $\kk[t]$ 上で平坦、
+各通常次数で有限自由である。有限生成かつ左右 strongly Noetherian であり、
+すべての複素ファイバーは整域である。
+各ファイバーの Hilbert 級数は
+\[
+ \frac{1+10q+10q^2+q^3}{(1-q)^4}
+\]
+である。
+\end{proposition}
+
+\begin{proof}
+基礎加群が $R[t]$ であることから平坦性と Hilbert 関数の不変性が従う。
+最後の級数は $(-K_X)^3=22$、$(-K_X)c_2(X)=24$ と Kodaira 消滅からの
+Riemann--Roch の式
+\[
+ h^0(X,-mK_X)=\frac{11}{6}m(m+1)(2m+1)+2m+1
+\]
+による。
+
+$R$ の有限個の同次 $H$-固有生成元を選び、すべての生成元について
+通常次数 $m$ と重み $\alpha$ が $Mm-\alpha>0$ を満たす整数 $M$ を取る。
+$R_{m,\alpha}$ を重み空間とし、
+\[
+ F_k A^{(\lambda)}=
+ \bigoplus_{Mm-\alpha\leq k}R_{m,\alpha}[t]
+\]
+と置く。$E$ は重みを1上げ、積の第 $n$ 項は補助次数を $n$ 下げる。
+従って
+\[
+ \gr_F A^{(\lambda)}=R[t],\qquad
+ \gr_F A^{(\lambda)}_\tau=R.
+\]
+先頭項を持ち上げて補助次数を下げる帰納法により、有限生成性と左右 Noether 性が従う。
+フィルトレーションは $\kk[t]$-加群の直和分解で分裂しているので、
+任意の可換 Noether $\kk[t]$-代数 $S$ に対しても
+\[
+ \gr_F(A^{(\lambda)}\otimes_{\kk[t]}S)=R\otimes_\kk S
+\]
+であり、strong Noether 性を得る。ファイバーの随伴次数環 $R$ は整域なので、
+ファイバーも整域である。
+\end{proof}
+
+\begin{remark}
+反標準 cone の頂点は一般に特異である。
+従って、多項式環から構成する AS-regular 代数に対する
+\cite{LS19,BL26} の結論をそのまま本命題へ追加してはならない。
+また $E$ は任意の開集合の正則関数環上で局所冪零とは限らず、
+本命題は切断環の代数化を主張している。
+\end{remark}
+
+\subsection{Zhang twist と正規切断}
+\begin{proposition}
+\label{alg:zhang}
+$\sigma_\lambda=(1-tE)^{-\lambda}$ は $A^{(0)}$ の次数を保つ
+$\kk[t]$-代数自己同型である。$a\in R_m$ に対し
+\[
+ a\star_{\lambda} b=a\star_0\sigma_\lambda^m(b).
+\]
+従って $A^{(\lambda)}$ は $A^{(0)}$ の Zhang twist であり、
+各ファイバーの次数付き加群圏および $\qgr$ 圏は同値である。
+\end{proposition}
+
+\begin{proof}
+二項級数は $E$ の局所冪零性により各入力について有限である。
+直接計算で
+\[
+ E(a\star_0 b)=E(a)\star_0 b+a\star_0 E(b)
+              -tE(a)\star_0 E(b)
+\]
+となるから $1-tE$ は代数自己同型である。
+その任意の複素冪も自己同型である。実際、固定した二入力に対し自己同型の等式は
+指数に関する多項式恒等式であり、すべての整数指数で成り立つため一般にも成り立つ。
+
+$a$ の $H$-重みを $\alpha$ とすると、右辺の $t^n aE^n(b)$ の係数は
+Vandermonde 恒等式により $(\alpha+\lambda m)^{\overline n}/n!$ である。
+これは左辺と一致する。最後は Zhang の twisting system の定理
+\cite{Zhang96} による。
+\end{proof}
+
+$z$ は $H,E$ に対して不変であるから $A^{(0)}$ で中心元である。
+一方、Euler 補正模型 $A^{(-1)}$ では
+\[
+ z\star a=z(1-tE)a,\qquad a\star z=az.
+\]
+従って $z$ は正規元であり、中心元ではない。
+この中心と正規性の相違は、射影圏の同値と両立する。
+
+\subsection{Euler 補正の体積形式による意味}
+\begin{proposition}
+\label{alg:unimodular}
+反標準 cone の零切断を除いた滑らかな部分 $K_X^\times$ 上で、
+自然な体積形式に関して $(H+\lambda D)\wedge E$ が unimodular となるのは
+$\lambda=-1$ の場合に限る。
+\end{proposition}
+
+\begin{proof}
+$K_X$ 上の同語反復的な3形式を $\eta$ とし、$\Omega=d\eta$ とする。
+局所座標では $\eta=p\,dx_1\wedge dx_2\wedge dx_3$ なので、$\Omega$ は非退化である。
+自然な $G$-作用は $\eta,\Omega$ を保ち、Euler 作用は重さ1である。
+従って $\diver_\Omega H=\diver_\Omega E=0$、$\diver_\Omega D=1$。
+Hamilton ベクトル場を
+$X_f=(H_\lambda f)E-(Ef)H_\lambda$ とする規約で
+\[
+ \diver_\Omega X_f
+ =E(H_\lambda f)-H_\lambda(Ef)-\lambda Ef
+ =-(1+\lambda)Ef.
+\]
+$E\ne0$ より主張を得る。
+\end{proof}
+
+\begin{remark}
+unimodularity と形式量子化の双対性には \cite{Dolgushev09} があるが、
+本命題だけから頂点を含む環の Calabi--Yau 性、あるいは射影圏の
+Serre 関手と次数シフトの一致を主張しない。
+\end{remark}

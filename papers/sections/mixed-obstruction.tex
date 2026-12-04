@@ -1,0 +1,236 @@
+% !TEX root = ../nc-mukai-umemura.tex
+\section{混合三次障害を検出する Hochschild 微分}
+\label{mix:section}
+
+本節では Theorem~\ref{der:rigidity} の剛性から，
+量子化方向の Hochschild スペクトル系列に現れる最初の混合微分を決定する．
+証明は同定済みの有限次元代数と階数証明書に依存するが，
+新たな大行列の計算は用いない．
+まず族そのものに付随する微分を述べ，その後で
+同変な最小 $L_\infty$ 模型による三次障害との対応を説明する．
+
+\subsection{Laurent 係数のスペクトル系列と重み}
+
+$\widehat{\mathcal C}^{\bullet}$ を $B_t$ の相対正規化 Hochschild
+cochain 複体の $t$ 進完備化とする．各項は有限自由な $\kk[[t]]$ 加群で，
+次数 $0,1,2,3$ にのみ非零である．微分を
+\[
+ \delta_t=\delta_0+t\delta_1+t^2\delta_2+\cdots
+\]
+と書く．ここで $\delta_i$ は cochain の作用素であり，以下の
+スペクトル系列の微分 $d_i$ とは区別する．
+$K=\kk((t))$ と置き，
+\[
+ \mathcal C_K^{\bullet}
+ =\widehat{\mathcal C}^{\bullet}\otimes_{\kk[[t]]}K,
+ \qquad
+ F^p\mathcal C_K^{\bullet}=t^p\widehat{\mathcal C}^{\bullet}
+ \quad(p\in\mathbb Z)
+\]
+を考える．$t$ の積によって各 filtration 次数を同一視し，
+各ページを cohomological degree $n$ で $E_r^n$ と表す．
+この記法で
+\[
+ E_1^n=\HH^n(B_0),\qquad
+ d_r:E_r^n\longrightarrow E_r^{n+1}
+\]
+であり，実際の filtration 次数は $r$ だけ増える．
+
+\begin{lemma}\label{mix:convergence}
+この Laurent 係数のスペクトル系列は有限ページで停止し，
+各 filtration 次数での極限の次元は
+$\dim_K\HH^n(B_t\otimes_{\kk[t]}K)$ に等しい．
+特に $E_\infty^2=0$ である．
+\end{lemma}
+\begin{proof}
+有界な有限自由 $\kk[[t]]$ 複体に Smith 標準形を順に適用すると，
+複体は一項の自由加群と二項の複体
+\[
+ 0\longrightarrow\kk[[t]]
+ \xrightarrow{\ t^a\ }\kk[[t]]\longrightarrow0,
+ \qquad a\geq0,
+\]
+の有限直和へ分解する．実際，一つの微分を対角化した後，
+隣接する微分との合成が零であることと整域性により，
+その非零対角成分を複体の直和因子として分離できる．
+基底変換は $\kk[[t]]$ 上可逆なので $t$ 進 filtration を保つ．
+Laurent 係数では二項の因子はページ $a$ の微分で消え，
+一項の因子だけが最後まで残る．因子の数は有限なので結論を得る．
+
+Theorem~\ref{der:rigidity} の小行列式は $t=1$ で非零であるから，
+$t$ の多項式としても非零である．従って同じ階数下界が $K$ 上で成り立ち，
+結合律による上界と合わせて $\HH^2(B_t\otimes K)=0$ となる．
+ここでは解析的な収束も $t$ の平方根の選択も必要ない．
+\end{proof}
+
+\begin{remark}
+最初から $p\geq0$ だけを取る通常の $t$ 進スペクトル系列には，
+低い filtration 次数に torsion が残り得る．その $E_\infty$ を
+そのまま一般ファイバーのコホモロジーと同一視してはいけない．
+上の Laurent 係数，または十分高い filtration 次数での比較が，
+以下で用いる収束の意味である．
+\end{remark}
+
+$H$ の cochain 上の Lie 微分を $L_H$ とする．
+Jordanian 積の $t^i$ の係数は $H$-重み $i$ を持つので
+\[
+ [L_H,\delta_i]=i\delta_i.
+\]
+従って
+\begin{equation}\label{mix:total-weight}
+ \mathcal H=L_H-t\frac{\partial}{\partial t}
+ \qquad\text{は}\qquad [\mathcal H,\delta_t]=0
+\end{equation}
+を満たす．$H$-重み $w$ の代表元に $t^p$ を掛けると
+$\mathcal H$-重みは $w-p$ となる．各 filtration 次数を上の規約で
+同一視したとき，すべてのページで
+\begin{equation}\label{mix:weight-shift}
+ d_r\text{ は }H\text{-重みを }r\text{ だけ上げる}.
+\end{equation}
+
+\subsection{第二ページと持ち上がる導分}
+
+\begin{proposition}\label{mix:second-page}
+$\pi=H\wedge E$ とする．$V_d=\Sym^d\kk^2$ の規約で，
+第二ページは
+\[
+ E_2^0=\kk,\qquad E_2^1=\kk E,
+ \qquad E_2^2=V_8,\qquad E_2^3=V_{12}
+\]
+である．$E_2^1$ の $H$-重みは $1$ で，この空間から出る後続の微分は
+すべて零である．さらに $d_2:V_8\to V_{12}$ は $E$ の作用と可換である．
+\end{proposition}
+\begin{proof}
+第\ref{der:section}節の HKR 分解は
+\[
+ E_1^0=\kk,\quad E_1^1=V_2,\quad
+ E_1^2=V_8\oplus V_2,\quad E_1^3=V_{12}\oplus V_0
+\]
+である．一次変形類は $\pi$ なので $d_1=[\pi,-]$ である．
+$V_2=\mathfrak{sl}_2$ の中で $[H,F]=-F$, $[E,F]=2H$ と取る．
+ベクトル場から bivector への写像は階数 $2$ で，核は $\kk E$ である．
+bivector の $V_2$ から trivector への写像は階数 $1$ で，像は $V_0$ となる．
+後者の非零性は $[H\wedge E,H\wedge F]$ が
+$H\wedge E\wedge F$ の非零定数倍であることから分かる．
+開軌道の安定化群は有限なので，この trivector は零ではない．
+また $H^1(\wedge^2T_X)=0$ により $d_1$ は $V_8=H^1(T_X)$ 上で零である．
+これで第二ページが得られる．
+
+Proposition~\ref{der:outer-derivation} の公式は $t=0$ でも正則であり，
+\[
+ D_t=-t^{-1}\log(1-tE)
+     =E+\frac t2E^2+\frac{t^2}3E^3+\cdots
+\]
+は $\kk[t]$ 上の実際の導分である．有限次元性により右辺は有限和で，
+その定数項は $E$ である．従って $\kk E$ は cocycle として全次数に
+持ち上がり，この空間からの後続微分は消える．定数 $1$ も持ち上がるので，
+$E_2^0$ から来る微分によってこの類が消えることもない．
+
+$D_t$ は冪等元を固定するので，その Lie 微分 $L_{D_t}$ は
+相対正規化 cochain 複体上に定義される．これは filtration を保ち，
+$\delta_t$ と可換で，定数項は $L_E$ である．
+従ってスペクトル系列の各微分と可換である．特に第二ページでは
+$V_8,V_{12}$ の通常の $E$ 作用と $d_2$ が可換となる．
+\end{proof}
+
+\begin{theorem}[非零の混合微分]\label{mix:cartan}
+$\pi$ を $V_2$ の最高重み元 $x^2$ に対応させる同変同型を選ぶ．
+ある $c\in\kk^\times$ に対して
+\begin{equation}\label{mix:cartan-formula}
+ d_2:V_8\longrightarrow V_{12},\qquad
+ \mu\longmapsto c\,x^4\mu
+\end{equation}
+である．特に $d_2$ は単射である．スペクトル系列は第三ページで停止し，
+一般ファイバーの $\HH^3$ に対応する随伴次数付き空間は
+\[
+ E_3^3=V_{12}/x^4V_8
+\]
+となる．この商は四次元である．
+\end{theorem}
+\begin{proof}
+$V_8$ の最高重み元 $v_+=x^8$ の重みは $4$，$V_{12}$ の最大重みは $6$ である．
+仮に $d_2(v_+)=0$ とする．$v_+$ への後続の入り微分は
+Proposition~\ref{mix:second-page} により存在しない．
+一方，$r\geq3$ に対する出る微分の像は
+式 \eqref{mix:weight-shift} により重み $4+r>6$ を持つはずであるが，
+その標的は $V_{12}$ の部分商なので，そのような重みはない．
+従って $v_+$ はすべての filtration 次数で最後まで残る．
+これは Lemma~\ref{mix:convergence} の $E_\infty^2=0$ に反する．
+よって $d_2(v_+)\ne0$ である．
+
+重みを $2$ だけ上げる写像は，単項式基底で
+\[
+ d_2(x^{8-i}y^i)=c_i x^{12-i}y^i\qquad(0\leq i\leq8)
+\]
+と書ける．$E=x\partial_y$ と可換であることから
+$i c_i=i c_{i-1}$ $(1\leq i\leq8)$ となり，
+すべての $c_i$ が同じ $c=c_0\ne0$ に等しい．
+これが式 \eqref{mix:cartan-formula} と単射性を与える．
+
+第三ページでは $E_3^2=0$ であり，残る次数は $0,1,3$ だけである．
+次数 $0,1$ の類は実際に持ち上がり，次数 $4$ 以上は初めから零なので，
+これ以降の微分はすべて零である．
+最後の表示は随伴次数付き空間についての主張であり，一般ファイバーに
+元の $\SL_2$ 作用がそのまま残るという主張ではない．
+\end{proof}
+
+\subsection{同変な最小模型での三次項}
+
+\begin{corollary}\label{mix:linfty}
+相対 Hochschild dg Lie 代数の $\SL_2$ 同変な最小 $L_\infty$ 模型を選ぶ．
+その三次演算の成分
+\[
+ \operatorname{pr}_{V_{12}}\ell_3:
+ V_8\otimes\Sym^2V_2\longrightarrow V_{12}
+\]
+は非零であり，Cartan 積の非零定数倍である．
+これは $\mu\pi^2$ 型の混合三次項についての主張である．
+\end{corollary}
+\begin{proof}
+元の相対 cochain 複体は有限次元の有理 $\SL_2$ 表現からなり，
+微分も同変である．表現の完全可約性を用いて cycles と boundaries の
+同変な補空間を選び，cohomology への同変な縮約を取れる．
+従って同変な homotopy transfer による最小模型が存在する．
+
+Jordanian 族に対応する Maurer--Cartan 元を
+\[
+ \alpha(t)=t\pi+t^2\alpha_2+\cdots
+\]
+と書く．transfer の $L_\infty$ 準同型をこの Maurer--Cartan 元で twist すると，
+元の Hochschild 複体と最小模型の twisted differential の間に，
+$E_1$ 上で恒等同型を与える filtered quasi-isomorphism が得られる．
+従って後者も同じスペクトル系列の $d_2$ を計算する．
+式 \eqref{mix:total-weight} と同変性により
+$\alpha_2$ の $H$-重みは $2$ である．
+$V_2$ にこの重みはないので $\alpha_2\in V_8$ となる．
+また HKR 分解と
+$H^2(T_X)=H^1(\wedge^2T_X)=0$ によって
+\[
+ \ell_2(V_8,\HH^2(X))=0.
+\]
+従って，Maurer--Cartan 式を
+$\sum_{n\geq1}\ell_n(\alpha,\ldots,\alpha)/n!=0$ とする規約では，
+twisted differential の $V_8$ 上の $t^2$ 係数は
+\[
+ \ell_2(\alpha_2,\mu)+\frac12\ell_3(\pi,\pi,\mu)
+ =\frac12\ell_3(\pi,\pi,\mu)
+\]
+である．$d_1$ の像の $V_0$ を除いた $V_{12}$ 成分が
+Theorem~\ref{mix:cartan} の $d_2$ なので，この成分は非零である．
+最後に
+$\Sym^2V_2=V_4\oplus V_0$ であり，
+$V_8\otimes\Sym^2V_2$ における $V_{12}$ の重複度は一である．
+従ってその同変写像は Cartan 積の非零定数倍となる．
+\end{proof}
+
+\begin{remark}\label{mix:scope}
+上の証明は $d_2$ と三次成分の\emph{非零性}を確定するが，
+基底・transfer・符号の規約に依存する数値係数は計算していない．
+また $\Sym^2V_8\otimes V_2\to V_{12}$ 型の三次項や，
+四次以降の演算を決定してはいない．
+従って全 Kuranishi 写像，すべての Maurer--Cartan 成分，
+可換・非可換変形の接合や分類は，なお別の問題である．
+本節の証明の依存先は，幾何学的な Hom 表示，
+Theorem~\ref{der:rigidity} の厳密な階数証明書，
+Proposition~\ref{der:outer-derivation} の実際の導分の持上げである．
+\end{remark}
