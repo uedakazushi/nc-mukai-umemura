@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.4
+2026-12-05 / v0.5
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -27,6 +27,10 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | helix Z 代数の AS-regular 性・形式変形比較 | 主稿 `mod:as-regular`, `mod:deformation-equivalence`、ELO Proposition 6.7 / Theorem 8.11、DDL Theorem 5.15 | 大域次元・AS index4・多項式成長。有限 thread との形式同値。切断環 A との比較は含まない |
 | 全 AS 型の有限 thread への復元 | `cls:global-bijection`、BP / ELO / HIO | 同型類上の全単射。strict 自己同型群の一致は含めない |
 | I8・最小解消・非 AS 反例 | `cla:incidence`, `cla:koszul-thread`, `cla:counterexample` | 本文に証明。有限二次 Koszul と無限 AS を区別 |
+| I8 の92次元非AS成分 | `cmp:non-as-component`、flag模型と有理数上の接空間rank38 | 本文に証明、独立点検、再現計算。全点でC-support≤4。 |
+| トーラス同変completionの一意性 | `tor:chart-classification`、木による正規化と六変数ideal | 指定した非消滅chart全域の分類。21-minor idealとのscheme上の一致も点検。 |
+| 可換枝の長さ4とnilradical指数3 | `sq:normal-cartan`, `sq:punctured-square-zero`, `nil:mu-index-three` | 本文に証明、独立点検。1155×1755整数行列の非零minor411 mod1009を再実行。 |
+| 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
 | MU の被約形式 hull | `loc:reduced-hull`、Keller / LVdB / VdB / Yekutieli / LPT | 本文に完全証明、複数AIの独立監査。9次元と2次元の二成分、full hull は非被約 |
 | 法則空間と I8 の完成局所環 | `loc:law-scheme`, `loc:transverse-a1`, `loc:incidence-scheme` | 軌道の滑らかな因子245 / 68。全域の成分分類ではない |
 | 非可換成分と可換 locus の集合としての交点 | `mod:geometric-intersection`、KPS / Polishchuk | 指定数値型では MU 軌道だけ。局所の被約交差は上の局所定理で別途決定 |
@@ -60,7 +64,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 
 結合律により `δ²δ¹=0`、また `247+668=915` だから、二つの下界は同時に等号であり `HH²=0` が従う。これは有限体の値を標数零へそのまま推測する議論ではない。中心が一次元で δ⁰ の階数が3であることと合わせて `(HH⁰,HH¹,HH²,HH³)=(1,1,0,4)` を得る。
 
-可換点では `(1,3,12,14)` となる。剛性単独から全変形の網羅は従わない。被約形式 hull の二成分性は、以下の Poisson pair 比較を加えて証明する。full hull の高次係数・冪零指数は未決定である。
+可換点では `(1,3,12,14)` となる。剛性単独から全変形の網羅は従わない。被約形式 hull の二成分性は、以下の Poisson pair 比較を加えて証明する。full hull のnilradical指数は3と決定したが、高次係数と原点の詳細構造は未決定である。
 
 非零パラメーター上では族は代数的に自明化できる。H に内的導分 `ad(e₀/2)` を加えると全 Hom 成分の重みが整数になり、E の重みは1のままである。そのトーラス作用が t を線形に変えるためである（主稿 `der:isotrivial`）。従って可換 MU は、剛性を持つ非可換 Fano minifold の非自明な特殊化として現れる。
 
@@ -86,6 +90,14 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 
 各有限 N までの 3RI 条件は有限 perfect complex の exactness という開条件 U_N。全条件は下降交叉 ∩U_N。Noetherian 性から下降開列の安定化は従わない。一方、既知の AS 点の Artin 変形では derived Nakayama により各反復の集中性を保つ。この形式保存性と有限型の開性を混同しない。
 
+### 第一 net への射影に現れる余分な成分
+
+`κ=ΣN_b⊗β_b:R4⊗C7→A4⊗F7` のrank20条件が全completionを記述する。RがA側でconciseなら、X_R=(R*,coker(A*→R*⊗B)) は次元(4,8)の3-Kronecker表現で、completionは次元(7,7)のT_βに対するHom=Ext1=8という条件である。
+
+C=V3⊕V2、F=V1⊕V4、β=T2⊕T0を用いると、R0とR1の両方でκの二ブロックはrank8,12、KはCの最初の4次元だけを支持する。既知completionの支持次元7と異なるので遠方の別completionであり、AS延長を持たない。固定Rの接次元60、GL7軌道41、全I8接次元92。C_-4の選択12、S∩BC_-が10次元というSchubert stratum48、Rの選択32を合わせたflag模型が92次元の既約成分を与える。閉条件support_C K≤4により全成分が非AS。第一Grassmannへの射影は支配的であり、一般のRにcompletionが存在することだけではAS候補を選別できない。
+
+次に調べる部分空間条件：KがC-conciseならすべてのC'に対し dim β(BC')≥dim C'−1（`cmp:subspace-bound`）。差が2以上なら制限κの核が8次元以上になりK全体がC'に支持されるためである。差1の層が3RIを持ち得るか、さらにKroneckerの安定性へ進めるかは未決。一般の差2のflag模型は c=dim C',f=c−2 として期待次元 c²−9c+112 を持つが、c=4以外の非空性・接次元・成分性は未検証であり、確定した成分数に加えない。
+
 ### 被約形式 hull と非被約性
 
 全結合変形の functor と Poisson pair `(X_A,π_A)` の変形 functor を、高次 Hochschild 構造・global formality・twisted quantization の自然性で比較する。基礎多様体も動く。Fano の H1(O)=H2(O)=0 が strictification の条件であり、H1(T)=0 を仮定しない。
@@ -99,7 +111,7 @@ R_{\mathrm{red}}=\mathbb C[[\mu_1,\ldots,\mu_9]]\times_{\mathbb C}
 \mathbb C[[a,b,c]]/(a^2+bc).
 \]
 
-full ideal I は (a,b,c)² 内にあるが、μ_i a, μ_i b, μ_i c は radical に入るので、これらは非零 nilpotent。可換枝の原点以外にも bivector 接方向3が残り、非被約性は原点だけに支持されない。未計算なのは Q_μ の全係数と冪零指数である。
+full ideal I は (a,b,c)² 内にあるが、μ_i a, μ_i b, μ_i c は radical に入るので、これらは非零 nilpotent。可換枝の原点以外にも bivector 接方向3が残り、非被約性は原点だけに支持されない。法方向 Cartan 微分から原点以外の可換枝の長さ4の square-zero 構造が従う。原点では N²≠0, N³=0 を Cartan 行列と Nakayama で証明した。未計算なのは Q_μ の全係数と N² の詳細である。
 
 ### 第一 net と局所 completion
 
@@ -121,7 +133,101 @@ MU では二重二次曲線で共通可逆 symmetrizer が一次元。非零点�
 
 fiber の接次元と PGL7 軌道の次元が48で一致するため、fiber は両点で滑らかで軌道は開。従って固定第一 net の completion は局所的に一意。48方向を除いた slice は第一 Grassmann の形式近傍へ閉埋込みになる。MU の接像32が全接空間に等しいことだけでは、すべての net が高次に completion を持つと結論できない。
 
+MU第一関係のトーラス同変completionについて、C,Fの指標をV6型とし、u1…u6 h0h1h2h4h5h6 ℓ2≠0のchartを分類した。14本の基底直線を結ぶ13辺が木なので対角基底変更で正規化できる。κの各weight blockはcorank≤1で、rank20条件のidealは八個のdeterminantのidealに等しい。そのGroebner基底は `(h,f0+12,f1+10,f3+6,f4+4,f5+2)`、従ってMU一点である。係数零のchartと異なる指標、非同変completionの分類は残る。
+
+古典的な net では、apolar二次生成の有限判定（cubic multiplication rank20）を導入した。対称化可能なS29に属してもrank-one quadricを含めばこのrankは下がる。交代netの全形式rank6という条件も、等方三様体のJacobian rank9を保証しない。明示例ではrank8、四変数二次項のHessian det−4でnodeとなる。Mukai02の非退化性はN∧V*がdecomposable 3-formを含まないという別の条件なので、用語を入れ替えない。
+
 再現コードは `scripts/verify_classification.py`。Q 上の包含・核・接写像を計算し、大きい overlap のみ mod1009 の階数下界と Q 上の明示核の次元下界を突き合わせる。canonical tensor は (4,3,7,8)、隣接関係次元 (4,14,4,14)、三次 overlap (8,4,3,7)、四次 overlap (1,1,1,1)。四次 potential は符号付き循環和 w−ρw+ρ²w−ρ³w を使う。支持空間の計算は各回転成分の±に依存しない。
+
+### 次回監査対象：滑らかな交代 net からの可換幾何の復元
+
+これは独立監査前の証明案。対称第一 net 全域との同一視や、全 AS completion の分類を含まない。
+
+V=C7 とし、Ω_nd⊂Gr(3,Λ²V*) を全非零 form が rank6 の開集合とする。
+X_N⊂Gr(3,V) の等方 locus が滑らかな部分を Ω_sm と置く。
+
+候補となる正確な主張は、**集合としての同型類**について
+
+    Ω_sm(C)/PGL(V)  ↔  smooth prime V22 の同型類
+
+である。moduli stack の同値はここでは主張しない。
+
+#### 滑らかな net の像が prime であること
+
+Prop.B.6 により Ω_nd 上の全 fiber は rank9 の正則切断の零点で、純次元3。
+universal family は lci で flat、Ω_sm 上では smooth proper である。
+Ω_sm は非空な開集合なので irreducible で、複素解析的にも連結。
+少なくとも一つの fiber は BKM Theorem1.1 により smooth prime V22。
+smooth proper family の整数コホモロジーが局所定数であることと
+H1(O)=H2(O)=0 を使えば、全 smooth fiber の Picard 群は Z。
+O(1)=-K の三次積22より、その class は primitive である。
+従って全 fiber は smooth prime V22。全射性は BKM Theorem1.1。
+
+#### net の復元に必要な有限 BBW 表
+
+G=Gr(3,7)、U を tautological rank3 bundle とする。
+E=(Λ²U*)⊗N* で X_N は E の正則切断の零点。
+次の表で挙げない H^q(G,F⊗Λ^jE*) は零となる。
+
+| F | (j,q) | 非零コホモロジー |
+|---|---|---|
+| O | (0,0) | C |
+| U | なし | 0 |
+| U* | (0,0) | V* |
+| End(U) | (0,0) | C |
+| Λ²U* | (0,0) | Λ²V* |
+| Λ²U* | (1,0) | N |
+
+Cauchy 分解は
+
+    Λ^j((Λ²U)⊗N)
+      = ⊕_{λ⊂3×3, |λ|=j} S_λ(U*)⊗O(-j)⊗S_{λ^t}N.
+
+Λ²U=U*⊗O(-1) を使用した。各項に F を tensor するには、F=U なら
+Pieri の vertical 2-strip と追加 twist -1、F=U* なら 1-strip、
+F=End(U) なら 2-strip→1-strip と twist -1、F=Λ²U* なら2-stripを使う。
+S_μ(U*)⊗O(t) の Bott sequence は
+
+    (μ1+t+6, μ2+t+5, μ3+t+4, 3,2,1,0).
+
+重複する成分があれば消滅する。残るのは上の表の各項だけである。
+20個の λ⊂3×3 とこの Pieri 展開を Python の有限列挙で確認した。実行用の独立ファイルは未保存であり、次回は上の完全な有限仕様から再生成する。
+この確認は別担当による独立数学監査ではない。
+
+Koszul spectral sequence より U|X は BKM Bundles Theorem1.1 の一意な U3 となり、
+さらに
+
+    0→N→Λ²V*→H0(X_N,Λ²U3*)→0
+
+が得られる。X_N≅X_N' は U3 の一意性により U3 を保ち、
+H0(U3*)=V* の基底変更を通じて PGL(V) に持ち上がる。
+最後の kernel 等式が N を復元するので、上の同型類対応は単射。
+
+#### 有限な smoothness gate
+
+本文の 12→9 differential d_(N,U) が全等方 U において全射であることが必要十分。
+Grassmannian の有限個の affine chart で、等方性の9式と Jacobian の全9-minorを
+合わせて零点がないことを判定できる。射影性により悪い net の像は閉集合。
+これは幾何的 smoothness の有限判定であり、3RI の有限判定ではない。
+
+#### 全 AS 分類のために残る橋
+
+次回検証できる簡単な大域表示：S29 は P(Sym²A⊗B)=P29 の開集合と
+同型になるはずである。写像は対称 tensor q の contraction A*→A⊗B の像を取る。
+逆に R の frame N:F→A⊗B と共通 symmetrizer M:A→F* を選べば、
+q_b=N_b M^(-t):A*→A は対称である。frame を N→Ng, M→g^tM と
+変えても q は不変で、M のスカラー倍は q の射影類を変えない。
+rank15 層では symmetrizer kernel は直線束なので、この逆写像は代数的に glue する。
+これは第一関係だけの記述であり、completion の存在を含まない。未独立監査。
+
+- S29 の全 net が canonical apolar construction の仮定を満たすわけではない。
+  明示例 (I,diag(1,2,3,4),J) は apolar 二次生成すら失う。
+- apolar 二次生成が成立しても、必要な Betti 表や syzygy bundle の局所自由性は別途必要。
+- skew net の rank6 は lci を与えるが smoothness は保証しない。本文の node 例がこれを区別する。
+- 良い対称 net から得られる canonical completion と、同じ第一関係を持つ全3RI completion の一致は未証明。
+- 既に MU の第一関係を固定しても、遠方に非ASな I8 completion が存在する。
+  局所一意性を全 I8 の大域一意性へ拡張できない。
+- Ω_sm/PGL7 の古典的分類が成立しても、非可換第一 net とその completion を尽くさない。
 
 ## 6. 混合高次障害の具体的な課題
 
@@ -131,7 +237,165 @@ fiber の接次元と PGL7 軌道の次元が48で一致するため、fiber は
 
 この内在的な微分は混合型 `μπ²` の非消滅を検出する。最小 L∞ 模型との同定には同変な移送・規約を指定し、数値係数は固定していない。任意の最小模型では `Sym²V₈⊗V₂→V₁₂` も表現論的に可能だが、相対 Poisson 座標では π に一次の項を除ける。前者だけで full hull の全係数を記述したとはしない。通常の t 進スペクトル系列では低い filtration 次数に torsion が残るため、E∞ を説明なしに一般ファイバーと同一視してはいけない。有限自由複体の Smith 標準形または全整数 filtration を用いた局所化を介する。
 
-具体的な着手：相対 bracket Q_μ:Sym²E_μ→F_μ の μ 微分と非零 Cartan 微分を比較する。原点で kernel は V4、cokernel は V12。誘導一次写像 V8⊗V4→V12 が非零 Cartan 積と同定できれば、非零 μ での単射性から近傍の Q_μ は full rank6となり、μ≠0 の可換零切断上での square-zero 構造を導ける見込みがある。ただし、この係数同定は未完了であり条件付きの着想として保持する。必要なら Hochschild 複体の同変縮約で確認する。
+相対 bracket の法方向微分を、kernel V4からcokernel V12への写像として内在的に定義した。πの一次持上げσの式 ∂̄σ=−[μ,π] から DQ_μ(π²)=2[π,σ] mod V0を得る。最小L∞模型で [HH²,V8]=0であるため、固定π方向のd2はMCの二次係数に依存せず、既存のJordanian d2≠0が移る。従って DQ は非零Cartan積である。
+
+μ≠0でのCartan multiplicationは単射なので、maximal minorsのinitial idealはm_μ-primary。よって原点を除く近傍でQのrankは6、Poisson idealは(π)²となる。非零Poisson錐上ではJacobian rank10で滑らか。nilradicalの平方は原点に支持される。
+
+qをparameter付きの線形座標変換で定数化すると、N=m_μ(π)R。π次数3の有限A加群M3における初期Cartan関係を1155×1755整数行列で検査するとfull row rankで、独立minorは411 mod1009。これがm³M3=m⁴M3を与え、NakayamaでN³=0。一方π次数2では一次関係13本が独立なので、μ次数2の関係は高々117次元、ambient225との差でN²≠0。高次μ係数を任意に許した論証であり、初期idealだけの観察ではない。主稿 `nil:universal-cube-zero` に十分な証明がある。
+
+### 次回監査対象：相対模型の4-jetへの還元
+
+#### 状態と次の課題
+
+**実行済み**：下記の整数行列を SL2 の重みごとの小行列に分解し、mod1009 の最大階数と、選ばれた minor の独立な determinant 再計算を確認した。最大ブロックは355×355であり、6435×6435の全行列は生成しない。再現資産は `scripts/verify_schouten_module.py`。
+
+**証明案あり・未独立監査**：この有限計算から、任意の高次係数を持つ Schouten 行列について、π 次数2の加群の associated graded、長さ715、μ 次数4への方程式の切断を導く議論を以下に記す。本文の確定成果は主稿の nilradical index3 までとし、本ノートの帰結は次回の優先監査対象にする。
+
+次の具体的な問題は、μ 次数2,3,4の残る係数と、その基礎座標・fiber 座標・方程式の変更による同値類を決定することである。Cartan の μ 一次項だけで full hull が定まるとは、まだ示していない。
+
+#### 1. 仮定と正規化
+
+\[
+A=\mathbb C[[u_0,\ldots,u_8]],\qquad\mathfrak m=(u_0,\ldots,u_8)
+\]
+
+とする。相対 Poisson 模型は fiber 変数 π=(a,b,c) に関して斉次二次であり、原点の Schouten 写像は rank1、値は非退化二次式 q=ac−b²。kernel-to-cokernel の μ 一次微分は非零 Cartan 積 V8⊗V4→V12 であると仮定する。この仮定は MU に対して主稿 `sq:normal-cartan` で証明済みの内容である。
+
+parameter に依存する fiber の線形変換で一つの方程式を q そのものにし、残る方程式から q の倍数を除く。すると
+
+\[
+I=(q,g_0,\ldots,g_{12}),\qquad
+g_k\in\mathfrak m\cdot A\otimes C_2,
+\quad C=\mathbb C[a,b,c]/(q).
+\]
+
+ここで C_d は π 次数d、dim C_d=2d+1。q の正規化は対称行列 C(u) に対し、C(0)^{-1}C(u) の逆平方根を使って行える。完備環 A 上の二項級数なので収束の問題はない。
+
+C≅C[s²,st,t²] として (a,b,c)=(s²,st,t²) と書く。binary form
+
+\[
+u(x,y)=\sum_{i=0}^8u_i x^{8-i}y^i,\qquad
+\pi(x,y)=ax^2+2bxy+cy^2
+\]
+
+を用いると、q=0 の下で π(x,y)²=(sx+ty)^4。したがって g_k の μ 一次項は、非零の一様スカラーを生成元の変更で除いて
+
+\[
+f_k=\sum_{i+b=k}\binom4b u_i s^{4-b}t^b
+\quad(0\leq k\leq12)
+\]
+
+となる。
+
+#### 2. π 次数2の加群と有限計算
+
+\[
+M_2=A^5/\operatorname{im}\Phi,
+\qquad \Phi=\Phi_1+\Phi_2+\cdots,
+\quad\Phi_e\text{ は μ 次数e},
+\]
+
+と書く。線形行列は
+
+\[
+(\Phi_1)_{b,k}=\binom4b u_{k-b}
+\quad(0\leq b\leq4,\ 0\leq k\leq12)
+\]
+
+で、添字が0,…,8を外れる u は0とする。
+
+S=gr_m A=C[u_0,…,u_8] と書く。次数dの線形写像
+
+\[
+L_d:S_{d-1}^{13}\longrightarrow S_d^5
+\]
+
+の階数を次の通り確認した。
+
+| d | target dimension | source dimension | rank over Q | cokernel dimension |
+|---:|---:|---:|---:|---:|
+| 1 | 45 | 13 | 13 | 32 |
+| 2 | 225 | 117 | 117 | 108 |
+| 3 | 825 | 585 | 585 | 240 |
+| 4 | 2475 | 2145 | 2145 | 330 |
+| 5 | 6435 | 6435 | 6435 | 0 |
+
+d≤4は full column rank、d=5は正方行列の full rankである。mod1009 の階数は Q 上の階数の下界であり、列数の上界と一致するので、表は標数零の確定値である。独立に再計算した各 weight block の非零 minor determinant の積は、d=1,…,5でそれぞれ 96,630,609,284,400 mod1009。
+
+再現コマンド（repo内へ移す場合は既定の配置で動く）：
+
+```sh
+python scripts/verify_schouten_module.py
+```
+
+このコードは既存の `compute_hochschild.py` の modular elimination と独立 minor checker を再利用する。
+
+#### 3. Higher coefficients から追加の初期関係が生じない範囲
+
+以下が今回の証明案の要点である。rank-drop locus が原点だけという事実だけでは、この associated graded の等式は言えない。
+
+v∈A^13 の最初の非零斉次部分を v_e とする。e+1≤4 なら、L_{e+1} の単射性から
+
+\[
+\operatorname{in}_{\mathfrak m}(\Phi v)=\Phi_1v_e\ne0.
+\]
+
+従って次数1,…,4では、higher Φ_e による cancellation から新しい initial relation が生じることはなく、initial image は Φ_1 の像そのものである。
+
+一方、L_5 の全射性により
+
+\[
+\mathfrak m^5M_2=\mathfrak m^6M_2
+=\mathfrak m(\mathfrak m^5M_2).
+\]
+
+m^5 M2 は有限生成 A 加群なので、Nakayama により m^5 M2=0。線形行列の cokernel にも同じ次数5での消滅がある。ゆえに
+
+\[
+\operatorname{gr}_{\mathfrak m}M_2
+\simeq\operatorname{coker}\bigl(S(-1)^{13}\xrightarrow{\Phi_1}S^5\bigr).
+\]
+
+Hilbert function は
+
+\[
+(5,32,108,240,330),\qquad\operatorname{length}_A M_2=715.
+\]
+
+Buchsbaum–Rim complex の maximal-grade criterion から線形行列の同じ Hilbert function を得る道も考えられるが、本ノートの議論ではその文献の未確認の適用を使わない。上の5個の有限線形写像と、低次数の cancellation が不可能なことだけを使う。
+
+#### 4. Full relative ideal の μ 4-jetへの還元
+
+上の証明は高次係数 Φ_2,Φ_3,…を任意として行ったので、常に
+
+\[
+\mathfrak m^5(a,b,c)^2\subset I.
+\]
+
+g_k の μ 次数4までの切断を g_k^{≤4} とし、
+
+\[
+J=(q,g_0^{\le4},\ldots,g_{12}^{\le4})
+\]
+
+とする。J も同じ一次 Cartan 行列を持つため、同じ Nakayama 議論により m^5(a,b,c)^2⊂J。一方、g_k−g_k^{≤4} は m^5(a,b,c)^2 に入る。従って
+
+\[
+I\subset J,\qquad J\subset I,
+\qquad\text{すなわち } I=J.
+\]
+
+**提案する帰結**：q を定数化した相対 π 二次模型の full ideal は、μ 次数4までの係数で定まる。通常の総次数では6までの方程式である。これは相対 π 二次という構造を使った有限決定性であり、任意の最小 L_infinity 表示の6-jetから直ちに同じ結論を主張するものではない。
+
+#### 5. 次回の監査・分類作業
+
+1. 上の filtered argument、q 正規化後の M2 presentation、I=J の双方の包含を独立監査する。
+2. 重み分解の整数行列と、既存の法方向 Cartan の座標・双対 convention を照合する。現在は (a,b,c)=(s²,st,t²)、π=ax²+2bxy+cy² を固定している。
+3. μ 次数2,3,4の係数を相対 Schouten family から計算する。基礎の形式座標変更、q を保つ fiber の線形変更、方程式の可逆な組替えに対する同値類を調べる。
+4. すべての高次係数が消せるか、消えない有限個の invariant があるかを決める。現段階では純粋な Cartan ideal (q,coefficients of u·π²) への同型は未証明。
+
+本ノートの原稿化・独立監査・公表上の先行性確認は別々に扱う。
+
 
 ## 7. E8 中心の意味と限界
 

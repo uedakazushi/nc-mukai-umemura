@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：現行研究方針
 
-2026-12-05 / v0.4
+2026-12-05 / v0.5
 
 ## 1. 目標と達成基準
 
@@ -62,10 +62,12 @@ HH1(X)=V2、HH2(X)=V8⊕V2、HH3(X)=V12⊕V0（Vd=Sym^d C2）を出発点とす�
 
 隣接空間の次元は (4,3,7)。二次関係 R⊂C4⊗C3、S⊂C3⊗C7 の次元は (4,14) で、三次 overlap の次元8という incidence 空間 I8⊂Gr(4,12)×Gr(14,21) に帰着する。I8 の有限代数はすべて Koszul・大域次元3だが、無限 AS 延長を持たない明示的な反例がある。AS 条件は `(S_B^{-1}[3])^m B` の全 m≥0 での次数零集中、すなわち 3RI 条件である。有限段階の開条件の下降交叉として表せるが、一様な有限判定は未証明（`cls:incidence-3ri`, `cls:open-approximations`, `cla:counterexample`）。
 
+第一関係 R の net N_b と第二の積 β_b:C7→F7 を用いると、completion は `κ=ΣN_b⊗β_b` の階数20条件であり、3-Kronecker 表現 X_R（次元(4,8)）と T_β（次元(7,7)）の Hom 次元8に等しい。**I8 には第一 Grassmann を支配する92次元の既約成分 C_bad があり、その全点が非AS**である。C=V3⊕V2、F=V1⊕V4、β=T2⊕T0 により MU/Jordanian の同じ第一関係を持つ遠方 completion も構成した。K の C-support≤4 が排除理由。したがって有限 incidence 全体の成分を AS 成分と読み替えない（`cmp:kronecker`, `cmp:non-as-component`）。
+
 ### E. MU の被約形式局所分類と非被約構造
 
 相対 Poisson 変形と全結合変形の比較を用い、MU の hull の被約環を
-`C[[μ1,…,μ9]] ×_C C[[a,b,c]]/(a²+bc)` と決定した。9次元の可換枝と2次元の錐の二成分が原点で交わる。full hull は π=(a,b,c) に二次の14本の相対 Schouten 方程式で定まり、非被約である。非被約性は可換枝の原点以外にも続く。全係数・冪零指数は未決定（`loc:reduced-hull`）。
+`C[[μ1,…,μ9]] ×_C C[[a,b,c]]/(a²+bc)` と決定した。9次元の可換枝と2次元の錐の二成分が原点で交わる。full hull は π=(a,b,c) に二次の14本の相対 Schouten 方程式で定まり、非被約である。非被約性は可換枝の原点以外にも続く。法方向微分を非零 Cartan 積 `V8⊗V4→V12` と同定し、原点を除く可換枝では長さ4の square-zero thickening、非零 Poisson 錐上では滑らかであると証明した。原点の nilradical N は **N²≠0, N³=0**、従って指数はちょうど3である。証明は Cartan 積の1155×1755整数行列の最大階数と Nakayama による。全係数と N² の詳細は未決定（`loc:reduced-hull`, `sq:normal-cartan`, `nil:mu-index-three`）。
 
 積のスキーム L では245軌道方向を加えた次元254,247の被約形式成分となり、交わりは245次元の軌道 germ。既知の非可換成分は横断的な A1 表面特異点を持つ。I8 では68軌道方向を加え、次元77,70となる。大域的には非可換成分と指定した可換 V22 locus の集合としての交わりが MU 軌道だけであることも証明済み。これらは全 AS 型の大域二成分定理ではない。
 
@@ -75,11 +77,15 @@ R を4×4行列の net とみると、MU では共通可逆 symmetrizer が一�
 
 両点で第一関係を固定した completion の fiber は滑らかな48次元で、PGL7 の開軌道である。従って completion は基底変更を除き局所的に一意。共通 symmetrizer が一次元かつ可逆な第一 net の locus は滑らかな29次元。MU 近傍では PGL7 方向を除いた可換枝と étale 局所同型で、対称化可能な net の Artin 変形は局所一意な可換 completion を持つ（`net:classical-germ`）。これらは主稿 `cla:relative-rigidity`, `net:jordanian`, `cla:symmetrizable-smooth` と厳密計算 `scripts/verify_classification.py` による。遠方の completion、全 net の AS 判定、全軌道の網羅は未解決である。
 
+トーラス同変で C,F の指標を V6 と同じに固定し、13個の係数の非消滅を課した開 chart では、固定第一関係 R0 の completion は **全域で MU の一同型類のみ**と証明した。六変数の正規化後の incidence ideal は被約一点の maximal ideal になる。係数零の境界・別指標・非同変 completion は未分類（`tor:chart-classification`）。
+
+古典的認識では、concise な対称 net の apolar ideal の二次生成性と rank-one quadric を含まないことを同値とした。S29 内で二次生成が破れる例、および全非零形式がrank6でも等方三様体が通常二重点を持つ交代 net を与えた。対称化・apolar性・滑らかさ・3RIを別々に確認する（`cnb:apolar`, `cnb:node`）。
+
 ## 5. 次の課題と具体的な着手順
 
-1. **I8 の AS 部分の認識と大域分類。** 四階 tensor の隣接 flattening 階数 (4,14,4,14)、一因子非退化性、全周期の消滅を照合する。第一 net への射影を用い、AS completion を持つ net の必要十分条件と全 completion を求める。一様な有限段階判定を証明するか、成立しない障害を特定する。
-2. **軌道の網羅と成分の分類。** 可換 Fano の対称化可能な net と既知の非対称な Jordanian net を基点に、追加の非可換軌道・MU に接続しない成分を調べる。局所一意性から遠方の一意性や全域の二成分性を推論しない。
-3. **full hull の係数。** MU 近傍の相対写像 Q_μ:Sym²E_μ→F_μ（階数6→14）を具体化し、非零 Cartan 微分と一次の係数変化を照合する。被約局所分類は完了しており、残るのは冪零構造。相対 Poisson 座標では π に一次の項を計算する必要はない。
+1. **一因子非退化な incidence 部分での AS 認識と大域分類。** 92次元成分を除き、Kronecker の `dim Hom(X_R,T_β)=8` に、隣接支持 (4,14,4,14)・全周期の消滅を課す。部分空間 C' の像が dim C'−2 以下なら K は concise でないという排除条件を使い、残る dim C'−1 の層をまず調べる。有限の3RI判定か反例を求める。
+2. **固定第一関係の全 AS completion と軌道の網羅。** 完了したトーラス開 chart の係数零境界、別の指標、非同変 completion を調べる。対称第一 net では apolar cubic rank20を最初に確認し、古典的模型のJacobian rank9を独立に検査する。一般の net に非AS completionがあることは既に証明済みで、completionの単なる存在をAS候補の選別に使わない。
+3. **full hull の有限係数。** nilradical指数3とpunctured square-zeroは確定。研究ノートにはπ次数2の加群のHilbert関数 `(5,32,108,240,330)` と、正規化後のμ4-jetへの還元の証明案・実行計算を置いた。このfiltered argumentの独立監査を先に行い、残るμ次数2,3,4の係数と座標同値類を計算する。Cartan初期項だけでfull hull全体が定まることは未証明。
 4. **幾何的復元と比較。** 分類に寄与する範囲で Pym の qgr 模型・量子 tilting 模型・内在的 Serre 反標準環、中心・境界・点対象を比較する。E8 中心の有効な証明は保持する。
 5. **先行性と証明の監査。** 一般の復元・高次 preprojective・量子化の既知定理と、本数値型での incidence、局所環、net の具体的帰結を区別して引用追跡する。新規性の最終確認、人手の全体監査、形式証明器による確認は未了。
 

@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.4
+2026-12-05 / v0.5
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -239,12 +239,79 @@ Faenzi04 Definition 3.2、Lemma 6.1、Remark 6.5、Corollary 6.8 は、対称 ne
 | --- | --- |
 | Keller, *Derived invariance of higher structures on the Hochschild complex*, 2003 preprint（著者版2018-05-16）[本文](https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf) | Theorem 3.2 / §4。tilting 同値を通じた Hochschild complex の B∞ 不変性。刊行誌は推測しない。 |
 | Lowen–Van den Bergh, *Hochschild cohomology of abelian categories and ringed spaces*, Adv. Math. 198 (2005), 172–221 [DOI](https://doi.org/10.1016/j.aim.2004.11.010), [本文](https://arxiv.org/pdf/math/0405227) | Theorems 6.1, 7.5.1 / Corollaries 7.7.2–7.7.3。群だけでなく Ho(B∞) 内の比較。 |
-| Van den Bergh, *On global deformation quantization in the algebraic case*, J. Algebra 315 (2007), 326–395 [DOI](https://doi.org/10.1016/j.jalgebra.2007.02.012), [著者本文](https://cantate.be/site/algebraic_quantization.pdf) | Theorems 1.1, 3.1 / Introduction (1.6)。global formality、affine covering の線型圏、twisted associative deformation。 |
+| Van den Bergh, *On global deformation quantization in the algebraic case*, J. Algebra 315 (2007), 326–395 [DOI](https://doi.org/10.1016/j.jalgebra.2007.02.012), [著者本文](https://cantate.be/site/algebraic_quantization.pdf) | Theorems 1.1, 3.1 / Introduction (1.6)、Proposition 4.1、§7.5。Dolbeault模型・MC twist・自己同型との適合も確認。global formality、affine covering の線型圏、twisted associative deformation。 |
 | Yekutieli, *Twisted deformation quantization of algebraic varieties*, Adv. Math. 268 (2015), 241–305 [DOI](https://doi.org/10.1016/j.aim.2014.09.003), [本文v5](https://arxiv.org/pdf/0905.0488) | Corollary 7.5 / Theorems 10.6, 11.1 / Corollary 11.2。係数環に自然な量子化、H1(O)=H2(O)=0 による ordinary/twisted の同型類比較。引用キー Yekutieli14 は確認した2014年v5を指し、書誌の刊行年は2015年。 |
 
 Yekutieli の Poisson deformation は基礎可換多様体の変形も含む。H1(T)=0 を課して固定層上の star product に限定する Corollary 11.3 を本件へ適用しない。比較は Artin 係数環上の同型類 functor であり、自己同型群を含む strict な群oidの同値を無条件には述べない。
 
 LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑らかな Picard数1 Fano 三様体が MU に限ることを実際に述べる。BFT21 Theorem A / Appendix A, MM1.10 から MU の bivector 高次コホモロジー消滅と h0=3 を得る。本稿はこれらに代数的 Hilbert slice、指定された低次同型を保つ lifting、excellent completion を加え、MU の被約 hull を求める。既知の Poisson 分類そのものを新規結果とはせず、この具体的な hull 表示の先行性は未確認とする。
+
+### 古典的 net の一般性・非退化性・滑らかさ
+
+
+### Schreyer
+
+Frank-Olaf Schreyer, *Geometry and Algebra of Prime Fano 3-folds of Genus 12*,
+Compositio Math. **127** (2001), no. 3, 297–319.
+DOI: https://doi.org/10.1023/A:1017529016445
+
+- 著者 arXiv: https://arxiv.org/pdf/math/9911044
+- 刊行版: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FE421C30C0D861DF6B742635B001E14C/S0010437X01000495a.pdf/div-class-title-geometry-and-algebra-of-prime-fano-3-folds-of-genus-12-div.pdf
+- Theorem 1.1 / Corollary 1.2（刊行 pp.297–298、arXiv p.2）：全 prime V22 の三つの記述と、一般の入力からの逆構成。moduli 間の主張は双有理。
+- Theorem 3.5（刊行 p.307、arXiv p.9）：Scorza 写像 M3→M3,even は双有理。忘却写像の次数36という主張と混同しない。
+- §4、式 (4.1)（刊行 pp.307–308、arXiv p.10）：対称 4×4 線型表示の cokernel による theta characteristic。判別四次曲線が滑らかなら非有効な偶 theta characteristic。
+- Lemma 4.1（刊行 p.308、arXiv pp.10–11）：**一般の net** の apolar algebra の Betti 表。rank-one quadric の不存在との iff は本文に書かれていない。
+- Proposition 4.2（刊行 pp.308–309）：**一般の net** の syzygy から rank-2 bundle。線型 syzygy 行列の階数が低下する場合を証明中で明確に分ける。
+- Theorem 5.1（刊行 p.311、arXiv p.13）：H(q) と isotropic Grassmannian の同定は **一般の net**。
+
+刊行版 pp.307–309, 311 は PDF の画像を直接確認済み。文字コードが壊れて抽出されるため、機械抽出テキストだけに頼っていない。
+
+### Mukai
+
+Shigeru Mukai, *New developments in the theory of Fano threefolds: vector bundle
+method and moduli problems*, Sugaku Expositions **15** (2002), no. 2, 125–150.
+原著は『数学』**47** (1995), no. 2, 125–144。
+
+- 著者掲載の英訳 PDF: https://www.kurims.kyoto-u.ac.jp/~mukai/paper/Sugaku_1995.pdf
+- Definition 5.3 / Theorem 5.4（印刷 p.137、PDF p.13）：非退化性は
+  P(N∧V*) が Gr(3,V*) と交わらないこと。単なる「全非零 skew form の rank が6」という定義ではない。
+- 当該ページを実画像で確認済み。node 例を Theorem 5.4 の反例と呼ばない。
+
+### Bayer–Kuznetsov–Macrì：models
+
+Arend Bayer, Alexander Kuznetsov, Emanuele Macrì, *Mukai models of Fano varieties*,
+J. reine angew. Math. **836** (2026), 111–162.
+DOI: https://doi.org/10.1515/crelle-2026-0024
+
+- arXiv v2: https://arxiv.org/pdf/2501.16157 （2025-06-27、45頁）
+- 刊行版: https://www.degruyterbrill.com/document/doi/10.1515/crelle-2026-0024/pdf?licenseType=open-access
+- Theorem 1.1（arXiv p.2）：全 smooth prime V22 は rank-6 skew net の等方 Grassmannian として得られる。より一般に factorial terminal を扱う。
+- Definition 4.1（arXiv p.16）：g=12 での非退化性は全非零線型結合の rank が6。
+- Proposition B.6（arXiv p.43）：この条件から lci Fano 三様体・次数22・ω=O(-1)、projective normality、H>0(O(t))=0 (t≥0) が従う。**滑らかさを結論しない**。
+- §1.3（arXiv p.8）：Mukai Theorem 5.4 の smoothness criterion の証明を復元できなかったと明記。
+- Proposition 4.5（arXiv pp.19–20）：prime genus12 K3 の Gushel image を含む skew net variety の一意性。含む三つの skew forms は Λ²V*→H0(Λ²U_S*) の核から復元される。
+- Appendix A：Koszul–Borel–Bott–Weil の既存計算。以下の U と End(U) による twist の表そのものを明記した箇所は未確認なので、自前の有限計算として区別する。
+
+刊行年、巻、頁、DOI は出版社で確認済み。定理の頁指定は明記した arXiv v2 のもの。
+
+### Bayer–Kuznetsov–Macrì：bundles
+
+Arend Bayer, Alexander Kuznetsov, Emanuele Macrì, *Mukai bundles on Fano threefolds*,
+Compositio Math. **162** (2026), no. 1, 59–99.
+DOI: https://doi.org/10.1017/S0010437X26102917
+
+- arXiv v3: https://arxiv.org/pdf/2402.07154 （2025-09-24）
+- 刊行版: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D148AFC78AC047B4089B0886C053517A/S0010437X26102917a.pdf/mukai-bundles-on-fano-threefolds.pdf
+- Theorem 1.1（arXiv p.2）：g=rs≥6 の smooth prime Fano における rank-r Mukai bundle U_r の一意性。r,c1=K,H*(U_r)=0,Ext*(U_r,U_r)=C,U_r* の大域生成と h0=r+s が特徴付け。
+
+### Faenzi
+
+既存 bib key `Faenzi04`。著者 PDF: https://dfaenzi.perso.math.cnrs.fr/publis/v22.pdf
+
+- Definition 3.2、Lemma 6.1 (26)、Remark 6.5、Corollary 6.8 (47)–(48)：第一関係 R は対称 net Ψ の contraction ψ:W→W*⊗V の像。
+- Definition 3.4、Remark 4.1、Theorem 4.5：apolar syzygy による canonical completion。一般性、Betti 表、束の局所自由性を確認して適用する。
+- §8.2、Proposition 8.3：MU を含む明示構成。現行本文の MU germ の議論はこの範囲を使用する。
+
 
 ## 7. 現在の成果の分類と残る比較
 
@@ -256,7 +323,11 @@ LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑ら�
 | Euler 補正後の $E_8$ 中心・明示的 Ore 表示 | 本稿に証明を記載した具体的帰結 | 同じ量子 MU の明示計算の先行性は未確認 |
 | 41 次元同変 End 代数とその量子化 | Faenzi の入力を用いる明示模型 | 幾何学的同定と式・計算を個別に確認する |
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
-| MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hull の全係数・冪零指数、大域分類、先行性は未確定 |
+| MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hull の全係数・原点の詳細、大域分類、先行性は未確定。指数3は別節で決定 |
+| 92次元の全点非AS成分・Kronecker表示 | [completion節](../papers/sections/completion-obstruction.tex)にflag構成・接空間計算・排除の証明 | この成分はASモジュライの追加成分ではない。先行性未確認 |
+| トーラス同変completionの部分分類 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | 境界・異なる指標・非同変な全completionは未分類 |
+| 相対Schouten微分・nilradical指数3 | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・Nakayamaの証明 | full idealの全係数、原点の詳細、先行性は未確定 |
+| 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |
 | AS-regular helix Z 代数と有限 thread の形式変形の同値 | BP / ELO / DDL の既知結果の適用 | 一般比較定理は本研究の新規性に数えない。Pym の切断環とは別対象 |
@@ -268,7 +339,7 @@ LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑ら�
 
 非零 Poisson 方向を $x^2\in V_2$ に規格化したとき、現行原稿の新しい到達点は $d_2=c\,x^4\cdot:V_8\to V_{12}$、$c\ne0$ である。$E_2$ 頁で残る $V_8$ に対し、実際の導分 $-\log(1-tE)/t$ が $E$ を持ち上げること、重み、非零ファイバーの $\mathrm{HH}^2=0$ を合わせて示す。これにより $\mu\pi^2$ 型の混合高次障害の非消滅が検出される。スペクトル系列は有限自由複体の局所化を介して用い、通常の $t$ 進 $E_\infty$ と一般ファイバーを無説明に同一視しない。これは特定の形式族に沿う内在的微分の主張であり、最小 $L_\infty$ 模型の全高次積や全変形空間を求めたという主張ではない。
 
-最優先課題は Faenzi 型 AS-regular Z 代数の大域分類である。MU の被約形式二成分とその交わりは決定したが、full hull の冪零構造は残る。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
+最優先課題は Faenzi 型 AS-regular Z 代数の大域分類である。MU の被約形式二成分とその交わりは決定したが、full hull はnilradical指数3まで決定したが、全係数と原点の詳細は残る。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
 
 ## 8. 調査の到達範囲
 

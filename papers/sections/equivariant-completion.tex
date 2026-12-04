@@ -1,0 +1,103 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{MU 第一関係のトーラス同変 completion の部分分類}
+\label{tor:section}
+
+第一関係を固定した局所一意性だけでは，遠方の completion を排除できない．
+本節では対称性と非消滅条件を明示した一つの開 chart を全域で分類する．
+以下の条件を満たす点は，MU 点への特殊化を仮定しなくても MU の completion に同型である．
+
+$R=R_0\subset V_3\otimes V_2$ を MU の第一関係とする．
+$A=V_3$, $B=V_2$ には通常の対角トーラスを作用させ，
+$C,F$ はそれぞれ重み $6,4,2,0,-2,-4,-6$ を一度ずつ持つ七次元空間とする．
+$F$ は商 $J_{13}$ の基底を選ぶために導入する．
+基底を $c_i,\varphi_i$ $(0\le i\le6)$，$B$ の単項式基底を $b_0,b_1,b_2$ とすると，
+同変写像 $\beta:B\otimes C\to F$ は
+\begin{align*}
+ \beta(b_0,c_i)&=u_i \varphi_{i-1} &&(1\le i\le6),\\
+ \beta(b_1,c_i)&=h_i \varphi_i &&(0\le i\le6),\\
+ \beta(b_2,c_i)&=\ell_i \varphi_{i+1} &&(0\le i\le5)
+\end{align*}
+で表され，範囲外への像は零とする．
+
+\begin{theorem}\label{tor:chart-classification}
+上の同変性の下で，次の非消滅条件を課す．
+\begin{equation}\label{tor:chart-open}
+ u_1\cdots u_6\,h_0h_1h_2h_4h_5h_6\,\ell_2\ne0.
+\end{equation}
+$\beta$ が全射で，$(R_0,\ker\beta)\in\mathcal I_8$ ならば，
+$C,F$ の対角基底変更を除いて
+\[
+ \beta(b,c)=\mathsf T_1(b,c):V_2\otimes V_6\longrightarrow V_6
+\]
+に一意に一致する．従ってこの chart には AS-regular な completion の同型類が
+ちょうど一つあり，それは可換 MU の Faenzi helix から来るものである．
+正規化した incidence スキーム自体も被約な一点である．
+\end{theorem}
+\begin{proof}
+$C,F$ の14本の基底直線を頂点とし，式\eqref{tor:chart-open}の13個の係数を
+対応する入出力を結ぶ辺とする．$u_i$ は $c_i$ と $\varphi_{i-1}$，
+$h_i$ は $c_i$ と $\varphi_i$，$\ell_2$ は $c_2$ と $\varphi_3$ を結ぶ．
+このグラフは木なので，各係数を指定した非零値にする対角基底変更が，
+$C,F$ に共通のスカラーを除いて一意に存在する．従って
+\[
+ u_i=2i,\qquad h_i=2i-6\ (i\ne3),\qquad\ell_2=-8
+\]
+と正規化できる．残る六変数を
+$(h,f_0,f_1,f_3,f_4,f_5)=(h_3,\ell_0,\ell_1,\ell_3,\ell_4,\ell_5)$
+と書く．
+第\ref{net:section}節の $t=0$ の行列を
+$M_0(x)=\sum_{b=0}^2x_bN_b$ と書く．
+overlap の次元条件は
+\[
+ \kappa=\sum_{b=0}^2N_b\otimes\beta_b:
+ R_0\otimes C\longrightarrow A\otimes F,
+ \qquad\rank\kappa=20
+\]
+である．$R_0$ と $A$ の重み基底を $r=0,\ldots,3$ の順に取ると，
+基底対 $(r,i)$ の $r+i=n$ ごとに $\kappa$ は十個の正方ブロックへ分かれる．
+サイズは順に
+\[
+ 1,2,3,4,4,4,4,3,2,1
+\]
+である．両端の行列式は $6$ である．内側八個のブロックは三重対角であり，
+下副対角成分は $N_0$ の非零成分と $u_i=2i$ の積である．
+従って各ブロックの corank は高々1である．全体の corank が8であるためには，
+内側八個の行列式がすべて零であることが必要十分となる．
+この同値はスキームとしても成立する．実際，各ブロックの一定非零の
+小行列式を pivot として消去すると，\(\kappa\) は
+\(\operatorname{diag}(I_{20},\lambda_1,\ldots,\lambda_8)\)
+に変換される．各 $\lambda_i$ はそのブロックの行列式の非零定数倍であり，
+階数条件の二十一次小行列式の ideal は $(\lambda_1,\ldots,\lambda_8)$ に等しい．
+
+六個のブロック $n=1,2,3,4,7,8$ の行列式を非零定数で割ると，それぞれ
+\begin{align*}
+ d_1&=f_0+12,\\
+ d_2&=2f_0-3f_1-6,\\
+ d_3&=f_0h+24f_0-24f_1h+12h+288,\\
+ d_4&=4f_1f_3+f_1h+8f_3+2h-192,\\
+ d_7&=5f_4-8f_5+4,\\
+ d_8&=f_5+2.
+\end{align*}
+$d_1,d_8,d_2,d_7,d_3,d_4$ の順に消去すると
+\[
+ f_0=-12,\quad f_5=-2,\quad f_1=-10,\quad f_4=-4,
+ \quad h=0,\quad f_3=-6
+\]
+を得る．これは単に閉点の一意性ではない．同じ逐次消去により，
+六つの式が生成する ideal は
+\[
+ (h,\ f_0+12,\ f_1+10,\ f_3+6,\ f_4+4,\ f_5+2)
+\]
+と等しい．残る二個の行列式もこの点で零となる．得られた係数は
+第\ref{der:section}節の $\mathsf T_1$ の係数そのものである．
+その積は全射であり，既知の MU completion は AS 延長を持つので結論を得る．
+全行列式，非零小行列式，ideal の等号は
+\path{scripts/verify_torus_completion.py} でも有理数上で再現する．
+\end{proof}
+
+\begin{remark}\label{tor:scope}
+非消滅条件の境界，他のトーラス指標を持つ $C,F$，
+およびトーラス作用を持たない completion はこの定理に含まれない．
+特に固定第一関係の全 AS completion の一意性を結論していない．
+一方，指定した開 chart の中では形式近傍に制限せず，全点を分類している．
+\end{remark}

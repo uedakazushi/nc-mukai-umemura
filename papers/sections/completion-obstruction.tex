@@ -1,0 +1,307 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{第一関係の completion と AS 延長を持たない支配的成分}
+\label{cmp:section}
+
+本節では第一関係 $R\subset A\otimes B$ を固定した大域的な completion を扱う．
+$\dim(A,B,C)=(4,3,7)$ とし，第二の積の商空間を $F$，$\dim F=7$ と書く．
+有限 incidence 全体では，MU の第一関係さえ completion を一意に決めない．
+実際，$\mathcal I_8$ には第一 Grassmann 多様体を支配する
+九十二次元の既約成分があり，その全点が AS 延長を持たないことを示す．
+これは AS 部分の追加成分を主張する結果ではない．
+
+\subsection{二十八次の行列と Kronecker 表現}
+
+$B$ の基底を $b_0,b_1,b_2$ とし，関係の包含を
+\[
+ R\longrightarrow A\otimes B,\qquad
+ r\longmapsto\sum_{b=0}^2N_b(r)\otimes b_b
+\]
+と書く．第二の積を全射
+$\beta:B\otimes C\to F$，その三つの成分を $\beta_b:C\to F$ として，
+\begin{equation}\label{cmp:kappa}
+ \kappa_{R,\beta}=\sum_{b=0}^2N_b\otimes\beta_b:
+           R\otimes C\longrightarrow A\otimes F
+\end{equation}
+を定める．$S=\ker\beta$ とすると
+\[
+ \ker\kappa_{R,\beta}\simeq
+ (R\otimes C)\cap(A\otimes S),\qquad
+ \operatorname{coker}\kappa_{R,\beta}\simeq
+ (A\otimes B\otimes C)/(R\otimes C+A\otimes S).
+\]
+従って completion の incidence 条件は
+$28\times28$ 行列 $\kappa_{R,\beta}$ の階数が $20$ であることに等しい．
+
+\begin{proposition}\label{cmp:kronecker}
+$R$ の $A$ 側の支持が $A$ 全体であると仮定する．
+このとき $\kappa$ の核は，次の三本の矢印を持つ Kronecker 表現間の
+Hom として自然に表せる．
+\[
+ \eta:A^*\longrightarrow R^*\otimes B,\qquad
+ \eta(a^*)=\sum_bN_b^*(a^*)\otimes b_b,\qquad
+ E_R=\operatorname{coker}\eta .
+\]
+この $\eta$ は単射で $\dim E_R=8$ である．
+商写像から得られる三つの射 $j_b:R^*\to E_R$ により
+$X_R=(R^*,E_R;(j_b))$ を定め，
+$T_\beta=(C,F;(\beta_b))$ と置くと，
+\[
+ \Hom_{\mathrm{Kr}_3}(X_R,T_\beta)
+       \simeq\ker\kappa_{R,\beta}.
+\]
+特に $\mathcal I_8$ の completion は，
+$\beta$ が全射で
+$\dim\Hom_{\mathrm{Kr}_3}(X_R,T_\beta)=8$ となる
+次元ベクトル $(7,7)$ の Kronecker 表現である．
+そのとき $\dim\Ext^1_{\mathrm{Kr}_3}(X_R,T_\beta)=8$ でもある．
+\end{proposition}
+\begin{proof}
+$A$ 側の支持が全体であるという仮定は $\eta$ の単射性そのものである．
+表現の射は $f:R^*\to C$ と $g:E_R\to F$ の組で，
+$g j_b=\beta_b f$ を満たすものをいう．$R^*\otimes B\to E_R$ が全射なので，
+$g$ は存在すれば一意である．その存在条件は
+\[
+ \bigl(\sum_b\beta_b fN_b^*\bigr):A^*\longrightarrow F
+\]
+が零となることであり，$\Hom(R^*,C)=R\otimes C$ の同定の下で
+これが式 \eqref{cmp:kappa} である．
+
+Kronecker 表現の射を定める上の方程式から，その Hom と Ext の複体は
+\[
+ \Hom(R^*,C)\oplus\Hom(E_R,F)
+       \longrightarrow \Hom(R^*\otimes B,F)
+\]
+となる．三本の矢印の自由な quiver は遺伝的なので，核が Hom，
+余核が $\Ext^1$ である．その Euler 数は
+$4\cdot7+8\cdot7-3\cdot4\cdot7=0$ であり，後半が従う．
+\end{proof}
+
+全射 $\beta$ の基底変更 $\operatorname{GL}(F)$ を忘れることは，
+$S=\ker\beta$ を残すことである．従ってこの表示は集合の対応だけでなく，
+\[
+ [p^{-1}(R)/\operatorname{GL}(C)]
+ \simeq
+ [\{\beta:\rank\beta=7,\ \rank\kappa_{R,\beta}=20\}/
+          (\operatorname{GL}(C)\times\operatorname{GL}(F))]
+\]
+という有限 completion の商スタック同値を与える．
+この Brill--Noether 条件だけで $3$-representation-infinite 性が
+判定できるという主張は含まない．
+
+\begin{lemma}[部分空間の像の次元による排除]\label{cmp:subspace-bound}
+$(R,S)\in\mathcal I_8$ とし，$K=\ker\kappa$ の $C$ 側の支持が
+$C$ 全体であるとする．任意の真部分空間 $C'\subsetneq C$ に対し
+\[
+ \dim\beta(B\otimes C')\ge\dim C'-1
+\]
+である．従って右辺より小さい像を持つ部分空間があれば，
+canonical tensor の一因子非退化性を満たさない．
+\end{lemma}
+\begin{proof}
+$c=\dim C'$，$f=\dim\beta(B\otimes C')$ とする．
+$\kappa$ の $R\otimes C'$ への制限は $A\otimes\beta(B\otimes C')$ を通るので，
+その核の次元は少なくとも $4(c-f)$ である．$c-f\ge2$ ならば
+この核は次元8以上である．$\dim K=8$ より8を超えることはなく，
+等号の場合には $K\subset R\otimes C'$ となる．これは $C$ 側の支持の仮定に反する．
+\end{proof}
+
+\subsection{MU の第一関係を持つ別の completion}
+
+$V_n=\operatorname{Sym}^n\kk^2$ とし，
+\[
+ B=V_2,\quad C=C_-\oplus C_+=V_3\oplus V_2,\quad
+ F=F_-\oplus F_+=V_1\oplus V_4
+\]
+と置く．$T_r$ を第 $r$ transvectant として，
+\begin{equation}\label{cmp:bad-beta}
+ \beta_{\mathrm{bad}}=
+ \bigl(T_2:V_2\otimes V_3\to V_1\bigr)
+ \oplus
+ \bigl(T_0:V_2\otimes V_2\to V_4\bigr)
+\end{equation}
+を定め，$S_{\mathrm{bad}}=\ker\beta_{\mathrm{bad}}$ とする．
+ここでは $C$ の基底を一度選び，この空間を既存の七次元の矢印空間と同一視する．
+
+\begin{proposition}\label{cmp:bad-completion}
+$R_0,R_1$ をそれぞれ MU と非零 Jordanian 点の第一関係とする．
+$y_\tau=(R_\tau,S_{\mathrm{bad}})$ $(\tau=0,1)$ は
+$\mathcal I_8$ の点であり，その三次 overlap $K_\tau$ の
+$C$ 側の支持はちょうど $C_-$ である．
+従ってこれらは AS 延長を持たず，既知の completion
+$x_\tau=(R_\tau,S_\tau)$ と $C$ の基底変更で同型にならない．
+\end{proposition}
+\begin{proof}
+$\beta_{\mathrm{bad}}$ は全射である．
+$\kappa$ は
+\[
+ \kappa_-:R_\tau\otimes C_-\longrightarrow A\otimes F_-,
+ \qquad
+ \kappa_+:R_\tau\otimes C_+\longrightarrow A\otimes F_+
+\]
+の直和になり，それぞれ $16\to8$，$12\to20$ の線型写像である．
+再現コード \path{scripts/verify_completion_obstruction.py} は，
+既存の有理数上の積から $R_\tau$ を取り出し，
+\[
+ \rank\kappa_-=8,\qquad \rank\kappa_+=12
+\]
+を有理数上で確認する．例えば，コードが選ぶ最大小行列式は
+$\kappa_-$ で両点とも $-1769472$，
+$\kappa_+$ で $\tau=0$ のとき $2$，
+$\tau=1$ のとき $5103/2048$ である．
+従って $\dim K_\tau=8$ であり，
+$K_\tau\subset R_\tau\otimes C_-$ となる．
+その $C$ 側の縮約の階数が $4$ であることも有理数上で確認する．
+
+canonical tensor $w$ の $BC$ 側の支持は
+$B\otimes C_-$ に含まれるので，その次元は高々 $12$ である．
+一方，AS 延長を持つ場合には
+Proposition~\ref{cla:representation-infinite}，すなわち
+\cite[Theorems 3.13--3.14, Corollary 4.3]{GrantIyama20}
+により，この支持から十四次元の $S$ を回復しなければならない．
+従って AS 延長は存在しない．既知の $x_\tau$ では $C$ 側の支持が
+七次元なので，支持次元という基底変更不変量が両者を区別する．
+\end{proof}
+
+この反例は二つの第一関係に限られない．
+任意の $R$ について $\kappa_-$ の階数は高々 $8$，
+$\kappa_+$ の階数は高々 $12$ である．
+両方が最大階数であり，その核の $C$ 側の支持が $4$ となる条件は開である．
+Proposition~\ref{cmp:bad-completion} によってこの開集合
+$U\subset\operatorname{Gr}(4,12)$ は非空であり，
+\begin{equation}\label{cmp:section-map}
+ U\longrightarrow\mathcal I_8,\qquad
+ R\longmapsto(R,S_{\mathrm{bad}})
+\end{equation}
+は $p$ の正則な切断になる．その全点が AS 延長を持たない．
+特に $p:\mathcal I_8\to\operatorname{Gr}(4,12)$ は支配的である．
+
+\subsection{九十二次元の成分}
+
+\begin{theorem}\label{cmp:non-as-component}
+$\mathcal I_8$ には，次の性質を持つ既約成分
+$\mathcal C_{\mathrm{bad}}$ がある．
+\begin{enumerate}
+ \item $\dim\mathcal C_{\mathrm{bad}}=92$ であり，
+ 第一関係への射影 $p$ は $\mathcal C_{\mathrm{bad}}$ 上で支配的である．
+ \item $y_0,y_1$ はこの成分の滑らかな点である．
+ \item この成分の全点で canonical tensor の $C$ 側の支持次元は
+ 高々 $4$ であり，いずれの点も AS 延長を持たない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+まず $R$ とともに四次元の部分空間 $C_-\subset C$ を選び，
+\[
+ \dim\bigl(S\cap(B\otimes C_-)\bigr)=10
+\]
+を満たす十四次元の部分空間 $S\subset B\otimes C$ を考える．
+$C_-$ を固定したとき，これは滑らかな既約 Schubert stratum である．
+その次元を直接計算する．
+交わり $T=S\cap(B\otimes C_-)$ の選択は
+$\operatorname{Gr}(10,12)$ の二十次元，
+$S/T$ の $(B\otimes C)/(B\otimes C_-)$ 内の像の選択は
+$\operatorname{Gr}(4,9)$ の二十次元である．
+最後に lift の選択は四次元空間から二次元空間への写像なので八次元である．
+従ってこの stratum の次元は $20+20+8=48$ である．
+
+$C_-$ 自身の選択は $\operatorname{Gr}(4,7)$ の十二次元，
+$R$ の選択は $\operatorname{Gr}(4,12)$ の三十二次元である．
+このような $(R,S,C_-)$ の全体 $\mathcal Z$ は滑らかかつ既約で，
+\[
+ \dim\mathcal Z=32+12+48=92
+\]
+となる．ここで $F=(B\otimes C)/S$，
+$F_-=\operatorname{im}(B\otimes C_-\to F)$ とすれば
+$\dim F_-=2$ である．
+
+$\mathcal Z$ の開部分 $\mathcal Z^\circ$ を，
+$\kappa_-:R\otimes C_-\to A\otimes F_-$ が全射で，
+誘導される
+$\kappa_+:R\otimes(C/C_-)\to A\otimes(F/F_-)$ が単射，
+さらに $\ker\kappa$ の $C$ 側の支持が四次元であるという条件で定める．
+この条件下では
+$\ker\kappa=\ker\kappa_-\subset R\otimes C_-$ の次元は $8$ である．
+従って忘却射 $\mathcal Z^\circ\to\mathcal I_8$ が定まる．
+その像からは
+\[
+ C_-=\operatorname{im}(R^*\otimes\ker\kappa\longrightarrow C)
+\]
+を一意に回収できる．定階数層上ではこの像は部分束なので，
+この回収は基底変換と両立し，スキームの射になる．
+従って $\mathcal Z^\circ$ は $\mathcal I_8$ の局所閉部分スキームと同型である．
+Proposition~\ref{cmp:bad-completion} はその非空性を与える．
+
+$y_0,y_1$ における接空間は有理数上で計算できる．
+式 \eqref{cla:tangent-map} の始域は $32+98=130$ 次元であり，
+ここでは $R$ を動かす三十二方向の列がすべて零になる．
+これは式 \eqref{cmp:section-map} の切断からも分かる．
+$S$ を動かす残り九十八方向への制限は，
+両点で階数 $38$ である．
+従って
+\[
+ \dim T_{y_\tau}\mathcal I_8=130-38=92,\qquad
+ \dim T_{y_\tau}p^{-1}(R_\tau)=98-38=60 .
+\]
+これらの階数は \texttt{verify\_completion\_obstruction.py} が
+有理数上の厳密な消去法で確認する．
+参考として，$\operatorname{GL}(C)$ 軌道の次元は両点で $41$ であり，
+その安定化群の Lie 代数は八次元である．
+
+滑らかな九十二次元の局所閉部分 $\mathcal Z^\circ$ があり，
+全体の接空間も九十二次元なので，
+$\mathcal I_8$ は $y_\tau$ で正則，従って滑らかである．
+よって $\mathcal Z^\circ$ の閉包は九十二次元の既約成分
+$\mathcal C_{\mathrm{bad}}$ である．
+式 \eqref{cmp:section-map} の像はこの成分に含まれるので，
+第一関係への射影は支配的である．
+
+最後に，$\mathcal I_8$ 上で三次 overlap は階数八の束であり，
+その $C$ 側の支持次元が高々四であることは行列式の閉条件である．
+この条件は $\mathcal Z^\circ$ 上で成立するから，
+閉包 $\mathcal C_{\mathrm{bad}}$ の全点で成立する．
+従って $BC$ 側の支持次元は高々十二となり，
+Proposition~\ref{cmp:bad-completion} と同じ理由で
+この成分の全点が AS 延長を持たない．
+\end{proof}
+
+\subsection{既知の成分との比較と分類上の限界}
+
+\begin{proposition}\label{cmp:global-image-dimensions}
+既知の MU 点を通る可換成分 $\mathcal C_{\mathrm{com}}$ と
+Jordanian 成分 $\mathcal C_{\mathrm{nc}}$ について，
+\[
+ \dim\overline{p(\mathcal C_{\mathrm{com}})}=29,\qquad
+ \dim\overline{p(\mathcal C_{\mathrm{nc}})}=22 .
+\]
+従って $\mathcal C_{\mathrm{bad}}$ はこれらとは異なる大域的な既約成分である．
+\end{proposition}
+\begin{proof}
+Corollary~\ref{loc:incidence-scheme} の被約形式局所分類により，
+MU 点 $x_0$ を通る上の大域的成分の次元はそれぞれ $77,70$ である．
+ここでは有限型スキームの完備局所環の各極小素イデアルが
+元の局所環の極小素イデアルへ収縮し，
+閉点における成分の次元が完備化で保存されることを用いる．
+有限型既約成分は閉点で形式的に等次元であるから，
+次元の異なる二つの形式成分が同じ大域的成分から生じることはない．
+
+連結群 $\operatorname{PGL}(C)$ は各既約成分を保存し，
+その作用は $p$ の fiber 内にある．
+Proposition~\ref{cla:relative-rigidity} により，
+$x_0$ での軌道次元は $48$，fiber の局所次元も $48$ である．
+安定化群の次元の上半連続性から，各成分の一般点の軌道次元も
+$48$ であり，一般 fiber の次元は少なくとも $48$ である．
+一方，fiber 次元の不等式と $x_0$ での局所次元 $48$ により，
+一般 fiber の次元は高々 $48$ である．
+従って一般 fiber の次元はちょうど $48$ であり，
+像の次元は $77-48=29$，$70-48=22$ と計算できる．
+Theorem~\ref{cmp:non-as-component} の成分は三十二次元の第一 Grassmann
+多様体を支配するので，これらと一致しない．
+\end{proof}
+
+以上は第一関係からの無条件な復元が成立しない理由を具体化する．
+MU および Jordanian の第一関係を固定しても，有限 incidence 内には
+離れた別の completion が存在する．一方，ここで構成した別の成分は
+すべて AS 条件に反するので，AS completion の大域的一意性を否定してはいない．
+対称 net からの古典的な canonical completion は
+\cite[Definition 3.4, Remark 4.1, Theorem 4.5]{Faenzi04}
+の apolar syzygy と Tor 乗法によって構成されるが，
+その存在範囲と AS completion の網羅性は別の問題である．

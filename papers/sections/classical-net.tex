@@ -1,0 +1,226 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{古典的 net の認識条件とその限界}
+\label{cnb:section}
+
+第一関係の対称化可能性，apolar ideal の二次生成性，
+幾何的モデルの滑らかさ，および thread の $3$-representation-infinite 性は，
+それぞれ別に確認する必要がある．ここでは最初の三条件の間にある
+具体的な境界を記述する．以下の例は，別の completion の存在や
+$3$-representation-infinite 性を判定するものではない．
+明示例自体の独立した新規性は未確認である．
+
+\paragraph{対称 net の apolar ideal.}
+四次元空間 $W$ と三次元部分空間
+$U\subset\operatorname{Sym}^2W^*$ を取り，
+$D=\operatorname{Sym}W$ を定数係数微分作用素の環とみなす．
+\[
+ I=\operatorname{Ann}(U),\qquad V=I_2\subset D_2
+\]
+と置く．net が \emph{concise} であるとは，すべての二次形式に共通する
+radical が零であること，すなわち contraction
+$W\to W^*\otimes U^*$ が単射であることをいう．
+このとき $I_1=0$，$\dim V=7$，$I_d=D_d$ $(d\ge3)$ である．
+
+\begin{lemma}[二次生成の初等的認識]\label{cnb:apolar}
+複素数体上の concise な net $U$ に対し，次の条件は同値である．
+\begin{enumerate}
+ \item $I$ は $V=I_2$ で生成される．
+ \item 積 $W\otimes V\to\operatorname{Sym}^3W$ の階数は $20$ である．
+ \item $U$ は rank-one quadric $\ell^2$ $(0\ne\ell\in W^*)$ を含まない．
+ \item $V\subset H^0(\mathbb P(W^*),\OO(2))$ は基点を持たない．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$I_d=D_d$ $(d\ge3)$ なので，(1) と (2) は同値である．
+apolar pairing の下で $WV\subset D_3$ の直交補空間は
+\[
+ (WV)^\perp=
+ \{F\in\operatorname{Sym}^3W^*\mid
+          \partial_wF\in U\text{ for every }w\in W\}
+\]
+である．ここに非零 $F$ があれば，その一次偏微分の張る空間の次元を
+$r$ として $1\le r\le3$ である．標数零では，座標を変えることにより
+$F$ はちょうど $r$ 個の変数に依存する．実際，偏微分写像の核の方向では
+$F$ が定数であることから従う．
+
+$r=3$ なら $U$ は $F$ の偏微分の空間そのものなので，
+三変数だけに依存し，非零の共通 radical を持つ．これは concise 性に反する．
+$r=2$ なら，偏微分の二次元空間は二変数二次形式の三次元空間に含まれる．
+その射影直線は，平方の二次形式からなる Veronese 二次曲線と
+複素数体上で交わる．従って $U$ は $\ell^2$ を含む．
+$r=1$ なら $F$ は三乗であり，同じ結論を得る．
+逆に $\ell^2\in U$ なら $\ell^3\in(WV)^\perp$ である．
+これで (2) と (3) の同値が従う．
+
+最後に，$[\ell]\in\mathbb P(W^*)$ が $V$ の基点であることは，
+すべての $v\in V$ に対し $v(\ell)=0$，従って
+$\ell^2\in V^\perp=U$ であることと同値である．
+\end{proof}
+
+この補題は apolarity の初等的整理であり，新規性を主張しない．
+Schreyer~\cite[Lemma 4.1, p.~308]{Schreyer01} は一般の net について，
+さらに強い最小自由分解
+\[
+ 0\longleftarrow D/I\longleftarrow D
+ \longleftarrow D(-2)^7
+ \longleftarrow D(-3)^8\oplus D(-4)^3
+ \longleftarrow D(-5)^8
+ \longleftarrow D(-6)^3\longleftarrow0
+\]
+を与える．同論文 Proposition~4.2 の rank-two bundle の構成と
+Theorem~5.1 の isotropic Grassmannian との同定も一般性の仮定を持つ．
+Lemma~\ref{cnb:apolar} は二次生成だけの判定であり，
+この自由分解の全形や，そこから作る束の局所自由性までは主張しない．
+
+\begin{example}[$\mathcal S_{29}$ 内の apolar 境界]\label{cnb:symmetric-boundary}
+四次対称行列の net を
+\[
+ N_0=I_4,\qquad N_1=\operatorname{diag}(1,2,3,4),\qquad
+ N_2=\begin{pmatrix}1&1&1&1\\1&1&1&1\\1&1&1&1\\1&1&1&1\end{pmatrix}
+\]
+で与える．$N_0$ が可逆なので contraction は単射である．
+$MN_b$ がすべて対称となる行列 $M$ を考えると，
+$b=0$ は $M$ の対称性を，$b=1$ は $M$ が対角行列であることを，
+$b=2$ は対角成分がすべて等しいことを強制する．
+従って共通 symmetrizer の空間は $\mathbb C I_4$ であり，
+第一関係は $\mathcal S_{29}$ に属する．
+
+一方 $N_2$ は $(x_0+x_1+x_2+x_3)^2$ という rank-one quadric である．
+従ってその apolar ideal は二次生成でなく，
+二次部分で生成した ideal の零点集合は $[1:1:1:1]$ を含む．
+よって $\mathcal S_{29}$ の全域へ，上の一般 net の構成を
+そのまま延長することはできない．
+これは同じ第一関係を持つ別の AS completion の不存在を意味しない．
+\end{example}
+
+\paragraph{交代 net の階数と滑らかさ.}
+七次元空間 $V_7$ と三次元部分空間
+$N\subset\bigwedge^2V_7^*$ に対し，
+\[
+ X_N=\{U_3\in\operatorname{Gr}(3,V_7)\mid
+               \sigma|_{U_3}=0\text{ for every }\sigma\in N\}
+\]
+と置く．すべての $0\ne\sigma\in N$ が階数 $6$ を持つという条件は，
+Bayer--Kuznetsov--Macr\`i~\cite[Definition 4.1]{BKMModels26} の非退化性である．
+この条件から $X_N$ は次数 $22$ の局所完全交叉 Fano 三様体であり，
+$\omega_{X_N}\simeq\OO_{X_N}(-1)$ であることが従う
+\cite[Proposition B.6]{BKMModels26}．滑らかさは別の条件である．
+具体的には，各共通等方部分空間 $U_3$ において
+\begin{equation}\label{cnb:jacobian}
+ \begin{split}
+ d_{N,U_3}:\Hom(U_3,V_7/U_3)&\longrightarrow
+                           \Hom(N,\textstyle\bigwedge^2U_3^*),\\
+ \phi&\longmapsto
+ \bigl[\sigma\mapsto
+ ((u,v)\mapsto\sigma(\widetilde\phi(u),v)
+                    +\sigma(u,\widetilde\phi(v)))\bigr]
+ \end{split}
+\end{equation}
+が全射であることが必要十分である．右辺は $U_3$ の等方性により
+lift $\widetilde\phi$ の取り方によらない．これは階数 $9$ の束の正則切断の
+零点に対する Jacobian criterion そのものである．
+
+\begin{proposition}[定階数 $6$ で特異な例]\label{cnb:node}
+\[
+ A(a,b,c)=\begin{pmatrix}
+ a&0&0\\0&b&0\\0&0&c\\b+c&a+c&a+b
+ \end{pmatrix},\qquad
+ B(a,b,c)=\begin{pmatrix}
+ 0&c&b&b\\-c&0&a&0\\-b&-a&0&a\\-b&0&-a&0
+ \end{pmatrix}
+\]
+とし，$V_7=\mathbb C^3\oplus\mathbb C^4$ 上の交代形式を
+\[
+ \Omega(a,b,c)=
+ \begin{pmatrix}0&A(a,b,c)^t\\-A(a,b,c)&B(a,b,c)\end{pmatrix}
+\]
+で定める．すべての $(a,b,c)\ne0$ で $\rank\Omega(a,b,c)=6$ だが，
+$N=\langle\Omega_a,\Omega_b,\Omega_c\rangle$ の等方三様体 $X_N$ は
+$U_3=\mathbb C^3\oplus0$ で通常二重点を持つ．
+\end{proposition}
+\begin{proof}
+$A$ の極大小行列式は
+\[
+ abc,\quad ab(a+b),\quad-ac(a+c),\quad bc(b+c)
+\]
+である．従って射影平面上で $\rank A<3$ となるのは
+\[
+ [1:0:0],\ [0:1:0],\ [0:0:1],\
+ [0:1:-1],\ [1:0:-1],\ [1:-1:0]
+\]
+の六点だけで，これらの点での階数は $2$ である．
+$\mathbb C^4$ の標準基底を $e_1,e_2,e_3,e_4$ とすると，
+各点での $\ker A^t$ の基底 $(v,w)$ と $B(v,w)$ は順に
+\[
+\begin{array}{c|c|c}
+v&w&B(v,w)\\\hline
+e_2&e_3&1\\
+e_1&e_3&1\\
+e_1&e_2&1\\
+e_1&e_2+e_3+e_4&1\\
+e_2&e_1+e_3+e_4&2\\
+e_3&e_1+e_2+e_4&1
+\end{array}
+\]
+である．従って $B|_{\ker A^t}$ は非退化である．
+$\Omega(u,w)=0$ なら $A^tw=0$ かつ $Au=Bw$ であり，
+後者を $\ker A^t$ 上に制限すると $w=0$，続いて
+$u\in\ker A$ となる．従ってこの六点では $\dim\ker\Omega=1$ である．
+$\rank A=3$ の点では $A$ の三次小行列式から
+$\Omega$ の非零六次小行列式が得られるので，同じ階数 $6$ を持つ．
+
+$U_3$ を含む Grassmann chart の座標を $4\times3$ 行列 $Z$ で取り，
+そのグラフを $\binom{I_3}{Z}$ で表す．等方性の九本の方程式は
+\[
+ A^tZ-Z^tA+Z^tBZ=0
+\]
+の三つの上三角成分における $a,b,c$ の各係数である．
+原点での Jacobian は階数 $8$ であり，核を
+\[
+ Z=\begin{pmatrix}
+ t_0&t_3&t_3\\t_3&t_1&t_3\\t_3&t_3&t_2\\t_3&t_3&t_3
+ \end{pmatrix}
+\]
+で表せる．$F_a(Z),F_b(Z),F_c(Z)$ を左辺の $a,b,c$ の係数行列とすると，
+線型項の唯一の関係は，零始まりの成分の添字で
+$(F_a)_{12}-(F_b)_{02}+(F_c)_{01}$ に対応する．
+この関係に沿った二次項を上の核へ制限すると
+\[
+ q=t_0t_1-t_0t_2-t_0t_3+t_1t_2-t_2t_3+t_3^2
+\]
+を得る．その Hessian の行列式は $-4$ である．
+形式的陰関数定理で八本の方程式を消去すると，残る一本は
+四変数の非退化二次式を初項に持つ．形式的 Morse lemma により
+これは通常二重点である．
+\end{proof}
+
+この例と Example~\ref{cnb:symmetric-boundary} の整数・有理数上の計算は
+\path{scripts/verify_classical_net_boundaries.py} で再現できる．
+特異三様体 $X_N$ の $D^b\operatorname{Coh}(X_N)$ がベクトル束の有限列で
+生成されることはない．そのような列で生成される対象は perfect だが，
+特異点の剰余体は perfect でないからである．ただし，これだけから
+関連する第一関係がすべての非可換 completion を失うとは結論できない．
+
+\begin{remark}[文献の非退化性と一般性]\label{cnb:literature-scope}
+Mukai~\cite[Definition 5.3, Theorem 5.4, p.~137]{Mukai02Survey} の非退化性は
+\[
+ \mathbb P(N\wedge V_7^*)\cap
+ \operatorname{Gr}(3,V_7^*)=\varnothing
+ \quad\text{in }\mathbb P(\textstyle\bigwedge^3V_7^*)
+\]
+という条件であり，単なる定階数 $6$ 条件と同じ定義ではない．
+Proposition~\ref{cnb:node} で否定しているのは定階数 $6$ から滑らかさへの含意であり，
+Mukai の Theorem~5.4 に対する反例は主張していない．
+Bayer--Kuznetsov--Macr\`i は同定理の滑らかさの判定の証明を復元できなかったと
+明記している\cite[\S1.3, arXiv v2 p.~8]{BKMModels26}．
+本節の滑らかさの認識には，独立な式\eqref{cnb:jacobian}を用いる．
+
+また，対称 $4\times4$ net の判別四次曲線が滑らかな場合，
+その対称行列の cokernel は非有効な偶 theta characteristic を定め，
+逆にこのデータから net が復元される
+\cite[\S4, pp.~307--308]{Schreyer01}．一方，Fano moduli と平面四次曲線の
+moduli の比較は同論文 Corollary~1.2 および Theorem~3.5 の双有理な記述である．
+例えば MU の第一 net の判別曲線は二重二次曲線なので，
+滑らかな四次曲線と theta characteristic の chart には属さない．
+従ってこの chart によって，すべての可換点や非可換 AS 点を分類したことにはならない．
+\end{remark}

@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.4
+2026-12-05 / v0.5
 
 ## 1. 数学・計算の状態
 
@@ -13,6 +13,8 @@
 - Keller/LVdB/VdB/Yekutieli の高次構造・量子化比較、Hilbert slice、指定した低次同型の持上げ、LPT の分類と excellent completion による MU の被約形式 hull。full hull の非被約性、法則空間と I8 の軌道因子も証明。
 - 第一関係の明示 net、判別式、symmetrizer、固定第一関係の completion の局所一意性、対称化可能な29次元 locus と可換枝の局所同定。
 
+さらに、28×28のκ／3-Kronecker Homによる全completionの表示、92次元の非AS既約成分、MUのトーラス同変開chartの全分類、apolar二次生成判定と古典的境界例を統合した。相対Schouten写像の法方向微分を非零Cartan積と比較し、punctured可換枝の長さ4のsquare-zero構造と、原点のnilradicalの指数3を証明した。flag模型、scheme上のdeterminantal条件、MCの二次係数への非依存性、Nakayamaへの移行を独立に点検した。
+
 既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の全冪零係数、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
 
 独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
@@ -23,13 +25,17 @@ Python 3、NumPy、SymPy を使用する。浮動小数点計算は用いない�
 python3 -m pip install -r requirements.txt
 python3 scripts/verify_structure.py
 python3 scripts/verify_classification.py
+python3 scripts/verify_completion_obstruction.py
+python3 scripts/verify_torus_completion.py
+python3 scripts/verify_classical_net_boundaries.py
+python3 scripts/verify_cartan_nilpotence.py
 python3 scripts/compute_hochschild.py
 python3 scripts/compute_hochschild.py --check-certificate certificates/hochschild_t1_mod1009.json
 ```
 
-`verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、Euler 行列からの Serre 作用の最大冪単性・Euler 次数22・内在的反標準環の全次数 Hilbert 有理式、主稿の引用・参照・input を確認する。これらの検査を実行し、すべて一致した。
+`verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、Euler 行列からの Serre 作用の最大冪単性・Euler 次数22・内在的反標準環の全次数 Hilbert 有理式、主稿の引用・参照・input を確認する。構造恒等式は以前の実行結果を保持し、今回は追加した引用・参照・inputを含め同コードを再実行した。すべて一致した。
 
-`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。今回、最終統合コードを実行して exit 0 を確認した。浮動小数点近似による判定はない。
+`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。このコードは前段階で最終版の exit 0 を確認済みであり、今回は変更していない。浮動小数点近似による判定はない。
 
 | 確認対象 | τ=0 | τ=1 | 根拠 |
 | --- | --- | --- | --- |
@@ -42,6 +48,19 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | 共通 symmetrizer | 1次元・可逆 | 零 | 18×16の Q 上の線型方程式 |
 
 さらに全 t における8×8 pivot minor=-128、主稿に記載した明示行列、`det M_t=q_t(q_t+12t²x0²)/2`、明示 symmetrizer の行列式1/2を有理数係数の恒等式として確認した。退化 incidence 反例の overlap 次元8と BC 支持階数2も検算した。コードは別のAIが静的に監査し、有限体から標数零への不等式、cyclic indexing、fiber tangent、全 stabilizer と Lie algebra の区別を確認した。これらは任意の候補の全次数の Koszul exactness を検査するコードではない。
+
+### 新しい分類結果の再現
+
+以下の最終コードを実行し、すべて exit 0 を確認した。
+
+| コード | 確認結果と証明への使い方 |
+| --- | --- |
+| `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
+| `verify_torus_completion.py` | 正規化の13辺が木であること、定数のcorank-bound minors、八determinantのidealがMU一点のmaximal idealになることをQ上で確認。任意のトーラス型は扱わない。 |
+| `verify_classical_net_boundaries.py` | 対称例のsymmetrizer次元1、apolar cubic rank19。交代例の六例外点でrank6、Jacobian rank8、Hessian det−4をQ上で確認。全非零parameterのrank6は四つのminorと本文の有限ケース分けによる。 |
+| `verify_cartan_nilpotence.py` | 1155×1755整数Cartan行列のrank1155 mod1009、選んだminorの独立determinant再計算411。標数零の全射性と本文のNakayamaからN³=0。N²≠0は225−117の証明による。 |
+
+研究ノートの4-jet還元案には `scripts/verify_schouten_module.py` を付した。重み別の最大階数・minorを作者と統合担当の双方で実行確認した有限計算で、Hilbert関数と高次係数へのfiltered argumentは本文採用前の独立監査対象である。古典的netのBBW復元案もノートだけに保持し、境界例の確定成果と区別する。
 
 `compute_hochschild.py` は41次元の積を有理数で生成し、二つのファイバーの全84個の非自明な結合律、全1681組の H/E 導分性を確認する。正規化相対 Hochschild 微分を構成し、mod1009 の階数を計算する。可換点では `(3,245,658)`、非零点では `(3,247,668)` が得られる。
 
@@ -65,7 +84,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**現行版の組版確認：** v0.4 の主原稿を LuaLaTeX・BibTeX・latexmk で組版し、53頁の PDF と SyncTeX を生成した。実行環境の不完全な TeX 配布に不足していた標準パッケージと format は repo 外で補い、実際の repo の `.latexmkrc` を使った。最終ログに未解決引用・参照、欠字、overfull / underfull box、LaTeX warning はない。全53頁の一覧画像と、関係空間・明示 net・被約 hull・軌道因子の主要頁を拡大して表示を点検した。SyncTeX の主入力は repo 内の主原稿を指す。LuaTeX-ja の array patch の互換性通知は残るが、表・行列は正常に表示されている。VS Code の設定とレシピ相当コマンドは確認済み、UI の操作は未実施。
+**現行版の組版確認：** v0.5 を実際の repo の `.latexmkrc` で LuaLaTeX・latexmk により組版し、66頁のPDFとSyncTeXの生成、exit 0 を確認した。最終ログに未解決引用・参照、欠字、overfull / underfull box、LaTeX warning はない。全66頁を一覧画像で点検し、追加した同変分類と冪零性の証明の主要頁を拡大して、余白・数式・表・行列を確認した。実行環境の不完全な TeX 配布に不足していた標準パッケージと format は repo 外で補った。SyncTeX の主入力は repo 内の主原稿を指す。LuaTeX-ja の array patch の互換性通知は残るが、表・行列は正常に表示されている。VS Code の設定とレシピ相当コマンドは確認済み、UI の操作は未実施。
 
 ## 3. 保存と再開可能性
 

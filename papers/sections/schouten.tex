@@ -1,0 +1,311 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{Schouten 写像の法方向微分と可換枝の重複度}
+\label{sq:section}
+
+Lemma~\ref{loc:relative-poisson-hull} の相対写像
+$Q:\Sym^2E\to F$ を用いる．原点では
+\[
+ \ker Q_0=V_4,\qquad \im Q_0=V_0,
+ \qquad \operatorname{coker}Q_0=V_{12}
+\]
+である．以下で微分するのは，この kernel から cokernel への
+\emph{法方向微分}である．その定義には，族全体に $\SL_2$ 作用を延長する必要はない．
+
+\begin{theorem}\label{sq:normal-cartan}
+相対 Schouten 写像の法方向微分は，ある $c\in\kk^\times$ に対して
+\begin{equation}\label{sq:normal-cartan-formula}
+ \mathfrak dQ:T_0S\otimes\ker Q_0\longrightarrow\operatorname{coker}Q_0,
+ \qquad V_8\otimes V_4\longrightarrow V_{12},
+ \qquad \mu\otimes v\longmapsto c\mu v
+\end{equation}
+である．右辺の積は binary form の通常の積である．
+\end{theorem}
+\begin{proof}
+まず法方向微分を定義する．$\mu\in T_0S$ に対応する
+$\kk[\epsilon]/(\epsilon^2)$ 上の引戻しを考え，
+$v\in\ker Q_0$ を $v_\epsilon\in\Sym^2E_\epsilon$ に持ち上げる．
+$Q_\epsilon(v_\epsilon)$ は $\epsilon$ 倍なので，
+それを $\epsilon$ で割った元の $\operatorname{coker}Q_0$ での像を
+$\mathfrak dQ_\mu(v)$ とする．持上げの変更は $\im Q_0$ を加えるだけであり，
+$E,F$ の trivialization の変更も同じ商で消える．
+従ってこれは一次の基礎多様体の変形に内在的な写像である．
+Schouten bracket と変形の自然性により $\operatorname{Aut}(X)$ 同変なので，
+\[
+ \dim\Hom_{\SL_2}(V_8\otimes V_4,V_{12})=1
+\]
+から Cartan 積の定数倍となる．係数の非零性を示す．
+
+$\pi=H\wedge E$ とし，$V_2$ の最高重み元 $x^2$ に対応させる．
+proper complex variety の polyvector dg Lie algebra は Dolbeault 模型で計算できる
+\cite[Proposition 4.1]{VdB07}．
+$\mu$ を $\bar\partial$-closed な $(0,1)$-form with values in $T_X$ で表す．
+$H^1(\bigwedge^2T_X)=0$ なので，ある滑らかな bivector $\sigma$ を選んで
+\begin{equation}\label{sq:lift-equation}
+ \bar\partial\sigma=-[\mu,\pi]
+\end{equation}
+とできる．これは $\mu$ が定める一次変形に $\pi$ を
+$\pi+\epsilon\sigma$ として持ち上げる方程式である．
+その Jacobi identity の一次変化は
+\[
+ [\pi+\epsilon\sigma,\pi+\epsilon\sigma]
+ =2\epsilon[\pi,\sigma].
+\]
+$[\pi,\sigma]$ は holomorphic trivector である．
+$\sigma$ を変更すると，その値は $[\pi,H^0(\bigwedge^2T_X)]$ だけ変わるが，
+この部分空間はちょうど $V_0=\im Q_0$ である．従って
+\begin{equation}\label{sq:derivative-spectral}
+ \mathfrak dQ_\mu(\pi^2)
+ =2[\pi,\sigma]\pmod{V_0}.
+\end{equation}
+一方，微分 $\bar\partial+t[\pi,-]$ の $t$ 進スペクトル系列では，
+$\mu+t\sigma$ の微分の $t^2$ 係数が $[\pi,\sigma]$ である．
+従って右辺は，固定した Poisson 方向の第二微分 $2d_2^{\mathrm{Pois}}(\mu)$ に等しい．
+
+この第二微分と第\ref{mix:section}節の Hochschild 第二微分を比較する．
+Proposition~\ref{loc:quantization-comparison} で用いた比較は
+dg Lie または $L_\infty$ quasi-isomorphism で与えられる．
+それを Maurer--Cartan 元で twist すると，$t$ 進 filtration を保つ比較が得られる
+\cite[\S7.5]{VdB07}．ただし，$t\pi$ の像が既存の Jordanian 族の
+Maurer--Cartan 元に全次数で一致することは仮定しない．
+ここでは次の二次係数への非依存性を使う．
+
+Hochschild 側の最小 $L_\infty$ 模型で，同じ一次類を持つ任意の族を
+$\alpha(t)=t\pi+t^2\alpha_2+\cdots$ と書く．
+$\mu\in V_8$ に対する twisted differential の $t^2$ 係数は
+\[
+ \ell_2(\alpha_2,\mu)+\frac12\ell_3(\pi,\pi,\mu)
+ =\frac12\ell_3(\pi,\pi,\mu),
+\]
+なぜなら $\ell_2(V_8,\HH^2)=0$ だからである．
+代表元に $t$ の一次補正を加える効果も
+$[\pi,\HH^2]=V_0$ に入る．
+従って $V_8\to\HH^3/V_0$ の第二微分は
+$\alpha_2$ や高次の Maurer--Cartan 係数に依存しない．
+この説明は最小模型の変更にも不変である．実際，
+$L_\infty$ 同型の二次成分による三次演算の変化は，この入力上では
+$\ell_2(\mu,-)$ または $\ell_2(\pi,-)$ の値の和であり，
+前者は零，後者は $V_0$ に入る．
+
+global formality は自己同型と適合する
+\cite[Theorem 1.1 and Introduction]{VdB07}．
+また Faenzi の tilting bundle は同変である．
+従って比較のコホモロジー写像は相異なる既約成分
+$V_8,V_2$ と $V_{12},V_0$ を保つ．
+一次 Poisson 類の同定に合わせた非零スカラーの規格化の下で，
+$d_2^{\mathrm{Pois}}|_{V_8}$ は Theorem~\ref{mix:cartan} の
+非零微分 $\mu\mapsto c' x^4\mu$ と一致する．
+式\eqref{sq:derivative-spectral}より
+$\mathfrak dQ(\mu,x^4)$ は非零である．
+これで式\eqref{sq:normal-cartan-formula}の $c\ne0$ が従う．
+\end{proof}
+
+\begin{theorem}\label{sq:punctured-square-zero}
+$S$ を原点の Zariski 開近傍に縮めると，すべての $s\ne0$ において
+$Q_s:\Sym^2E_s\to F_s$ の階数は $6$ である．
+$S^\circ=S\setminus\{0\}$ と書けば，相対 Poisson スキームの制限は
+\begin{equation}\label{sq:square-zero-algebra}
+ P|_{S^\circ}
+ =\operatorname{Spec}_{S^\circ}
+ \bigl(\OO_{S^\circ}\oplus E^*|_{S^\circ}\bigr),
+ \qquad (E^*)^2=0.
+\end{equation}
+従って可換零切断上の有限平坦な長さ4の square-zero thickening である．
+\end{theorem}
+\begin{proof}
+$Q_0$ の rank1 成分を単元の pivot として Gaussian elimination で分離する．
+残りは，原点で零になる $13\times5$ 行列 $A(\mu)$ である．
+その一次項は Theorem~\ref{sq:normal-cartan} により
+\[
+ A_1(\mu):V_4\longrightarrow V_{12},\qquad
+ v\longmapsto c\mu v
+\]
+となる．非零 binary octic による積は単射なので，
+$A_1(\mu)$ の $5\times5$ 小行列式の共通零点は原点だけである．
+従って，これらの斉次小行列式が生成する
+$\operatorname{gr}_{\mathfrak m}\OO_{S,0}$ の ideal は
+$\mathfrak m$-primary である．
+
+$A(\mu)$ の maximal-minor ideal を $J$ とする．
+上の小行列式は $J$ の initial ideal に入るので，
+$\operatorname{gr}_{\mathfrak m}(\OO_{S,0}/J)$ は有限次元である．
+従って $\OO_{S,0}/J$ は有限長であり，rank-drop locus の原点での germ は
+原点だけに支持される．$S$ を縮めれば $A_s$ はすべての $s\ne0$ で階数5，
+従って $Q_s$ は階数6となる．
+
+$S^\circ$ 上で $Q$ は vector bundle の locally split injection だから，
+双対 $F^*\to\Sym^2E^*$ は全射である．
+従って Poisson ideal は fiber 変数のすべての二次式で生成される．
+その quotient は式\eqref{sq:square-zero-algebra}そのものであり，
+$\OO_{S^\circ}$ 上 rank4 の locally free algebra となる．
+\end{proof}
+
+\begin{corollary}\label{sq:punctured-cone-smooth}
+相対 Poisson スキーム $P$ は，$\{0\}\times(N\setminus\{0\})$ 上で
+滑らかな二次元スキームである．従って full hull の nilradical は
+可換零切断に支持され，その平方は原点だけに支持される有限長加群である．
+\end{corollary}
+\begin{proof}
+$\pi\in N\setminus\{0\}$ では，$\pi$ 方向の Jacobi 微分は rank1 で像は $V_0$．
+また基礎方向の微分をその像で割ると
+\[
+ V_8\longrightarrow V_{12},\qquad\mu\longmapsto c\mu\pi^2
+\]
+となり，これは単射である．従って Jacobi 微分の全階数は $10$ で，
+$P$ の接空間の次元は $12-10=2$ となる．
+その点の被約 germ は滑らかな二次元錐の punctured 部分であるから，
+$P$ 自体が滑らかである．
+Theorem~\ref{sq:punctured-square-zero} と合わせ，nilradical の平方の支持は原点だけとなる．
+Noetherian 局所環の有限生成加群で零次元の支持を持つものは有限長である．
+\end{proof}
+
+\begin{remark}\label{sq:scope}
+可換成分の一般点における full hull の重複度は $4$ である．
+この結論と原点を除く square-zero 構造は，Schouten 写像の一次の法方向微分だけで決まる．
+原点での full hull 全体が Cartan 型の最初の項だけで決まることは，ここでは主張しない．
+\end{remark}
+
+\subsection{原点における nilradical の指数}
+\label{nil:section}
+
+Schouten 写像の高次係数をすべて求めなくても，nilradical の指数は決定できる．
+以下は，Theorem~\ref{sq:normal-cartan} と一つの有限線形代数に基づく．
+
+\begin{lemma}\label{nil:cartan-surjection}
+$u_0,\ldots,u_8,s,t$ を独立変数とし，
+\[
+ f_k=\sum_{\substack{0\leq i\leq8,\ 0\leq b\leq4\\i+b=k}}
+ \binom4b u_i s^{4-b}t^b\qquad(0\leq k\leq12)
+\]
+と置く．$u$-次数3，$(s,t)$-次数6のすべての多項式は，
+$u$-次数2の単項式と $s^2,st,t^2$ と $f_k$ の積の線形結合である．
+すなわち次の写像は全射である．
+\[
+ \Sym^2\kk^9\otimes\kk^{13}\otimes\kk^3
+ \longrightarrow\Sym^3\kk^9\otimes\kk^7,
+ \qquad h\otimes e_k\otimes v\longmapsto hf_kv.
+\]
+\end{lemma}
+\begin{proof}[計算機補助証明]
+標準単項式基底を使う．行は $|\beta|=3$，$0\leq j\leq6$ の
+$u^\beta s^{6-j}t^j$ で添字付ける．
+列は $|\alpha|=2$，$0\leq k\leq12$，$0\leq r\leq2$ の
+$u^\alpha f_k s^{2-r}t^r$ で添字付ける．
+行列の成分は，$0\leq b\leq4$，$0\leq k-b\leq8$ に対する
+\[
+ M_{(\alpha+e_{k-b},\,b+r),(\alpha,k,r)}=\binom4b
+\]
+であり，他は零である．行数は $\binom{11}{8}\cdot7=1155$，
+列数は $\binom{10}{8}\cdot13\cdot3=1755$ となる．
+この整数行列の $\mathbb F_{1009}$ 上の階数は $1155$ である．
+再現コードは \path{scripts/verify_cartan_nilpotence.py} である．
+従って $\mathbb Q$ 上の階数も1155以上であり，行数と等しいので全射である．
+有限体での次元を標数零へ推測しているのではなく，最大階数の下界を使っている．
+\end{proof}
+
+\begin{proposition}\label{nil:universal-cube-zero}
+$A=\kk[[u_0,\ldots,u_8]]$，$\mathfrak m=(u_0,\ldots,u_8)$ とする．
+$A$ 上の rank3,14 の自由加群に対する二次写像の零点環を
+\[
+ R=A[[a,b,c]]/I
+\]
+とする．原点での二次写像は非退化二次式 $q=ac-b^2$ を値とする rank1 写像であり，
+kernel から cokernel への $\mathfrak m$-一次微分が
+Cartan 積 $V_8\otimes V_4\to V_{12}$ の非零倍であると仮定する．
+このとき，$R$ の nilradical $\mathcal N$ は
+\[
+ \mathcal N^3=0,\qquad \mathcal N^2\ne0
+\]
+を満たす．この結論は二次写像の $\mathfrak m$-二次以上の係数に依存しない．
+\end{proposition}
+\begin{proof}
+まず一つの方程式を $q$ そのものに正規化する．
+その二次形式の対称行列を $C(u)$ とすると，$C(0)$ は可逆である．
+$M=C(0)^{-1}C(u)$ は $C(0)$ に関して self-adjoint で $M\equiv1\pmod{\mathfrak m}$．
+従って $M^{-1/2}$ の二項級数による fiber の線形座標変換で，
+この方程式は $q$ となる．他の13本から $q$ の倍数を除けば
+\begin{equation}\label{nil:normalized-ideal}
+ I=(q,g_0,\ldots,g_{12}),\qquad
+ g_k\in\mathfrak m\,(a,b,c)^2
+\end{equation}
+と書ける．この操作は kernel-to-cokernel の一次微分を変えない．
+
+二次式 $q$ で割った fiber の次数付き環を
+\[
+ C=\kk[a,b,c]/(ac-b^2)
+ \simeq\kk[s^2,st,t^2],
+ \qquad(a,b,c)=(s^2,st,t^2)
+\]
+とする．$a,b,c$ の次数を1とし，$C_d$ は $(s,t)$-次数 $2d$ の空間なので
+$\dim C_d=2d+1$ である．
+Cartan 積の座標を
+$u(x,y)=\sum u_i x^{8-i}y^i$，
+$\pi(x,y)=ax^2+2bxy+cy^2$ と取れば，$q=0$ の下では
+$\pi(x,y)^2=(sx+ty)^4$ となる．
+従って $g_k$ の $\mathfrak m$-一次部分は，非零の一様スカラーを除き
+Lemma~\ref{nil:cartan-surjection} の $f_k$ である．
+そのスカラーを生成元の変更で除く．
+
+fiber 次数 $d$ の quotient を有限生成 $A$ 加群
+\[
+ M_d=(A\otimes C_d)\big/
+ \sum_{k=0}^{12}g_k(A\otimes C_{d-2})
+\]
+と書く．$d<2$ では分母は零とする．
+方程式は fiber 次数について斉次なので，$R$ はこれらの次数成分の完備直積である．
+Lemma~\ref{nil:cartan-surjection} は，$M_3$ の定義関係の
+$\mathfrak m$-一次項に $\mathfrak m^2$ を掛けたものが
+$(\mathfrak m^3/\mathfrak m^4)\otimes C_3$ の全体を張ることをいう．
+従って，実際の高次係数を含めても
+\[
+ \mathfrak m^3M_3=\mathfrak m^4M_3
+ =\mathfrak m(\mathfrak m^3M_3).
+\]
+$\mathfrak m^3M_3$ は有限生成 $A$ 加群なので，Nakayama の補題により
+\begin{equation}\label{nil:cubic-module-vanishes}
+ \mathfrak m^3M_3=0
+\end{equation}
+となる．これは initial ideal の消滅を実際の ideal の消滅へ移す箇所である．
+
+次に nilradical を同定する．Theorem~\ref{sq:punctured-square-zero} と同じ
+maximal-minor の議論は，いまの任意の二次写像にも適用できる．
+従って基礎の原点以外では全 fiber 二次式が ideal を生成する．
+$I$ を含む任意の prime ideal は，$\mathfrak m$ を含むか，
+さもなくば $(a,b,c)$ を含む．また式\eqref{nil:normalized-ideal}から
+$I\subset(a,b,c)$ かつ $I\subset(\mathfrak m,q)$ であり，
+この二つの ideal は prime である．よって
+\[
+ \sqrt I=(a,b,c)\cap(\mathfrak m,q)
+ =(q,\mathfrak m(a,b,c)).
+\]
+$q\in I$ だから
+\begin{equation}\label{nil:radical-generated}
+ \mathcal N=\mathfrak m(a,b,c)R.
+\end{equation}
+式\eqref{nil:cubic-module-vanishes}は
+$\mathfrak m^3(a,b,c)^3R=0$ を意味するので，$\mathcal N^3=0$ を得る．
+
+平方の非零性は有限次元の数え上げだけで示せる．
+$M_2$ は rank5 の自由 $A$ 加群を13本の関係で割ったものである．
+関係の一次部分は
+\[
+ V_{12}^*\longrightarrow V_8^*\otimes V_4^*
+\]
+という非零同変写像なので単射である．従って，関係の線形結合が
+$\mathfrak m^2$ に入るためには，その係数の定数項がすべて零でなければならない．
+よって $\mathfrak m^2/\mathfrak m^3$ の次数での関係空間の次元は
+高々 $9\cdot13=117$ である一方，ambient space の次元は
+$\binom{10}{2}\cdot5=225$ である．従って
+\[
+ \dim_\kk(\mathfrak m^2M_2/\mathfrak m^3M_2)\ge108>0.
+\]
+これは $\mathfrak m^2(a,b,c)^2R=\mathcal N^2$ の非零性を与える．
+\end{proof}
+
+\begin{corollary}\label{nil:mu-index-three}
+MU の full hull の nilradical は，平方が非零で三乗が零である．
+従ってその nilpotence index はちょうど3である．
+\end{corollary}
+\begin{proof}
+Theorem~\ref{sq:normal-cartan} により
+Proposition~\ref{nil:universal-cube-zero} の仮定を満たす．
+\end{proof}
