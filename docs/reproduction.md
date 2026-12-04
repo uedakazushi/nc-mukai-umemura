@@ -65,7 +65,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**現行版の組版確認：** v0.4 の主原稿を LuaLaTeX・BibTeX・latexmk で組版中。実行環境の不完全な TeX 配布に不足していた標準パッケージと format は repo 外で補い、実際の repo の `.latexmkrc` を使っている。組版完了・頁数・参照と表示の確認は、完了後にここへ反映する。VS Code の設定とレシピ相当コマンドは確認済み、UI の操作は未実施。
+**現行版の組版確認：** v0.4 の主原稿を LuaLaTeX・BibTeX・latexmk で組版し、53頁の PDF と SyncTeX を生成した。実行環境の不完全な TeX 配布に不足していた標準パッケージと format は repo 外で補い、実際の repo の `.latexmkrc` を使った。最終ログに未解決引用・参照、欠字、overfull / underfull box、LaTeX warning はない。全53頁の一覧画像と、関係空間・明示 net・被約 hull・軌道因子の主要頁を拡大して表示を点検した。SyncTeX の主入力は repo 内の主原稿を指す。LuaTeX-ja の array patch の互換性通知は残るが、表・行列は正常に表示されている。VS Code の設定とレシピ相当コマンドは確認済み、UI の操作は未実施。
 
 ## 3. 保存と再開可能性
 
