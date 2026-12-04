@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.1}
+\newcommand{\PaperVersion}{0.2}
 \title{Mukai--Umemura 三様体の量子化：\texorpdfstring{\\}{ }導来模型の剛性と二十面体中心}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -59,6 +59,8 @@ Mukai--Umemura 三様体の Jordanian 量子化は Pym により既に指摘さ�
 本稿はこの存在を出発点として、次数付き切断環と有限次元の導来模型を具体化する。
 Faenzi の同変完全強例外列から得られる41次元代数の量子化について、
 相対 bar 解消で全パラメーターの smooth proper 性を示し、
+同変性と半連続性により幾何的 helix を全ファイバーへ延長する。
+これにより Euler 次数22の非可換 Fano minifold を得て、
 非零ファイバーの Hochschild コホモロジーの次元が $(1,1,0,4)$ となることを
 有限体の階数証明を用いて示す。さらに重みと外的導分の持上げを用い、
 量子化方向のスペクトル系列の二次微分が
@@ -67,7 +69,7 @@ $\Sym^8\kk^2\to\Sym^{12}\kk^2$ の非零 Cartan 積であることを示す。
 重さ $(6,10,15)$ の $E_8$ 不変式環が現れることを示す。
 既知の universal deformation formula、中心の一般定理、
 可換側の不変式論と本稿での特殊化を区別する。
-二つの量子化の有限パラメーターでの導来比較、内在的な Serre 偏極、
+二つの量子化の有限パラメーターでの導来比較、Serre 反標準環と Euler 補正模型の同定、
 全非可換変形の分類は未解決である。
 \end{abstract}
 \tableofcontents
@@ -129,8 +131,13 @@ Euler 補正した量子化の中心および Zhang 同値との関係を明示�
 
 Loginov--Orlov の最近の Fano minifold の研究
 \cite{Orlov26,LoginovOrlov26a,LoginovOrlov26b} は、
-本稿の smooth proper な圏より強い、Serre 関手からの反標準環と
-幾何的 helix を問題にする。本稿ではその追加条件の成立を主張しない。
+smooth proper 性に加えて Serre 反標準環と幾何的 helix を問題にする。
+\cite[\S7.1]{LoginovOrlov26a} は MU の切断環の量子化を Pym に帰属し、
+そこで挙げた変形の minifold 条件は証明しないと明記する。
+本稿では有限次元模型の幾何的 helix を全ファイバーに延長し、
+\cite[Definition 2.6, Proposition 2.7]{LoginovOrlov26a} の意味の
+Euler 次数22の非可換 Fano minifold を構成する。
+この結果を Pym の切断環模型へ移すための比較は別問題である。
 文献比較の確認範囲と未確認の先行性は研究ノートに明記している。
 
 \subsection{二つの模型と主張の確実性}
@@ -138,7 +145,7 @@ Loginov--Orlov の最近の Fano minifold の研究
 両者は $t=0$ においてそれぞれ $R$ と MU の tilting 代数を与え、
 Poisson 方向に対応する一次変形を持つ。
 しかし、この事実だけから非零 $t$ で
-$\Db(\qgr A_t)\simeq\Perf(B_t)$ とは結論しない。
+$\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 
 本稿での主要な結論は次の四つである。
 \begin{enumerate}
@@ -151,7 +158,9 @@ $\Db(\qgr A_t)\simeq\Perf(B_t)$ とは結論しない。
  \deg(P,Q,W)=(6,10,15)
 \]
 となる。この中心と開軌道の $(2,3,5)$ 商の関係を具体化する。
-\item $B_t$ は全 $\Aone$ 上で smooth proper であり、非零ファイバーでは
+\item $B_t$ は全 $\Aone$ 上で smooth proper であり、各ファイバーは
+幾何的 helix を持つ Euler 次数22の非可換 Fano minifold を与える。
+非零ファイバーでは
 $\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる。
 この計算機補助証明から形式的剛性と、滑らかな可換 Fano 三様体の
 導来圏による実現の不存在を得る。
@@ -167,6 +176,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である。
 
 \input{sections/algebraization}
 \input{sections/derived}
+\input{sections/helix}
 \input{sections/mixed-obstruction}
 \input{sections/icosahedral}
 
@@ -185,14 +195,16 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である。
 Euler 補正模型は滑らかな反標準 cone 上で unimodular である。
 一方、cone の頂点は特異であるから、多項式環に対する
 Calabi--Yau の定理を直接適用することはできない。
-内在的な反標準関手 $S^{-1}[3]$ と次数シフトの関係を定め、
-その切断環が補正模型と一致するかを調べる必要がある。
-中心の $E_8$ 提示だけから、この一致や Fano 性を推論しない。
+第\ref{hel:section}節で構成した内在的な反標準関手 $S^{-1}[3]$ の
+切断環と、明示的な Euler 補正模型の次数シフトを比較する必要がある。
+両者の Hilbert 級数は一致するが、環の同型や中心の同定は未証明である。
+有限次元模型の Fano 性は幾何的 helix から証明済みであり、
+中心の $E_8$ 提示だけから推論したものではない。
 
 \subsection{混合変形と高次障害}
 第\ref{der:section}節の剛性は、可換 MU の複素構造方向が
 非零量子化の形式近傍に残らないことを示す。
-続く混合障害の節では、二次の接錐に現れない情報を担う
+第\ref{mix:section}節では、二次の接錐に現れない情報を担う
 $d_2:V_8\to V_{12}$ の非消滅まで決定する。
 しかし最小 $L_\infty$ 模型の全演算と可換・非可換成分の接合は未決定である。
 相対 Hochschild 複体を用いて、具体的な cocycle 基底と縮約を構成し、

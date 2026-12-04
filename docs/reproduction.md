@@ -1,10 +1,10 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.1
+2026-12-05 / v0.2
 
 ## 1. 数学・計算の状態
 
-主原稿には UDF の結合性、重み filtration、Zhang twist、最高重み環と E8 中心、局所 Ore 表示、四頂点代数の積と bar 解消、Hochschild 剛性の証明を記載した。Faenzi の MU 固有の同変対角解消と自然な合成写像を用いて、計算する有限次元代数を幾何学的に同定した。
+主原稿には UDF の結合性、重み filtration、Zhang twist、最高重み環と E8 中心、局所 Ore 表示、四頂点代数の積と bar 解消、Hochschild 剛性、非零 Cartan 微分、Gerstenhaber 構造、geometric helix と非可換 Fano minifold 性の証明を記載した。Faenzi の MU 固有の同変対角解消と自然な合成写像を用いて、計算する有限次元代数を幾何学的に同定した。
 
 独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
 
@@ -17,7 +17,7 @@ python3 scripts/compute_hochschild.py
 python3 scripts/compute_hochschild.py --check-certificate certificates/hochschild_t1_mod1009.json
 ```
 
-`verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、主稿の引用・参照・input を確認する。
+`verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、Euler 行列からの Serre 作用の最大冪単性・Euler 次数22・内在的反標準環の全次数 Hilbert 有理式、主稿の引用・参照・input を確認する。これらの検査を実行し、すべて一致した。
 
 `compute_hochschild.py` は41次元の積を有理数で生成し、二つのファイバーの全84個の非自明な結合律、全1681組の H/E 導分性を確認する。正規化相対 Hochschild 微分を構成し、mod1009 の階数を計算する。可換点では `(3,245,658)`、非零点では `(3,247,668)` が得られる。
 
@@ -29,6 +29,8 @@ python3 scripts/compute_hochschild.py --write-certificate certificates/hochschil
 
 巨大な行列・実行ログは保存しない。行列は明示積から再生成でき、小行列の添字と検査用ハッシュを証明書に保持している。
 
+混合微分と Gerstenhaber 構造の証明は、この厳密階数計算に加えて重み・持ち上がる導分・局所化したスペクトル系列を使う。新たな数値近似や未記録の行列計算に依存しない。Fano/minifold 性の証明は BP94 の中央 helix 判定と相対 mutation・導来基底変換・半連続性による。両者の証明を独立に点検したが、全 Kuranishi 写像と qgr(A) の比較は未実施である。
+
 ## 2. 組版
 
 必要な環境：LuaTeX-ja を含む TeX Live / MacTeX、`lualatex`、`latexmk`、`bibtex`。研究全体の雛形は research-hub の `papers/paper-template.tex`、`papers/README.md`、`.latexmkrc`、`.vscode/` を参照した。
@@ -39,7 +41,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**今回の組版確認：** 初回の実行では環境に `lualatex.fmt` と LuaTeX-ja のクラスがなく、組版を完了できなかった。環境の修復・組版結果を確認した場合にのみ、この記述を更新する。静的な TeX の引用・ラベル・input 検査と、実際の組版・PDF表示確認を区別する。VS Code UI の動作確認は未実施。
+**今回の組版確認：** v0.2 の主原稿を LuaLaTeX・BibTeX・latexmk で組版し、26頁の PDF と SyncTeX を生成した。この実行環境の不完全な TeX 配布に不足していた標準パッケージと format を repo 外で補い、実際の repo の `.latexmkrc` と主原稿を使って実行した。通常の完全な日本語 TeX Live / MacTeX では上記のコマンドを使う。未解決の引用・参照、欠字、overfull / underfull box はない。全26頁の一覧画像と主要頁の拡大画像を点検し、表・行列・本文・文献の表示を確認した。SyncTeX の入力先は repo 内の主原稿を指す。LuaTeX-ja の array patch に関する互換性通知が一件残るが、該当する表・行列の表示は正常である。VS Code の設定とレシピ相当コマンドは確認し、UI の操作は未実施。
 
 ## 3. 保存と再開可能性
 

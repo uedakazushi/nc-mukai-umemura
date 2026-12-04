@@ -25,6 +25,19 @@ def main():
     assert tuple(2*x for x in degrees["h"]) == (6,30)
     assert tuple(3*x for x in degrees["g"]) == (6,30)
     assert tuple(a+5*b for a,b in zip(degrees["z"],degrees["f"])) == (6,30)
+    # Serre action on K_0 in the ordered exceptional basis (left modules).
+    gram = sp.Matrix([[1,4,8,8], [0,1,3,7], [0,0,1,7], [0,0,0,1]])
+    serre_inverse = -gram.T.inv()*gram  # S^{-1}[3]
+    nilpotent = serre_inverse-sp.eye(4)
+    assert [int((nilpotent**j).rank()) for j in range(1,5)] == [3,2,1,0]
+    primitive = sp.Matrix([-2,5,-3,1])
+    symmetric = gram+gram.T
+    assert symmetric*primitive == sp.zeros(4,1)
+    assert symmetric.adjugate() == 22*primitive*primitive.T
+    structure_object = sp.Matrix([0,0,0,1])
+    # (I-qT)^{-1} sums all powers, so this checks the whole Hilbert series.
+    intrinsic_hilbert = (structure_object.T*gram*(sp.eye(4)-q*serre_inverse).inv()*structure_object)[0]
+    assert sp.cancel(intrinsic_hilbert-hilbert) == 0
     root = Path(__file__).resolve().parents[1]
     main_tex = root / "papers/nc-mukai-umemura.tex"
     files = [main_tex] + sorted((root / "papers/sections").glob("*.tex"))
@@ -45,6 +58,9 @@ def main():
         "highest_weight_Hilbert_identity": "exact",
         "Klein_inverse_rational_identities": 3,
         "highest_weight_relation_bidegree": [6,30],
+        "Serre_nilpotent_ranks": [3,2,1,0],
+        "Euler_degree": 22,
+        "intrinsic_anticanonical_Hilbert_identity": "exact",
         "bibliography_entries": len(keys),
         "cited_entries": len(cites),
         "TeX_labels": len(labels),

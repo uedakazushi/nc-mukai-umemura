@@ -174,6 +174,35 @@ $i c_i=i c_{i-1}$ $(1\leq i\leq8)$ となり，
 元の $\SL_2$ 作用がそのまま残るという主張ではない．
 \end{proof}
 
+\begin{corollary}[正次数の Gerstenhaber 構造]\label{mix:gerstenhaber}
+$\tau\ne0$ とする．$\HH^1(B_\tau)$ の生成元 $D_\tau$ の
+$\HH^3(B_\tau)$ 上の Gerstenhaber 作用は，長さ $4$ の単一の
+冪零 Jordan block である．従って基底 $v_0,v_1,v_2,v_3$ を選び，
+\[
+ [D_\tau,v_0]=0,\qquad
+ [D_\tau,v_i]=v_{i-1}\quad(1\leq i\leq3)
+\]
+とできる．正次数の cup 積はすべて零であり，上の括弧が
+正次数の Gerstenhaber 構造をすべて決定する．
+\end{corollary}
+\begin{proof}
+$D_\tau$ は冪零作用素 $E$ の定数項のない多項式なので，
+$B_\tau$ 上の線形作用素として冪零である．cochain 上の $L_{D_\tau}$ は，
+出力への作用と各入力への作用との差であり，これらは互いに可換な冪零作用素である．
+従って $L_{D_\tau}$ も冪零で，コホモロジー上の作用も冪零となる．
+
+Theorem~\ref{mix:cartan} の随伴次数付き空間
+$V_{12}/x^4V_8$ 上では，この作用は $E=x\partial_y$ である．
+$E^3(y^{12})=12\cdot11\cdot10\,x^3y^9$ はこの商で非零なので，
+一般ファイバーの $\HH^3$ 上で $L_{D_t}^3\ne0$ である．
+対角元による同型 $B_\tau\simeq B_{s^2\tau}$ は
+$D_\tau$ を $s^2D_{s^2\tau}$ に移すため，結論はすべての非零ファイバーに移る．
+四次元の冪零作用素で三乗が非零ならば Jordan block は一つである．
+最後に $\HH^1$ は一次元なのでその自己括弧は反対称性により零である．
+$\HH^2=\HH^{\geq4}=0$ と括弧の次数 $-1$ から，
+正次数の cup 積および上記以外の括弧はすべて零となる．
+\end{proof}
+
 \subsection{同変な最小模型での三次項}
 
 \begin{corollary}\label{mix:linfty}

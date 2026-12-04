@@ -8,7 +8,7 @@
 
 **Mukai–Umemura 三様体の Jordanian 量子化の存在は既知である。** Pym15, §4 Example 4.4 がこの三様体を明示している。局所冪零性によって形式級数が各入力について有限和となること、代数的パラメーターへ特殊化できること、非零パラメーター間の同型も同論文の一般構成に含まれる。したがって「各 Poisson 構造を代数化できる」「初めて非可換 MU を構成した」という主張を新規性の根拠にしない。
 
-現在の成果候補は、既知の量子化を具体的に調べた際の、Euler 補正に伴う次数付き中心の変化、二十面体不変式による整モデルと Ore 表示、有限次元導来模型の非零量子化の剛性、および量子化方向の Hochschild スペクトル系列の非零 Cartan 微分 $d_2:V_8\to V_{12}$ である。これらの証明・計算と、独立した先行性の確認は別の状態である。特に中心の一般原理は BL26、不変式そのものは古典的であり、それらの適用だけを一般的新理論と位置付けない。
+現在の成果候補は、既知の量子化を具体的に調べた際の、Euler 補正に伴う次数付き中心の変化、二十面体不変式による整モデルと Ore 表示、有限次元導来模型の非零量子化の剛性、幾何的 helix の保存による degree $22$ の非可換 Fano minifold 性、および量子化方向の Hochschild スペクトル系列の非零 Cartan 微分 $d_2:V_8\to V_{12}$ である。これらの証明・計算と、独立した先行性の確認は別の状態である。特に中心の一般原理は BL26、不変式そのものは古典的であり、それらの適用だけを一般的新理論と位置付けない。
 
 | 論点 | 確認した先行研究 | 本研究で必要な追加内容 |
 |---|---|---|
@@ -17,7 +17,7 @@
 | 二十面体不変式・共変式 | Fisher12, Theorem 3.3; Nash14, §2; Prokhorov92, p.225 | 切断環への延長と中心条件を組み合わせる |
 | ほぼ等質な SL2 三様体の Cox 環 | Vezier20a, Theorem 3.2.3; Vezier20b, §5.4 | 本例の表示を独立に証明し、量子化との関係を調べる |
 | MU の同変完全強例外列 | Faenzi04, Lemma 7.1, Proposition 8.3 | End 代数の積を明示し、量子化後の Hochschild 複体を計算する |
-| 非可換 Fano / minifold | Orlov26; LoginovOrlov26a/b | Serre 反標準環・geometric helix 等の条件を別途確認する |
+| 非可換 Fano / minifold | BP94, Proposition 1.5; Orlov26; LoginovOrlov26a/b | 有限次元模型で geometric helix の保存を証明し、明示的切断環との比較を残す |
 
 ## 2. Universal deformation formula と次数付き代数
 
@@ -118,6 +118,12 @@ Faenzi, *Bundles over Fano threefolds of type $V_{22}$*, Ann. Mat. Pura Appl. 18
 
 一般 $V_{22}$ に対する主定理だけでは、特別な MU への適用は済まない。Lemma 7.1 の強例外性と **§8 Proposition 8.3 の MU への適用**を併せて用いる。同変 Hom 空間・積の入力は §6 の式 (6.1), (6.3), (6.8)、§8 の式 (8.2) 等にある。現行原稿の有限次元模型は、この幾何学的同定と、独立の積・導分・Hochschild 複体の検証を分けて記述する。
 
+### BP94：中央ファイバーの幾何的 helix
+
+Bondal–Polishchuk, *Homological properties of associative algebras: the method of helices*, Russian Acad. Sci. Izv. Math. 42 (1994), 219–260, [一次資料](https://www.mathnet.ru/eng/im877), Proposition 1.5（英訳 p.225）を確認した。強例外列で生成される helix において、全ての $i<j$ で負次数の Hom が消えれば、その helix は geometric であるという判定である。英語 PDF を取得して該当本文を確認した。Proposition 3.3（p.231）は、滑らかな射影 $n$ 次元多様体上の完全例外 coherent sheaf 列が geometric であることと、その長さが $n+1$ であることの同値を直接述べる。
+
+Faenzi の四項の完全強例外列は束からなり、$\dim X=3$ なので helix の周期は $T_{i+4}=S^{-1}(T_i)[3]=T_i\otimes\omega_X^{-1}$ となる。従って全ての helix 項は束であり、負次数 Hom が消えるため BP94 の判定が適用できる。Faenzi §8.1 はこの周期と変異を具体的な完全列で記述している。この議論は「強例外列なら一般に geometric」と仮定するものではなく、長さと次元の一致、および中央ファイバーで全項が束であることを使う。
+
 ## 4. 二十面体不変式、Cox 環、中心
 
 ### Klein 不変式の確認可能な出典
@@ -179,7 +185,7 @@ R=\bigoplus_{p\ge0}\operatorname{Hom}(E,T^pE)
 
 という反標準環、高次 Hom の消滅、$\mathcal D\simeq\operatorname{qprf}(R)$ を用いて非可換 Fano の条件を定める。幾何学型の成長条件や minifold の条件はさらに別に課される。Theorems 2–5 は新しい degree $72$ の模型を扱う。
 
-したがって本研究の四頂点有限次元代数 $B_t$ について、smooth proper 性と完全例外列、あるいは $\mathrm{HH}^2(B_t)=0$ を示しても、そのままこの意味の非可換 Fano を得たとは言えない。Serre 関手から作る反標準環、geometric helix、必要な消滅、切断環模型との比較は独立した検証項目である。
+したがって本研究の四頂点有限次元代数 $B_t$ について、smooth proper 性と完全例外列、あるいは $\mathrm{HH}^2(B_t)=0$ だけでは、この意味の非可換 Fano を得たとは言えない。現行原稿では geometric helix の全ファイバーでの保存を別途証明し、この追加条件を満たす。Serre 関手から作る反標準環と明示的な切断環量子化 $A^{(\lambda)}_t$ の比較は未解決である。
 
 ### LoginovOrlov26a/b：一次本文で確認した射程
 
@@ -193,6 +199,10 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 
 両一次本文の関連箇所と全文検索では、量子 MU の Hochschild コホモロジー、degree $22$ の量子化の $\mathrm{HH}^2$ 消滅、Cartan 微分の計算は見つからなかった。この限定された比較により、本研究の剛性・混合障害をこれら二論文の既知結果とみなす根拠はない。ただし、これは全先行文献に対する優先権の証明ではない。原稿では Euler 行列の分類、本研究の固定模型の形式的剛性、全 degree $22$ 非可換圏の分類を明確に分ける。
 
+本研究の [helix 節](../papers/sections/helix.tex) は、中央ファイバーに上記の BP94 判定を適用し、相対変異を有限回の cone で構成する。各固定対の derived Hom は $\mathbb C[t]$ 上完全であり、非零次数の導来ファイバーのコホモロジーが消えない場所は閉集合である。元の $\mathrm{SL}_2$ トーラスは $t\mapsto s^2t$ として作用し、非零点全体に推移的に作用する。中央で消える条件の非消滅場所は従って空となる。この議論を各 helix 対へ個別に適用するので、無限個の開集合の共通部分の非空性を仮定しない。全ファイバーに geometric helix を得て、一定の Euler 行列から最大冪単性と degree $22$ を確認し、LoginovOrlov26a, Definition 2.6 / Proposition 2.7 の非可換 Fano minifold を得る。
+
+この主張の対象は $\operatorname{Perf}(B_t)$ である。Pym の $\operatorname{qgr}(A_t)$ との同値は未証明なので、LO26a §7.1 に残された Pym の切断環模型の minifold 性がそのまま解決したとは記さない。内在的な Serre 反標準環には $\operatorname{qprf}$ 表示と古典的反標準環に等しい Hilbert 関数を得るが、積や中心が $A^{(0)}_t$ または $A^{(-1)}_t$ と一致するとは主張しない。
+
 ## 6. 現在の成果の分類と残る比較
 
 | 内容 | 現在の位置付け | 未確認・未解決部分 |
@@ -205,15 +215,16 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
 | 固定した非零 Poisson 方向に沿う $d_2:V_8\to V_{12}$ の非零 Cartan 積 | 主稿の混合障害の節。剛性、重み、実際の導分の持上げから内在的微分を決定 | 最小 $L_\infty$ 模型の数値係数・全 Kuranishi 写像・全分類は未決定。先行性は未確認 |
 | $\operatorname{Perf}(B_t)$ と $D^b\operatorname{qgr}(A_t)$ の比較 | 独立した比較問題 | 形式近傍の議論だけで有限パラメーター同値を主張しない |
-| Serre 反標準環・非可換 Fano 性 | 研究課題 | Euler 補正・unimodularity・HH 剛性だけでは不十分 |
+| $\operatorname{Perf}(B_t)$ の非可換 Fano minifold 性・Euler degree $22$ | [helix 節](../papers/sections/helix.tex)に幾何的 helix の保存と数値条件の証明 | Pym の明示的切断環の射影圏との比較は含まない。先行性は未確認 |
+| 内在的な Serre 反標準環の $\operatorname{qprf}$ 表示と Hilbert 関数 | helix と LO26a, Proposition 2.7 の適用。Hilbert 関数は全次数で決定 | $A^{(\lambda)}_t$ との積・中心・Zhang 対応は未同定 |
 | 二十面体 orbifold の圏からの内在的復元 | 研究課題 | 分数体の中心だけでは三点と重複度 $(2,3,5)$ は復元されない |
 
 非零 Poisson 方向を $x^2\in V_2$ に規格化したとき、現行原稿の新しい到達点は $d_2=c\,x^4\cdot:V_8\to V_{12}$、$c\ne0$ である。$E_2$ 頁で残る $V_8$ に対し、実際の導分 $-\log(1-tE)/t$ が $E$ を持ち上げること、重み、非零ファイバーの $\mathrm{HH}^2=0$ を合わせて示す。これにより $\mu\pi^2$ 型の混合高次障害の非消滅が検出される。スペクトル系列は有限自由複体の局所化を介して用い、通常の $t$ 進 $E_\infty$ と一般ファイバーを無説明に同一視しない。これは特定の形式族に沿う内在的微分の主張であり、最小 $L_\infty$ 模型の全高次積や全変形空間を求めたという主張ではない。
 
-優先する比較は、Pym の既知の量子切断環、Faenzi の量子 End 代数、Orlov 型の Serre 反標準環の三つである。同じ UDF から構成したことを、これらの同値の証明の代用にしない。LoginovOrlov26a, Proposition 2.7 に向けて geometric helix を確認することは、その比較を進める具体的な経路である。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
+優先する比較は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致を、第一の環との比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
 
 ## 7. 調査の到達範囲
 
 2026-12-05 に、MU / Mukai–Umemura / $V_{22}$ と quantum、noncommutative、Jordanian、deformation、Hochschild、rigidity、tilting、center / centre、$E_8$、Cox、icosahedral を組み合わせ、一般的な solvable-pair 文献と幾何学文献を横断して調査した。直接の MU 量子化の先行例は Pym15 まで遡り、Cox 環・二十面体不変式・同変例外列・最新の minifold 文献を比較対象に含めた。
 
-一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分の優先権は未確定である。新規性評価の次の具体的な作業は、量子 MU の中心・Hochschild 剛性・混合障害に関する引用追跡と、既知の geometric helix の量子化定理との比較である。
+一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性の優先権は未確定である。新規性評価の次の具体的な作業は、量子 MU の中心・Hochschild 剛性・混合障害に関する引用追跡と、既知の geometric helix の量子化定理との比較である。

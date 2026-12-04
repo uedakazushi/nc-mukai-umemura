@@ -1,0 +1,287 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{幾何的 helix の保存と非可換 Fano minifold}
+\label{hel:section}
+
+本節では，有限次元模型 $B_\tau$ に対して，smooth proper 性より強い
+非可換 Fano minifold 性を証明する．鍵は，中央ファイバーの幾何的 helix と，
+非零パラメーター上で推移的なトーラス作用を組み合わせることである．
+切断環の量子化 $A^{(\lambda)}_\tau$ との比較は本節では用いない．
+
+\subsection{中央ファイバーの幾何的 helix}
+
+変異の規約は \cite[Definition 1.12]{LoginovOrlov26a} に合わせる．
+例外対 $(P,Q)$ の左・右変異は，評価・余評価から
+\[
+ L_PQ=\operatorname{Cone}
+ \bigl(\operatorname{RHom}(P,Q)\otimes P\longrightarrow Q\bigr)[-1],
+ \qquad
+ R_QP=\operatorname{Cone}
+ \bigl(P\longrightarrow\operatorname{RHom}(P,Q)^\vee\otimes Q\bigr)
+\]
+と定める．長さ $s$ の完全例外列を両方向へ変異で延長した helix は
+\[
+ P_{i+s}\simeq S^{-1}(P_i)[s-1]
+\]
+を満たす．ここで $S$ は Serre 関手である．
+helix が\emph{幾何的}であるとは
+\[
+ \operatorname{Hom}(P_i,P_j[k])=0
+ \qquad(i\le j,\ k\ne0)
+\]
+が成立することをいう．定義と周期については
+\cite[Definition 1.13, Remark 1.14]{LoginovOrlov26a} を参照する．
+
+\begin{lemma}
+\label{hel:central}
+MU 三様体 $X$ 上の Faenzi の列
+$(\mathcal E,\mathcal U,\mathcal Q^\vee,\mathcal O_X)$ は
+周期 $4$ の完全な幾何的 helix を生成する．
+\end{lemma}
+
+\begin{proof}
+Proposition~\ref{der:tilting} により，これは四つのベクトル束からなる
+完全強例外列である．$\dim X=3$ なので Serre 関手の公式から
+\[
+ T_{i+4}\simeq T_i\otimes\omega_X^{-1}
+\]
+を得る．従って helix のすべての項はベクトル束であり，
+$\operatorname{Hom}(T_i,T_j[k])=0$ が $k<0$ に対して成立する．
+強例外列で生成され，前向きの負次数 Hom が消える helix は幾何的である
+\cite[Proposition 1.5]{BP94}．これを適用すればよい．
+Faenzi \cite[\S8.1]{Faenzi04} にも，この列の変異と反標準 twist による
+周期が具体的な完全列で記述されている．
+\end{proof}
+
+\subsection{相対変異と消滅の保存}
+
+係数環を $\mathcal R=\kk[t]$ とし，前節の有限自由代数の族を
+$\mathcal B$ と書く．四つの冪等元から完全左加群
+\[
+ \mathcal P_i=\mathcal B e_i\qquad(0\le i\le3)
+\]
+を取る．$\mathcal P_{i,\tau}$ はその導来ファイバーを表す．
+各ファイバーでこれらは完全強例外列をなし，中央ファイバーでは順に
+$(T_0,T_1,T_2,T_3)$ に対応する．
+
+\begin{lemma}[相対 helix と基底変換]
+\label{hel:relative}
+相対評価・余評価による有限回の変異を用いて
+$\mathcal P_i\in\Perf_{\mathrm l}(\mathcal B)$ をすべての
+$i\in\mathbb Z$ に対して定義できる．各ファイバーは
+$(\mathcal P_{0,\tau},\ldots,\mathcal P_{3,\tau})$ の生成する helix である．
+固定した $i,j$ に対し
+\[
+ C_{ij}=\operatorname{RHom}_{\mathcal B}(\mathcal P_i,\mathcal P_j)
+ \in\Perf(\mathcal R)
+\]
+であり，任意の $\tau\in\kk$ について
+\begin{equation}
+ C_{ij}\otimes_{\mathcal R}^{\mathbf L}\kk_\tau
+ \simeq
+ \operatorname{RHom}_{B_\tau}
+ (\mathcal P_{i,\tau},\mathcal P_{j,\tau})
+ \label{hel:base-change}
+\end{equation}
+が成立する．
+\end{lemma}
+
+\begin{proof}
+$\mathcal B$ は $\mathcal R$ 上有限自由である．従って
+$P,Q\in\Perf_{\mathrm l}(\mathcal B)$ に対し，
+$C=\operatorname{RHom}_{\mathcal B}(P,Q)$ は
+$\mathcal R$ 上完全である．実際，$P$ を有限生成射影
+$\mathcal B$ 加群の有界複体で表せば，$C$ は
+$Q$ の有限直和と直和因子から有限個の cone を取って得られる．
+$Q$ 自身も $\mathcal R$ 上完全なので主張が従う．
+同じ表示から導来基底変換の公式を得る．
+
+$C^\vee=\operatorname{RHom}_{\mathcal R}(C,\mathcal R)$ と置き，
+\[
+ \operatorname{Cone}(C\otimes_{\mathcal R}^{\mathbf L}P\to Q)[-1],
+ \qquad
+ \operatorname{Cone}(P\to C^\vee\otimes_{\mathcal R}^{\mathbf L}Q)
+\]
+をそれぞれ相対左変異と相対右変異とする．いずれも
+$\Perf_{\mathrm l}(\mathcal B)$ に属する．
+完全複体の双対，評価，余評価および cone は導来基底変換と可換なので，
+これらのファイバーは通常の変異に一致する．
+各 $i$ に必要な変異は有限回であるから，帰納的にすべての項を構成できる．
+各ファイバーで完全例外列の変異を行っていることから，
+周期 $4$ の完全な helix を得る．
+\end{proof}
+
+次に，パラメーターを変える作用を明示する．
+$\SL_2$ の対角トーラスの作用を $\theta_s$ と書く．
+$[H,E]=E$ という本稿の規格化では，その無限小作用は $2H$ であり，
+\[
+ \theta_s H=H\theta_s,\qquad
+ \theta_s E=s^2 E\theta_s.
+\]
+Jordanian 積の公式から
+\begin{equation}
+ \theta_s(a\star_\tau b)
+   =\theta_s(a)\star_{s^2\tau}\theta_s(b)
+ \label{hel:torus}
+\end{equation}
+を得る．したがって $\theta_s$ は
+$B_\tau\xrightarrow{\sim}B_{s^2\tau}$ を与え，すべての $e_i$ を固定する．
+この作用は $\tau\ne0$ の集合上推移的である．
+半整数重みを持つ $H$ 自身を指数化する必要はない．
+
+\begin{theorem}[幾何的 helix の全ファイバーへの延長]
+\label{hel:geometric}
+任意の $\tau\in\kk$ に対して
+$(\mathcal P_{i,\tau})_{i\in\mathbb Z}$ は完全な幾何的 helix である．
+\end{theorem}
+
+\begin{proof}
+式 \eqref{hel:torus} の作用は冪等元を固定するから，四つの初期対象を保つ．
+評価と余評価は自然であり，完全複体の双対と cone も同値と可換する．
+従って任意の固定した $i$ について，この作用は
+$\mathcal P_{i,\tau}$ を $\mathcal P_{i,s^2\tau}$ に移す．
+相対構成全体に同変構造を入れることもできるが，以下にはこの
+ファイバー間の互換性だけで十分である．
+
+$i\le j$ と $k\ne0$ を固定し，
+\[
+ Z_{ij}^k=
+ \left\{\tau\in\Aone\ \middle|\
+ H^k\bigl(C_{ij}\otimes_{\mathcal R}^{\mathbf L}\kk_\tau\bigr)\ne0
+ \right\}
+\]
+と置く．$C_{ij}$ は完全なので，有限階数ベクトル束の有界複体で表せる．
+そのファイバーのコホモロジー次元の上半連続性により
+$Z_{ij}^k$ は閉集合である．ここで用いるのは\emph{導来ファイバー}の
+コホモロジーであり，$H^k(C_{ij})$ の通常のファイバーへの置換ではない．
+
+この閉集合は $\tau\mapsto s^2\tau$ の作用で不変である．
+Lemma~\ref{hel:central} と \eqref{hel:base-change} より $0\notin Z_{ij}^k$．
+もし非零点を含めば，その軌道は $\mathbf G_m$ 全体であり，
+閉性からその閉包である $\Aone$ を含むため矛盾する．
+従って $Z_{ij}^k=\varnothing$ である．
+
+この議論を各 $(i,j,k)$ に個別に適用すれば，すべての必要な消滅を得る．
+無限個の開集合の共通部分を非空と仮定する議論は必要ない．
+完全性と例外性は Lemma~\ref{hel:relative} による．
+\end{proof}
+
+\subsection{Euler 次数と Serre 反標準環}
+
+\begin{theorem}[次数二十二の非可換 Fano minifold]
+\label{hel:minifold}
+任意の $\tau\in\kk$ に対し
+\[
+ \mathcal D_\tau=\Perf_{\mathrm l}(B_\tau)
+\]
+は \cite[Definition 2.6]{LoginovOrlov26a} の意味で三次元非可換
+Fano minifold であり，Euler 次数は $22$ である．
+特に同論文 Definition 2.1 の非可換 Fano 条件を満たし，
+Definition 2.3 の意味で幾何学型である．
+\end{theorem}
+
+\begin{proof}
+smooth proper 性は Theorem~\ref{der:smooth-proper} による．
+長さ $4$ の完全例外列と幾何的 helix は Theorem~\ref{hel:geometric} で得た．
+初期列の Euler 行列は，全ファイバーで
+\[
+ A=\begin{pmatrix}
+ 1&4&8&8\\0&1&3&7\\0&0&1&7\\0&0&0&1
+ \end{pmatrix}
+\]
+である．実際，順方向の Hom 空間は相対射影加群間の成分
+$e_i\mathcal B e_j$ であり，その階数は積の変形で変わらない．
+逆方向の Hom と非零次数の Hom は初期列の強例外性で消える．
+
+列ベクトルの規約で，Serre 関手 $S_\tau$ は
+$A^{-1}A^{\mathsf T}$，従って
+$T_\tau=S_\tau^{-1}[3]$ は
+\[
+ C=-A^{-\mathsf T}A
+ =\begin{pmatrix}
+ -1&-4&-8&-8\\
+ 4&15&29&25\\
+ -4&-13&-24&-18\\
+ 8&18&29&14
+ \end{pmatrix}
+\]
+として $K_0(\mathcal D_\tau)\otimes\mathbb Q$ に作用する．
+これは Serre 双対性
+$\chi(x,y)=\chi(y,S_\tau x)$ からも直接従う．
+$N=C-I$ とすると
+\[
+ N^4=0,\qquad
+ (\operatorname{rank}N,\operatorname{rank}N^2,\operatorname{rank}N^3)=(3,2,1),
+\]
+従って $C$ は固有値 $1$ の単一 Jordan block を持つ．
+これで Definition 2.6 の全条件が満たされる．
+非可換 Fano 性と幾何学型であることは
+\cite[Proposition 2.7]{LoginovOrlov26a} から従う．
+
+Euler 次数も直接確認できる．
+$v=(-2,5,-3,1)^{\mathsf T}$ は $A+A^{\mathsf T}$ の
+核の原始整数生成元であり，
+\[
+ \operatorname{adj}(A+A^{\mathsf T})=22vv^{\mathsf T}.
+\]
+従って \cite[\S3]{LoginovOrlov26a} の Euler 次数の定義により
+$D(A)=22$ である．
+\end{proof}
+
+\begin{corollary}[内在的な反標準環の Hilbert 関数]
+\label{hel:serre-ring}
+$P=\mathcal P_{3,\tau}$ とし，Serre 反標準環を
+\[
+ R^{\mathrm{Ser}}_\tau
+   =\bigoplus_{m\ge0}\operatorname{Hom}_{\mathcal D_\tau}
+     (P,T_\tau^mP),\qquad T_\tau=S_\tau^{-1}[3]
+\]
+と定める．積は $f\in R^{\mathrm{Ser}}_{\tau,p}$，
+$g\in R^{\mathrm{Ser}}_{\tau,q}$ に対して
+$f\cdot g=T_\tau^q(f)\circ g$ とする．この環には
+\[
+ \mathcal D_\tau\simeq\operatorname{qprf}(R^{\mathrm{Ser}}_\tau)
+\]
+という同値があり，Hilbert 関数は
+\begin{align*}
+ \dim R^{\mathrm{Ser}}_{\tau,m}
+  &=1+13m+33\binom m2+22\binom m3\\
+  &=\frac{11}{6}m(m+1)(2m+1)+2m+1
+ \qquad(m\ge0)
+\end{align*}
+である．従って Hilbert 級数は
+\[
+ \sum_{m\ge0}\dim R^{\mathrm{Ser}}_{\tau,m}\,q^m
+ =\frac{1+10q+10q^2+q^3}{(1-q)^4}
+\]
+となる．
+\end{corollary}
+
+\begin{proof}
+\cite[Proposition 2.7]{LoginovOrlov26a} は幾何的 helix の任意の項を
+反標準環の基準対象に選べることと，表示した $\operatorname{qprf}$ 同値を与える．
+周期公式から $T_\tau^mP\simeq\mathcal P_{3+4m,\tau}$ であり，
+幾何的 helix の消滅により
+\[
+ \dim R^{\mathrm{Ser}}_{\tau,m}
+  =\chi(P,T_\tau^mP)
+  =\mathbf e_3^{\mathsf T}AC^m\mathbf e_3.
+\]
+ここで $\mathbf e_3=(0,0,0,1)^{\mathsf T}$ である．
+$C^m=\sum_{j=0}^3\binom mjN^j$ と
+$\mathbf e_3^{\mathsf T}AN^j\mathbf e_3=(1,13,33,22)_j$
+から公式を得る．中央ファイバーでは $P$ が $\mathcal O_X$ に対応し，
+$T_0$ は反標準束との tensor 積なので，この環は通常の反標準切断環に一致する．
+\end{proof}
+
+\begin{remark}
+\label{hel:comparison-gap}
+本節で証明したのは有限次元導来模型の非可換 Fano minifold 性である．
+smooth proper 性だけからこの結論を出したのではなく，
+完全な幾何的 helix の全ファイバーでの消滅を別途証明した．
+一方，$R^{\mathrm{Ser}}_\tau$ と
+$A^{(0)}_\tau$ または $A^{(-1)}_\tau$ の同型，Zhang twist による対応，
+あるいは $\mathcal D_\tau$ と $\Db(\qgr A^{(\lambda)}_\tau)$ の同値は
+依然として別の比較問題である．Hilbert 関数の一致はその比較の証明ではない．
+特に Euler 補正模型の $E_8$ 中心を，すでに内在的な Serre 反標準環の中心と
+同定したとは主張しない．
+\end{remark}
