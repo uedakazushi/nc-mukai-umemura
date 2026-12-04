@@ -1,0 +1,270 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数と変形成分}
+\label{mod:section}
+
+本節では，有限次元模型の剛性から変形空間の可約性を導く．
+まず対象とするモジュライ問題を固定する．「可換幾何の locus」は，
+可換な三様体と指定された例外列に由来する点の集合を意味する．
+その有限次元自己準同型代数自体が可換であるという意味ではない．
+成分数をちょうど二つと断定せず，集合としての交わりと
+スキームとしての交わりも区別する．
+
+\subsection{Helix の代数と有限 thread への制限}
+
+滑らかな prime Fano 三様体 $Y$ の種数が $12$ ならば，
+$\Db(\coh Y)$ は長さ $4$ の完全例外ベクトル束列を持つ．
+その反標準 twist による延長は
+\[
+ E_{i+4}=E_i\otimes\omega_Y^{-1},\qquad
+ \Hom(E_i,E_j[k])=0\quad(i\le j,\ k\ne0)
+\]
+を満たす geometric helix である
+\cite[\S1, 式 (1.1)]{Polishchuk11}．
+従って本稿でいう \emph{very strong}，すなわちこの前向きの
+全消滅を満たす完全例外列が存在する．
+MU 上では第\ref{der:section}節の Faenzi の列を固定する．
+
+第\ref{hel:section}節の helix に付随する代数を
+\begin{equation}\label{mod:z-algebra}
+ \mathfrak a_{\tau,ij}=
+ \begin{cases}
+  \Hom_{\mathcal D_\tau}(\mathcal P_{i,\tau},\mathcal P_{j,\tau})&i\le j,\\
+  0&i>j
+ \end{cases}
+\end{equation}
+とし，積を射の合成で定める．これは切断環模型 $A_\tau^{(\lambda)}$
+とは別の $\mathbb Z$ 代数である．四項の thread に制限すると $B_\tau$ を得る．
+
+\begin{proposition}\label{mod:as-regular}
+$\mathfrak a_\tau$ はすべての $\tau\in\kk$ に対し Koszul であり，
+大域次元 $4$，AS-Gorenstein index $4$，多項式成長を持つ．
+従って，有限大域次元・AS-Gorenstein 性・有限多項式成長を条件とする
+意味で AS-regular な $\mathbb Z$ 代数である．各行の累積成長の次数は $4$ である．
+\end{proposition}
+\begin{proof}
+Theorem~\ref{hel:geometric} と Bondal--Polishchuk の定理により，
+この代数は Koszul，co-Koszul で，大域次元は thread の長さ $4$ に等しい．
+定理の記述と Gorenstein 性との同値には
+\cite[Proposition 6.7, Theorem 8.11]{ELO11} を用いる．
+Koszul 双対の Frobenius socle の距離が $4$ なので AS index も $4$ である．
+
+$T_\tau=S_\tau^{-1}[3]$ とし，$r\in\{0,1,2,3\}$ を固定する．
+$r+4m\ge i$ ならば geometric 性から
+\[
+ \dim\mathfrak a_{\tau,i,r+4m}
+ =\chi(\mathcal P_{i,\tau},T_\tau^m\mathcal P_{r,\tau})
+\]
+である．$K_0$ 上の $T_\tau$ の行列は全ファイバーで一定で，
+その冪零部分の四乗は零であるから，右辺は $m$ の高々三次式になる．
+この式は中央ファイバーのベクトル束の Euler 多項式と同じであり，
+三次の係数は
+$22\,\rank(T_i)\rank(T_r)/6>0$ である．
+従って各剰余類で三次，累積では四次の成長を持つ．
+\end{proof}
+
+ここで Noether 性を AS-regular の定義に付け加えてはいない．
+特定の coherent heart や $\qgr(A_\tau^{(\lambda)})$ との比較には，
+別に必要な条件を確認する．
+
+\begin{proposition}[形式変形の比較]\label{mod:deformation-equivalence}
+各 $\tau$ について，剰余体 $\kk$ を持つ可換局所 Artin 環上の
+特殊ファイバーとの同定を備えた平坦な線型変形を考える．
+添字付き helix 代数の四項への制限は
+\[
+ \operatorname{Def}_{\mathrm{lin}}(\mathfrak a_\tau)
+ \simeq \operatorname{Def}_{\mathrm{lin}}(B_\tau)
+\]
+という変形関手の同値を与える．右辺では四つの対象を保ち，
+その Hom 空間の基底は同型で割る．
+従って非零 $\tau$ での形式的剛性は $\mathfrak a_\tau$ にも成立する．
+\end{proposition}
+\begin{proof}
+これは De Deken--Lowen\cite[Theorems 5.13, 5.15]{DDL11} の適用である．
+適用する Grothendieck 圏と生成性を明記する．中央ファイバーでは
+$\operatorname{Qcoh}(X)$ を取り，ベクトル束 helix の反標準 twist を用いる．
+その中の $\mathcal O_X(mK_X)$ $(m\ge0)$ という負の反標準 twist の部分列と
+Serre の消滅・生成定理により，
+この列は同論文の意味で $\mathbb Z$-generating である．
+
+一般の $\tau$ では，geometric $\mathbb Z$ 代数
+$\mathfrak a_\tau$ の tails 商圏 $\operatorname{QMod}(\mathfrak a_\tau)$ を取る．
+\cite[Theorems 8.13--8.14, Proposition 8.21]{ELO11} により，
+標準射影加群の像は geometric helix となり，各四項の thread は
+導来圏 $D(\operatorname{QMod}(\mathfrak a_\tau))$ を compact に生成する．
+その前向き Hom は
+$\mathfrak a_{\tau,ij}$ に一致する．この代数は局所有限かつ
+次数一生成なので，torsion 加群は局所化部分圏をなし，
+tails topology はその商圏を定義する topology と一致する
+\cite[Proposition 3.2, Lemmas 3.7--3.8]{DDL11}．
+従って標準列は $\mathbb Z$-generating であり，
+\cite[Theorem 5.15]{DDL11} の仮定を満たす．
+基礎体上の対象と Hom の平坦性は自動である．
+
+逆の構成は，変形した $B_\tau$ の四つの射影対象を相対 mutation で
+helix に延長し，前向き Hom を取るものである．
+各固定した二対象間の RHom に derived Nakayama を用いると，
+その特殊ファイバーが次数零に集中することから，RHom 自身が
+次数零の平坦加群になる．これは同論文 Theorem 5.13(4) の内容であり，
+geometric 性と Hom の基底変換を保証する．
+Theorem 5.15 が制限とこの延長の相互逆性を与える．
+最後に Theorem~\ref{der:rigidity} を使う．
+\end{proof}
+
+\subsection{積をパラメーター化する有限型スキーム}
+
+$S=\kk^4$ と，六つのベクトル空間 $J_{ij}$ $(0\le i<j\le3)$ を固定し，
+\[
+ (\dim J_{01},\dim J_{12},\dim J_{23},
+   \dim J_{02},\dim J_{13},\dim J_{03})=(4,3,7,8,7,8)
+\]
+とする．$J=\bigoplus_{i<j}J_{ij}$ と置く．単位と $S$ の左右作用を固定し，
+$J_{ij}J_{jk}\subset J_{ik}$ という積をすべてパラメーター化する．
+結合律によって定まるアフィン・スキームを $\mathcal L$ と書く．
+これは
+\[
+ \mathcal L\subset
+ \Hom_{S-S}(J\otimes_SJ,J)\simeq\mathbb A^{915}
+\]
+の閉部分スキームであり，四頂点の経路 $0<1<2<3$ に対応する
+$672$ 個の二次方程式で定義される．方程式の独立性は仮定しない．
+基底変換群を
+\[
+ \Gamma=\prod_{i<j}\operatorname{GL}(J_{ij}),\qquad
+ \dim\Gamma=251
+\]
+とする．$B_\tau$ の積を与える点を $b_\tau\in\mathcal L$ と書く．
+
+任意の点 $b$ で，結合律の線型化と基底変換の微分はそれぞれ
+相対 Hochschild 微分 $\delta_b^2$ と $\delta_b^1$ である．従って
+\begin{equation}\label{mod:tangent}
+ T_b\mathcal L=\ker\delta_b^2,\qquad
+ T_b(\Gamma b)=\im\delta_b^1,
+ \qquad
+ T_b\mathcal L/T_b(\Gamma b)=\HH^2(B_b).
+\end{equation}
+最後の等式には $S$ の分離性を用いる．
+
+\begin{theorem}[剛的な成分と可換変形の別成分]\label{mod:components}
+$\mathcal C_{\mathrm{nc}}=\overline{\Gamma b_1}$ と置く．
+\begin{enumerate}
+ \item $\mathcal C_{\mathrm{nc}}$ は $\mathcal L$ の $247$ 次元の既約成分であり，
+ $\Gamma b_1$ はその滑らかな開軌道である．
+ \item $b_0\in\mathcal C_{\mathrm{nc}}$ である．
+ \item $b_0$ を通り，可換 MU の通常の変形を含む別の既約成分が存在する．
+ 実際，$\dim_{b_0}\mathcal L\ge254$ である．
+\end{enumerate}
+従って $b_0$ における局所変形空間は少なくとも二つの既約成分を持つ．
+\end{theorem}
+\begin{proof}
+Theorem~\ref{der:rigidity} の厳密階数計算から
+\[
+ \dim T_{b_1}\mathcal L=915-668=247
+ =\rank\delta_{b_1}^1=\dim\Gamma b_1.
+\]
+軌道は滑らかな局所閉部分多様体である．従って $b_1$ における局所次元は
+接空間の次元に等しく，$\mathcal L$ はそこで正則である．
+軌道は唯一の既約成分において開で，その閉包が $\mathcal C_{\mathrm{nc}}$ になる．
+全非零 $B_\tau$ が $B_1$ と同型であることと，多項式族 $B_t$ から
+$b_0\in\overline{\Gamma b_1}$ を得る．
+
+可換側には $H^1(X,T_X)=V_8$ の九つの変形方向がある
+\cite[\S5.3]{Donaldson08b}．
+$T_X\simeq\Omega_X^2\otimes\omega_X^{-1}$ と
+Akizuki--Nakano の消滅より $H^2(X,T_X)=0$ なので，
+通常の形式変形の hull は $R=\kk[[u_1,\ldots,u_9]]$ である．
+各 $T_i$ の持上げの障害と差は $\Ext^2(T_i,T_i)$ と
+$\Ext^1(T_i,T_i)$ に属し，いずれも零である．
+従って四つの束はこの形式族へ持ち上がる．
+その直和は各 Artin 厚化上でも derived Nakayama により生成対象である．
+強例外性の消滅から相互の derived Hom も次数零に集中する有限自由加群となり，
+基底を選んで
+\[
+ \operatorname{Spf}R\longrightarrow\widehat{\mathcal L}_{b_0}
+\]
+を得る．その Kodaira--Spencer 写像を
+式 \eqref{mod:tangent} の商で見ると，Morita 不変性と HKR により
+$H^1(T_X)=V_8\hookrightarrow\HH^2(B_0)=V_8\oplus V_2$
+である．これは可換変形が dg 圏の変形に与える標準の写像である．
+
+中央ファイバーでは $\dim\HH^1(B_0)=3$，$\rank\delta_{b_0}^0=3$ なので，
+$\rank\delta_{b_0}^1=251-3-3=245$ である．
+$\Gamma$ の単位元で安定化群の接空間の補空間を選び，
+$245$ 個の形式座標からなる部分空間に制限して上の形式族へ作用させる．
+得られる写像
+\[
+ \operatorname{Spf}\kk[[z_1,\ldots,z_{245},u_1,\ldots,u_9]]
+ \longrightarrow\widehat{\mathcal L}_{b_0}
+\]
+は接空間上で単射である．対応する完備局所環の写像は余接空間上で全射であり，
+完備性と Nakayama の補題から全射になる．従ってこれは形式的閉埋込みで，
+$\dim_{b_0}\mathcal L\ge254$ を得る．
+この $254$ 次元の形式的可換族は $247$ 次元の $\mathcal C_{\mathrm{nc}}$ には
+含まれない．完備局所環でこの写像の核に含まれる極小素イデアルを取り，
+もとの局所環へ縮約する．完備化の忠実平坦性により縮約は極小素イデアルである．
+$\mathcal C_{\mathrm{nc}}$ の局所環とその完備化の次元は $247$ なので，
+この $254$ 次元の形式族を含む成分はそこには縮約しない．
+従って可換族を含む別の実際の既約成分が $b_0$ を通る．
+\end{proof}
+
+\subsection{滑らかな可換 locus との集合としての交わり}
+
+可換幾何の locus $\mathcal L_{\mathrm{geom}}$ を，滑らかな genus $12$ の
+prime Fano 三様体と，固定した Faenzi 型の数値類の完全例外束列から得られる
+点の $\Gamma$ 軌道の集合とする．標識は四つの束の順序と数値類を含む．
+完全例外列により $K_0$ は自由で Euler 行列の行列式は $1$ なので，
+ここで数値類の一致は $K_0$ の類の一致を意味する．
+MU 上でこの数値類の束は固定した $T_i$ と同型である：
+geometric 性により $\Ext^1(T_i,T_i(-K_X))=0$ なので，
+\cite[Theorem 1.2]{Polishchuk11} が適用できる．
+
+\begin{theorem}\label{mod:geometric-intersection}
+上の標識を固定すると，集合として
+\[
+ \mathcal C_{\mathrm{nc}}\cap\mathcal L_{\mathrm{geom}}=\Gamma b_0
+\]
+である．特に可換三様体の同型類を取れば，この交わりは MU の一点だけである．
+これはスキームとしての交差を決定する主張ではない．
+\end{theorem}
+\begin{proof}
+可換な $Y$ に対応する点を $b_Y$ とする．Fano の消滅と HKR により
+$\dim\HH^1(B_Y)=h^0(Y,T_Y)$ である．また対角の中心は定数だけなので
+$\rank\delta^0_{b_Y}=3$ である．従って
+\[
+ \dim\Gamma b_Y
+ =251-3-h^0(Y,T_Y)=248-h^0(Y,T_Y).
+\]
+Kuznetsov--Prokhorov--Shramov
+\cite[Theorem 1.1.2]{KPS18} によると，$Y\not\simeq X$ ならば
+$h^0(Y,T_Y)=0$ または $1$ である．その軌道次元は $248$ または $247$ となる．
+
+一方，$\mathcal C_{\mathrm{nc}}$ の開軌道 $\Gamma b_1$ は $247$ 次元であるから，
+その境界の次元は高々 $246$ である．
+Corollary~\ref{der:nongeometric} より $b_Y$ は開軌道に入らず，
+上の次元から $Y\not\simeq X$ は境界にも入れない．
+$Y\simeq X$ のとき標識した束の一意性により $b_Y\in\Gamma b_0$ であり，
+逆の包含は Theorem~\ref{mod:components} による．
+\end{proof}
+
+\subsection{剛性，特殊化，形式局所モジュライの射程}
+
+Proposition~\ref{mod:deformation-equivalence} により，
+上の中央点での可約性は helix 代数 $\mathfrak a_0$ の変形問題にも現れる．
+基底変換群 $\Gamma$ は連結で各既約成分を保つので，
+Hom の基底による滑らかな軌道方向を除いても異なる既約成分は同一にはならない．
+一方，非零点では $\HH^2(B_1)=0$ なので新しい一次変形はなく，
+その helix 代数も形式的に剛的である．
+非零ファイバーが同型である族は，それでも $t=0$ で別の対象へ特殊化できる．
+剛性は開軌道の境界の存在を否定しない．
+
+この描像は $[\mathcal L/\Gamma]$ またはその形式変形を考えると正確になる．
+二つの異なる点を保つ分離的な粗モジュライ空間にそのまま写せるとは限らない．
+実際，分離的なスキームへの写像が $t\ne0$ で一定ならば，
+$\mathbb A^1$ からの二つの写像の等化子の閉性により $t=0$ でも同じ値になる．
+また，$\dim\HH^1(B_1)=1$ なので剛的であっても自己同型は残る．
+
+以上は指定した helix の局所変形問題に関する結論である．
+全 AS-regular $\mathbb Z$ 代数の大域モジュライの構成，成分の総数，
+可換族を含む成分が可換族だけで尽くされるか，非被約構造，
+MU における交差の方程式はまだ決定していない．
+第\ref{mix:section}節の非零混合三次項はこれらを制約するが，
+全 Kuranishi 写像を置き換えるものではない．

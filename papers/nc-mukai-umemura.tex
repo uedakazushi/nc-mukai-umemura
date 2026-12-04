@@ -47,8 +47,8 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.2}
-\title{Mukai--Umemura 三様体の量子化：\texorpdfstring{\\}{ }導来模型の剛性と二十面体中心}
+\newcommand{\PaperVersion}{0.3}
+\title{Mukai--Umemura 三様体の量子化：\texorpdfstring{\\}{ }剛性・変形成分と二十面体中心}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
 
@@ -62,7 +62,11 @@ Faenzi の同変完全強例外列から得られる41次元代数の量子化�
 同変性と半連続性により幾何的 helix を全ファイバーへ延長する。
 これにより Euler 次数22の非可換 Fano minifold を得て、
 非零ファイバーの Hochschild コホモロジーの次元が $(1,1,0,4)$ となることを
-有限体の階数証明を用いて示す。さらに重みと外的導分の持上げを用い、
+有限体の階数証明を用いて示す。この剛的な軌道の閉包は積のスキームの
+一つの既約成分をなし、可換変形を含む別の成分と MU 点で接する。
+指定した可換幾何の locus との集合としての交わりは MU の軌道だけである。
+Helix の AS-regular な $\mathbb Z$ 代数と有限 thread の形式変形を比較し、
+この局所描像と剛性を helix 代数へ移す。さらに重みと外的導分の持上げを用い、
 量子化方向のスペクトル系列の二次微分が
 $\Sym^8\kk^2\to\Sym^{12}\kk^2$ の非零 Cartan 積であることを示す。
 また反標準切断環の最高重み環を求め、次数導分による Euler 補正模型の中心に
@@ -122,6 +126,17 @@ solvable pair による環の中心、局所化、自己同型、
 量子化後の Hochschild 複体を再現可能な有限線型代数へ落とす。
 計算機補助証明の入力と出力を第\ref{der:section}節に記す。
 
+Geometric helix からの AS-regular $\mathbb Z$ 代数の構成は
+Bondal--Polishchuk\cite{BP94} の一般論に従う。
+本稿で用いる形は\cite[Proposition 6.7, Theorem 8.11]{ELO11} に記されている。
+また De Deken--Lowen\cite[Theorem 5.15]{DDL11} により，
+helix 代数と有限 thread の形式変形は同値になる。
+これらの既知の比較と本稿の厳密な剛性計算を組み合わせ，
+第\ref{mod:section}節で少なくとも二つの局所成分を得る。
+可換 locus との集合としての交わりを求める際は，
+\cite[Theorem 1.1.2]{KPS18} の自己同型群の分類も用いる。
+この帰結を全成分の分類や交差スキームの決定と読み替えない。
+
 可換側の最高重み環は Klein の二十面体不変式と
 Prokhorov の Hessian・Jacobian 共変式\cite{Prokhorov92,Nash14} に基づく。
 一般の complexity-one $\SL_2$ 多様体の Cox 環に関する
@@ -147,7 +162,7 @@ Poisson 方向に対応する一次変形を持つ。
 しかし、この事実だけから非零 $t$ で
 $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 
-本稿での主要な結論は次の四つである。
+本稿での主要な結論は次の五つである。
 \begin{enumerate}
 \item $A_t$ は全 $\Aone$ 上の平坦・有限生成・strongly Noetherian な
 次数付き代数である。次数導分による補正は Zhang twist であり、
@@ -164,6 +179,12 @@ $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 $\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる。
 この計算機補助証明から形式的剛性と、滑らかな可換 Fano 三様体の
 導来圏による実現の不存在を得る。
+\item Hom 次元を固定した積のスキームにおいて，非零 $B_t$ の軌道閉包は
+次元 $247$ の既約成分となる。MU 点には可換変形を含む別の成分があり，
+局所次元は少なくとも $254$ である。非可換成分と標識付き可換
+$V_{22}$ locus の集合としての交わりは MU の軌道だけである。
+対応する helix 代数は大域次元・AS index がともに $4$ の AS-regular
+$\mathbb Z$ 代数であり，局所変形の比較により剛性と可約性が移る。
 \item 量子化方向の Hochschild スペクトル系列の
 $d_2:V_8\to V_{12}$ は非零の Cartan 積である。
 従って複素構造方向は二次の量子化係数で障害を受ける。
@@ -177,6 +198,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である。
 \input{sections/algebraization}
 \input{sections/derived}
 \input{sections/helix}
+\input{sections/moduli}
 \input{sections/mixed-obstruction}
 \input{sections/icosahedral}
 
@@ -206,7 +228,9 @@ Calabi--Yau の定理を直接適用することはできない。
 非零量子化の形式近傍に残らないことを示す。
 第\ref{mix:section}節では、二次の接錐に現れない情報を担う
 $d_2:V_8\to V_{12}$ の非消滅まで決定する。
-しかし最小 $L_\infty$ 模型の全演算と可換・非可換成分の接合は未決定である。
+第\ref{mod:section}節で少なくとも二成分の存在と
+標識付き可換 locus との集合としての交わりは決定するが，
+最小 $L_\infty$ 模型の全演算，成分の総数，交差のスキーム構造は未決定である。
 相対 Hochschild 複体を用いて、具体的な cocycle 基底と縮約を構成し、
 $\mu^2\pi$ 型の項も含めた三次以上の Kuranishi 写像を計算する必要がある。
 一つの混合項の非消滅を全形式局所モジュライの分類と混同しない。

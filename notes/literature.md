@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.2
+2026-12-05 / v0.3
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -18,6 +18,8 @@
 | ほぼ等質な SL2 三様体の Cox 環 | Vezier20a, Theorem 3.2.3; Vezier20b, §5.4 | 本例の表示を独立に証明し、量子化との関係を調べる |
 | MU の同変完全強例外列 | Faenzi04, Lemma 7.1, Proposition 8.3 | End 代数の積を明示し、量子化後の Hochschild 複体を計算する |
 | 非可換 Fano / minifold | BP94, Proposition 1.5; Orlov26; LoginovOrlov26a/b | 有限次元模型で geometric helix の保存を証明し、明示的切断環との比較を残す |
+| helix Z 代数と有限 thread の形式変形 | Polishchuk11 §1; ELO11 Proposition 6.7 / Theorem 8.11; DDL11 Theorems 5.13 / 5.15 | 既知の比較を本模型へ適用し、計算した剛性と局所可約性を移す |
+| 非可換成分と可換 V22 locus の交点 | KPS18 Theorem 1.1.2; Polishchuk11 Theorem 1.2 | 固定数値標識の積のスキームで軌道次元を比較し、集合としての交点を MU に限定する |
 
 ## 2. Universal deformation formula と次数付き代数
 
@@ -124,6 +126,22 @@ Bondal–Polishchuk, *Homological properties of associative algebras: the method
 
 Faenzi の四項の完全強例外列は束からなり、$\dim X=3$ なので helix の周期は $T_{i+4}=S^{-1}(T_i)[3]=T_i\otimes\omega_X^{-1}$ となる。従って全ての helix 項は束であり、負次数 Hom が消えるため BP94 の判定が適用できる。Faenzi §8.1 はこの周期と変異を具体的な完全列で記述している。この議論は「強例外列なら一般に geometric」と仮定するものではなく、長さと次元の一致、および中央ファイバーで全項が束であることを使う。
 
+### Polishchuk11、ELO11、DDL11：very strong と形式変形比較
+
+Polishchuk, *Simple helices on Fano threefolds*, Canad. Math. Bull. 54 (2011), 520–526, [DOI](https://doi.org/10.4153/CMB-2010-106-x), [本文](https://arxiv.org/pdf/0710.4195) の §1、式 (1.1) を確認した。smooth V22 を含む b2=1, b3=0 の Fano 三様体には完全例外束列があり、長さ4の列を反標準 twist で延長すると geometric / simple helix になる。前向きの非零次数 Hom がすべて消える、という本稿の very strong の意味を満たす。Theorem 1.2 は同じ K0 類の例外束の一意性を、反標準 twist との Ext1 消滅のもとで与える。本例で数値類から K0 類へ進める理由は、完全例外基底の Euler 行列が unimodular であることである。
+
+Efimov–Lunts–Orlov, *Deformation theory of objects in homotopy and derived categories III: abelian categories*, Adv. Math. 226 (2011), 3857–3911, [本文](https://arxiv.org/pdf/math/0702840) の Proposition 6.7、Theorems 8.11 / 8.13 / 8.14、Proposition 8.21 を確認した。geometric helix の Z 代数は Koszul、co-Koszul、大域次元は thread 長であり、Koszul dual の Frobenius 条件から AS-Gorenstein 性を得る。本模型では長さ4で、一定の Euler 行列から三次の Hom 成長・累積四次成長が従う。Noether 性や coherence はこれらの結論の仮定ではない。同論文 Remark 8.23 は coherence を追加問題として明記する。
+
+De Deken–Lowen, *Abelian and derived deformations in the presence of Z-generating geometric helices*, J. Noncommut. Geom. 5 (2011), 477–505, [DOI](https://doi.org/10.4171/JNCG/83), [一次本文](https://ems.press/content/serial-article-files/30497) を確認した。Theorem 5.13（pp.501–502）は helix の Artin 変形への一意な持上げを与え、(4) が geometric 性と前向き Hom の平坦性を保つ。Theorem 5.15（pp.503–504）は `Def_ab(C) ≃ Def_lin(a) ≃ Def_lin(B)` を与え、右の同値は有限 thread への制限である。Proposition 3.2、Lemmas 3.7–3.8 は局所有限・次数一生成の Z 代数の tails quotient を正当化する。
+
+本稿での適用では、中央は Qcoh(X) と負の反標準 twist の ample sequence、非零点は ELO の QMod(a) と canonical helix を使う。各 thread は derived category を compact に生成し、前向き Hom が元の a を回復するので Z-generating 条件が成立する。この既知の比較により本研究の有限計算と成分の帰結が helix Z 代数に移る。比較定理自体を新規成果と扱わず、Pym の別の切断環 A との有限パラメーター比較へも読み替えない。
+
+### KPS18：成分の境界に入る可換三様体
+
+Kuznetsov–Prokhorov–Shramov, *Hilbert schemes of lines and conics and automorphism groups of Fano threefolds*, Japanese J. Math. 13 (2018), 109–185, [DOI](https://doi.org/10.1007/s11537-017-1714-6), [一次本文](https://arxiv.org/pdf/1605.02010) の Theorem 1.1.2（arXiv v3 p.5）を確認した。smooth V22 の無限自己同型群は、MU の PGL2、加法群型の Ga⋊μ4、乗法群型の Gm⋊μ2 に限る。他は有限であり、非 MU では h0(T)≤1 である。
+
+本稿の固定 Hom 次元のスキームでは可換三様体の軌道次元が `248−h0(T)`、非零量子化の開軌道の次元が247になる。境界の次元は246以下なので非 MU の可換点は境界に入れず、標識した可換 locus との交わりは MU の軌道だけとなる（主稿 `mod:geometric-intersection`）。この帰結の先行性は未確認。スキームとしての交差や、全非可換成分の分類を KPS の定理から導いたとはしない。
+
 ## 4. 二十面体不変式、Cox 環、中心
 
 ### Klein 不変式の確認可能な出典
@@ -213,6 +231,8 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 | Euler 補正後の $E_8$ 中心・明示的 Ore 表示 | 本稿に証明を記載した具体的帰結 | 同じ量子 MU の明示計算の先行性は未確認 |
 | 41 次元同変 End 代数とその量子化 | Faenzi の入力を用いる明示模型 | 幾何学的同定と式・計算を個別に確認する |
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
+| MU 点で少なくとも二成分、標識した可換 locus との交点が MU | [モジュライ節](../papers/sections/moduli.tex)に厳密階数計算・可換変形・軌道次元からの証明 | 全成分数・交差スキーム・大域 AS-regular 分類・先行性は未確定 |
+| AS-regular helix Z 代数と有限 thread の形式変形の同値 | BP / ELO / DDL の既知結果の適用 | 一般比較定理は本研究の新規性に数えない。Pym の切断環とは別対象 |
 | 固定した非零 Poisson 方向に沿う $d_2:V_8\to V_{12}$ の非零 Cartan 積 | 主稿の混合障害の節。剛性、重み、実際の導分の持上げから内在的微分を決定 | 最小 $L_\infty$ 模型の数値係数・全 Kuranishi 写像・全分類は未決定。先行性は未確認 |
 | $\operatorname{Perf}(B_t)$ と $D^b\operatorname{qgr}(A_t)$ の比較 | 独立した比較問題 | 形式近傍の議論だけで有限パラメーター同値を主張しない |
 | $\operatorname{Perf}(B_t)$ の非可換 Fano minifold 性・Euler degree $22$ | [helix 節](../papers/sections/helix.tex)に幾何的 helix の保存と数値条件の証明 | Pym の明示的切断環の射影圏との比較は含まない。先行性は未確認 |
@@ -221,10 +241,10 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 
 非零 Poisson 方向を $x^2\in V_2$ に規格化したとき、現行原稿の新しい到達点は $d_2=c\,x^4\cdot:V_8\to V_{12}$、$c\ne0$ である。$E_2$ 頁で残る $V_8$ に対し、実際の導分 $-\log(1-tE)/t$ が $E$ を持ち上げること、重み、非零ファイバーの $\mathrm{HH}^2=0$ を合わせて示す。これにより $\mu\pi^2$ 型の混合高次障害の非消滅が検出される。スペクトル系列は有限自由複体の局所化を介して用い、通常の $t$ 進 $E_\infty$ と一般ファイバーを無説明に同一視しない。これは特定の形式族に沿う内在的微分の主張であり、最小 $L_\infty$ 模型の全高次積や全変形空間を求めたという主張ではない。
 
-優先する比較は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致を、第一の環との比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
+局所モジュライの最優先課題は成分数と交差のスキーム構造である。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
 
 ## 7. 調査の到達範囲
 
 2026-12-05 に、MU / Mukai–Umemura / $V_{22}$ と quantum、noncommutative、Jordanian、deformation、Hochschild、rigidity、tilting、center / centre、$E_8$、Cox、icosahedral を組み合わせ、一般的な solvable-pair 文献と幾何学文献を横断して調査した。直接の MU 量子化の先行例は Pym15 まで遡り、Cox 環・二十面体不変式・同変例外列・最新の minifold 文献を比較対象に含めた。
 
-一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性の優先権は未確定である。新規性評価の次の具体的な作業は、量子 MU の中心・Hochschild 剛性・混合障害に関する引用追跡と、既知の geometric helix の量子化定理との比較である。
+一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性、ここから導いた変形成分・可換 locus との交わりの優先権は未確定である。新規性評価の次の具体的な作業は、量子 MU の中心・Hochschild 剛性・混合障害・変形モジュライに関する引用追跡と、既知の geometric helix の量子化定理との比較である。

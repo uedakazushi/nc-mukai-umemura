@@ -1,10 +1,12 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.2
+2026-12-05 / v0.3
 
 ## 1. 数学・計算の状態
 
 主原稿には UDF の結合性、重み filtration、Zhang twist、最高重み環と E8 中心、局所 Ore 表示、四頂点代数の積と bar 解消、Hochschild 剛性、非零 Cartan 微分、Gerstenhaber 構造、geometric helix と非可換 Fano minifold 性の証明を記載した。Faenzi の MU 固有の同変対角解消と自然な合成写像を用いて、計算する有限次元代数を幾何学的に同定した。
+
+AS-regular な helix Z 代数の構成、四頂点代数との形式変形関手の同値、積のスキームにおける少なくとも二つの既約成分の存在、および剛的な軌道の閉包と指定した数値型の滑らかな可換 locus との集合としての交わりを、第5節で証明した。適用する Bondal–Polishchuk / Efimov–Lunts–Orlov、De Deken–Lowen、Polishchuk、Kuznetsov–Prokhorov–Shramov の一次資料を確認し、Grothendieck 圏・生成性・標識・自己同型群の仮定を明記した。これらの証明は独立に論理点検した。Noether 性、全 AS-regular Z 代数の大域モジュライの構成、成分の総数、交差のスキーム構造を確認したという意味ではない。
 
 独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
 
@@ -41,7 +43,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**今回の組版確認：** v0.2 の主原稿を LuaLaTeX・BibTeX・latexmk で組版し、26頁の PDF と SyncTeX を生成した。この実行環境の不完全な TeX 配布に不足していた標準パッケージと format を repo 外で補い、実際の repo の `.latexmkrc` と主原稿を使って実行した。通常の完全な日本語 TeX Live / MacTeX では上記のコマンドを使う。未解決の引用・参照、欠字、overfull / underfull box はない。全26頁の一覧画像と主要頁の拡大画像を点検し、表・行列・本文・文献の表示を確認した。SyncTeX の入力先は repo 内の主原稿を指す。LuaTeX-ja の array patch に関する互換性通知が一件残るが、該当する表・行列の表示は正常である。VS Code の設定とレシピ相当コマンドは確認し、UI の操作は未実施。
+**今回の組版確認：** v0.3 の主原稿を LuaLaTeX・BibTeX・latexmk で組版し、31頁の PDF と SyncTeX を生成した。この実行環境の不完全な TeX 配布に不足していた標準パッケージと format を repo 外で補い、実際の repo の `.latexmkrc` と主原稿を使って実行した。通常の完全な日本語 TeX Live / MacTeX では上記のコマンドを使う。未解決の引用・参照、欠字、overfull / underfull box はない。全31頁の一覧画像と第5節の主要頁の拡大画像を点検し、表・行列・本文・文献の表示を確認した。SyncTeX の入力先は repo 内の主原稿を指す。LuaTeX-ja の array patch に関する互換性通知が一件残るが、該当する表・行列の表示は正常である。VS Code の設定とレシピ相当コマンドは確認し、UI の操作は未実施。
 
 ## 3. 保存と再開可能性
 
