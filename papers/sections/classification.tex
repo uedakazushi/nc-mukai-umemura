@@ -1,0 +1,362 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{Faenzi 型 AS-regular 代数の大域的復元}
+\label{cls:section}
+
+\subsection{分類対象と有限 thread による大域的復元}
+\label{cls:global-recognition}
+
+以下では $\kk=\mathbb C$ とし，整数で標識された対象の順序を保つ
+同型類を分類する．添字の平行移動，例外列の mutation，導来同値でさらに
+割る問題は別の分類問題である．道の積は左から右へ読み，
+$e_iBe_j$ を $i$ から $j$ への射の空間とする．
+
+\begin{definition}\label{cls:as-type}
+本節でいう \emph{Faenzi 型 AS-regular $\mathbb Z$ 代数}は，
+$\mathfrak a_{ij}=0$ $(i>j)$，$\mathfrak a_{ii}=\kk$ を満たす
+局所有限な正向き $\mathbb Z$ 代数で，次の条件を満たすものをいう．
+\begin{enumerate}
+ \item 左右の大域次元が $4$ であり，各頂点の左右の単純加群は
+ 有限生成射影加群による有限最小分解を持つ．
+ \item AS-Gorenstein 条件は両側で成り立ち，その添字の移動は $4$ である．
+ 具体的に $Q_i^r=e_i\mathfrak a$，$Q_i^l=\mathfrak a e_i$ とし，
+ 対応する単純加群を $s_i^r,s_i^l$ と書くと，
+ \[
+ \operatorname{Ext}_{\mathfrak a}^p(s_i^r,\mathfrak a)
+ \simeq
+ \begin{cases}s_{i+4}^l&p=4,\\0&p\ne4,\end{cases}
+ \quad
+ \operatorname{Ext}_{\mathfrak a^{\mathrm{op}}}^p(s_i^l,\mathfrak a)
+ \simeq
+ \begin{cases}s_{i-4}^r&p=4,\\0&p\ne4.\end{cases}
+ \]
+ \item Hilbert 型は次の行列で固定する．
+ \[
+ G=\begin{pmatrix}
+ 1&4&8&8\\0&1&3&7\\0&0&1&7\\0&0&0&1
+ \end{pmatrix},\qquad C=-(G^t)^{-1}G.
+ \]
+ $i=4a+r$，$j=4b+s$，$0\le r,s\le3$，$i\le j$ に対して
+ \begin{equation}\label{cls:full-hilbert}
+ \dim\mathfrak a_{ij}=(GC^{b-a})_{rs}
+ \end{equation}
+ を要求する．
+\end{enumerate}
+Noether 性はこの定義に含めない．多項式成長は条件
+\eqref{cls:full-hilbert} から従う．
+\end{definition}
+
+この有限性条件は，有限生成射影の双対を取るために明記したものである．
+単に大域次元と数値的な AS index を挙げ，単純加群の有限表示性を
+確認しない定義とは区別する．上の条件下では，次数一生成や Koszul 性を
+独立の仮定として追加する必要はない．
+
+\begin{lemma}[大域次元と AS index が等しい場合]\label{cls:index-koszul}
+正向き局所有限 $\mathbb Z$ 代数 $\mathfrak a$ が両側 AS-Gorenstein で，
+大域次元と AS index がともに $d$ であるとする．各頂点単純加群が
+有限生成射影による有限分解を持つならば，$\mathfrak a$ は Koszul である．
+特に次数一で生成され，関係は二次で生成される．
+\end{lemma}
+\begin{proof}
+$s_i^r$ の最小分解の次数 $p$ に $Q_j^r$ が現れるとする．
+最小性により微分の係数はすべて正の添字差を持つ．したがって
+最小射影被覆を順に取ると，$p$ 番目の syzygy の生成頂点は
+$i+p$ 以上であり，$j-i\ge p$ である．
+
+分解全体に $\operatorname{Hom}_{\mathfrak a}(-,\mathfrak a)$ を施す．
+各項は有限生成射影なので双対は有限直和の $Q_j^l$ になり，
+AS-Gorenstein 条件により，反転した複体は $s_{i+d}^l$ の
+長さ $d$ の最小射影分解になる．元の $p$ 次の項は双対分解の
+$d-p$ 次の項である．左加群側では添字が減少するので，同じ議論から
+$(i+d)-j\ge d-p$ となる．ゆえに $j-i\le p$ である．
+二つの不等式を合わせると $j=i+p$ を得る．
+すべての右単純加群の分解が線型であるから $\mathfrak a$ は Koszul
+であり，次数一生成と二次関係も従う．左側も同様である．
+\end{proof}
+
+有限次元の ordered algebra $B$ について
+\[
+ e_iBe_i=\kk,\qquad e_iBe_j=0\ (i>j),\qquad
+ \dim e_iBe_j=G_{ij}\quad(0\le i,j\le3)
+\]
+を仮定する．$S=\kk^4$，$J=\bigoplus_{i<j}e_iBe_j$ とすると
+$J^{\otimes_S4}=0$ である．従って相対 bar 解消は長さ $3$ で止まり，
+$B$ は smooth proper で $\operatorname{gldim}B\le3$ を満たす．
+$\mathcal D_B=\Db(B\text{-}\mathrm{mod})$ において
+\[
+ P_i=Be_i,\qquad P=\bigoplus_{i=0}^3P_i=B,\qquad
+ T_B=S_B^{-1}[3]
+\]
+と置く．ここで $S_B$ は Serre 関手である．
+$P_0,P_1,P_2,P_3$ は完全強例外列であり，その helix は
+\begin{equation}\label{cls:helix-formula}
+ E_{4m+r}=T_B^mP_r\qquad(m\in\mathbb Z,\ 0\le r\le3)
+\end{equation}
+で与えられる．この周期公式は
+\cite[\S1, p.~223]{BP94} または
+\cite[Definition 8.5 の直後]{ELO11} による．
+
+\begin{proposition}\label{cls:geometric-3ri}
+上の $B$ について，次の条件は同値である．
+\begin{enumerate}
+ \item $P_0,P_1,P_2,P_3$ が生成する helix は geometric である．
+ \item $T_B^mB$ は，すべての $m\ge0$ に対して次数零に集中する．
+ \item $B$ は $3$-representation-infinite である．
+\end{enumerate}
+これらが成り立つとき $\operatorname{gldim}B=3$ である．
+\end{proposition}
+\begin{proof}
+有限次元代数の標準の $t$ 構造について，完全射影生成対象 $P=B$ により
+\[
+ H^q(M)=0\quad\Longleftrightarrow\quad
+ \operatorname{Hom}_{\mathcal D_B}(P,M[q])=0
+\]
+が成り立つ．$m\ge1$ ならば，すべての $r,s\in\{0,1,2,3\}$ に対して
+$r<4m+s$ である．従って geometric 性は
+$\operatorname{Hom}(P_r,T_B^mP_s[q])=0$ $(q\ne0)$ を与え，(2) が従う．
+
+逆に (2) を仮定する．$i=4a+r\le j=4b+s$ とし，$m=b-a$ と置く．
+周期公式より
+\[
+ \operatorname{Hom}(E_i,E_j[q])
+ =\operatorname{Hom}(P_r,T_B^mP_s[q]).
+\]
+$m=0$ ならば $r\le s$ なので元の強例外性から消滅する．
+$m\ge1$ ならば $T_B^mP_s$ は次数零の加群であり，$P_r$ は射影なので
+同じ消滅を得る．これが geometric 性である．
+
+Herschend--Iyama--Oppermann の記号では
+$\nu_3=S_B[-3]$，従って $\nu_3^{-1}=T_B$ であり，(2) と (3) の
+同値は定義とその射影生成対象による言い換えそのものである
+\cite[Definition 2.7, Proposition 2.9]{HIO14}．
+さらに $T_BB\ne0$ は自己同値性から従い，
+\[
+ H^0(T_BB)=\operatorname{Ext}_B^3(DB,B)\ne0
+\]
+なので大域次元は $3$ である．
+\end{proof}
+
+\begin{theorem}[標識付き同型類の大域的復元]\label{cls:global-bijection}
+次の二つの集合には自然な全単射がある．
+\begin{enumerate}
+ \item Definition~\ref{cls:as-type} の Faenzi 型 AS-regular
+ $\mathbb Z$ 代数の，整数添字を保つ同型類．
+ \item Euler 行列が $G$ である ordered 四頂点
+ $3$-representation-infinite 代数の，頂点を保つ同型類．
+\end{enumerate}
+順方向は $\mathfrak a\mapsto\mathfrak a_{[0,3]}$，逆方向は
+\[
+ B\longmapsto\mathfrak a(B),\qquad
+ \mathfrak a(B)_{ij}=
+ \begin{cases}
+ \operatorname{Hom}_{\mathcal D_B}(E_i,E_j)&i\le j,\\
+ 0&i>j
+ \end{cases}
+\]
+であり，積は射の合成である．この全単射は形式近傍だけでなく，
+基礎体上のすべての対象の同型類について成り立つ．
+\end{theorem}
+\begin{proof}
+まず $\mathfrak a$ を取る．Lemma~\ref{cls:index-koszul} により Koszul
+である．Gorenstein 性との同値
+\cite[Proposition 4.1]{BP94}，\cite[Proposition 6.7]{ELO11} から
+$\mathfrak a$ は co-Koszul でもあり，period $4$ の geometric
+$\mathbb Z$ 代数である．Bondal--Polishchuk の逆復元定理
+\cite[Theorem 4.5]{BP94}，\cite[Theorem 8.13]{ELO11} によると，
+射影加群が生成する完全圏を単純加群が生成する部分圏で割った圏には，
+$\mathfrak a$ を Hom 代数として持つ canonical geometric helix がある．
+その四項の thread は完全強例外列で，自己準同型代数は
+$B=\mathfrak a_{[0,3]}$ である．完全強例外列の導来 Morita 同値により
+この圏は $\mathcal D_B$ と同一視でき，その thread は $P_0,\ldots,P_3$
+に移る．従って Proposition~\ref{cls:geometric-3ri} により $B$ は
+$3$-representation-infinite である．
+
+逆に (2) の $B$ を取る．Proposition~\ref{cls:geometric-3ri} により
+その helix は geometric である．順方向の helix 定理
+\cite[Theorem 4.2]{BP94}，\cite[Theorem 8.11]{ELO11} は，
+$\mathfrak a(B)$ が Koszul，co-Koszul，大域次元 $4$ であることを与える．
+Koszul 双対は index $4$ の Frobenius $\mathbb Z$ 代数であるから，
+両側 AS-Gorenstein 条件と各単純加群の有限線型射影分解も得られる．
+
+残る Hilbert 型を調べる．$[P_0],\ldots,[P_3]$ を $K_0$ の基底とすると
+Euler 形式は $G$ である．Serre 関手の行列は $G^{-1}G^t$ なので，
+$T_B$ の行列は $C=-(G^t)^{-1}G$ である．geometric 性より，前向きの
+Hom 次元は Euler 形式に等しい．従って
+\[
+ \dim\mathfrak a(B)_{4a+r,4b+s}
+ =\chi(P_r,T_B^{b-a}P_s)
+ =(GC^{b-a})_{rs}.
+\]
+これは指定した全 Hilbert 型である．
+
+最初の構成に続けて第二の構成を施すと，逆復元定理により元の
+$\mathfrak a$ と添字付き同型になる．第二の構成を四項へ制限すると
+元の $B$ をそのまま得る．また頂点を保つ $B\simeq B'$ は導来同値を
+誘導し，標準射影と Serre 関手，従ってその helix を保つ．ゆえに
+$\mathfrak a(B)\simeq\mathfrak a(B')$ であり，構成は同型類上で相互逆である．
+\end{proof}
+
+\begin{remark}[同型類と群作用亜群]\label{cls:gauge-caution}
+Theorem~\ref{cls:global-bijection} を，追加の標識なしに strict な
+自己同型群まで一致するという主張へ強めてはいけない．任意の
+$\lambda_i\in\kk^\times$ は
+$x\in\mathfrak a_{ij}\mapsto\lambda_j\lambda_i^{-1}x$
+という自己同型を与える．$\lambda_0=\cdots=\lambda_3=1$ としても
+四項の外で非自明なものが残る．これらは線型圏の関手としては恒等関手と
+自然同型である．BP の Proposition 5.1 に現れる圏は，Frobenius 双対の
+socle と $\kk$ の周期整合的な同定を備え，射がこの同定を保つように
+正規化されている．本節は同型類の分類に限るのでこの追加構造を要求しない．
+\end{remark}
+
+\begin{proposition}[成長の自動性]\label{cls:automatic-growth}
+Euler 行列 $G$ を持つ geometric helix の全 Hilbert 型は一定であり，
+各行は三次，その累積成長は四次である．従ってこの型では，
+$3$-representation-infinite 条件を満たした後に多項式成長を独立に
+検証する必要はない．
+\end{proposition}
+\begin{proof}
+直接計算により
+\[
+ C=\begin{pmatrix}
+ -1&-4&-8&-8\\4&15&29&25\\-4&-13&-24&-18\\8&18&29&14
+ \end{pmatrix},\qquad N=C-I,\quad N^4=0.
+\]
+$r=(2,3,4,1)^t$ とすると
+\[
+ GN^3=22rr^t.
+\]
+従って
+\[
+ GC^m=G+mGN+\binom m2GN^2+\binom m3GN^3
+\]
+の各成分は三次式であり，三次の係数は $22r_ir_j/6>0$ である．
+四つの添字剰余類を合わせた累積次数は $4$ になる．
+\end{proof}
+
+\subsection{有限 incidence 空間と幾何条件の区別}
+
+Theorem~\ref{cls:global-bijection} の有限 thread は Koszul なので，
+次数一の隣接三空間だけで生成され，関係は二次である．
+次節で詳述する式\eqref{cla:incidence}の Grassmann incidence 空間
+$\mathcal I_8$ は，$(\dim V_0,\dim V_1,\dim V_2)=(4,3,7)$ に対する
+二つの関係空間 $R_0\subset V_0\otimes V_1$，
+$R_1\subset V_1\otimes V_2$ と，八次元の三次 overlap を記録する．
+四頂点 quadratic algebra の Koszul 性は
+Proposition~\ref{cla:koszul-thread} で証明するが，無限 helix の
+geometric 性は別に課す必要がある．
+
+\begin{corollary}[分類問題の正確な還元]\label{cls:incidence-3ri}
+$\mathcal I_8^{\mathrm{3RI}}$ を，対応する有限代数が
+$3$-representation-infinite となる点の集合とする．Faenzi 型
+AS-regular $\mathbb Z$ 代数の標識付き同型類の集合は
+\[
+ \mathcal I_8^{\mathrm{3RI}}\big/
+ \bigl(\operatorname{GL}(V_0)\times
+       \operatorname{GL}(V_1)\times\operatorname{GL}(V_2)\bigr)
+\]
+と同一視できる．これは軌道集合の記述であり，分離的な粗モジュライの
+存在，有限型の幾何 locus，その既約成分の完全分類を主張しない．
+\end{corollary}
+
+\begin{proposition}[有限段階の開条件]\label{cls:open-approximations}
+固定した $S$ と $J$ 上の結合的積のスキームを $\mathcal L$ とする．
+各 $N\ge1$ に対し，
+\[
+ U_N=\{b\in\mathcal L\mid
+       H^q(T_{B_b}^mB_b)=0\text{ for }q\ne0, 1\le m\le N\}
+\]
+は開集合であり，有限個の行列の rank 条件で定まる．幾何学的点の
+集合として
+\[
+ \mathcal L^{\mathrm{3RI}}=\bigcap_{N\ge1}U_N
+\]
+である．同じ記述は $\mathcal I_8$ へ引き戻しても成り立つ．
+\end{proposition}
+\begin{proof}
+$R=\mathcal O(\mathcal L)$ とし，普遍代数を $B_R$ とする．
+相対 bar 解消は
+\[
+ B_R\otimes_{S_R}J_R^{\otimes_{S_R}p}\otimes_{S_R}B_R,
+ \qquad 0\le p\le3
+\]
+という有限生成射影両側加群からなる有限複体である．これを
+$B_R^e$ に関して双対化すると，相対 inverse dualizing complex
+$\Theta_R$ の bounded projective model を得る．各項は $R$ 上有限自由で，
+その fiber は $S_{B_b}^{-1}$ の kernel である．
+したがって
+\[
+ (\Theta_R[3])^{\otimes_{B_R}m}\otimes_{B_R}B_R
+\]
+は $T_{B_b}^mB_b$ を全 fiber で計算する bounded perfect $R$ 複体である．
+両側射影の model を使うので，この表示の通常の tensor は derived tensor
+を計算し，基底変換とも交換する．各固定 $m$ について項数と項の階数は有限である．
+
+有限自由複体の次数 $q$ における fiber の exactness は
+$\operatorname{rank}d^{q-1}+\operatorname{rank}d^q
+=\operatorname{rank}C^q$ で表され，開条件である．これを
+有限個の $q\ne0$ と $1\le m\le N$ について課せば $U_N$ を得る．
+最後の等式は Proposition~\ref{cls:geometric-3ri} である．
+\end{proof}
+
+\begin{remark}[未解決の有限認識問題]\label{cls:finite-test-open}
+本研究では，$\bigcap_{N\ge1}U_N$ を一つの $U_{N_0}$ に置き換える
+一様な有限認識定理はまだ得ていない．$\mathcal L$ が Noetherian である
+ことだけでは下降する開集合列 $U_1\supset U_2\supset\cdots$ の安定化は
+従わない．従って incidence 条件，有限次数の Koszul 複体の階数，
+あるいは quantum determinant の有限個の flattening rank が合うことを
+そのまま AS-regular 性と同一視してはいけない．
+ただし geometric な点の Artin 変形では，各固定 $m$ の上の perfect
+複体に derived Nakayama を適用できるので，すべての $m$ で次数零への
+集中と平坦性が保たれる．この形式的な保存性と，大域的な有限認識問題は
+両立する別の主張である．
+\end{remark}
+
+\subsection{Frobenius 双対および高次 preprojective algebra}
+
+BP の方法は上の復元をさらに有限テンソルへ移す．幾何 helix の
+$\mathfrak a=\mathfrak a(B)$ に対し，
+\cite[Propositions 5.1--5.2]{BP94} は
+\[
+ \mathfrak a^!\simeq\widehat{B^!}
+\]
+を与える．右辺は有限 ordered Koszul 双対 $B^!$ の repetitive
+$\mathbb Z$ 代数である．左右の向きは二次双対を取る際に反転する．
+この $\mathbb Z$ 代数は Frobenius index $4$ を持ち，各 socle と
+$\kk$ の同定を固定すると周期 $4$ で復元される．
+さらに \cite[Proposition 5.6]{BP94} は，次数一で生成される Frobenius
+$\mathbb Z$ 代数が，各引数について非退化な四重線型形式，すなわち
+quantum determinant により復元されることを示す．この記述だけでは
+その Frobenius 代数が quadratic または Koszul であることは保証されない．
+
+もう一つの同値な対象は高次 preprojective algebra である．
+\begin{proposition}\label{cls:preprojective}
+$B$ が Proposition~\ref{cls:geometric-3ri} の条件を満たすとき，
+\[
+ \Pi_4(B)=\mathrm{T}_B\operatorname{Ext}_B^3(DB,B)
+\]
+は，preprojective 次数について Gorenstein parameter $1$ の
+局所有限な graded bimodule $4$-Calabi--Yau 代数である．
+その次数零部分は $B$ である．ここで $\mathrm{T}_B$ は tensor algebra を表す．
+逆に局所有限な非負次数付き bimodule
+$4$-Calabi--Yau 代数で Gorenstein parameter $1$ を持つものは，
+その次数零部分が $3$-representation-infinite であり，その
+$4$-preprojective algebra と同型になる．
+\end{proposition}
+\begin{proof}
+これは標数零の体が perfect であることを用いた
+\cite[Theorem 4.35]{HIO14} の $n=3$ の場合である．同定では
+Noether 性や coherence を仮定しない．それらは同論文の後半で
+$\mathrm{qgr}$ を用いる場合に別に導入される条件である．
+\end{proof}
+
+なお $P=B$ として，helix の四項をまとめた代数は
+\[
+ \bigoplus_{m\ge0}\operatorname{Hom}_{\mathcal D_B}(P,T_B^mP)
+ \simeq\Pi_4(B)
+\]
+となる．積は $f\cdot g=T_B^m(g)\circ f$
+$(f:P\to T_B^mP)$ とする．これは
+$\operatorname{RHom}_B(DB,B)[3]$ とその derived tensor 冪が
+次数零に集中するためであり，次数零部分の積も本稿の道の規約に一致する．
+この次数付けの Gorenstein parameter $1$ は，元の整数添字の差で
+測った AS index $4$ と矛盾しない．四つの添字を一周期としてまとめた
+次数付けだからである．

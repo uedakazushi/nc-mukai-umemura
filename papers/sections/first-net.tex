@@ -1,0 +1,333 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{第一関係の行列 net と判別曲線}
+\label{net:section}
+
+前節の第一関係 $R\subset A\otimes B$ の次元は $4$ である．
+$A,R$ の基底と $B$ の双対座標 $x_0,x_1,x_2$ を選ぶと，
+包含 $R\hookrightarrow A\otimes B$ は $4\times4$ 行列の net
+$M(x)=x_0N_0+x_1N_1+x_2N_2$ になる．
+その行列式は，基底変更の下で非零定数倍と平面の射影変換だけ変化する．
+従って四次曲線 $\{\det M=0\}\subset\PP(B^*)$ は第一関係の不変量である．
+
+\begin{definition}\label{net:symmetrizable}
+net が\emph{対称化可能}であるとは，可逆行列 $S$ で
+$SN_b$ がすべて対称となるものが存在することをいう．
+これは $A,R,B$ の基底によらない．実際，$N_b\mapsto PN_bQ$ に対し
+$S\mapsto Q^tSP^{-1}$ とすればよく，$B$ の基底変更は線型結合に対応する．
+\end{definition}
+
+\begin{proposition}[Jordanian 族の第一 net]\label{net:jordanian}
+第\ref{der:section}節の積の規約で，$B_t$ の第一関係の基底を
+$\kk[t]$ 上で選び，その net を
+\[
+M_t(x)=\begin{pmatrix}
+ \frac32tx_0-x_1&\alpha&\beta&\gamma\\
+ x_0&-\frac12x_1&\frac94tx_1-2x_2&-\frac{15}4t^2x_1+3tx_2\\
+ 0&x_0&x_1&-\frac52tx_1-x_2\\
+ 0&0&x_0&x_1
+\end{pmatrix}
+\]
+と書ける．ここで
+\begin{align*}
+\alpha&=-\tfrac34t^2x_0+\tfrac74tx_1-\tfrac12x_2,\\
+\beta&=-\tfrac38t^3x_0-\tfrac38t^2x_1+\tfrac14tx_2,\\
+\gamma&=\tfrac{15}8t^3x_1-\tfrac34t^2x_2.
+\end{align*}
+\[
+q_t=x_0x_2-x_1^2-tx_0x_1
+\]
+と置くと
+\begin{equation}\label{net:determinant}
+ \det M_t=\frac12q_t\bigl(q_t+12t^2x_0^2\bigr).
+\end{equation}
+$t=0$ では判別曲線は二重の滑らかな二次曲線で，net は対称化可能である．
+$t\ne0$ では判別曲線は二つの異なる滑らかな二次曲線からなり，
+両者は $[0:0:1]$ でのみ交わり，その局所交点数は $4$ である．
+このとき net は対称化不可能である．
+\end{proposition}
+\begin{proof}
+積 $J_{01}\otimes J_{12}\to J_{02}$ の $8\times12$ 行列を用いる．
+$t=0$ での行簡約で選ばれる八つの pivot 列の行列式は，
+全 $t$ に対して定数 $-128$ である．自由列を零始まりの添字
+$3,6,9,10$ に取る核基底から，表示した $M_t$ を得る．
+再現コード \texttt{scripts/verify\_classification.py} はこの核の包含，
+pivot 行列式，式\eqref{net:determinant}を有理数係数の恒等式として確認する．
+
+$t=0$ における共通 symmetrizer の空間は一次元で，
+\[
+ S_0=\begin{pmatrix}
+ 0&0&0&-1\\0&0&1/2&0\\0&-1&0&0\\1&0&0&0
+ \end{pmatrix},\qquad \det S_0=1/2
+\]
+により生成される．$t=1$ においては $SN_b-(SN_b)^t=0$ の
+$18\times16$ 係数行列の階数が $16$ であり，解は零だけである．
+これらは有理数上の線型計算で確認する．
+Proposition~\ref{der:isotrivial} によりすべての非零 $B_t$ は
+頂点を保って同型なので，同じ非対称化可能性が全非零 $t$ に従う．
+
+二つの二次式の非退化性はその対称行列から直ちに分かる．
+$t\ne0$ では差が $12t^2x_0^2$ なので，交点の台は $[0:0:1]$ だけである．
+$x_2=1$ の局所環で $q_t=0$ を解くと
+$x_0=x_1^2/(1-tx_1)$ となり，さらに $x_0^2=0$ を課すと
+$\kk[[x_1]]/(x_1^4)$ を得る．従って局所交点数は $4$ である．
+\end{proof}
+
+この不変量は既知の可換 MU 点と Jordanian 点を区別する．
+任意の他の第一 net が AS completion を持つための十分条件や，
+この二種類で大域的な対象が尽くされるという主張は含まない．
+
+\subsection{共通 symmetrizer を持つ第一関係の局所閉部分}
+\label{cla:symmetrizable-section}
+
+この小節は第一関係空間だけを用いる．四次元の補助空間 $F$ を固定し，
+$R$ の基底を選ぶことを単射
+\[
+ N:F\longrightarrow A\otimes B
+\]
+を選ぶことと同一視する．$B$ の基底に沿って
+$N=(N_0,N_1,N_2)$，$N_b:F\to A$ と書く．
+可逆な写像 $M:A\to F^*$ に対し，すべての $MN_b:F\to F^*$ が
+対称であるとき，$M$ を共通可逆 symmetrizer と呼ぶ．
+この存在と，symmetrizer 全体の線型空間の次元は，$A,B,F$ の基底によらない．
+例えば $F$ の基底変更 $N_b\mapsto N_bg$ に対し
+$M\mapsto g^{\mathsf T}M$ とすれば
+$MN_b\mapsto g^{\mathsf T}MN_bg$ となる．
+
+\begin{proposition}\label{cla:symmetrizable-smooth}
+$\operatorname{Gr}(4,A\otimes B)=\operatorname{Gr}(4,12)$ のうち，
+共通 symmetrizer の空間が一次元で，その非零元が可逆である部分を
+$\mathcal S_{29}$ とする．これは滑らかな既約局所閉部分スキームで，
+次元は $29$ である．MU 点の第一関係 $R_0$ はこの部分に属する．
+非零 Jordanian 点の第一関係 $R_1$ は共通 symmetrizer を持たないので，
+$\mathcal S_{29}$ の外にある．
+\end{proposition}
+\begin{proof}
+まず $F$ の基底を保持し，四十八次元のアフィン空間
+\[
+ \mathcal V=\Hom(F,A)\otimes B
+\]
+で考える．各 $N\in\mathcal V$ に対し線型写像
+\[
+ L_N:\Hom(A,F^*)\longrightarrow
+               (\textstyle\bigwedge^2F^*)\otimes B,\qquad
+ M\longmapsto
+ \bigl(MN_b-(MN_b)^{\mathsf T}\bigr)_{b=0}^2
+\]
+を置く．始域は十六次元，終域は十八次元である．
+求める点では $\rank L_N=15$ であり，$\ker L_N$ の生成元が可逆である．
+従ってその集合 $\mathcal V_{\mathrm{u}}$ は，
+自然な determinantal scheme 構造を持つ階数 $15$ の局所閉層の開部分である．
+
+一方，incidence
+\[
+ \mathcal Z=
+ \{(N,[M])\in\mathcal V\times
+          \mathbb P\operatorname{Isom}(A,F^*)
+          \mid MN_b\text{ はすべて対称}\}
+\]
+を考える．射影された可逆行列の空間
+$\mathbb P\operatorname{Isom}(A,F^*)$ は滑らかな既約多様体で次元は $15$ である．
+$[M]$ を固定すると $N_b\mapsto MN_b$ は同型であり，
+対称性の条件は各 $b$ で六本の独立な線型方程式となる．
+したがって $\mathcal Z$ はこの基底上の階数 $30$ のベクトル束であり，
+滑らかかつ既約で次元 $45$ である．
+
+$\rank L_N=15$ を満たす開部分 $\mathcal Z_{\mathrm{u}}$ では，
+$[M]$ は $\ker L_N$ そのものなので射影
+$\mathcal Z_{\mathrm{u}}\to\mathcal V_{\mathrm{u}}$ はスキーム同型である．
+実際，定階数層上の $\ker L_N$ は直線束であり，
+その射影化から逆射 $N\mapsto(N,[\ker L_N])$ が得られる．
+ここで $\mathcal Z_{\mathrm{u}}$ の条件は開であり，MU 点により非空である．
+よって $\mathcal V_{\mathrm{u}}$ は滑らかで既約な $45$ 次元スキームである．
+
+さらに $N:F\to A\otimes B$ が単射となる開部分へ制限し，
+関係空間の基底変更群 $\operatorname{GL}(F)$ で割る．
+これは Grassmann 多様体の標準的な frame 主束の制限であるから，
+商 $\mathcal S_{29}$ は滑らかで既約な局所閉部分スキームであり，
+\[
+ \dim\mathcal S_{29}=45-\dim\operatorname{GL}(F)=45-16=29
+\]
+を得る．
+
+MU 点で $\dim\ker L_{N_0}=1$ かつその生成元が可逆であること，
+非零点で $\ker L_{N_1}=0$ であることは
+\texttt{scripts/verify\_classification.py} の有理数上の線型計算で確認する．
+これで二点に関する主張と，上で用いた非空性も従う．
+\end{proof}
+
+$29$ は可換成分に期待される第一関係空間の次元
+$77-48$ と一致する．ただし，この命題自体は
+$\mathcal S_{29}$ のすべての点が completion を持つことも，
+その completion が $3$-representation-infinite であることも主張しない．
+MU 近傍の古典的 Fano locus との同定は次小節で証明する．
+
+\subsection{可換な枝と対称化可能な第一関係の局所同定}
+\label{net:classical-germ-section}
+
+ここでは MU 点 $x_0=(R_0,S_0)$ の近傍だけを扱う．
+$p:\mathcal I_8\to\operatorname{Gr}(4,A\otimes B)$ は第一関係を残す射とする．
+第\ref{loc:section}節の局所変形定理により，
+$\mathcal I_8$ の被約可換枝を $\mathcal C_{\mathrm{com}}$ と書くと，
+これは $x_0$ で滑らかな $77$ 次元の枝である．
+その形式 germ は，可換な MU 三様体の変形と基底変更から得られる．
+以下ではこの既に同定された枝を用い，第一関係だけからその局所像を認識する．
+
+\begin{lemma}[Faenzi の第一関係]\label{net:faenzi-symmetric-relation}
+MU 点を含む十分小さい可換な $V_{22}$ の族に対し，
+Faenzi の列 $(E,U,Q^\vee,\OO)$ の第一関係空間は対称化可能である．
+より具体的に，Faenzi の記号を $W\simeq\kk^4$, $V\simeq\kk^3$ と書き直すと，
+\[
+ \Psi:\operatorname{Sym}^2W\longrightarrow V,\qquad
+ \psi:W\longrightarrow W^*\otimes V,\qquad
+ \psi(w)(w')=\Psi(ww')
+\]
+に対し，隣接 Hom 空間と第一関係の包含は
+\[
+ A=\Hom(E,U)=W^*,\qquad B=\Hom(U,Q^\vee)=V,
+ \qquad R=\psi(W)\subset W^*\otimes V
+\]
+で与えられる．従って $R\simeq W=A^*$ という同定の下で，
+第一関係は $\Psi\in\operatorname{Sym}^2A\otimes B$ の contraction である．
+\end{lemma}
+\begin{proof}
+一次資料の該当箇所を明示する．
+\cite[Definition 3.2]{Faenzi04} が $\Psi$ を定義し，
+同論文の Lemma~6.1，式 (26) が上の二つの Hom 空間を同定する．
+Remark~6.5 が $\psi$ を定義し，Corollary~6.8，式 (47)--(48) は
+\[
+ \Hom(E,K)=W,\qquad \Hom(E,Q^\vee)=\operatorname{coker}\psi
+\]
+を自然に同定する．ここで $K$ は同論文の式 (27) の核である．
+すなわち
+\[
+ 0\longrightarrow K\longrightarrow V\otimes U
+       \longrightarrow Q^\vee\longrightarrow0
+\]
+に $\Hom(E,-)$ を適用すると，第二の射は Hom の合成
+$A\otimes B\to\Hom(E,Q^\vee)$ になる．
+Proposition~6.4，式 (35)--(38) における
+$W\otimes E\to V\otimes U$ の明示式から，その核の包含が
+まさに $\psi$ であることも分かる．
+
+従って関係空間の基底を $F=W$ で選ぶと，各行列
+$N_b:F\to A=W^*$ は対称である．
+共通 symmetrizer は $M=1_{W^*}:A\to F^*$ でよい．
+これは基底によらない主張である．
+
+同論文 \S8.2 は MU 三様体をこの net の構成に含め，
+Proposition~8.3 は MU 上の完全列を与える．
+さらに同節末尾では構成する写像が族に関して自然で，
+$V_{22}$ の moduli へ持ち上がることが明記されている．
+上の Hom と核の同定はその相対版を持つ．
+必要な階数，完全性および高次 Ext の消滅は MU 点で成立し，
+その近傍へ制限すれば保たれる．
+従って主張は一般点のみに限らず，MU を含む可換族とその Artin 変形に適用できる．
+\end{proof}
+
+\begin{proposition}[対称化可能 locus は可換枝の局所像である]
+\label{net:classical-germ}
+Proposition~\ref{cla:symmetrizable-smooth} の滑らかな $29$ 次元の局所閉部分
+$\mathcal S_{29}\subset\operatorname{Gr}(4,A\otimes B)$ を考える．
+$\mathcal C_{\mathrm{com}}$ から $\operatorname{PGL}(C)$ の軌道方向を除いた
+$x_0$ を通る局所横断切片 $Y_{\mathrm{com}}$ を取ると，
+\[
+ p|_{Y_{\mathrm{com}}}:(Y_{\mathrm{com}},x_0)
+                  \longrightarrow(\mathcal S_{29},R_0)
+\]
+は $x_0$ で \textup{\'etale} である．特に完備局所環には同型
+\[
+ \widehat{\OO}_{\mathcal S_{29},R_0}
+       \xrightarrow{\ \sim\ }
+ \widehat{\OO}_{Y_{\mathrm{com}},x_0}
+\]
+がある．従って，MU 点の近傍で可換な $V_{22}$ から得られる第一関係の像は，
+$\mathcal S_{29}$ の $R_0$ を含む開近傍を含む．
+その germ は $\mathcal S_{29}$ の germ に等しい．
+
+さらに，特殊点を $x_0$ と同定した Artin 局所変形について，
+$\mathcal S_{29}$ 内の第一関係の変形は可換 completion を持ち，
+その completion は $C$ の基底変更を除いて局所的に一意である．
+これは全 $\mathcal S_{29}$ の点に関する存在・一意性の主張ではない．
+\end{proposition}
+\begin{proof}
+まず可換族の代数性について述べる．
+第\ref{loc:section}節の Hilbert 切片上の可換族を取る．
+例外束 $T_i$ の代数的な持上げは，相対 Quot を用いても確かめられる．
+$m\gg0$ として
+$\OO_X(-m)^{N_i}\twoheadrightarrow T_i$ を選び，核を $K_i$ とする．
+$H^{>0}(T_i(m))=0$ と $\Ext^2(T_i,T_i)=0$ から
+$\Ext^1(K_i,T_i)=0$ なので，相対 Quot はこの点で基底上滑らかである．
+従って基底の \textup{\'etale} 近傍に section を取り，三つの束を
+実際の代数的な族へ持ち上げられる．ベクトル束性と高次 Ext の消滅は
+開条件なので，近傍を縮めれば保たれる．
+$\Ext^1(T_i,T_i)=0$ による形式的一意性から，これは Faenzi の
+族に自然な構成と局所的に一致する．
+Hom 束の基底を局所的に選ぶと，この可換族は $\mathcal I_8$ への射を与える．
+その Kodaira--Spencer 写像は $H^1(T_X)$ の九次元を単射に写し，
+基底変更軌道の六十八方向と独立である．
+したがって基底変更を加えた族の可換枝への接写像は階数 $77$ であり，
+滑らかな $77$ 次元の横断パラメータを選べば
+$\mathcal C_{\mathrm{com}}$ への \textup{\'etale} な射となる．
+よって $x_0$ の近傍のこの枝は可換な幾何から得られる．
+ここで可換枝の同定自体には第\ref{loc:section}節の局所変形定理を用いている．
+
+Lemma~\ref{net:faenzi-symmetric-relation} により，
+可換族の第一関係は共通可逆 symmetrizer を持つ．
+$R_0$ では symmetrizer 空間が一次元なので，
+階数の半連続性と可逆性の開性により，近傍のこの像は
+$\mathcal S_{29}$ に含まれる．
+上の \textup{\'etale} な射に沿ってこの因子化を降下させると，
+$p|_{\mathcal C_{\mathrm{com}}}$ 自体が $x_0$ の近傍で
+$\mathcal S_{29}$ を経由する．
+
+Proposition~\ref{cla:relative-rigidity} の計算より
+\[
+ \ker(dp_{x_0})=T_{x_0}(\operatorname{PGL}(C)\cdot x_0),
+ \qquad \dim\ker(dp_{x_0})=48.
+\]
+この軌道は $\mathcal C_{\mathrm{com}}$ に含まれる．
+滑らかな $77$ 次元の $\mathcal C_{\mathrm{com}}$ の局所座標で，
+軌道接空間上独立な四十八個の座標を固定すれば，
+滑らかな $29$ 次元の横断切片 $Y_{\mathrm{com}}$ が得られる．
+その上の $dp$ は単射である．
+一方 $\mathcal S_{29}$ も滑らかな $29$ 次元だから，
+\[
+ T_{x_0}Y_{\mathrm{com}}\longrightarrow T_{R_0}\mathcal S_{29}
+\]
+は同型であり，滑らかな同次元の多様体の間の射として
+$p|_{Y_{\mathrm{com}}}$ は $x_0$ で \textup{\'etale} である．
+両点の剰余体は $\kk=\mathbb C$ なので完備局所環の同型が従う．
+\textup{\'Etale} 射は開写像であるから，
+十分縮めた $Y_{\mathrm{com}}$ の像は $R_0$ を含む
+$\mathcal S_{29}$ の Zariski 開近傍となる．
+
+最後に completion の一意性を確認する．
+Proposition~\ref{cla:relative-rigidity} の後に構成した
+$\mathcal I_8$ 全体の形式横断切片を $\widehat Y$ とする．
+群作用の形式逆写像定理は
+\[
+ \widehat{\mathcal I}_{8,x_0}
+    \simeq\widehat{\operatorname{PGL}(C)}_1\times\widehat Y
+\]
+を与え，$p$ は第二因子だけに依存する．
+$\ker(dp)$ が上の軌道方向に等しいので，
+$\widehat Y\to\widehat{\operatorname{Gr}(4,A\otimes B)}_{R_0}$
+は形式閉埋込みである．
+その可換枝は，既に証明した同型により
+$\widehat{\mathcal S}_{29,R_0}$ である．
+従って第一関係を与える Artin 点がこの可換枝を通れば，
+閉埋込みの一意性と形式群による積分解により，
+持上げは $C$ の基底変更を除いて一意である．
+可換枝自身が持上げを与えるので，存在も従う．
+\end{proof}
+
+\begin{remark}\label{net:classical-germ-limits}
+この命題で得た同型は形式 germ の同型，および代数的切片の
+\textup{\'etale} 局所同型である．
+切片から $\mathcal S_{29}$ の Zariski 開集合への大域同型や，
+第一関係を固定した fiber の遠方の点まで含めた一意性は主張しない．
+また $\mathcal S_{29}$ 全体のすべての点が
+Faenzi 型の AS-regular $\mathbb Z$ 代数へ延長されるとは結論していない．
+MU 点の形式近傍では，第\ref{mod:section}節の変形比較により，
+上の completion は指定した geometric helix の変形にも対応する．
+\end{remark}

@@ -30,6 +30,8 @@ def main():
     serre_inverse = -gram.T.inv()*gram  # S^{-1}[3]
     nilpotent = serre_inverse-sp.eye(4)
     assert [int((nilpotent**j).rank()) for j in range(1,5)] == [3,2,1,0]
+    ranks = sp.Matrix([2,3,4,1])
+    assert gram*nilpotent**3 == 22*ranks*ranks.T
     primitive = sp.Matrix([-2,5,-3,1])
     symmetric = gram+gram.T
     assert symmetric*primitive == sp.zeros(4,1)

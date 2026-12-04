@@ -1,0 +1,352 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{二次関係の incidence 空間と有限計算}
+\label{cla:section}
+
+本節では，四つの標識した対象を保つ分類問題を扱う．
+三つの隣接する矢印空間を
+\[
+ A=J_{01},\quad B=J_{12},\quad C=J_{23},\qquad
+ (\dim A,\dim B,\dim C)=(4,3,7)
+\]
+とし，有限次元代数自体は $\Lambda$ と書く．
+四対象の範囲の二次代数は明示的な Grassmann incidence で分類できる．
+無限の AS-regular helix への延長には追加条件があり，
+有限の incidence 条件だけでは不十分であることも示す．
+
+\subsection{二つの関係空間による分類}
+
+\begin{proposition}\label{cla:generated-vs-quadratic}
+Faenzi 型の六つの Hom 次元を持つ代数 $\Lambda$ が隣接する
+$A,B,C$ から生成されるとする．二次関係を
+\[
+ R=\ker(A\otimes B\longrightarrow J_{02}),\qquad
+ S=\ker(B\otimes C\longrightarrow J_{13})
+\]
+と置くと $\dim R=4$, $\dim S=14$ である．
+さらに
+\[
+ K=(R\otimes C)\cap(A\otimes S),\qquad
+ Q=(A\otimes B\otimes C)/(R\otimes C+A\otimes S)
+\]
+と置くと $\dim K=\dim Q\ge8$ であり，残るデータは
+$Q$ から八次元の $J_{03}$ への全射である．
+特に $\Lambda$ が二次関係だけで定義されることと $\dim K=8$ は同値である．
+\end{proposition}
+\begin{proof}
+生成性より最初の二つの積は全射であり，核の次元は
+$12-8=4$, $21-7=14$ である．結合律により三重積は
+$Q$ から $J_{03}$ への全射を誘導する．
+$d=\dim K$ とすると
+\[
+ \dim Q=84-(4\cdot7+4\cdot14-d)=d.
+\]
+従って $d\ge8$ である．$d-8$ は独立な三次関係の数であり，
+それが零であることが二次性と同値になる．四頂点より長い経路はない．
+\end{proof}
+
+以後二次性を課し，局所閉スキーム
+\begin{equation}\label{cla:incidence}
+ \mathcal I_8=
+ \left\{(R,S)\in\operatorname{Gr}(4,A\otimes B)
+                    \times\operatorname{Gr}(14,B\otimes C)
+       \ \middle|\ \dim((R\otimes C)\cap(A\otimes S))=8\right\}
+\end{equation}
+を考える．スキーム構造は，階数 $28$ の二つの束の間の自然な射
+\[
+ R\otimes C\longrightarrow A\otimes((B\otimes C)/S)
+\]
+の階数がちょうど $20$ となる determinantal stratum で定める．
+従って $K,Q$ は $\mathcal I_8$ 上の階数 $8$ のベクトル束である．
+
+\begin{proposition}\label{cla:quotient}
+第\ref{mod:section}節の積のスキーム $\mathcal L$ のうち，
+隣接矢印から生成され二次関係で定義される部分を
+$\mathcal L_{\mathrm{quad}}$ とする．これは $\mathcal I_8$ 上の
+\[
+ H=\operatorname{GL}_8\times\operatorname{GL}_7\times\operatorname{GL}_8
+\]
+の主束である．従って標識を保つ商スタックには
+\[
+ [\mathcal L_{\mathrm{quad}}/\Gamma]
+ \simeq
+ [\mathcal I_8/
+  (\operatorname{GL}(A)\times\operatorname{GL}(B)\times\operatorname{GL}(C))]
+\]
+という同値がある．
+\end{proposition}
+\begin{proof}
+$(R,S)$ から
+$J_{02}=(A\otimes B)/R$，$J_{13}=(B\otimes C)/S$，$J_{03}=Q$
+を作り，積を tensor の連接と商写像で定める．これで結合律は自動である．
+三つの商束の基底を選ぶと $\mathcal L_{\mathrm{quad}}$ の点となる．
+逆に積から核 $R,S$ と三つの商束の基底を回収できる．
+基底変更の作用は生成性により自由であり，任意の基底変換と両立するので
+主束および商スタックの主張が従う．
+なお，隣接矢印による生成性は積の全射性という開条件である．
+生成的な点では $\dim K\ge8$ であり，$\dim K=8$ は階数の最大性を表す開条件である．
+従って $\mathcal L_{\mathrm{quad}}$ は $\mathcal L$ の開部分である．
+\end{proof}
+
+\begin{corollary}\label{cla:component-dimensions}
+$\mathcal I_8$ では非零 Jordanian 点の軌道閉包は次元 $70$ の既約成分である．
+その閉包には MU 点が含まれるが，MU 点を通る別の既約成分が存在し，
+そこでの局所次元は少なくとも $77$ である．
+\end{corollary}
+\begin{proof}
+$\dim H=8^2+7^2+8^2=177$ なので，
+Theorem~\ref{mod:components} の次元 $247$ と局所次元の下界 $254$ から，
+滑らかな主束を通じてそれぞれ $177$ を引けばよい．
+\end{proof}
+
+\begin{proposition}[有限 thread の最小解消]\label{cla:koszul-thread}
+$\mathcal I_8$ のすべての点に対応する $\Lambda$ は Koszul であり，
+大域次元は $3$ である．右射影加群 $P_i=e_i\Lambda$ と単純加群 $L_i$ を用いると，
+最小次数付き解消は
+\begin{align*}
+ 0&\longrightarrow K\otimes P_3\longrightarrow R\otimes P_2
+   \longrightarrow A\otimes P_1\longrightarrow P_0\longrightarrow L_0\longrightarrow0,\\
+ 0&\longrightarrow S\otimes P_3\longrightarrow B\otimes P_2
+   \longrightarrow P_1\longrightarrow L_1\longrightarrow0,\\
+ 0&\longrightarrow C\otimes P_3\longrightarrow P_2\longrightarrow L_2\longrightarrow0,
+ \qquad P_3=L_3
+\end{align*}
+である．各 tensor 係数の内次数は順に経路長 $1,2,3$ とする．
+\end{proposition}
+\begin{proof}
+後ろ三つの解消は積の核の定義から従う．最初の解消で頂点 $2$ における
+正確性は $R=\ker(A\otimes B\to J_{02})$ である．頂点 $3$ では
+\[
+ R\otimes C\longrightarrow A\otimes((B\otimes C)/S)
+                       \longrightarrow Q\longrightarrow0
+\]
+の核がちょうど $K$ である．他の頂点も単位と生成性で確認できる．
+微分は正次数の矢印を係数に持つので最小であり，すべて線型の解消である．
+$K\ne0$ より大域次元はちょうど $3$ である．
+\end{proof}
+
+\subsection{四階 tensor と無限延長の追加条件}
+
+$D=K^*$ と置くと，包含 $K\hookrightarrow A\otimes B\otimes C$ は標準的な
+\begin{equation}\label{cla:canonical-tensor}
+ w\in A\otimes B\otimes C\otimes D,
+ \qquad (\dim A,\dim B,\dim C,\dim D)=(4,3,7,8)
+\end{equation}
+を与える．対応する四次 preprojective 代数に付け加える矢印空間は
+この $D$ である．既存の helix に対しても，
+第\ref{hel:section}節の Euler 行列から
+$\dim\Hom(\mathcal P_3,\mathcal P_4)
+=\mathbf e_3^{\mathsf T}G(-G^{-\mathsf T}G)\mathbf e_0=8$
+を得る．ここで $G$ は同節の Euler 行列を表す．
+
+四次の potential では循環置換の符号を明示する必要がある．
+$S_0=\bigoplus_{i=0}^3\kk e_i$ とし，$U=A\oplus B\oplus C\oplus D$ を
+循環する四頂点 $0\to1\to2\to3\to0$ の $S_0$ 両側加群と見る．
+始点を持つ閉経路の空間
+$c(U^{\otimes_{S_0}4})=S_0\otimes_{S_0^e}U^{\otimes_{S_0}4}$ において，
+$w$ は頂点 $0$ から始まる成分に属する coevaluation tensor である．
+第一因子を末尾へ移す循環置換を $\rho$ とすると，
+\begin{equation}\label{cla:signed-potential}
+ W_{\mathrm{sgn}}=\varphi(w)
+ =w-\rho w+\rho^2w-\rho^3w,\qquad
+ \rho W_{\mathrm{sgn}}=-W_{\mathrm{sgn}}.
+\end{equation}
+これは \cite[Definitions 3.4--3.5, Remark 3.6, Definition 3.8]{GrantIyama20}
+の規約による．同論文では coevaluation $w$ 自体を potential と呼び，
+長さ二の経路 $p$ に対する微分を
+$\partial_p w=p^\vee\mathbin{\cdot}\varphi(w)$ と定義する．
+従って，通常の符号なし循環同値類の微分という表現は用いない．
+以下の flattening と overlap には各頂点成分の支持空間だけが関与するので，
+式 \eqref{cla:signed-potential} の四つの符号はそれらの計算を変えない．
+
+\begin{proposition}[tensor による同値な表示]\label{cla:tensor-avatar}
+$\mathcal I_8$ のうち，$w$ が各因子で concise であり，
+二つの flattening の階数が
+\[
+ \rank(w_{AB\mid CD})=4,\qquad
+ \rank(w_{BC\mid DA})=14
+\]
+となる開部分を $\mathcal I_8^{\mathrm{nd}}$ とする．
+固定した八次元空間 $D$ を用い，この条件と
+$\dim((R(w)\otimes C)\cap(A\otimes S(w)))=8$ を満たす tensor 全体を
+$\mathcal T$ とする．ここで $R(w)$ と $S(w)$ は上の flattening の像である．
+すると
+\[
+ [\mathcal T/
+   (\operatorname{GL}(A)\times\operatorname{GL}(B)
+    \times\operatorname{GL}(C)\times\operatorname{GL}(D))]
+ \simeq
+ [\mathcal I_8^{\mathrm{nd}}/
+   (\operatorname{GL}(A)\times\operatorname{GL}(B)\times\operatorname{GL}(C))]
+\]
+である．ここで concise は各一因子を他の三因子から分けた flattening が
+その因子の次元と同じ階数を持つことを意味する．
+\end{proposition}
+\begin{proof}
+$(R,S)$ に対し，$w$ の二つの支持は $R,S$ に含まれ，
+階数の条件によって等号となる．$D^*$ と $K$ の同型を選ぶことが
+固定した $D$ を用いる tensor を選ぶことに等しい．
+逆に，$D$ に関する concise 性から $D^*\to A\otimes B\otimes C$ は単射で，
+その像は $K$ に含まれる．両者は八次元なので一致する．
+従って $\mathcal T\to\mathcal I_8^{\mathrm{nd}}$ は $\operatorname{GL}(D)$ の主束である．
+\end{proof}
+
+AS 条件には，有限 thread の Koszul 性より強い条件が必要である．
+$\nu_3=S_{\Perf(\Lambda)}[-3]$ と書く．
+\begin{proposition}\label{cla:representation-infinite}
+$\mathcal I_8$ の点について，四つの左射影加群から生成される helix が
+geometric であることと
+\[
+ \nu_3^{-m}(\Lambda)\text{ が次数零に集中する}
+ \qquad(m\ge0)
+\]
+ことは同値である．これは $\Lambda$ が $3$-representation-infinite であるという条件である．
+この場合，四次の tensor $w$ は元の二次関係を回復し，
+四つの隣接 flattening の階数は $(4,14,4,14)$ である．
+\end{proposition}
+\begin{proof}
+集中性と geometric 性の同値は Proposition~\ref{cls:geometric-3ri} で証明した．
+
+Proposition~\ref{cla:koszul-thread} と
+\cite[Theorems 3.13--3.14, Corollary 4.3]{GrantIyama20} により，この場合の
+四次 preprojective 代数は式 \eqref{cla:signed-potential} を用いる
+二次 Jacobi 関係 $\partial_p w=p^\vee\mathbin{\cdot}W_{\mathrm{sgn}}$ で定義される．
+特に元の二次関係 $R,S$ も，長さ二の経路に関する微分から回復される．
+その二つの階数は $4,14$，反対側の二つも転置の関係から $4,14$ である．
+同論文 Theorem 4.21(a) は，この無限延長も Koszul であることを与える．
+\end{proof}
+
+この条件は全 $m$ に関する条件であり，ここでは有限個の階数条件で代用しない．
+同じ Euler 行列を持つ geometric helix では第\ref{mod:section}節と同じ計算が
+多項式成長を与える．従って目標とする Faenzi 型の分類は，
+$\mathcal I_8$ のこの追加条件を満たす部分とその群作用を決定する問題になる．
+
+\begin{example}[incidence 条件だけでは不十分]\label{cla:counterexample}
+$B=\langle b_0,b_1,b_2\rangle$，$C=\langle c_0,\ldots,c_6\rangle$ とし，
+\[
+ R=A\otimes\langle b_2\rangle,\qquad
+ S=(b_0\otimes C)
+   \oplus(b_1\otimes\langle c_0,\ldots,c_4\rangle)
+   \oplus(b_2\otimes\langle c_0,c_1\rangle)
+\]
+と置く．このとき $\dim R=4$, $\dim S=14$ であり，
+\[
+ K=A\otimes b_2\otimes\langle c_0,c_1\rangle
+\]
+の次元は $8$ なので $(R,S)\in\mathcal I_8$ である．
+しかし $w$ の $BC$ 側の支持は $b_2\otimes\langle c_0,c_1\rangle$ に限られ，
+その階数は $2$ である．従って $S$ の十四次元を回復できず，
+Proposition~\ref{cla:representation-infinite} より geometric AS helix への延長を持たない．
+有限 thread はなお Koszul かつ大域次元 $3$ である．
+\end{example}
+
+\subsection{既知の二点の cyclic overlap と相対 completion}
+
+$A_0=A,A_1=B,A_2=C,A_3=D$ とし，添字を周期 $4$ で読む．
+$w$ の cyclic flattening の像を $R_i\subset A_i\otimes A_{i+1}$ とする．
+長さ $n$ の overlap を
+\[
+ K_i^{(n)}=
+ \bigcap_{j=0}^{n-2}
+ A_i\otimes\cdots\otimes A_{i+j-1}\otimes R_{i+j}
+       \otimes A_{i+j+2}\otimes\cdots\otimes A_{i+n-1}
+\]
+と定める．
+
+\begin{proposition}[二点での厳密な有限計算]\label{cla:finite-ranks}
+MU 点と非零 Jordanian 点の両方について，
+\[
+ (\dim R_i)_{i=0}^3=(4,14,4,14),\qquad
+ (\dim K_i^{(3)})_{i=0}^3=(8,4,3,7),\qquad
+ (\dim K_i^{(4)})_{i=0}^3=(1,1,1,1)
+\]
+であり，$K_i^{(n)}=0$ $(n\ge5)$ である．
+\end{proposition}
+\begin{proof}
+再現コード \texttt{scripts/verify\_classification.py} は，第\ref{der:section}節の
+有理数上の積から二つの核 $R,S$ と $84\times8$ の $K$ の基底を求める．
+これを $w$ として，flattening の支持と四因子の concise 性を確認する．
+
+三次 overlap には残りの一因子で $w$ を縮約した独立な元が，
+四次 overlap には $w$ 自身が含まれる．これらの包含は有理数上で確認する．
+各関係空間の annihilator を用いて overlap を線型写像の核で表し，
+$\mathbb F_{1009}$ 上の階数から，標数零の核次元に対する上界を得る．
+この上界が表示した独立元による下界に一致する．
+従って表示は標数零でも厳密な次元である．
+
+さらに $K_i^{(5)}$ は
+$(\kk w_i\otimes A_i)\cap(A_i\otimes\kk w_{i+1})$
+に含まれる．非零の元があれば $w_i\otimes a=a'\otimes w_{i+1}$ と書け，
+$w_i$ の最初の因子に関する支持が一次元になる．
+これは concise 性と $\dim A_i>1$ に反する．長さ $5$ 以上も従う．
+有限計算だけから任意の別の点の Koszul exactness を結論してはいない．
+\end{proof}
+
+次に，第一関係空間を残す写像
+\[
+ p:\mathcal I_8\longrightarrow\operatorname{Gr}(4,A\otimes B),\quad(R,S)\longmapsto R
+\]
+を考える．
+\begin{proposition}[固定した第一関係の completion の局所一意性]
+\label{cla:relative-rigidity}
+MU 点と非零 Jordanian 点をそれぞれ $(R_0,S_0)$，$(R_1,S_1)$ とする．
+各 $\tau=0,1$ について，fiber $p^{-1}(R_\tau)$ は $(R_\tau,S_\tau)$ で
+滑らかな $48$ 次元であり，$\operatorname{PGL}(C)$ 軌道はこの fiber の開部分である．
+従って，固定した $R_\tau$ を持ち $S_\tau$ に十分近い completion は，
+$C$ の基底変更を除いて一意である．これは fiber 全体に遠方の別の軌道が
+存在しないという主張ではない．
+\end{proposition}
+\begin{proof}
+接空間を計算する式を明示する．
+$\alpha:A\otimes B\to J_{02}$，$\beta:B\otimes C\to J_{13}$ と
+$q:A\otimes B\otimes C\to Q$ を商写像とし，
+\[
+ \kappa_R:K\hookrightarrow R\otimes C,\qquad
+ \kappa_S:K\hookrightarrow A\otimes S
+\]
+を自然な包含とする．二つの商写像の線型な splitting を選び，
+$u\in\Hom(R,(A\otimes B)/R)$，$v\in\Hom(S,(B\otimes C)/S)$ の lift を
+$\widetilde u,\widetilde v$ と書く．determinantal stratum の接写像は
+\begin{equation}\label{cla:tangent-map}
+ (u,v)\longmapsto
+ q\bigl((\widetilde u\otimes1_C)\kappa_R
+       -(1_A\otimes\widetilde v)\kappa_S\bigr)
+ \in\Hom(K,Q).
+\end{equation}
+lift の違いは $q$ で消えるので，この写像は選択によらない．
+始域の次元は $32+98=130$，終域の次元は $64$ である．
+
+有理数上の行列の厳密な消去法から次を得る．
+\[
+\begin{array}{c|cc}
+ &\tau=0&\tau=1\\\hline
+ \rank\text{式}\ \eqref{cla:tangent-map}&50&60\\
+ \rank\text{同式の }u=0\text{ への制限}&50&50\\
+ \dim T\mathcal I_8&80&70\\
+ \dim\operatorname{im}(dp)&32&22\\
+ \dim (\operatorname{GL}(A)\times\operatorname{GL}(B))R_\tau&20&22
+\end{array}
+\]
+従って fiber の接次元は $98-50=48$ である．
+さらに $g\in\End(C)$ に対する線型条件
+$\beta(1_B\otimes g)S_\tau=0$ の解空間を計算すると，
+両点で恒等変換だけが生成する一次元空間である．
+これは無限小安定化群だけでなく，$S_\tau$ を保つすべての可逆 $g$ が
+スカラーであることを意味する．よって $\operatorname{PGL}(C)$ 軌道は
+$49-1=48$ 次元である．軌道の次元と接空間の次元が一致するから，
+fiber はそこで正則であり，軌道は fiber 内で開となる．
+\end{proof}
+
+基底変更の四十八方向を除いた局所問題は第一関係空間の形式近傍に埋め込める．
+実際，第二 Grassmann 多様体の局所座標のうち四十八個を，
+$\operatorname{PGL}(C)$ 軌道方向で微分が同型となるように選ぶ．
+それらを固定して横断切片を取り，形式的逆関数定理を群作用に適用すると，
+$\mathcal I_8$ の形式近傍は群の形式近傍とこの切片との積に分かれる．
+切片上の $dp$ は単射なので，第一 Grassmann 多様体の完備局所環から
+切片の完備局所環への写像は余接空間上全射，従って完備性と
+Nakayama の補題により全射である．これが述べた形式的閉埋込みを与える．
+MU 点ではその接空間は $\operatorname{Gr}(4,12)$ の三十二次元の接空間全体に一致するが，
+これは任意の第一関係の高次変形が completion を持つことを意味しない．
+非零点では接像は二十二次元で，第一関係空間の軌道の接空間に一致する．
+第一関係を固定した fiber の開軌道という代数的な結論と，
+第一関係を動かした際の高次の持上げ条件は区別する．
+

@@ -47,34 +47,32 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.3}
-\title{Mukai--Umemura 三様体の量子化：\texorpdfstring{\\}{ }剛性・変形成分と二十面体中心}
+\newcommand{\PaperVersion}{0.4}
+\title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }大域分類への還元と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-Mukai--Umemura 三様体の Jordanian 量子化は Pym により既に指摘されている。
-本稿はこの存在を出発点として、次数付き切断環と有限次元の導来模型を具体化する。
-Faenzi の同変完全強例外列から得られる41次元代数の量子化について、
-相対 bar 解消で全パラメーターの smooth proper 性を示し、
-同変性と半連続性により幾何的 helix を全ファイバーへ延長する。
-これにより Euler 次数22の非可換 Fano minifold を得て、
-非零ファイバーの Hochschild コホモロジーの次元が $(1,1,0,4)$ となることを
-有限体の階数証明を用いて示す。この剛的な軌道の閉包は積のスキームの
-一つの既約成分をなし、可換変形を含む別の成分と MU 点で接する。
-指定した可換幾何の locus との集合としての交わりは MU の軌道だけである。
-Helix の AS-regular な $\mathbb Z$ 代数と有限 thread の形式変形を比較し、
-この局所描像と剛性を helix 代数へ移す。さらに重みと外的導分の持上げを用い、
-量子化方向のスペクトル系列の二次微分が
-$\Sym^8\kk^2\to\Sym^{12}\kk^2$ の非零 Cartan 積であることを示す。
-また反標準切断環の最高重み環を求め、次数導分による Euler 補正模型の中心に
-重さ $(6,10,15)$ の $E_8$ 不変式環が現れることを示す。
-既知の universal deformation formula、中心の一般定理、
-可換側の不変式論と本稿での特殊化を区別する。
-二つの量子化の有限パラメーターでの導来比較、Serre 反標準環と Euler 補正模型の同定、
-全非可換変形の分類は未解決である。
+本稿の中心問題は，種数12の prime Fano 三様体の Faenzi helix と同じ数値型を持つ
+AS-regular $\mathbb Z$ 代数の分類である．
+大域次元と AS index をともに4とし，整数添字を保つ同型類を扱う．
+Bondal--Polishchuk の復元定理と高次表現論を用い，この分類を
+固定 Euler 行列を持つ四頂点 $3$-representation-infinite 代数の分類へ帰着する．
+二つの二次関係を Grassmann incidence 空間で記述し，
+有限 thread の Koszul 性だけでは無限の AS 延長を保証しない反例を与える．
+Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を組み合わせ，
+被約形式 hull が滑らかな9次元の可換枝と2次元の nilpotent cone の
+原点での接合であることを示す．full hull は非被約である．
+既知の Jordanian 量子化について，非零点の Hochschild 次元
+$(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を非可換枝と同定する．
+第一関係の行列 net の判別曲線と対称化可能性を計算し，
+第一関係を固定した completion の局所一意性も示す．
+さらに非零 Cartan 型混合障害と，Euler 補正した切断環の二十面体 $E_8$ 中心を記述する．
+一般の helix 復元・量子化定理と本数値型での具体的帰結を区別する．
+全域における AS 条件の有限認識，軌道の網羅，full hull の冪零構造，
+明示的切断環と導来模型の比較は未解決である．
 \end{abstract}
 \tableofcontents
 
@@ -97,9 +95,13 @@ Mukai--Umemura の原構成と Donaldson の明示的な解説を用いる
 非零 Poisson 構造はすべて、$\slg$ の中の
 $[H,E]=E$ を満たす半単純元 $H$ と冪零元 $E$ により $H\wedge E$ と書ける。
 Coll--Gerstenhaber--Giaquinto の公式は、これを量子化する積を与える。
-本稿の問いは、量子化の存在の先にある幾何、すなわち
-「量子化された圏はどれほど変形できるか」および
-「二十面体対称性がどの中心・境界・偏極に残るか」である。
+本稿の最優先の問いは，Faenzi 型 AS-regular $\mathbb Z$ 代数の全対象を
+構成・識別・分類することである．MU への特殊化や Poisson 量子化からの
+構成は対象の仮定とせず，まず整数添字を保つ同型類を分類する．
+数値型，有限性条件，および Noether 性を別問題とする規約は
+Definition~\ref{cls:as-type} で固定する．
+可換な $V_{22}$ の族と剛的 Jordanian 量子化が全対象を尽くすかは未解決である．
+中心と二十面体対称性の計算は，分類と幾何的復元に使う構造情報として保持する．
 
 \subsection{先行研究との関係}
 Poisson 構造の分類は Loray--Pereira--Touzet
@@ -131,11 +133,26 @@ Bondal--Polishchuk\cite{BP94} の一般論に従う。
 本稿で用いる形は\cite[Proposition 6.7, Theorem 8.11]{ELO11} に記されている。
 また De Deken--Lowen\cite[Theorem 5.15]{DDL11} により，
 helix 代数と有限 thread の形式変形は同値になる。
-これらの既知の比較と本稿の厳密な剛性計算を組み合わせ，
-第\ref{mod:section}節で少なくとも二つの局所成分を得る。
-可換 locus との集合としての交わりを求める際は，
-\cite[Theorem 1.1.2]{KPS18} の自己同型群の分類も用いる。
-この帰結を全成分の分類や交差スキームの決定と読み替えない。
+Herschend--Iyama--Oppermann\cite[Definition 2.7, Theorem 4.35]{HIO14}
+の $3$-representation-infinite 代数と組み合わせると，
+第\ref{cls:section}節の大域的な同型類の復元を得る．
+Grant--Iyama\cite[Theorem 3.13, Corollary 4.3, Theorem 4.21]{GrantIyama20}
+の高次 preprojective algebra と superpotential の記述を用いて，
+第\ref{cla:section}節で四階 tensor による認識と反例を与える．
+一般の復元定理や superpotential 定理そのものを本研究の新規成果とはしない．
+
+局所構造には Keller\cite{Keller03} と Lowen--Van den Bergh\cite{LVdB05}
+による Hochschild complex の高次構造の比較，Van den Bergh\cite{VdB07}
+の global formality，Yekutieli\cite[Corollary 7.5, Theorem 11.1, Corollary 11.2]{Yekutieli14}
+の twisted quantization と strictification を用いる．
+これらを Loray--Pereira--Touzet\cite[Theorem 9.1]{LPT13} の分類に適用し，
+第\ref{loc:section}節で MU 点の被約形式 hull を決定する．
+既知の Poisson 分類だけから全形式変形を推測するのではなく，
+変形 functor の比較，有限型の代数的スライス，hull の持上げ性を証明する．
+また\cite[Theorem 1.1.2]{KPS18} の自己同型群の分類により，
+既知の非可換成分と標識した可換 $V_{22}$ locus との
+大域的な集合としての交わりを求める．
+局所の被約二成分の決定と，全 AS-regular 代数の分類は異なる問題である．
 
 可換側の最高重み環は Klein の二十面体不変式と
 Prokhorov の Hessian・Jacobian 共変式\cite{Prokhorov92,Nash14} に基づく。
@@ -162,33 +179,43 @@ Poisson 方向に対応する一次変形を持つ。
 しかし、この事実だけから非零 $t$ で
 $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 
-本稿での主要な結論は次の五つである。
+本稿の主要な結論を，分類への寄与の順に挙げる．
 \begin{enumerate}
-\item $A_t$ は全 $\Aone$ 上の平坦・有限生成・strongly Noetherian な
-次数付き代数である。次数導分による補正は Zhang twist であり、
-射影圏の同値を保ちながら中心を変える。
-\item Euler 補正模型の非零ファイバーの中心は
+\item Faenzi 型 AS-regular $\mathbb Z$ 代数の標識付き同型類は，
+指定 Euler 行列を持つ四頂点 $3$-representation-infinite 代数の同型類と
+一対一に対応する．大域次元と AS index が等しいことから Koszul 性が従う．
+分類は式\eqref{cla:incidence}の $\mathcal I_8^{\mathrm{3RI}}$ の軌道問題へ帰着するが，
+追加の無限消滅条件を有限の incidence 条件だけへ置き換えてはいない．
+\item MU 点の変形 functor の hull $R$ について
 \[
- \kk[P,Q,W]/(W^2+Q^3+P^5),\qquad
- \deg(P,Q,W)=(6,10,15)
+R_{\mathrm{red}}\simeq
+\kk[[\mu_1,\ldots,\mu_9]]\mathop{\times}_{\kk}
+\kk[[a,b,c]]/(a^2+bc).
 \]
-となる。この中心と開軌道の $(2,3,5)$ 商の関係を具体化する。
-\item $B_t$ は全 $\Aone$ 上で smooth proper であり、各ファイバーは
-幾何的 helix を持つ Euler 次数22の非可換 Fano minifold を与える。
-非零ファイバーでは
-$\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる。
-この計算機補助証明から形式的剛性と、滑らかな可換 Fano 三様体の
-導来圏による実現の不存在を得る。
-\item Hom 次元を固定した積のスキームにおいて，非零 $B_t$ の軌道閉包は
-次元 $247$ の既約成分となる。MU 点には可換変形を含む別の成分があり，
-局所次元は少なくとも $254$ である。非可換成分と標識付き可換
-$V_{22}$ locus の集合としての交わりは MU の軌道だけである。
-対応する helix 代数は大域次元・AS index がともに $4$ の AS-regular
-$\mathbb Z$ 代数であり，局所変形の比較により剛性と可約性が移る。
+被約形式成分はちょうど二つで，full hull は非被約である．
+法則スキームでは245次元の軌道方向が加わり，成分の次元は254と247になる．
+非可換成分は MU 軌道に横断的な $A_1$ 特異点を持つ．
+\item 第一関係の $4\times4$ 行列 net は，可換 MU 点で対称化可能であり，
+判別式は二重二次曲線になる．非零 Jordanian 点では対称化不可能で，
+判別式は一点で交点数4を持つ二つの滑らかな二次曲線になる．
+両点で第一関係を固定した completion は，残る矢印空間の基底変更を除いて
+局所的に一意である．これらは大域分類の具体的な不変量と局所認識条件を与える．
+\item $B_t$ は全 $\Aone$ 上で smooth proper であり，各ファイバーは
+geometric helix を持つ Euler 次数22の非可換 Fano minifold を与える．
+非零ファイバーでは $\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる．
+厳密な階数証明書から形式的剛性と，可換 Fano 三様体の導来圏による実現の不存在を得る．
+\item 非零 $B_t$ の開軌道の閉包と，指定した Faenzi 数値標識の
+滑らかな可換 $V_{22}$ locus との集合としての交わりは，MU の軌道だけである．
+この大域的な交点の制限と，第\ref{loc:section}節の形式局所方程式は相補的である．
 \item 量子化方向の Hochschild スペクトル系列の
-$d_2:V_8\to V_{12}$ は非零の Cartan 積である。
-従って複素構造方向は二次の量子化係数で障害を受ける。
-この結果は全 Kuranishi 写像の決定とは区別する。
+$d_2:V_8\to V_{12}$ は非零の Cartan 積である．
+これは相対 Schouten 方程式の係数を制約するが，full hull の全冪零構造を決定しない．
+\item $A_t$ は平坦・有限生成・strongly Noetherian であり，
+次数導分による補正は Zhang twist である．Euler 補正模型の非零ファイバーの中心は
+\[
+ \kk[P,Q,W]/(W^2+Q^3+P^5),\qquad\deg(P,Q,W)=(6,10,15)
+\]
+となる．この中心を圏の内在的な Serre 反標準環の中心と同定する問題は残る．
 \end{enumerate}
 環の一般的性質の証明、幾何学的な入力、有限体での階数検証、
 先行研究上の優先権は別の論点である。
@@ -199,6 +226,10 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である。
 \input{sections/derived}
 \input{sections/helix}
 \input{sections/moduli}
+\input{sections/classification}
+\input{sections/relations}
+\input{sections/first-net}
+\input{sections/local-poisson}
 \input{sections/mixed-obstruction}
 \input{sections/icosahedral}
 
@@ -223,17 +254,23 @@ Calabi--Yau の定理を直接適用することはできない。
 有限次元模型の Fano 性は幾何的 helix から証明済みであり、
 中心の $E_8$ 提示だけから推論したものではない。
 
-\subsection{混合変形と高次障害}
-第\ref{der:section}節の剛性は、可換 MU の複素構造方向が
-非零量子化の形式近傍に残らないことを示す。
-第\ref{mix:section}節では、二次の接錐に現れない情報を担う
-$d_2:V_8\to V_{12}$ の非消滅まで決定する。
-第\ref{mod:section}節で少なくとも二成分の存在と
-標識付き可換 locus との集合としての交わりは決定するが，
-最小 $L_\infty$ 模型の全演算，成分の総数，交差のスキーム構造は未決定である。
-相対 Hochschild 複体を用いて、具体的な cocycle 基底と縮約を構成し、
-$\mu^2\pi$ 型の項も含めた三次以上の Kuranishi 写像を計算する必要がある。
-一つの混合項の非消滅を全形式局所モジュライの分類と混同しない。
+\subsection{大域分類と有限認識}
+最優先課題は $\mathcal I_8^{\mathrm{3RI}}$ の全軌道と全成分を求めることである．
+第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
+$3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
+有限個の段階で判定できるか，第一 net の幾何で必要十分条件を与えられるかを問う．
+Example~\ref{cla:counterexample} は有限 thread の Koszul 性だけでは不十分なことを示す．
+MU に接続しない成分や，既知の剛的軌道以外の非可換対象を排除する証明はまだない．
+
+\subsection{非被約局所構造と混合障害}
+第\ref{loc:section}節で MU 点の被約形式二成分とその交わりを決定した．
+full hull は，相対 bivector 束 $E$ からの
+$Q_\mu:\Sym^2E_\mu\to F_\mu$ の14個の二次方程式で記述できるが，
+その全係数と冪零の指数は未決定である．
+この模型では Poisson 変数に一次の項はなく，
+$\mu^2\pi$ 型の項を必須の未知項として扱う必要はない．
+第\ref{mix:section}節の非零 Cartan 微分と相対 bracket の微分を
+正確に比較し，必要なら Hochschild complex の同変な縮約で係数を決定する．
 
 \subsection{中心から境界・orbifold へ}
 分数体の中心 $\kk(J)$ だけでは、二十面体商の三つの分岐次数を記録できない。

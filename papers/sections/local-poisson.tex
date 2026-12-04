@@ -1,0 +1,407 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{MU 点における被約形式変形空間の決定}
+\label{loc:section}
+
+本節では $B=B_0=\End_X(T)^{\mathrm{op}}$ とする．
+変形には特殊ファイバーとの同定を付け，その同定を保つ同型で割る．
+自己同型を持つため，以下で求めるものは変形 functor の hull であって，
+粗モジュライ空間の完成局所環ではない．
+第\ref{mod:section}節の有限 thread と helix の変形比較により，
+同じ結果は指定した Faenzi 型 $\mathbb Z$ 代数の形式変形にも適用される．
+
+\begin{theorem}\label{loc:reduced-hull}
+$B$ の平坦な結合代数変形の functor は，次の性質を持つ
+完全局所 $\kk$ 代数 $R$ を hull とする．
+\begin{enumerate}
+\item ある形式座標 $\mu_1,\ldots,\mu_9,a,b,c$ により
+\begin{equation}\label{loc:ring-presentation}
+ R=\kk[[\mu_1,\ldots,\mu_9,a,b,c]]/I,
+ \qquad I\subset(a,b,c)^2
+\end{equation}
+と書ける．$I$ は $a,b,c$ について斉次二次の14個の方程式で生成される．
+その係数は $\mu_1,\ldots,\mu_9$ の形式冪級数である．
+\item 被約環は
+\begin{align}
+ R_{\mathrm{red}}
+ &\simeq
+ \frac{\kk[[\mu_1,\ldots,\mu_9,a,b,c]]}
+ {(a^2+bc,\ \mu_i a,\mu_i b,\mu_i c\mid1\leq i\leq9)}
+ \label{loc:reduced-presentation}\\
+ &\simeq
+ \kk[[\mu_1,\ldots,\mu_9]]
+ \mathop{\times}_{\kk}
+ \frac{\kk[[a,b,c]]}{(a^2+bc)}.
+ \label{loc:fiber-product}
+\end{align}
+従って被約形式 hull の既約成分はちょうど二つで，次元は $9$ と $2$ である．
+前者は可換多様体の変形に由来し，後者は固定した $X$ 上の
+Poisson 錐の形式近傍である．被約 hull 内での二成分の交わりは被約な一点である．
+\item $R$ 自体は非被約である．相対 Poisson 模型の可換枝においては，
+原点以外の十分近い点でも非被約性が続く．
+\end{enumerate}
+\end{theorem}
+
+この定理は被約な形式局所変形を決定するが，$I$ 自体の全係数，
+nilpotent の指数，原点の embedded structure は決定しない．
+また，MU を特殊ファイバーとして持たない他の AS-regular
+$\mathbb Z$ 代数の存在を排除するものではない．
+
+\subsection{Hochschild 変形と Poisson pair の比較}
+
+$\operatorname{Art}_{\kk}$ を剰余体 $\kk$ を持つ局所 Artin $\kk$ 代数の圏とする．
+$A\in\operatorname{Art}_{\kk}$ に対する Poisson pair の変形とは，
+$X$ の平坦変形 $X_A$ と，特殊ファイバーで零になる
+相対 Poisson bivector $\pi_A$ の組をいう．
+基礎多様体 $X_A$ も動かす点が重要である．
+
+\begin{proposition}\label{loc:quantization-comparison}
+$\operatorname{Art}_{\kk}$ 上の同型類 functor として
+\begin{equation}\label{loc:functor-comparison}
+ \operatorname{Def}_{\mathrm{alg}}(B)
+ \simeq\operatorname{Def}_{\mathrm{Pois}}(X,0)
+\end{equation}
+である．左辺で単位と四つの冪等元を固定しても結論は変わらない．
+\end{proposition}
+\begin{proof}
+まず，この比較にはコホモロジー群だけでなく，
+Hochschild complex の高次構造を用いる．
+tilting equivalence と Keller の derived invariance
+\cite[Theorem 3.2, \S4]{Keller03} により，
+$B$ の Hochschild complex は $\Perf(X)$ の Hochschild complex と
+$B_\infty$ homotopy category で同型になる．
+さらに Lowen--Van den Bergh
+\cite[Theorem 6.1, Theorem 7.5.1, Corollaries 7.7.2--7.7.3]{LVdB05}
+はこれを $\coh X$ および有限 affine covering から作られる
+linear category $\mathfrak u$ の Hochschild complex と比較する．
+これらはすべて $B_\infty$ 構造を保つ比較である．
+
+従って，次数を一つずらした Hochschild dg Lie 代数の
+Maurer--Cartan functor は同値になる．
+Van den Bergh\cite[Theorem 3.1, Introduction (1.6)]{VdB07} により
+$C^\bullet(\mathfrak u)[1]$ は
+$R\Gamma(X,D_{\mathrm{poly},X})[1]$ と同型であり，
+その Maurer--Cartan 元の gauge 同値類は
+$\OO_X$ の twisted associative deformation を分類する．
+この段階で $B$ の\emph{すべての}平坦な結合代数変形を扱っており，
+あらかじめ幾何的な変形だけに制限してはいない．
+
+global formality とその descent 版
+\cite[Theorem 1.1]{VdB07},
+\cite[Theorems 10.6, 11.1]{Yekutieli14}
+は twisted associative deformation と twisted Poisson deformation の
+gauge 同値類を自然に全単射にする．
+$X$ は Fano なので
+$H^1(X,\OO_X)=H^2(X,\OO_X)=0$ である．
+Yekutieli\cite[Corollary 7.5]{Yekutieli14} により，
+Poisson 側の twisted deformation は通常の Poisson deformation と
+同じ同型類を持つ．同論文 Corollary 11.2 はこの strictification を含む
+quantization の全単射を明記している．
+これらの比較は係数環の準同型に関して自然なので，
+式\eqref{loc:functor-comparison}を得る．
+
+最後に $\kk^4\subset B$ は separable である．
+Artin 変形に沿って完全な直交冪等元系は持ち上がり，
+その二つの持上げは特殊ファイバーで恒等となる共役で移り合う．
+従って冪等元を固定する相対変形 functor は通常の変形 functor と同値である．
+単位についても同様に正規化できる．
+\end{proof}
+
+\begin{remark}\label{loc:quantization-scope}
+\cite[Corollary 11.2]{Yekutieli14} の Poisson deformation は，
+固定した層 $\OO_X[[t]]$ 上の bracket に限らない．
+同論文 Introduction で述べられる通り，通常の可換変形も含む．
+$H^1(T_X)=0$ を追加して固定層上の star product に帰着する
+Corollary 11.3 は本件には用いない．
+\end{remark}
+
+\subsection{代数的な可換変形スライス}
+
+\begin{lemma}\label{loc:commutative-slice}
+滑らかな9次元の pointed algebraic variety $(S,0)$ と
+滑らかな射影族 $f:\mathcal X\to S$ を，次のように選べる．
+\begin{enumerate}
+\item $\mathcal X_0=X$ で，Kodaira--Spencer 写像は
+$T_0S\simeq H^1(X,T_X)=V_8$ である．
+\item $s\in S(\kk)$ に対し $\mathcal X_s\simeq X$ ならば $s=0$ である．
+\item $A'\twoheadrightarrow A$ を局所 Artin 環の小拡大とする．
+$X$ の $A'$ 上の変形と，その $A$ 上の制限から
+$s_A\in S(A)$ が定める族への同型を与えたとき，
+$s_A$ の持上げ $s_{A'}\in S(A')$ と，
+\emph{指定された $A$ 上の同型を持ち上げる}族の同型が存在する．
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+反標準埋込み $X\subset\PP^{13}$ の normal bundle を $N$ とする．
+$T_X\simeq\Omega_X^2\otimes(-K_X)$ と Akizuki--Nakano vanishing より
+$H^2(T_X)=0$ である．Euler sequence を $X$ に制限し，
+Kodaira vanishing を用いると
+\[
+ H^1(T_{\PP^{13}}|_X)=0,
+ \qquad
+ H^0(T_{\PP^{13}}|_X)=\mathfrak{pgl}_{14}
+\]
+を得る．normal sequence から $H^1(N)=0$ となるので，
+Hilbert scheme $\mathcal H$ は $[X]$ で滑らかで，
+$T_{[X]}\mathcal H=H^0(N)$ である．
+
+$h^0(T_X)=3$ および
+$H^1(T_X)=V_8$\cite[\S5.3]{Donaldson08b} により，
+$\dim_{[X]}\mathcal H=195-3+9=201$ となる．
+
+$\mathcal H$ を縮め，普遍族のファイバーを滑らかな Fano 三様体とし，
+埋込みを反標準埋込みとできる．後者は次のように確かめられる．
+普遍族上の束 $L=\OO(1)\otimes K_{\mathrm{rel}}$ は $X$ 上で自明であり，
+$H^{>0}(X,\OO_X)=0$ なので，近傍でその順像は rank1 の束になる．
+evaluation は $X$ 上で同型なので，properness を用いて近傍を縮めれば全体で同型となる．
+従って各ファイバーの $\OO(1)$ は反標準束である．
+Picard 数と反標準次数も変形により一定なので，ファイバーは prime $V_{22}$ である．
+
+$G=\PGL_{14}$ の $[X]$ の軌道は，stabilizer が $\operatorname{Aut}(X)=\PGL_2$ なので
+滑らかな192次元の locally closed 部分多様体である．
+軌道が閉になる $[X]$ の開近傍で，軌道に横断的な滑らかな
+9次元の代数的切断 $S$ を取り，普遍族を $S$ に制限する．
+normal sequence のコホモロジーにより
+$T_0S\simeq H^0(N)/\im\mathfrak{pgl}_{14}\simeq H^1(T_X)$ となり，(1) を得る．
+同型な反標準埋込みは $G$ の元で移り合う．
+横断性により軌道と $S$ の交点は原点の近傍で被約な一点であり，
+他の交点を除いて $S$ を縮めれば (2) が成り立つ．
+
+自己同型の存在を考慮して (3) を確かめる．
+$j:S\hookrightarrow\mathcal H$ を切断の埋込みとする．
+normal sequence のコホモロジーと (1) により，作用写像
+\begin{equation}\label{loc:hilbert-smooth-map}
+ \PGL_{14}\times S\longrightarrow\mathcal H,
+ \qquad(g,s)\longmapsto g\cdot j(s)
+\end{equation}
+の $(1,0)$ での微分は全射である．
+両辺はその点で滑らかなので，この写像はその近傍で smooth である．
+
+いま (3) のデータを与える．$A$ 上の指定された同型を使い，
+$X_{A'}$ の反標準切断の基底を，$A$ 上では $s_A$ の埋込みの基底と一致するように選ぶ．
+この基底は $A'$ へ持ち上がる．実際，反標準束の高次コホモロジーは消滅し，
+切断加群は rank $14$ の自由加群である．
+得られる Hilbert 点 $h'\in\mathcal H(A')$ は $j(s_A)$ に制限される．
+式\eqref{loc:hilbert-smooth-map}の smoothness により，
+$(1,s_A)$ を持ち上げる $(g',s')\in\PGL_{14}(A')\times S(A')$ で
+$g'\cdot j(s')=h'$ となるものが存在する．
+$g'$ が与える族の同型は，構成により指定された $A$ 上の同型を持ち上げる．
+これが (3) である．
+\end{proof}
+
+\subsection{相対 Poisson スキーム}
+
+\begin{lemma}\label{loc:relative-poisson-hull}
+Lemma~\ref{loc:commutative-slice} の族に対し，$S$ を縮めて
+\[
+ E=f_*\bigwedge^2T_{\mathcal X/S},\qquad
+ F=f_*\bigwedge^3T_{\mathcal X/S}
+\]
+をそれぞれ rank $3,14$ の locally free sheaf とできる．
+これらは任意の base change と可換である．
+相対 Schouten bracket の写像
+\[
+ Q:\Sym^2E\longrightarrow F
+\]
+に対し，$P\subset\operatorname{Tot}(E)$ を $Q(\pi,\pi)=0$ の零点スキームとする．
+その原点での完成局所環 $\widehat{\OO}_{P,(0,0)}$ は
+$\operatorname{Def}_{\mathrm{Pois}}(X,0)$ の hull である．
+\end{lemma}
+\begin{proof}
+$X$ において
+\[
+ h^0(\bigwedge^2T_X)=3,\qquad
+ H^i(\bigwedge^2T_X)=0\quad(i>0)
+\]
+である\cite[Theorem A, Appendix A, MM1.10]{BFT21}．
+半連続性と Euler characteristic の一定性により，
+これらの次元は $S$ の近傍で一定にできる．
+$\bigwedge^3T_{\mathcal X/S}=-K_{\mathcal X/S}$ については
+Kodaira vanishing と $h^0(-K_X)=14$ を用いる．
+cohomology and base change により $E,F$ についての主張を得る．
+
+族の pullback とその Poisson section は
+$P$ から Poisson pair の変形 functor への自然変換を与える．
+この自然変換が formally smooth であることを示す．
+$A'\twoheadrightarrow A$ と，$A$ 上の $P$ の点，
+およびそれと同型な制限を持つ $A'$ 上の Poisson pair を与える．
+Lemma~\ref{loc:commutative-slice}(3) により，
+基礎変形を $S$ からの pullback に移す同型を，指定済みの
+$A$ 上の同型を保って持ち上げられる．
+その同型で Poisson bivector を移すと，$E$ の base change により
+$E$ の引戻しの section が得られる．その section は
+もとの $A$ 上の section に一致し，$Q=0$ を満たすので，求める $P$ の点となる．
+
+原点で $Q$ は二次式であるから
+\[
+ T_{(0,0)}P=T_0S\oplus E_0
+ =H^1(T_X)\oplus H^0(\bigwedge^2T_X)
+\]
+である．$\pi=0$ における infinitesimal automorphism の作用は
+Poisson tangent 方向上で零なので，これは Poisson pair の変形の
+接空間そのものである．従って上の formally smooth な自然変換は
+接空間上で同型であり，完成局所環が hull を与える．
+\end{proof}
+
+\subsection{被約二成分と nilpotent 構造}
+
+\begin{lemma}\label{loc:fixed-poisson-cone}
+$X$ 上の affine Poisson 錐は，適当な線形座標により
+\[
+ N=\{a^2+bc=0\}\subset\mathbb A^3
+\]
+となる．これは $\slg$ の nilpotent cone で，
+被約既約な二次元錐である．
+\end{lemma}
+\begin{proof}
+MU の開 $\PGL_2$ 軌道の stabilizer は有限なので，
+global vector field の外積による写像
+\[
+ \bigwedge^2\slg\longrightarrow H^0(X,\bigwedge^2T_X)
+\]
+は単射である．両辺の次元は $3$ なので同型となる．
+Schouten quadratic は $\SL_2$ 同変な写像
+\[
+ \Sym^2V_2=V_4\oplus V_0
+ \longrightarrow H^0(-K_X)=V_{12}\oplus V_0
+\]
+であるから，その値は $V_0$ に入り，不変二次式の定数倍となる．
+この定数は零ではない．実際，$[H,E]=E$，$[H,F]=-F$ とすれば
+$[H\wedge E,H\wedge F]$ は $H\wedge E\wedge F$ の非零定数倍で，
+後者は開軌道上で非零である．
+$\bigwedge^2\slg\simeq\slg$ の下で得られる二次式は Killing form の倍数であり，
+適当な座標で $a^2+bc$ と書ける．この二次式は非退化で既約なので結論を得る．
+\end{proof}
+
+\begin{proof}[Theorem~\ref{loc:reduced-hull} の証明]
+Proposition~\ref{loc:quantization-comparison} と
+Lemma~\ref{loc:relative-poisson-hull} により
+$R=\widehat{\OO}_{P,(0,0)}$ と取れる．
+$S$ の形式座標と $E,F$ の局所基底を選ぶと，
+相対 Schouten 方程式は $a,b,c$ に関して斉次二次の14個の式になる．
+従って式\eqref{loc:ring-presentation}を得る．
+
+Loray--Pereira--Touzet\cite[Theorem 9.1]{LPT13} によれば，
+Picard 数1，指数1の滑らかな Fano 三様体で非零 Poisson 構造を持つのは
+MU 三様体だけである．Lemma~\ref{loc:commutative-slice}(2) と合わせると，
+$P$ の閉点の集合は
+\[
+ (S\times\{0\})\ \cup\ (\{0\}\times N)
+\]
+である．すべて $\kk$ 上有限型の代数的スキームであるから，
+Hilbert Nullstellensatz により
+\begin{equation}\label{loc:algebraic-reduction}
+ P_{\mathrm{red}}=(S\times\{0\})\cup(\{0\}\times N)
+\end{equation}
+が被約部分スキームとして成り立つ．
+
+ここで集合の解析的な近傍を形式スキームへ直接読み替える必要はない．
+$P$ の局所環は有限型 $\kk$ 代数の局所化なので excellent である．
+被約 excellent local ring の completion は被約であり，
+nilradical は Noetherian 性によって nilpotent なので，
+reduction と completion を交換できる．
+従って式\eqref{loc:algebraic-reduction}を完成すると
+\[
+ \sqrt I=(a,b,c)\cap(\mu_1,\ldots,\mu_9,a^2+bc)
+ =(a^2+bc,\mu_i a,\mu_i b,\mu_i c\mid1\leq i\leq9)
+\]
+を得る．これが式\eqref{loc:reduced-presentation}であり，
+二つの quotient の原点での evaluation を使えば
+式\eqref{loc:fiber-product}も従う．
+二つの因子はいずれも integral domain なので，minimal prime はちょうど二つである．
+それぞれの次元は $9,2$，その和 ideal の quotient は $\kk$ である．
+
+9次元の枝が幾何的な可換変形に対応することも確認できる．
+Faenzi の例外列は $\Ext^1(T,T)=\Ext^2(T,T)=0$ により
+可換変形へ一意に持ち上がり，その自己準同型代数の変形を与える．
+この変形の Kodaira--Spencer は HKR の $H^1(T_X)$ 成分への単射であり，
+階数 $9$ である．被約 integral な可換 base から hull への形式写像は
+いずれか一方の被約成分を通る．二次元錐の原点での接空間は3次元なので，
+この階数 $9$ の写像はその錐を通らない．
+従って9次元の滑らかな枝を通り，接写像が同型であることから
+形式逆写像定理によってこの枝の全体を与える．
+
+最後に $\mu_i a,\mu_i b,\mu_i c$ は $\sqrt I$ に入るが，
+$a,b,c$ に関して一次なので $I\subset(a,b,c)^2$ には入らない．
+従って $R$ に非零 nilpotent 元があり，$R$ は非被約である．
+また $s\ne0$ の可換零切断上では，被約局所スキームは滑らかな $S$ である一方，
+方程式が fiber 変数に二次なので $P$ の接空間にはさらに3次元の方向がある．
+従ってその点でも $P$ は非被約である．
+\end{proof}
+
+\begin{corollary}\label{loc:law-scheme}
+第\ref{mod:section}節の固定ブロック付き結合代数法則スキーム $\mathcal L$ に対し，
+\[
+ \widehat{\OO}_{\mathcal L,b_0}
+ \simeq R[[z_1,\ldots,z_{245}]]
+\]
+である．従ってその被約完成局所環の既約成分はちょうど二つで，
+次元は $254$ と $247$ である．被約二成分の交わりは
+245次元の滑らかな形式 germ で，$b_0$ の軌道方向に対応する．
+\end{corollary}
+\begin{proof}
+積を記述する ambient affine space を $C^2$ とする．
+$b_0$ の軌道接空間は $B^2=\im\delta_1$ で，次元は $245$ である．
+$C^2$ で $B^2$ の線形補空間 $N'$ を取り，
+基底変換群 $\Gamma$ の Lie 代数で $\ker\delta_1$ の補空間 $W$ を取る．
+$\dim W=245$ である．$1+w\in\Gamma$ となる $W$ の開近傍からの作用写像
+\[
+ W\times(b_0+N')\longrightarrow C^2,
+ \qquad(w,b)\longmapsto(1+w)\cdot b
+\]
+の原点での微分は同型なので，この写像は原点で \textup{\'etale} である．
+基底変換は結合律を保つから，$\mathcal L$ への base change は
+$W\times((b_0+N')\cap\mathcal L)$ となる．
+この横断法則スキームの completion は代数変形の hull である．
+hull の非標準的一意性により，それは $R$ と同型である．
+完成局所環の表示と，被約成分および交わりの記述が従う．
+\end{proof}
+
+\begin{corollary}\label{loc:transverse-a1}
+Theorem~\ref{mod:components} の被約既約成分
+$\mathcal C_{\mathrm{nc}}=\overline{\Gamma b_1}$ に対し，
+\[
+ \widehat{\OO}_{\mathcal C_{\mathrm{nc}},b_0}
+ \simeq
+ \kk[[z_1,\ldots,z_{245},a,b,c]]/(a^2+bc)
+\]
+である．従ってその形式特異点は MU 軌道に横断的な $A_1$ 表面特異点である．
+もう一方の被約成分は $b_0$ で滑らかな254次元の成分である．
+\end{corollary}
+\begin{proof}
+$\mathcal C_{\mathrm{nc}}$ は $b_0$ を通る247次元の成分である．
+Corollary~\ref{loc:law-scheme} の二つの形式成分の次元は互いに異なるので，
+これは二次元 Poisson 錐と245次元の軌道方向の積の成分に一致する．
+残る成分の完成局所環は
+$\kk[[z_1,\ldots,z_{245},\mu_1,\ldots,\mu_9]]$ である．
+\end{proof}
+
+\begin{corollary}\label{loc:incidence-scheme}
+MU に対応する $u_0\in\mathcal I_8$ において
+\[
+ \widehat{\OO}_{\mathcal I_8,u_0}\simeq R[[z_1,\ldots,z_{68}]].
+\]
+被約形式成分の次元は $77,70$，その交わりは68次元で滑らかである．
+\end{corollary}
+\begin{proof}
+Proposition~\ref{cla:quotient} の主束の次元は177なので，
+$u_0$ の $\operatorname{GL}(A)\times\operatorname{GL}(B)\times\operatorname{GL}(C)$
+軌道の次元は $245-177=68$ である．この群の変形商は，同命題により
+有限代数の変形 functor を与える．
+二つの Grassmann 多様体の積を滑らかな ambient scheme とし，
+68次元の軌道接空間に横断的な滑らかな切断を取る．
+作用写像に形式的逆関数定理を適用すれば，
+Corollary~\ref{loc:law-scheme} と同じ証明で，
+$\mathcal I_8$ の completion は68個の形式変数と変形 hull の積になる．
+従って，形式冪級数環を一般に打ち消す議論を使わずに表示を得る．
+被約成分とその交わりは Theorem~\ref{loc:reduced-hull} から従う．
+\end{proof}
+
+\begin{remark}\label{loc:higher-equations}
+相対 Poisson 模型ではすべての方程式が $\pi$ に関して二次なので，
+$\mu^2\pi$ 型など $\pi$ に一次の項は存在しない．
+任意の最小 $L_\infty$ 模型に現れる各表示を，この座標にそのまま同一視してはいけない．
+残る有限次元の問題は，rank $6$ から rank $14$ への相対写像
+$Q_\mu:\Sym^2E_\mu\to F_\mu$ の係数を決定することである．
+第\ref{mix:section}節の非零 Cartan 型三次障害は，この問題に追加の制約を与える．
+Theorem~\ref{loc:reduced-hull} は，その係数や全高次演算の計算を前提としない．
+\end{remark}

@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.3
+2026-12-05 / v0.4
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -221,7 +221,32 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 
 この主張の対象は $\operatorname{Perf}(B_t)$ である。Pym の $\operatorname{qgr}(A_t)$ との同値は未証明なので、LO26a §7.1 に残された Pym の切断環模型の minifold 性がそのまま解決したとは記さない。内在的な Serre 反標準環には $\operatorname{qprf}$ 表示と古典的反標準環に等しい Hilbert 関数を得るが、積や中心が $A^{(0)}_t$ または $A^{(-1)}_t$ と一致するとは主張しない。
 
-## 6. 現在の成果の分類と残る比較
+## 6. AS 型の大域的復元と局所量子化の比較
+
+### BP / ELO と高次表現論
+
+BP94 Theorems 4.2, 4.5 と ELO11 Proposition 6.7, Theorems 8.11, 8.13 の正逆の helix 構成を一次本文で確認した。大域次元と AS index が4である対象は、単純加群の有限分解を仮定すると Koszul になり、この逆復元が適用できる。全対象の同型類を四頂点 thread へ移す一般原理は既知理論であり、本研究の新規性に数えない。BP Proposition 5.1 の圏は socle の周期整合的な自明化を含むので、追加標識なしに strict 自己同型群まで有限 thread と一致すると主張しない。
+
+Herschend–Iyama–Oppermann, *n-representation infinite algebras*, Adv. Math. 252 (2014), 292–342, [DOI](https://doi.org/10.1016/j.aim.2013.09.023), [arXiv:1205.1272](https://arxiv.org/abs/1205.1272), [著者本文](https://opperman.folk.ntnu.no/n-repinf.pdf)：Definition 2.7 / Proposition 2.9 と Theorem 4.35 を確認した。ν3=S[-3] の逆反復の次数零集中が 3RI 条件。高次 preprojective algebra は Gorenstein parameter1 の graded bimodule4-CY。Noether/coherence は後続の qgr 議論で別に課す条件であり、本復元に勝手に追加しない。四項をまとめる次数の parameter1 と元の Z 添字の AS index4 を区別する。
+
+Grant–Iyama, *Higher preprojective algebras, Koszul algebras, and superpotentials*, Compos. Math. 156 (12) (2020), 2588–2627, [DOI](https://doi.org/10.1112/S0010437X20007538), [arXiv:1902.07878v3](https://arxiv.org/abs/1902.07878v3)：Definitions 3.4–3.5 / Remark 3.6 / Definition 3.8、Theorems 3.13–3.14、Corollary 4.3、Theorem 4.21 を確認した。四次 coevaluation tensor w の微分には符号付き循環和 `w−ρw+ρ²w−ρ³w` を用いる。ordinary cyclic class として符号を落とさない。3RI と Koszul の仮定から元の関係を二次 Jacobi 関係として回収できることが、I8 の明示的非 AS 反例の根拠である。
+
+Faenzi04 Definition 3.2、Lemma 6.1、Remark 6.5、Corollary 6.8 は、対称 net Ψ から第一関係 ψ(A_F) を与える。MU の具体例は §8.2 / Proposition 8.3。従って可換 V22 の第一関係は対称化可能であり、本稿の明示的 MU net と整合する。既存の対称 net の幾何と、本稿で計算した非対称な Jordanian net・completion の局所一意性を区別する。
+
+### 全結合変形と Poisson pair
+
+| 一次資料 | 確認した箇所と適用 |
+| --- | --- |
+| Keller, *Derived invariance of higher structures on the Hochschild complex*, 2003 preprint（著者版2018-05-16）[本文](https://webusers.imj-prg.fr/~bernhard.keller/publ/dih.pdf) | Theorem 3.2 / §4。tilting 同値を通じた Hochschild complex の B∞ 不変性。刊行誌は推測しない。 |
+| Lowen–Van den Bergh, *Hochschild cohomology of abelian categories and ringed spaces*, Adv. Math. 198 (2005), 172–221 [DOI](https://doi.org/10.1016/j.aim.2004.11.010), [本文](https://arxiv.org/pdf/math/0405227) | Theorems 6.1, 7.5.1 / Corollaries 7.7.2–7.7.3。群だけでなく Ho(B∞) 内の比較。 |
+| Van den Bergh, *On global deformation quantization in the algebraic case*, J. Algebra 315 (2007), 326–395 [DOI](https://doi.org/10.1016/j.jalgebra.2007.02.012), [著者本文](https://cantate.be/site/algebraic_quantization.pdf) | Theorems 1.1, 3.1 / Introduction (1.6)。global formality、affine covering の線型圏、twisted associative deformation。 |
+| Yekutieli, *Twisted deformation quantization of algebraic varieties*, Adv. Math. 268 (2015), 241–305 [DOI](https://doi.org/10.1016/j.aim.2014.09.003), [本文v5](https://arxiv.org/pdf/0905.0488) | Corollary 7.5 / Theorems 10.6, 11.1 / Corollary 11.2。係数環に自然な量子化、H1(O)=H2(O)=0 による ordinary/twisted の同型類比較。引用キー Yekutieli14 は確認した2014年v5を指し、書誌の刊行年は2015年。 |
+
+Yekutieli の Poisson deformation は基礎可換多様体の変形も含む。H1(T)=0 を課して固定層上の star product に限定する Corollary 11.3 を本件へ適用しない。比較は Artin 係数環上の同型類 functor であり、自己同型群を含む strict な群oidの同値を無条件には述べない。
+
+LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑らかな Picard数1 Fano 三様体が MU に限ることを実際に述べる。BFT21 Theorem A / Appendix A, MM1.10 から MU の bivector 高次コホモロジー消滅と h0=3 を得る。本稿はこれらに代数的 Hilbert slice、指定された低次同型を保つ lifting、excellent completion を加え、MU の被約 hull を求める。既知の Poisson 分類そのものを新規結果とはせず、この具体的な hull 表示の先行性は未確認とする。
+
+## 7. 現在の成果の分類と残る比較
 
 | 内容 | 現在の位置付け | 未確認・未解決部分 |
 |---|---|---|
@@ -231,7 +256,9 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 | Euler 補正後の $E_8$ 中心・明示的 Ore 表示 | 本稿に証明を記載した具体的帰結 | 同じ量子 MU の明示計算の先行性は未確認 |
 | 41 次元同変 End 代数とその量子化 | Faenzi の入力を用いる明示模型 | 幾何学的同定と式・計算を個別に確認する |
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
-| MU 点で少なくとも二成分、標識した可換 locus との交点が MU | [モジュライ節](../papers/sections/moduli.tex)に厳密階数計算・可換変形・軌道次元からの証明 | 全成分数・交差スキーム・大域 AS-regular 分類・先行性は未確定 |
+| MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hull の全係数・冪零指数、大域分類、先行性は未確定 |
+| 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
+| I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |
 | AS-regular helix Z 代数と有限 thread の形式変形の同値 | BP / ELO / DDL の既知結果の適用 | 一般比較定理は本研究の新規性に数えない。Pym の切断環とは別対象 |
 | 固定した非零 Poisson 方向に沿う $d_2:V_8\to V_{12}$ の非零 Cartan 積 | 主稿の混合障害の節。剛性、重み、実際の導分の持上げから内在的微分を決定 | 最小 $L_\infty$ 模型の数値係数・全 Kuranishi 写像・全分類は未決定。先行性は未確認 |
 | $\operatorname{Perf}(B_t)$ と $D^b\operatorname{qgr}(A_t)$ の比較 | 独立した比較問題 | 形式近傍の議論だけで有限パラメーター同値を主張しない |
@@ -241,10 +268,10 @@ Loginov–Orlov, *Three-dimensional noncommutative Fano minifolds*, [arXiv:2610.
 
 非零 Poisson 方向を $x^2\in V_2$ に規格化したとき、現行原稿の新しい到達点は $d_2=c\,x^4\cdot:V_8\to V_{12}$、$c\ne0$ である。$E_2$ 頁で残る $V_8$ に対し、実際の導分 $-\log(1-tE)/t$ が $E$ を持ち上げること、重み、非零ファイバーの $\mathrm{HH}^2=0$ を合わせて示す。これにより $\mu\pi^2$ 型の混合高次障害の非消滅が検出される。スペクトル系列は有限自由複体の局所化を介して用い、通常の $t$ 進 $E_\infty$ と一般ファイバーを無説明に同一視しない。これは特定の形式族に沿う内在的微分の主張であり、最小 $L_\infty$ 模型の全高次積や全変形空間を求めたという主張ではない。
 
-局所モジュライの最優先課題は成分数と交差のスキーム構造である。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
+最優先課題は Faenzi 型 AS-regular Z 代数の大域分類である。MU の被約形式二成分とその交わりは決定したが、full hull の冪零構造は残る。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
 
-## 7. 調査の到達範囲
+## 8. 調査の到達範囲
 
 2026-12-05 に、MU / Mukai–Umemura / $V_{22}$ と quantum、noncommutative、Jordanian、deformation、Hochschild、rigidity、tilting、center / centre、$E_8$、Cox、icosahedral を組み合わせ、一般的な solvable-pair 文献と幾何学文献を横断して調査した。直接の MU 量子化の先行例は Pym15 まで遡り、Cox 環・二十面体不変式・同変例外列・最新の minifold 文献を比較対象に含めた。
 
-一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性、ここから導いた変形成分・可換 locus との交わりの優先権は未確定である。新規性評価の次の具体的な作業は、量子 MU の中心・Hochschild 剛性・混合障害・変形モジュライに関する引用追跡と、既知の geometric helix の量子化定理との比較である。
+一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性、具体的な被約局所環・net・completion・可換 locus との交わりの優先権は未確定である。新規性評価の次の具体的な作業は、この数値型の AS / 3RI 分類、MU の被約局所変形環、量子化の剛性・net・中心に関する引用追跡である。
