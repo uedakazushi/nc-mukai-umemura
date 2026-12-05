@@ -6213,6 +6213,87 @@ $C_Y=0$，$(g_Y)_{W_+}=0$，$S_{W_+}=0$ により零となるが，
 左辺は $-I_{W_+}$ であり矛盾する．
 \end{proof}
 
+\begin{theorem}[Jordan 型 $(3,1)$ における安定・一般階数六の排除]
+\label{loc:jordanian-boundary-three-lines-j31-stable-six-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の状況で，
+第二 net が安定なら第二 pencil の一般階数は五である．
+\end{theorem}
+\begin{proof}
+一般階数六と仮定する．系~\ref{loc:jordanian-boundary-three-lines-j31-negative-root}
+の記号を用いる．正則部は $W=W_0\oplus W_-$ で，$W_-$ は根 $-1$ の一次元空間である．
+$W_0$ で $J=e\tau$ とし，$\tau$ は $W_-$ では零とする．
+$S=(s_1,s_2)$，$H=(h_1,h_2)^{\mathsf T}$ とする．
+右特異部の零での核直線は
+$\ker Y\cap Z^{-1}(\im Y)$ に入るため，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} から
+$s_2$ の $W_-$ 成分は零である．また $B(W_-)\subset\im L_+$ なので，
+$H|_{W_-}=(b,b)^{\mathsf T}$ と書ける．
+$He=0$ は前系と同じである．左特異終点で $\ell=(-1,1)$ とすると，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-zero-root-quotient} の
+$H_0\ne0$ と $\pi B|_{\ker(Y|_{W_0})}=0$ により $\ell H=h\tau$ ($h\ne0$) である．
+従って $\tau C_M=0$ であり，
+$G_M=\tau g_M$ と置けば $hG_Y=1$，$hG_Z=-1$ となる．
+
+$t=\tau s_1$，$u=\tau s_2$，$r_M=p_M e$ とする．
+$W_-$ の基底を一つ選び，$a=(s_1)_-$，
+$U_M=b(g_M)_-$，$V_M=a(p_M)_-$ と置く．
+$M=\alpha Y+\beta Z$ の正則方程式の $W_-$ 対角成分，跡，
+および左から $J$ を掛けた式の跡から順に
+\[
+ 2U_M-V_M=\alpha+\beta,\qquad
+ r_M t=5\beta+U_M,\qquad r_M u=0
+ \tag{*}
+\]
+を得る．実際，$W_-$ では $J=-I$ である．跡の式は
+$\alpha+4\beta=U_M-2\beta+r_M t-V_M$ であり，
+$J$ を掛けた式の跡は
+$-(\alpha+\beta)=-2U_M+V_M-r_Mu$ である．
+後者で $[C_M,J]=0$，$He=0$，$(s_2)_-=0$ を使う．
+正則方程式に左から $\tau$ を掛けて $s_2$ に適用すると，
+$C_M S=0$ と $(*)$ から $2\beta u=G_M h_2s_2$ となる．
+$Y$，$Z$ の順に適用して $h_2s_2=u=0$ である．
+
+まず $C_Y=0$ は不可能である．実際，
+Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の方程式から，
+$\gamma=p_Yg_Y\ne0$（零なら $J^3=0$）であり，
+\[
+ 2Jg_Y=\gamma s_2,\qquad 2p_YJ=-\gamma h_2 .
+\]
+従って $(g_Y)_-=0$，$s_2=(2G_Y/\gamma)e$，$r_Y=0$ となる．
+$U_Y=0$ なので $(*)$ により $V_Y=-1$ であり，
+第二の式の $W_-$ 成分から $b a=-2/\gamma$ を得る．
+また $h_2|_{W_0}=0$ である．実際，
+$p_Y J|_{W_0}=r_Y\tau=0$ である．
+従って $h_2s_1=b a$，かつ $h_2g_Z=-1$ から $U_Z=-1$ である．
+$Y$ の正則方程式に左から $\tau$ を掛けて $s_1$ に適用すると，
+$p_YJs_1=r_Yt-V_Y=1$ および $u=0$ から
+$0=G_Y b a+t$，すなわち $t=2G_Y/\gamma$ となる．
+$p_Z s_2=1$ より $r_Zt=1$ であるが，$(*)$ では $r_Zt=5+U_Z=4$ となる．
+
+次に $t\ne0$ と仮定する．$C_M$ は $W_-$ 上で零であり，
+$W_0$ 上で $e$ と $(s_1)_0$ を殺す．これらは $t\ne0$ により独立なので，
+$C_M$ の階数は高々一である．非零ならその核は両ベクトルの張る平面であり，
+冪零性から像もこの平面に入る．また $\tau C_M=0$ だから像は $\mathbb C e$ に入る．
+従って正則作用の線型包は高々一次元となる．
+前記の零作用方向の議論により，作用の消える方向は重複度三の根零の方向 $Y$ である．
+これは $C_Y\ne0$ に反する．よって $t=0$ である．
+
+$(*)$ により $U_Y=0$，$V_Y=-1$，$U_Z=-5$ なので $a,b$ はともに非零である．
+$t=u=0$ を使って $Y$ の正則方程式に左から $\tau$ を掛け $s_1$ に適用すると，
+$G_Y h_2s_1=0$，すなわち $h_2s_1=0$ となる．
+従って $h_2$ は $W_0\cap\ker\tau$ 上で非零である．実際，
+この制限が零なら $h_2s_1=b a\ne0$ となる．
+この二次元空間で $h_2$ は $e$ を殺すから，$\tau C_M=HC_M=0$ と合わせて
+$C_M$ の像は $\mathbb C e$ に入る．
+一方，$C_Y,C_Z$ は一次独立でなければならない．従属なら
+零作用方向があり，それは $Y$ となって矛盾するからである．
+$W_0/\mathbb C e$ は二次元なので，両作用の共通核は $W_0$ で $\mathbb C e$ に等しい．
+従って $C_M S=0$ により $(s_1)_0\in\mathbb C e$ となる．
+再び $h_2s_1=b a\ne0$ となり矛盾する．
+
+安定な第二 net の pencil の一般階数は五または六なので，結論を得る．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

@@ -443,6 +443,32 @@ def check_regular_root_trace_equations():
     print("Three symbolic regular-root trace identities checked")
 
 
+def check_negative_root_trace_equations():
+    jordan = sp.diag(0, 0, 0, -1)
+    jordan[0, 1] = 1
+    s = sp.Matrix(3, 2, sp.symbols("s:6")).col_join(sp.Matrix([[sp.Symbol("a"), 0]]))
+    b = sp.Symbol("b")
+    h = sp.zeros(2, 1).row_join(sp.Matrix(2, 2, sp.symbols("h:4"))).row_join(sp.Matrix([b, b]))
+    p = sp.Matrix(1, 4, sp.symbols("p:4"))
+    g = sp.Matrix(4, 1, sp.symbols("g:4"))
+    raw = sp.Matrix(4, 4, sp.symbols("C:16"))
+    relations = sp.solve(
+        list(raw * jordan - jordan * raw) + [raw[3, 3]], list(raw), dict=True
+    )
+    action = raw.subs(relations[0])
+    change = sp.Matrix(4, 4, sp.symbols("T:16"))
+    right = action * change - change * action + (-jordan * g).row_join(g) * h
+    right -= s * (-p * jordan).col_join(p)
+    u = b * g[3]
+    v = s[3, 0] * p[3]
+    trace = u + (h * g)[1] + p[0] * s[1, 0] - v - (p * s)[1]
+    trace_with_jordan = -2 * u + v - p[0] * s[1, 1]
+    assert sp.expand(right[3, 3] - (2 * u - v)) == 0
+    assert sp.expand(sp.trace(right) - trace) == 0
+    assert sp.expand(sp.trace(jordan * right) - trace_with_jordan) == 0
+    print("Three symbolic negative-root block and trace identities checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -454,3 +480,4 @@ if __name__ == "__main__":
     check_two_two_equations()
     check_quotient_commutator()
     check_regular_root_trace_equations()
+    check_negative_root_trace_equations()
