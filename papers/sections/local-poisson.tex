@@ -1301,6 +1301,132 @@ Theorem~\ref{ptd:rank-reduction} は $U_-$ が $(3,2)$ または商が $(2,3)$ �
 その縮約階数が七であることを要求するので，結論が従う．
 \end{proof}
 
+\begin{proposition}[安定な Borel 固定 $(3,4)$ net の表示]
+\label{loc:jordanian-tangent-four-three-forms}
+第二 net の係数平面で固定点を $[1:0:0]$，固定直線を $z=0$ とする．
+Jordanian の $L^2Q$ 型で用いる任意の安定な Borel 固定 $(3,4)$ net は，
+次の五形のいずれかである（$D_q$ は $q=z^2,4xz-y^2$ の二形を表す）：
+\[
+ \begin{aligned}
+ A_1&=\begin{pmatrix}-z&0&0\\0&-z&0\\x&y&-z\\0&2x&y\end{pmatrix},
+ & A_2&=\begin{pmatrix}0&-z&0\\-z&0&0\\y&0&-z\\0&x&y\end{pmatrix},\\
+ D_q&=\begin{pmatrix}
+ 0&z&-y\\-z&0&x\\y&-x&0\\(Q_q(x,y,z)^{\mathsf T})^{\mathsf T}
+ \end{pmatrix},
+ & H_a&=\begin{pmatrix}
+ z&0&0\\-y&z&0\\(a-d)x&-y&z\\0&dx&-y
+ \end{pmatrix},\qquad d=\frac{2a}{6-a},\quad a\ne6 .
+ \end{aligned}
+\]
+ここで $Q_q$ は $q$ の対称行列であり，$D_q$ の最後の行は
+$Q_q(x,y,z)^{\mathsf T}$ の転置である．
+\end{proposition}
+\begin{proof}
+$4\times3$ の安定 net の一般階数は三である．
+階数一以下は共通核または共通像直線を持つ．
+一般階数二なら二行の外積から次数二以下の primitive な右核ベクトルが得られる．
+定数なら共通核である．一次なら一次成分の張る次元が二の場合，
+二次元 source が共通の直線に写る．張る次元が三の場合，
+各行は三変数の Koszul syzygy なので四行の間に定数関係があり，
+全矢印の像が target を張らない．右核ベクトルの次数が二なら，
+独立な二行の外積はその定数倍であり，任意の他の行との外積についても同じである．
+従って全行はその二行の定数線型結合となる．いずれも安定性に反する．
+
+極大小行列式の最大公約因子の次数を $j$ とする．割った後の primitive な左核行は
+次数 $3-j$ であり，その座標の張る多項式空間は Borel 不変である．
+$j=3$ は共通像のため不可能である．$j=2$ では左核は一次である．
+その成分の張る次元が二なら，対応する二行への各列の射影は
+二変数の一次 syzygy の定数倍なので，二次元 source が残る二次元 target に入り不安定である．
+次元一も不可能である．従って三変数の Koszul syzygy により
+初めの三行は交代行列と定数行列の積となる．この定数行列に核があれば
+source 直線が最後の target 直線に入り不安定なので，可逆である．
+最後の行の交代部分を除くと $D_q$ の形になる．
+最大公約因子 $q$ の直線は Borel 不変であり，二次式の冪単不変部分の
+トーラス固有直線は $z^2$ と $4xz-y^2$ の二つである．
+
+$j=1$ では左核の成分は二次式である．張る次元が二以下の場合，
+primitive 性によりその成分間に一次 syzygy がなく，安定性に反する．
+$\operatorname{Sym}^2$ の冪単作用は，
+$x^2,xy,y^2+2xz,yz,z^2$ の長さ五の鎖と不変式 $4xz-y^2$ に分かれる
+（各鎖成分の非零定数倍を許す）．
+三次元の不変部分空間で primitive なものは
+$\langle y^2+c xz,yz,z^2\rangle$ である．
+その一次 syzygy 空間は二次元なので，三列の線型結合の一つが
+残りの target 直線へ写り不安定になる．
+四次元の不変部分空間は
+\[
+ \langle xy,y^2+2xz,yz,z^2\rangle,\qquad
+ \langle xz,y^2,yz,z^2\rangle
+\]
+の二つである．前者の一次 syzygy 空間は $A_1$ の三列が張る．
+後者では一次 syzygy 空間は重み $3,4,4,5$ の四次元で，
+順に
+\[
+ (-y,0,x,0),\quad(0,-z,y,0),\quad(-z,0,0,x),\quad(0,0,-z,y)
+\]
+を基底とする．冪単作用は第一元を第三へ，第二・第三を第四へ非零に送る．
+従って三次元の不変な列空間は，第二・第三・第四の張る空間，
+または第一・第三・第四の張る空間である．
+後者は第二行が零なので安定でない．前者が $A_2$ である．
+ここで左核の表示を固定すると target の作用は二次式の作用から決まり，
+Borel 固定性はこの一次 syzygy 空間での列空間の不変性を意味する．
+
+$j=0$ では Hilbert--Burch により長さ六で conic に含まれない
+固定点 $[1:0:0]$ 上のスキームが得られる．
+$x=1$ で $u=y/x,v=z/x$ と書く．conic に含まれないことから
+$1,u,v,u^2,uv,v^2$ が座標環の基底である．重みは $1,2$ なので
+$u^3=a uv$，$u^2v=d v^2$，重み五以上は零となる．
+冪単導分は $D(u)=u^2-2v$，$D(v)=uv$ であり，
+$D(u^3-a uv)=0$ を座標環で課すと $(a-6)d+2a=0$ となる．
+従って $a\ne6$，$d=2a/(6-a)$ である．
+斉次化した ideal の三次生成元
+$y^3-a xyz,\ y^2z-d xz^2,\ yz^2,\ z^3$ の
+一次 syzygy 行列が，符号を除いて表示した $H_a$ である．
+\end{proof}
+
+\begin{corollary}[$c_-=c_+=4$ に残る部分・商の組]
+\label{loc:jordanian-tangent-four-four-pairs}
+Proposition~\ref{loc:jordanian-tangent-no-three} の向きで
+$c_-=c_+=4$ となる Jordanian AS 境界点を考える．
+第二 net の不安定化部分を $U$，商を $V$ とすると，
+$(U,V)$ は次の二つの形に限られる：
+\[
+ (D_{4xz-y^2}^{\mathsf T},A_1),\qquad
+ (D_{4xz-y^2}^{\mathsf T},H_a).
+\]
+これらの組の extension と AS 性は未判定である．
+\end{corollary}
+\begin{proof}
+$U,V$ はともに安定で，Borel 群がその同型類を固定する．
+従って $U^{\mathsf T},V$ は Proposition~\ref{loc:jordanian-tangent-four-three-forms}
+の五形に入る．\(U,V\) の縮約階数は両方とも十でなければならず，
+$\operatorname{Hom}(V,U)=0$ でなければならない
+（Theorem~\ref{ptd:rank-reduction} とその前の Schur 条件）．
+縮約の行簡約から $A_2$ はどちらの向きでも階数九以下であり，
+$D_{4xz-y^2}$ は転置しない向きでは階数十一以上である．
+後者は分裂商の第一 net で階数十二，非分裂商では
+$\lambda\ne-1/3$ で十二，$\lambda=-1/3$ でも十一となる．
+
+さらに $U^{\mathsf T}$ と $V$ をともに
+$(A_1,A_2,D_{z^2},D_{4xz-y^2},H_a)$ の順に並べると，
+$\dim\operatorname{Hom}(V,U)$ の一般値の表は
+\[
+ \begin{pmatrix}
+ 4&4&3&0&2\\
+ 4&5&3&1&3\\
+ 3&3&4&1&2\\
+ 0&1&1&4&0\\
+ 2&3&2&0&2
+ \end{pmatrix}
+\]
+である（両側が $H$ 型の場合は独立なパラメーターを用いる）．
+これは三つの矢印の可換条件の有理函数体上の行簡約で得られ，
+正の項は特殊値でも零にならない．
+階数条件と合わせれば表示した二組だけが残る．
+この階数と Hom の検算は
+\texttt{scripts/verify\_regular\_jordanian.py} で再現できる．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

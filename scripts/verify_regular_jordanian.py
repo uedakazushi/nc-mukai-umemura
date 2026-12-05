@@ -128,9 +128,85 @@ def check_tangent_small_factors():
     assert rank_minor(nonsplit_curve.subs({a: 1, lam: -1}))[0] == 6
 
 
+def check_tangent_four_three_pairs():
+    """Use function-field ranks for the five (3,4) forms and their Hom table."""
+    x, y, z, a, b, lam = sp.symbols('x y z a b lambda_tangent')
+    d = 2*a/(6-a)
+    cross = sp.Matrix([[0, z, -y], [-z, 0, x], [y, -x, 0]])
+    factors = [
+        sp.Matrix([[-z, 0, 0], [0, -z, 0], [x, y, -z], [0, 2*x, y]]),
+        sp.Matrix([[0, -z, 0], [-z, 0, 0], [y, 0, -z], [0, x, y]]),
+        cross.col_join(sp.Matrix([[0, 0, z]])),
+        cross.col_join(sp.Matrix([[2*z, -y, 2*x]])),
+        sp.Matrix([[z, 0, 0], [-y, z, 0], [(a-d)*x, -y, z], [0, d*x, -y]]),
+    ]
+    split = tangent_first_arrows(sp.zeros(2), sp.eye(2))
+    nonsplit = tangent_first_arrows(sp.Matrix([[0, 1], [0, 0]]),
+                                    sp.Matrix([[0, lam], [1, 0]]))
+
+    def field_matrix(matrix):
+        return sp.polys.matrices.DomainMatrix.from_Matrix(matrix).to_field()
+
+    def contraction(arrows, factor):
+        return sum((sp.kronecker_product(n, factor.diff(variable))
+                    for n, variable in zip(arrows, (x, y, z))),
+                   sp.zeros(4 * factor.rows, 4 * factor.cols))
+
+    for arrows in (split, nonsplit):
+        for factor in (factors[1], factors[1].T):
+            assert field_matrix(contraction(arrows, factor)).rank() <= 9
+    assert field_matrix(contraction(split, factors[3])).rank() == 12
+    nonsplit_quadratic = contraction(nonsplit, factors[3])
+    over_field = field_matrix(nonsplit_quadratic)
+    columns = over_field.rref()[1]
+    rows = over_field.extract(range(nonsplit_quadratic.rows),
+                              columns).transpose().rref()[1]
+    assert len(columns) == 12
+    assert sp.factor(nonsplit_quadratic.extract(rows, columns).det()) == -3*lam-1
+    assert field_matrix(nonsplit_quadratic.subs(lam, -sp.Rational(1, 3))).rank() == 11
+
+    source_map = sp.Matrix(4, 3, sp.symbols('source_map:12'))
+    target_map = sp.Matrix(3, 4, sp.symbols('target_map:12'))
+    hom_dimensions = []
+    for dual_subnet in factors:
+        row = []
+        for quotient in factors:
+            quotient = quotient.subs(a, b)
+            equations = [entry for variable in (x, y, z)
+                         for entry in target_map*quotient.diff(variable)
+                         - dual_subnet.T.diff(variable)*source_map]
+            differential, _ = sp.linear_eq_to_matrix(equations,
+                                                       list(source_map)+list(target_map))
+            row.append(24-field_matrix(differential).rank())
+        hom_dimensions.append(row)
+    assert hom_dimensions == [
+        [4, 4, 3, 0, 2],
+        [4, 5, 3, 1, 3],
+        [3, 3, 4, 1, 2],
+        [0, 1, 1, 4, 0],
+        [2, 3, 2, 0, 2],
+    ]
+
+
+    # The remaining pairs admit generic rank-preserving extension directions.
+    for arrows, expected in ((split, 1), (nonsplit, 2)):
+        kappa_subnet = field_matrix(contraction(arrows, factors[3].T))
+        cokernel = kappa_subnet.transpose().nullspace().to_Matrix()
+        for quotient in (factors[0], factors[4]):
+            kernel = field_matrix(contraction(arrows, quotient)).nullspace().to_Matrix().T
+            assert cokernel.rows == kernel.cols == 2
+            connecting_columns = [
+                (cokernel * sp.kronecker_product(arrow, sp.eye(3)[:, i]*sp.eye(3)[j, :])
+                 * kernel).reshape(4, 1)
+                for arrow in arrows for i in range(3) for j in range(3)
+            ]
+            assert field_matrix(sp.Matrix.hstack(*connecting_columns)).rank() == expected
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
+    check_tangent_four_three_pairs()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -238,6 +314,7 @@ def main(repo_root):
         'tangent_dominant_first_net_checked':True,
         'tangent_dominant_nilpotent_lifts_checked':True,
         'tangent_dominant_small_factors_checked':True,
+        'tangent_dominant_four_three_pairs_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
