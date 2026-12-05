@@ -1,6 +1,6 @@
 # 対称第一関係から幾何的 thread への認識
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 主稿 `atr:constant-rank` と `geo:section` に、束条件と滑らかさから canonical completion の AS-regular 性を得る証明を収めた。このノートは仮定・写像・残る分類問題を整理し、本文の証明は複製しない。
 
@@ -64,4 +64,46 @@ canonical completionでK=ZとS=im ell2を固定すると、δκ Z=0はδβ ell2=
 
 一方、det Nが滑らかな四次曲線C_Nなら、Beauvilleの次数2の非有効線束L_Nを持つ。対称化はL_N²=ω_Cと同値である。第一判別四次曲線とf_βは別対象であり、Schreyer §6、Theorem6.1・Corollary6.3では一般netのScorza対応を介して結び付けられる。κ(N,β)rank20から **任意のNがcanonicalなScorza theta pairに対応すること** は未証明である。既存のcanonicalな構成の輪を、他のNの不存在の証明として使わない。
 
-このため固定βで4×4の第一netを動かす反対向きの有限候補問題が有用となる。始点ブロックの階数(15,17)から固定βの第一net候補は有限個であると証明した（`rec:finite-first-relations`）。Schur(4,4)表現のEuler制限により第一netは自動的に半安定である（`rec:first-net-semistable`）。次は射影的(4,4)半安定GITのrankκ≤20 locusから非canonical・非対称Nを排除する。非零Jordanianではβ(1,1,1)が可逆（det=107053056）なので、AS⇒constant rank6は全域では成立しない。
+このため固定βで4×4の第一netを動かす反対向きの有限候補問題が有用となる。始点ブロックの階数(15,17)から固定βの第一net候補は有限個であると証明した（`rec:finite-first-relations`）。Schur(4,4)表現のEuler制限により第一netは自動的に半安定である（`rec:first-net-semistable`）。MUの第二netの全射影的fiberはSpec Cで、量子化直線への引戻しはA1と決定した。MU開近傍の全候補も既知二族で覆われる。次はその近傍外のrankκ≤20 locusから非canonicalな候補を排除する。非零Jordanianではβ(1,1,1)が可逆（det=107053056）なので、AS⇒constant rank6は全域では成立しない。
+
+## 7. 滑らかな古典的第二netからの存在
+
+`rev:constant-beta-existence` は全点rank6でX_βが滑らかな任意の第二netに対し、(E2,U,Q*,O)から元のβを第二積に持つAS completionを与える。Kuznetsov Thm4.1の完全例外列、Polishchuk §1(1.1)のhelix延長、KuznetsovのHom次元3とtautological評価のcontraction同定による。第一netの対称性、apolar syzygy束条件、Scorza対応の一般性を追加しない。これは既知の幾何的定理からの構成であり、存在そのものの新規性を主張しない。
+
+Mukai束の例外性・大域生成性から相対Quotにétale局所切断を作り、一意性により相対GITへ降下する。逆向きproper伝播と合わせると、第二netのMU開近傍では全AS completionが一意である。第一関係を固定する前向きの一意性とは基底が異なるため、§3の未解決点を無条件に解消したとはしない。全smooth古典的第二netでの唯一性と第一netのcanonicalなScorza認識が次の問題である。
+
+## 8. 未知の第一netからMukai束へ進むための具体的条件
+
+滑らかな定階数6の交代βを固定し、N:R→A⊗B、dim R=dim A=4、rankκ=20とする。K_N=kerκ（次元8）からX_β上の束複体
+
+\[
+\mathcal F_N=[K_N\otimes\mathcal O_X\longrightarrow R\otimes\mathcal Q
+                     \longrightarrow A\otimes\mathcal U^*]
+\]
+
+を次数−2,−1,0に置く。第一写像はR⊗VからR⊗Qへの射影、第二写像はκをU*へ射影したもので、等方性によりR⊗U上で消える。U∈X_βにおいてh_N(U)=dim(K_N∩(R⊗U))と置く。転置netについても同様に定めると、fiber cohomologyの次元は
+
+\[
+(h_N(U),\ h_N(U)+h_{N^{\mathsf T}}(U)-4,\ h_{N^{\mathsf T}}(U)).
+\]
+
+証明は点ごとの分裂V=U⊕Q、V*=U^⊥⊕U*からκ=[[a,b],[0,c]]と書く線型代数である。交代性よりcの転置は符号を除き転置netのUへの制限だから、rank a=12−h_N、rank c=12−h_{N^T}となる。ρ:ker c→coker aをbが誘導する写像とすると、rankκ=rank a+rank c+rankρよりrankρ=h_N+h_{N^T}−4。さらにK_N→ker cの像はkerρ、核はker aであり、上の三項が得られる。
+
+従って全等方Uでh_N+h_{N^T}≥4である。両方が全点で2なら複体は中央で完全、両端cohomologyはrank2の束になる。**AS条件からこの点別の二つの値が2になるかは未証明**であり、rankκ=20のみから既に従ったとはしない。この条件を示し、得られたrank2束をMukai束として認識することが、全域一意性への幾何的な着手点となる。
+
+幾何的completionでは実際に両端はE2,E2*であり、h_N=h_{N^T}=2となる。数値一致ではなく、完全列(O,Q,U*,E2*)の評価写像による連続左変異から
+
+\[
+0\to\mathcal E_2\to K_N\otimes\mathcal O_X\to R\otimes\mathcal Q
+ \to A\otimes\mathcal U^*\to\mathcal E_2^*\to0
+\]
+
+を得る。具体的にA=Hom(U*,E2*)とし、次数一生成・quadratic–Koszul性からRHom(Q,L_{U*}E2*)=R[1]、RHom(O,L_Q L_{U*}E2*)=K_N[2]となる。連続変異の四項複体（次数−3,−2,−1,0）はSerre変異公式によりS_X(E2*)=E2*(−H)[3]=E2[3]である。従って上の完全性と端束の同定が従う。これはgeo:fundamentalの別の完全列と混同しない。
+
+別の近道の障害も明確である。Γを頂点1,2,3の部分代数、M_N=P0|_Γとすると、次元ベクトルは(4,8,8)で、射影分解は
+
+\[
+0\to K_N\otimes P_3\to R\otimes P_2\to A\otimes P_1\to M_N\to0.
+\]
+
+自己Ext複体の項は(16,32,64)、始点gateで微分rank(15,17)なので(End,Ext¹,Ext²)の次元は(1,0,47)となる。M_Nは剛的でも例外対象ではない。Mukai束の一意性をこの制限加群へ直接適用できない理由であり、これは計算的推測ではなく始点複体の帰結である。

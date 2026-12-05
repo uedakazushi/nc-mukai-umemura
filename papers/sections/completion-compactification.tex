@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\section{射影的 MU completion 空間と古典側の一般一意性}
+\section{射影的 completion 空間と両方向の分類}
 \label{cpp:section}
 
 本節では，第二 net の最大階数から半安定性を認識し，射影的な MU completion 空間の
@@ -492,3 +492,481 @@ $\Omega$ 上で成立する．AS 第一関係は半安定であり，安定点�
 最後に閉埋め込みは基底変換で保たれ，仮定した既知の族はその section を与える．
 section を持つ閉埋め込みは同型である．
 \end{proof}
+
+
+\subsection{Jordanian 第二 net と量子化直線上の全逆向き fiber}
+
+既知の量子化族の第二の積を
+$\beta_t=m_{123}^{(t)}:B\otimes C\twoheadrightarrow F$ と書く．
+ここでは $B=V_2$，$C=F=V_6$ であり，$\beta_0$ は MU の第二 net である．
+$\beta_t$ は全 $t\in\mathbb A^1$ で全射なので，射
+\[
+ b:\mathbb A^1\longrightarrow\mathcal B,
+ \qquad t\longmapsto\beta_t
+\]
+を定める．以下の結論には逆向きの相対逆 twist は必要ない．
+MU fiber の全分類，proper な伝播，既知の族のトーラス同変性を用いる．
+
+\begin{lemma}[逆向き rank locus の基底変更とトーラス作用]
+\label{rev:scaling-equivariance}
+$G_\beta=\operatorname{GL}(B)\times\operatorname{GL}(C)\times\operatorname{GL}(F)$
+は $\mathcal B$ に通常の基底変更で作用し，
+$p_{\mathrm{rev}}:\overline{\mathcal Z}_{\mathrm{rev}}\to\mathcal B$ はこの作用に同変である．
+単項式基底において
+\[
+ D_B(s)=\operatorname{diag}(s,1,s^{-1}),\qquad
+ D_C(s)=D_F(s)=\operatorname{diag}(s^3,s^2,s,1,s^{-1},s^{-2},s^{-3})
+\]
+とすると，任意の $s\in\mathbb G_m$，$t\in\mathbb A^1$ に対して
+\begin{equation}\label{rev:beta-scaling}
+ \beta_{st}\bigl(D_B(s)\otimes D_C(s)\bigr)=D_F(s)\beta_t
+\end{equation}
+である．従って $b$ による逆向き rank locus の引戻しには，
+基底の作用 $t\mapsto st$ を覆う代数的な $\mathbb G_m$ 作用がある．
+\end{lemma}
+\begin{proof}
+$g=(g_B,g_C,g_F)$ による変換を
+\[
+ \beta'=g_F\beta(g_B^{-1}\otimes g_C^{-1}),\qquad
+ N'_b=\sum_j(g_B)_{bj}N_j
+\]
+と置く．直接計算により
+\[
+ \kappa_{N',\beta'}
+ =(1_A\otimes g_F)\kappa_{N,\beta}(1_{R_{\mathrm{fr}}}\otimes g_C^{-1})
+\]
+となる．従って $21$ 次小行列式の ideal と階数条件は保存される．
+矢印空間の可逆な基底変更は部分表現の条件を変えず，第一 net の
+$\theta$ 半安定性・安定性も保つ．この作用は第一 net の基底変更群と可換し，
+その GIT 線型化を保つので，相対 GIT 商にも降下する．
+
+式\eqref{rev:beta-scaling} は Remark~\ref{der:isotrivial} の
+$\gamma_s$ を第二の積へ制限したものである．明示的にも確認できる．
+$E_C(x^{6-i}y^i)=i x^{7-i}y^{i-1}$ と置くと
+$E_C^7=0$ であり，式\eqref{der:star} から
+\[
+ \beta_t=\beta_0F_{BC}(t),\qquad
+ F_{BC}(t)=\operatorname{diag}\bigl((1-tE_C)^{-1},1,1-tE_C\bigr)
+\]
+を得る．$(1-tE_C)^{-1}=\sum_{j=0}^6t^jE_C^j$ なので，
+$F_{BC}(t)$ とその逆はともに多項式行列である．これにより $b$ の正則性と
+全点での全射性も従う．
+$D_C(s)E_CD_C(s)^{-1}=sE_C$ と $\beta_0$ のトーラス同変性から
+式\eqref{rev:beta-scaling} を得る．
+この恒等式と第一の積の対応する恒等式は，保存した UDF の積表から
+$\mathbb Q[t,s,s^{-1}]$ 上で直接検算できる．
+\end{proof}
+
+\begin{theorem}[量子化直線上の逆向き射影空間]
+\label{rev:jordanian-projective}\label{rev:quantization-line}
+既知の MU--Jordanian 量子化族の第二の積 $\beta_t$ に沿って
+\[
+ \overline{\mathcal Z}_{\mathrm{rev}}
+       \times_{\mathcal B,b}\mathbb A^1
+   \xrightarrow{\ \sim\ }\mathbb A^1
+\]
+が成立する．同型の逆は既知の第一 net $N_t$ の GIT class が定める切断である．
+この族の全点で第一 net は安定で，$\rank\kappa=20$ である．
+
+特に非零 Jordanian 第二 net $\beta_{\mathrm J}=\beta_1$ を固定すると，
+半安定な次元 $(4,4)$ の第一 net で $\rank\kappa\le20$ を満たすものの
+射影的 GIT 空間は被約な一点である．任意のその半安定表現は既知の
+Jordanian 第一 net と同型である．従って第二 net が
+$\beta_{\mathrm J}$ と同型な全 AS completion は，既知の Jordanian の
+一同型類に限られる．この結論に未知の completion の同変性は仮定しない．
+\end{theorem}
+\begin{proof}
+$\mathcal Z_{\mathbb A^1}=\overline{\mathcal Z}_{\mathrm{rev}}\times_{\mathcal B}\mathbb A^1$
+と置く．既知の族は全 $t$ で AS であるから，
+Corollary~\ref{rec:first-net-semistable} により $N_t$ は半安定であり，
+$\rank\kappa_{N_t,\beta_t}=20$ である．従ってこの族は
+$\mathcal Z_{\mathbb A^1}\to\mathbb A^1$ の切断を定める．
+
+Corollary~\ref{rev:open-at-most-one} の開集合を $\Omega$ とし，
+$U=b^{-1}(\Omega)$ と置く．これは $0$ を含む Zariski 開集合である．
+$\mathcal Z_{\mathbb A^1}|_U\to U$ は切断を持つ閉埋め込みなので同型であり，
+この範囲の第一 net は安定かつ階数 $20$ である．
+$U$ は非零点を含む．前補題の代数的な $\mathbb G_m$ 作用により，
+同じ結論は任意の開集合 $sU$ 上でも成立する．
+$\bigcup_{s\in\mathbb G_m}sU=\mathbb A^1$ なので，これらの開集合は基底全体を覆う．
+同型であることは基底について局所的であるから，表示した全体の同型を得る．
+安定性と階数も基底変更で保存される．この議論は閉点の個数だけでなく，
+引戻し全体のスキーム構造を決定している．
+
+固定した非零 $t$ において，任意の半安定な rank $\kappa\le20$ の第一 net の
+GIT class は唯一の安定点に等しい．安定表現と S 同値な半安定表現は，
+その安定表現自身に同型である．従って拡大データによる別表現も存在しない．
+最後に全 AS 第一 net の半安定性を再び用いれば，AS completion の主張を得る．
+\end{proof}
+
+\begin{corollary}[始点 gate の量子化直線への引戻し]
+\label{rev:initial-line-trivialization}
+$S_t=\ker\beta_t$ とし，$s:\mathbb A^1\to H$，$t\mapsto S_t$ と置く．
+Theorem~\ref{rec:finite-first-relations} の候補商について
+\[
+ \mathcal Q_{\mathrm{in}}\times_{H,s}\mathbb A^1\simeq\mathbb A^1,
+ \qquad
+ W_{\mathrm{in}}\times_{H,s}\mathbb A^1
+    \simeq\mathbb A^1\times\operatorname{PGL}(A)
+\]
+が成立する．特にこの全直線上で，始点の二つの階数条件 $(15,17)$ は
+既知の AS completion の認識に十分である．
+\end{corollary}
+\begin{proof}
+始点 gate の全点では第一 net は半安定である．前定理により各 fiber の軌道は
+既知の $R_t$ の一つだけである．既知の族は AS なので始点 gate に入り，
+候補商への切断を与える．この商の射は非分岐であるため切断は開埋め込みであり，
+全幾何学的 fiber を覆うので同型である．最後に
+$W_{\mathrm{in}}\to\mathcal Q_{\mathrm{in}}$ は $\operatorname{PGL}(A)$ torsor であり，
+切断 $R_t$ によって表示した自明化を得る．
+\end{proof}
+
+\begin{remark}[近傍の基底変更不変性]
+Corollary~\ref{rev:open-at-most-one} の $\Omega$ を
+$\bigcup_{g\in G_\beta}g\Omega$ に置き換えても，射が閉埋め込みであることと，
+その点での安定性・階数 $20$ は保たれる．これらは基底について局所的な性質だからである．
+このように $G_\beta$ 不変に取った開集合は，MU と非零 Jordanian の
+第二 net の両軌道を含む．全 $\beta$ における逆向き rank locus の像や，
+この開集合の外の strictly semistable な第一 net の排除までは主張しない．
+\end{remark}
+
+
+\subsection{滑らかな定階数六の第二 net 上の幾何的 completion}
+\label{rev:constant-beta-section}
+
+\begin{theorem}[滑らかな古典的第二 net 上の AS completion の存在]
+\label{rev:constant-beta-existence}
+$\beta:B\otimes V\to V^*$ を交代 net とし，$\dim B=3$，$\dim V=7$ とする．
+すべての $0\ne b\in B$ で $\rank\beta_b=6$，かつ
+\[
+ X=X_\beta=\{U\in\operatorname{Gr}(3,V)\mid
+                    \beta_b|_{U\times U}=0\ (b\in B)\}
+\]
+が滑らかであると仮定する．このとき第二の積が元の $\beta$ となる
+Faenzi 型の幾何的 AS completion が存在する．その幾何的 thread は
+\[
+ (\mathcal E_2,\mathcal U,\mathcal Q^*,\mathcal O_X)
+\]
+で与えられる．ここで $\mathcal U,\mathcal Q$ は tautological 束，
+$\mathcal E_2$ は $X$ の一意な rank $2$ Mukai bundle である．
+この構成に第一 net の対称性，Scorza 対応の一般性，
+あるいは第一 net から始めた syzygy の束条件を追加する必要はない．
+
+この主張は幾何的 completion の存在であり，固定 $\beta$ のすべての
+AS completion の一意性を主張するものではない．
+\end{theorem}
+\begin{proof}
+Lemma~\ref{clr:smooth-prime-image} により $X$ は smooth prime $V_{22}$ である．
+また Theorem~\ref{clr:classical-bijection} の証明により，
+$\mathcal U$ は $X$ の rank $3$ Mukai bundle $\mathcal E_3$ と同型であり，
+\[
+ H^0(X,\mathcal U^*)=V^*,\qquad
+ 0\longrightarrow\mathcal U\longrightarrow V\otimes\mathcal O_X
+     \longrightarrow\mathcal Q\longrightarrow0
+\]
+はその自然な評価完全列である．Bayer--Kuznetsov--Macr\`i
+\cite[Theorem 1.1]{BKMBundles26} によって，$\mathcal E_2$ は
+すべてのこのような $X$ に存在し，
+$\det\mathcal E_2=\mathcal O_X(-H)$ を満たす例外ベクトル束である．
+
+Kuznetsov~\cite[Theorem 4.1]{KuzFano09} は，任意の smooth prime $V_{22}$ に対し
+\[
+ (\mathcal Q(-H),\mathcal U^*(-H),\mathcal E_2,\mathcal O_X)
+\]
+が完全例外ベクトル束列であることを述べる．この定理には general という
+仮定はない．長さが $\dim X+1=4$ である完全例外束列は，反標準 twist により
+simple/geometric helix に延長される
+\cite[\S1, (1.1)]{Polishchuk11}．従って helix の窓を三つ進めると
+\[
+ (\mathcal O_X,\mathcal Q,\mathcal U^*,\mathcal E_2(H))
+\]
+を得る．rank $2$ の恒等式
+$\mathcal E_2^*\simeq\mathcal E_2\otimes(\det\mathcal E_2)^{-1}
+ =\mathcal E_2(H)$ により，その逆順双対は
+$(\mathcal E_2,\mathcal U,\mathcal Q^*,\mathcal O_X)$ である．
+双対化は完全性と例外性を保ち，再び同じ helix の定理を適用すると，
+この列も完全 very strong である．すなわち full exceptional という語だけから
+高次 Ext の消滅を推測するのではなく，上記の長さと helix 定理を用いている．
+
+第一列の数値を確認する．$H\ell=1$ として
+\[
+ \operatorname{ch}(\mathcal E_2)=2-H+4\ell-\tfrac16[\mathrm{pt}],\qquad
+ \operatorname{ch}(\mathcal U)=3-H+\ell+\tfrac13[\mathrm{pt}],
+\]
+\[
+ \operatorname{ch}(\mathcal Q^*)=4-H-\ell+\tfrac13[\mathrm{pt}]
+\]
+である．前者は rank $2$，$c_1=-H$ と
+$h^0(\mathcal E_2^*)=8$，$H^{>0}(\mathcal E_2^*)=0$ に Riemann--Roch を適用して
+$c_2(\mathcal E_2)=7\ell$ と求めれば得られる．後二者は既存の Mukai/BBW 計算による．
+従って Euler 行列は
+\[
+ \begin{pmatrix}
+ 1&4&8&8\\0&1&3&7\\0&0&1&7\\0&0&0&1
+ \end{pmatrix}
+\]
+であり，very strong 性によりこの行列は実際の Hom 次元を与える．
+
+第二の積の同定には，$\mathcal E_2$ の構成を使わない．
+Kuznetsov の同じ定理により $\dim\Hom(\mathcal Q,\mathcal U^*)=3$，
+従って双対化により $\dim\Hom(\mathcal U,\mathcal Q^*)=3$ である．
+$\beta_b:V\to V^*$ に対して
+\[
+ \varphi_b:\mathcal U\longrightarrow\mathcal Q^*\subset V^*\otimes\mathcal O_X,
+ \qquad \varphi_b(u)(v)=\beta_b(v)(u)
+\]
+と定める．$\mathcal U$ の等方性により値は $\mathcal Q^*$ に入る．
+また全 $x\in X$ の $\mathcal U_x$ の線型包は $V$ である．実際，その annihilator は
+$H^0(X,\mathcal Q^*)$ であり，評価 $V^*\to H^0(X,\mathcal U^*)=V^*$
+が同型なので零である．従って $b\mapsto\varphi_b$ は単射であり，
+両辺三次元であることから $B\simeq\Hom(\mathcal U,\mathcal Q^*)$ を与える．
+さらに $H^\bullet(\mathcal U)=0$ と評価完全列から $H^0(\mathcal Q)=V$ である．
+以上の同定において，$v\in V$ による評価との合成は
+$u\mapsto\beta_b(v)(u)$ そのものだから，第二の積
+\[
+ \Hom(\mathcal U,\mathcal Q^*)\otimes\Hom(\mathcal Q^*,\mathcal O_X)
+       \longrightarrow\Hom(\mathcal U,\mathcal O_X)
+\]
+は正確に元の $\beta:B\otimes V\to V^*$ に一致する．
+ここでは $\varphi_b$ の転置の規約により，交代形式の符号も固定した．
+
+この幾何的 helix に本稿の AS 復元定理を適用する．
+周期 $\mathcal F_{i+4}=\mathcal F_i(H)$ と Riemann--Roch により，
+全周期にわたる Hilbert 型も指定されたものに一致する．
+Bondal--Polishchuk\cite[Theorem 4.2]{BP94} と
+Efimov--Lunts--Orlov\cite[Theorem 8.11]{ELO11} の一般結果から Koszul 性を得る．
+この Hilbert 型と合わせると，
+第一関係は次元 $4$，第二関係は次元 $14$，三次 overlap は次元 $8$ となる．
+特に得られた第一 net $N$ は $\rank\kappa_{N,\beta}=28-8=20$ を満たす．
+\end{proof}
+
+\begin{remark}[族と一般一意性]
+$T$ を上の条件を満たす framed alternating nets の開集合とする．これは
+$\operatorname{Hom}(B,\bigwedge^2V^*)$ の非空開部分なので既約である．
+上の構成は $T$ 上で \emph{\'etale 局所的に} 束の族として行える．
+実際，$\mathcal E_2^*$ は八つの切断で生成され，
+$\operatorname{Ext}^1(\mathcal E_2^*,\mathcal E_2^*)
+ =\operatorname{Ext}^2(\mathcal E_2^*,\mathcal E_2^*)=0$ である．
+評価商 $\mathcal O_X^{\oplus8}\twoheadrightarrow\mathcal E_2^*$ の相対 Quot scheme を取り，
+その核を $J$ とすると，$H^{>0}(\mathcal E_2^*)=0$ と Ext の完全列から
+$\operatorname{Ext}^1(J,\mathcal E_2^*)=0$ を得る．従ってこの Quot scheme は
+指定点で $T$ 上 smooth であり，\'etale 局所 section を持つ．
+例外性・コホモロジー消滅・評価の同型性は開条件なので，この section を縮めて
+Mukai bundle の族を得る．
+
+重なり上では相対 Hom は直線束であり，評価により二つの Mukai bundle は
+この直線束による twist を除いて同型となる．従って第一 net の基底変更を除いた
+同型類は貼り合う．AS 第一 net の自動半安定性により，特に相対射影 rank locus
+$\overline{\mathcal Z}_{\rm rev}\times_{\mathcal B}T\to T$ の section を得る．
+ここで全域に一つの framed Mukai bundle が存在すると主張しているわけではない．
+
+Corollary~\ref{rev:open-at-most-one} を $T$ に引き戻すと，MU を含む非空開部分
+$T^\circ\subset T$ で
+\[
+ \overline{\mathcal Z}_{\rm rev}\times_{\mathcal B}T^\circ\simeq T^\circ
+\]
+となる．従ってこの範囲の全 AS completion は上の幾何的 completion に一致する．
+$T\setminus T^\circ$ での他の AS completion の不存在，および任意の第一 net の
+canonical な Scorza theta pair への認識は，なお別に証明する必要がある．
+\end{remark}
+
+
+\subsection{定階数六の第二 net に対する二次元第一因子の階数下界}
+
+以下では第二 net が基底変更により交代 net にできる場合を扱う．
+特に，既知の定階数六の分類によれば，すべての非零成分が階数 $6$ の
+$7\times7$ net はこの範囲に入る
+\cite[Proposition 39]{ManivelMiroRoig23}．
+また Proposition~\ref{cpp:corank-one-semistable} により，その第二 net は安定，
+従って通常の三矢印 Kronecker 表現として Schur である．
+以下の議論では交代化後の基底を固定する．
+
+\begin{lemma}[安定な二対二 net の標準形]\label{rev:stable-two-normal-form}
+三矢印 Kronecker 表現 $N=(N_0,N_1,N_2)$ の次元が $(2,2)$ で，
+$\theta(c,f)=f-c$ に関して安定であるとする．
+source，sink，矢印空間の基底変更により
+\[
+ N_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ N_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ N_2=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+\]
+とできる．
+\end{lemma}
+\begin{proof}
+$L=\langle N_0,N_1,N_2\rangle\subset\operatorname{Mat}_2$ と置く．
+$\dim L\le2$ で，$L$ が可逆行列を含む場合は，その行列を恒等行列に直せる．
+残る一行列の固有直線が次元 $(1,1)$ の部分表現を与え，安定性に反する．
+$L$ の全行列が特異な場合，二つの階数一行列のすべての線型結合も階数一以下であることから，
+共通核または共通像直線を持つ．これも安定性に反する．
+従って $\dim L=3$ である．
+
+$L$ は trace pairing に関する一つの非零行列 $D$ の annihilator である．
+$\rank D=1$ なら，左右の基底変更で $L=\{M\mid M_{22}=0\}$ にできる．
+すると source の第二座標直線の像は sink の第一座標直線に入り，
+再び次元 $(1,1)$ の部分表現となる．従って $D$ は可逆である．
+左右の基底変更で $D$ を非退化な交代行列に移せば，その annihilator は
+対称 $2\times2$ 行列の三次元空間になる．矢印空間の基底を選べば表示した三行列を得る．
+\end{proof}
+
+\begin{lemma}[交代ブロック行列の低階数 locus]\label{rev:two-block-dimension}
+$\beta=(\beta_0,\beta_1,\beta_2)$ を交代 $7\times7$ 行列の三つ組とし，
+$\rank\beta_0=6$ とする．
+\[
+ K(\beta)=
+ \begin{pmatrix}\beta_0&\beta_1\\\beta_1&\beta_2\end{pmatrix}
+\]
+の階数が $8$ 以下となる locus は，$\rank\beta_0=6$ の開集合内で
+次元 $48$ 以下である．従って，通常の三矢印 Kronecker 表現
+$T_\beta$ が Schur ならば $\rank K(\beta)\ge10$ である．
+\end{lemma}
+\begin{proof}
+$K(\beta)$ は交代行列であり，その左上の主ブロックは階数 $6$ である．
+従って $r=\rank K(\beta)\le8$ なら $r=6$ または $r=8$ に限られる．
+非退化な交代 $r\times r$ 行列 $J_r$ を固定する．
+任意のこのような $K$ は
+\[
+ K=MJ_rM^{\mathsf T},\qquad
+ M=\begin{pmatrix}M_0\\M_1\end{pmatrix}\in\operatorname{Mat}_{14\times r},
+ \qquad\rank M=r
+\]
+と表示できる．$M_0,M_1$ はともに $7\times r$ 行列である．
+この表示で $K$ が上のブロック形を持つ条件は
+\begin{equation}\label{rev:two-block-cross-condition}
+ M_0J_rM_1^{\mathsf T}+(M_0J_rM_1^{\mathsf T})^{\mathsf T}=0
+\end{equation}
+に等しい．左上ブロックの階数から $k=\rank M_0\ge6$ なので，
+可能な $(r,k)$ は $(6,6),(8,6),(8,7)$ の三つですべてである．
+
+階数 $k$ の $M_0$ の空間は次元 $k(7+r-k)$ である．
+$M_0$ を固定すると，$M_0J_rM_1^{\mathsf T}$ は
+像が $\operatorname{im}M_0$ に入るすべての $7\times7$ 行列を動く．
+$\operatorname{im}M_0$ を先頭 $k$ 座標空間に移して数えれば，
+その対称部分の像の余次元は
+$(7-k)(8-k)/2$ である．従って式\eqref{rev:two-block-cross-condition}は
+$M_1$ に対して
+\[
+ q_k=28-\frac{(7-k)(8-k)}2
+\]
+本の独立な線型条件であり，解空間の次元は $7r-q_k$ となる．
+
+全列階数の $M$ に対して，$M\mapsto MJ_rM^{\mathsf T}$ の各 fiber は
+右からの $\operatorname{Sp}(J_r)$ 軌道であり，その次元は $r(r+1)/2$ である．
+実際，同じ $K$ を与える二つの $M$ は $K$ の像という同じ列空間を持つので
+$M'=Mg$ と書け，$gJ_rg^{\mathsf T}=J_r$ となる．全列階数からこの作用は自由である．
+従って各 stratum の像の次元上界は次の表で与えられる．
+\[
+\begin{array}{c|c|r|r|r|r|r}
+ r&k&\dim M_0&q_k&\dim M_1&\dim\operatorname{Sp}(J_r)&\dim\text{像の上界}\\\hline
+ 6&6&42&27&15&21&36\\
+ 8&6&54&27&29&36&47\\
+ 8&7&56&28&28&36&48
+\end{array}
+\]
+$\rank M=r$ および $\rank(M_0J_rM_0^{\mathsf T})=6$ という追加の開条件は，
+これらの次元上界を増やさない．三つの stratum は
+$\rank\beta_0=6$，$\rank K\le8$ の locus をすべて覆うので，その次元は高々 $48$ である．
+stratum の閉包を取っても次元は増えず，$\rank\beta_0<6$ となる境界は
+最初に指定した開集合の外にある．
+
+一方，$\operatorname{GL}_7$ の同時合同作用
+$\beta_b\mapsto g\beta_bg^{\mathsf T}$ はこの locus を保つ．
+その安定化群の Lie 代数は
+\[
+ h\beta_b+\beta_bh^{\mathsf T}=0\qquad(b=0,1,2)
+\]
+で与えられる．このとき $(-h^{\mathsf T},h)$ は $T_\beta$ の通常の
+Kronecker 自己準同型である．Schur 性から両成分は同じスカラーであり，
+$h=\lambda1=-h^{\mathsf T}$ より $\lambda=0$ となる．
+従って同時合同の安定化群は零次元で，軌道次元は $49$ である．
+この軌道は上の $48$ 次元以下の locus に含まれ得ない．
+よって Schur な $\beta$ では $\rank K>8$ であり，交代行列の階数が偶数であることから
+$\rank K\ge10$ を得る．
+\end{proof}
+
+\begin{proposition}[二次元第一因子の一様な階数下界]\label{rev:two-factor-rank-bound}
+$\beta$ を交代 $7\times7$ net とし，すべての非零成分の階数が $6$ であるとする．
+$N$ が安定な次元 $(2,2)$ の第一 net ならば
+\[
+ \rank\kappa_{N,\beta}\ge10
+\]
+である．この下界は標本や一般点だけに関するものではなく，以上の全点で成立する．
+\end{proposition}
+\begin{proof}
+Lemma~\ref{rev:stable-two-normal-form} により，$N$ を表示した標準形へ移す．
+矢印空間の基底変更には，$\kappa=\sum_bN_b\otimes\beta_b$ を保つよう
+$\beta$ に逆向きの基底変更を同時に施す．これによって $\beta$ の三成分は
+可逆な線型結合に変わるだけなので，交代性，全非零成分の階数 $6$，
+通常の Kronecker Schur 性はいずれも保たれる．
+source と sink の基底変更も $\kappa$ の階数を変えない．
+標準形では $\kappa=K(\beta)$ となり，特に $\rank\beta_0=6$ である．
+$\beta$ は Proposition~\ref{cpp:corank-one-semistable} により安定であるから，
+前補題の Schur 性の仮定も満たす．その結論を適用する．
+\end{proof}
+
+\begin{corollary}[残る厳密半安定な第一 net の分割]
+\label{rev:strict-first-partitions}
+第二 net が全非零成分で階数 $6$ であり，基底変更により交代化されているとする．
+半安定な次元 $(4,4)$ の第一 net $N$ が $\rank\kappa_{N,\beta}\le20$ を満たすなら，
+その Jordan--H\"older 因子の次元の分割は，安定な場合の $4$ を除いて
+\[
+ 2+2\quad\text{または}\quad3+1
+\]
+に限られる．$2+2$ の場合は両因子の $\kappa$ の階数がちょうど $10$ であり，
+$3+1$ の場合は三次元因子の $\kappa$ の階数が $14$ 以下でなければならない．
+\end{corollary}
+\begin{proof}
+各安定因子の次元は $(n_i,n_i)$ である．
+associated graded への Rees 退化によって $\kappa$ の階数は増えず，
+graded 表現の階数は各因子での階数の和になる．
+一次元の安定因子は非零の矢印組であり，その $\kappa$ は $\beta$ の非零成分なので階数 $6$ である．
+二次元因子については前命題により階数が $10$ 以上である．
+従って分割 $1+1+1+1$ では階数が $24$，$2+1+1$ では $22$ 以上となり，
+いずれも排除される．残る二つの分割の数値も同じ加法性から従う．
+\end{proof}
+
+\begin{remark}[$2+2$ 型に残る拡大条件]\label{rev:two-two-extension-condition}
+分割 $2+2$ の場合，安定因子を $U,V$ とし，
+\[
+ 0\longrightarrow U\longrightarrow N\longrightarrow V\longrightarrow0
+\]
+の拡大類を $e\in\operatorname{Ext}^1_{\mathrm{Kr}_3}(V,U)$ と書く．
+上の系により $\rank\kappa_U=\rank\kappa_V=10$ であり，
+それぞれの核と余核の次元は $4$ である．
+頂点での線型な分裂を選び，矢印の非対角成分を $\gamma_b$ とすると，
+\[
+ \kappa_N=
+ \begin{pmatrix}
+  \kappa_U&\Gamma_e\\0&\kappa_V
+ \end{pmatrix},\qquad
+ \Gamma_e=\sum_b\gamma_b\otimes\beta_b.
+\]
+これから
+\[
+ \mu_\beta(e):\ker\kappa_V\longrightarrow\operatorname{coker}\kappa_U
+\]
+を定める．分裂の変更による $\Gamma_e$ の変化は
+$\kappa_U$ との合成および $\kappa_V$ との合成の和なので，この写像は
+拡大類だけに依存し，$e$ に関して線型である．
+対角ブロックの可逆な部分を行列の消去で取り除けば
+\[
+ \rank\kappa_N=20+\rank\mu_\beta(e)
+\]
+となる．従って元の階数条件は正確に $\mu_\beta(e)=0$ である．
+
+さらに始点 gate を満たす $N$ は Schur なので，$U\simeq V$ は許されない．
+その場合には商から部分表現への同型を介した非零平方零自己準同型が生じるからである．
+$U\not\simeq V$ なら，同じ $\theta$ の安定性により
+$\operatorname{Hom}(U,V)=\operatorname{Hom}(V,U)=0$ であり，
+Kronecker の Euler 形式 $\chi(V,U)=-4$ から
+$\dim\operatorname{Ext}^1(V,U)=4$ となる．
+従って残る Schur 候補は，二つの異なる最小階数 $10$ の安定因子と，
+\[
+ 0\ne e\in\ker\bigl(
+ \mu_\beta:\operatorname{Ext}^1(V,U)
+       \longrightarrow\operatorname{Hom}(\ker\kappa_V,\operatorname{coker}\kappa_U)
+ \bigr)
+\]
+による非分裂拡大に限られる．この線型写像の定義域は四次元，値域は十六次元である．
+この核の全域での消滅や，残る $3+1$ 型での三次元因子の階数下界は，
+まだ証明していない．従って全 AS 第一 net の安定性までは結論しない．
+\end{remark}

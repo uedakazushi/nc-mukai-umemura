@@ -4,6 +4,7 @@
 Uses the existing exhaustive Borel interval enumerator in dimensions <= 4.
 Checks the dual arrow convention, all small stable candidates, every proper
 polystable partition of 4, and the ordinary Petri tangent at the surviving point.
+Also checks the beta-image tangent and its transverse PGL2 character.
 No claim is inferred from numerical sampling.
 """
 from pathlib import Path
@@ -115,8 +116,49 @@ for k in range(3):
     assert canonical[k]*X == Y*dual_old[k]
 assert rank(sp.Matrix.vstack(*canonical)) == 4
 
+# Tangent of the reverse image when beta is allowed to vary.
+P_beta = sp.Matrix.hstack(*[
+    sp.Matrix(list(Q*sp.kronecker_product(canonical[b], unit(7,7,ij))*K))
+    for b in range(3) for ij in range(49)])
+left = sp.Matrix.vstack(*[v.T for v in P.T.nullspace()])
+obstruction = left*P_beta
+orbit_columns = []
+for ij in range(49):
+    x = unit(7,7,ij)
+    orbit_columns.append(sp.Matrix([v for b in beta for v in b*x]))
+for ij in range(49):
+    y = unit(7,7,ij)
+    orbit_columns.append(sp.Matrix([v for b in beta for v in -y*b]))
+for i in range(3):
+    for j in range(3):
+        orbit_columns.append(sp.Matrix([
+            v for b in range(3) for v in (beta[j] if b == i else sp.zeros(7))]))
+G_beta = sp.Matrix.hstack(*orbit_columns)
+assert rank(P_beta) == rank(P.row_join(P_beta)) == 50
+assert rank(obstruction) == 33 and rank(G_beta) == 102
+assert obstruction*G_beta == sp.zeros(47,107)
+# Half-Cartan weights; sums also certify that tangent and orbit decompose
+# into their intersections with the coordinate weight spaces.
+weights = [(f-c)+(1-b) for b in range(3) for f in range(7) for c in range(7)]
+character = {}
+tangent_sum = orbit_sum = 0
+for w in sorted(set(weights)):
+    indices = [i for i, value in enumerate(weights) if value == w]
+    tangent = len(indices)-rank(obstruction[:,indices])
+    orbit = rank(G_beta[indices,:])
+    tangent_sum += tangent
+    orbit_sum += orbit
+    if tangent-orbit:
+        character[w] = tangent-orbit
+assert tangent_sum == 114 and orbit_sum == 102
+assert character == {-4:1,-3:1,-2:1,-1:2,0:2,1:2,2:1,3:1,4:1}
+reverse_image = {'Petri_beta_rank':50,'combined_Petri_rank':50,
+                 'beta_obstruction_rank':33,'tangent_dimension':114,
+                 'basis_change_orbit_rank':102,'transverse_H_character':character}
+
 print(json.dumps({'Borel_rows':rows,'proper_partitions':proper_partitions,
                   'partition_ranks':partition_ranks,
+                  'reverse_image':reverse_image,
                   'canonical':{'rank':20,'End':1,'Petri_rank':17,
                                'gauge_rank':31,'moduli_tangent':0}},indent=2))
 print('All reverse MU fiber certificate checks passed over Q.')

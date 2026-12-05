@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 **最初に [現行研究方針](00_research_plan.md) を読む。最優先目標は Faenzi/genus 12 型 AS-regular Z 代数の完全分類である。** MU の変形に対象を限定せず、全対象の構成・AS 条件・同型判定・成分と交差・網羅性を求める。
 
@@ -13,20 +13,21 @@
 | 全対象をどう記述するか | 四頂点3RI代数との復元、二次関係の incidence I8、逆 Serre 条件へ全域で帰着。 |
 | 第一関係を固定した候補 | 二行列の階数 (48,50) で定義する W の商 Q は準有限・非分岐。候補数は全第一関係にわたり一様有界。 |
 | 第二の積を固定した候補 | 始点の階数(15,17)から第一の4×4 netにも準有限・非分岐なPGL4候補商。対称性や判別曲線の滑らかさは不要で、第一netは自動的にθ半安定。 |
-| MUの第二netとその近傍 | 固定β_MUの射影的(4,4) rankκ≤20空間はSpec C。第二netのMU開近傍では相対射が閉埋め込みとなり、AS第一関係は高々一つ。 |
+| MU/Jordanianの第二netとMU近傍 | 逆向き射影的候補族の量子化直線への引戻しはA1。MUの実際のZariski近傍の全候補は古典族またはJordanianでありAS。逆向き閉像の被約成分は111/104次元、交差102次元。 |
 | AS 条件の有限判定 | 各 fiber の有限段数は存在。全幾何学的点の AS locus が構成可能 ⇔ 開 ⇔ 一様な有限段階で認識可能。三条件の成立自体は未解決。 |
 | MU と非零 Jordanian の第一関係 | 同変性を仮定せず、全 AS completion はそれぞれ既知の一同型類。 |
-| 古典側の構成と一意性 | 束条件と等方三様体の滑らかさから canonical AS completion を構成。射影的 MU fiber は Spec C。MU を含む古典側開集合では全半安定 completion が canonical。 |
+| 古典側の構成と一意性 | 滑らかな等方三様体を持つ全定階数6の第二netに幾何的AS completionが存在し、MUを含む開集合では全AS completionが一意。第一関係側でも束条件＋滑らかさからcanonical ASを構成。 |
 | 不安定候補の小因子 | MUの(3,2)因子は既知Jacobian二重twisted cubic、(4,3)因子空間はMU三様体。後者の認識は古典開へ伝播し、(4,3)/(3,4)型のSchur拡大を排除。 |
 | 滑らかな第一判別曲線 | 対称性なしで(3,2)端因子schemeをdet Nの四次曲線と同定。対称化とtheta条件の対応を整理。ASによるtheta条件の強制は未証明。 |
 | 第二netの階数 | 可逆成分があれば半安定、全点rank6なら安定。不安定候補は至る所特異でrank≤5への落ち込みを持つ。 |
 | canonical 束境界 | 標準Betti型・canonical exact-rank locusのD6全点で末端Ext²≥3、D2全点で≥1。canonical ASには束条件が必要。 |
-| 全分類へ残る橋 | 逆向き射影rank locusの全像とAS部分、非対称・MU開近傍外を含む追加成分の排除、滑らかさ・canonical性の必要性。第二netの半安定性は補助経路。 |
+| 厳密半安定な第一net | 定階数6の第二netでは安定(2,2)因子のκrank≥10。1+1+1+1と2+1+1を排除し、2+2と3+1へ縮約。 |
+| 全分類へ残る橋 | MU近傍外の逆向きrank locusのAS部分、厳密半安定な第一netと追加成分、滑らかな古典的第二netでの全域一意性、滑らかさ・canonical性の必要性。 |
 | 保持する構造結果 | MU の被約形式二枝、full hull の4-jet・nilradical、Jordanian の剛性・degree22 minifold、Euler 補正模型の E8 中心。 |
 
 有限 thread の Koszul 性や有限次数の Frobenius 条件だけでは AS 性は従わない。92次元の非AS成分と88次元の Frobenius・非Koszul例を保持する。全 AS completion の分類と canonical completion の認識、局所の二成分と大域の全成分を区別する。
 
-**次の一手：** 自動半安定な第一netを使う逆向き射影空間を優先し、MUの第二net近傍で得た閉像を既知族と比較する。近傍外の成分・境界の排除と全AS対象の被覆を進める。最小端因子の拡大、ASによるtheta条件、canonical側の滑らかさの必要性は補助経路として扱う。詳細は [研究方針](00_research_plan.md) と [研究ノート](notes/research_notes.md)。
+**次の一手：** 自動半安定な第一netを使う逆向き射影空間で、MU近傍の外の成分と境界を排除する。滑らかな古典的第二net全体には幾何的AS切断が得られたので、その全域一意性と、厳密半安定な第一netの安定因子・拡大を優先する。詳細は [研究方針](00_research_plan.md) と [研究ノート](notes/research_notes.md)。
 
 ## 現行資料の役割
 

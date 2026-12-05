@@ -1,12 +1,20 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 ## 1. 現行証明と今回の検証範囲
 
-主稿は三部構成で、第I部は全域復元・incidence・逆Serre・両側の有限候補・Petri制限、第II部は固定第一関係の分類と古典幾何、第III部は量子化・剛性・MU局所環・中心を扱う。既存の有効な証明、反例、計算コード、証明書を保持する。詳しい主張索引は [研究ノート](../notes/research_notes.md) に置く。
+定階数6のβに対する安定(2,2)因子のrankκ≥10は、全三strataの次元36/47/48、独立な線型条件27/28、symplectic factorizationのfiber、Schur合同軌道49を複数AIで独立点検した。標本計算に依存しない証明であり、新しい大量計算や重複検証コードは追加していない。1+1+1+1と2+1+1の全排除、残る2+2のμ（4→16）、3+1のrank≤14を本文とノートで区別した。
 
-今回の新しい境界計算では、D2の六変数支配族について、Q(u,v,w,x,y,z)上の8成分Petri核、κの左核、独立した零積検査、有理点の全基底・分母・s=t=0、gauge97・核追加98・Petri49を実行確認した。最終コードは構成担当と別担当が独立実行してexit 0を確認した。D6の関数体証明書も追加依存を入れた環境で再実行し、gauge97・核追加100・Petri47を確認した。支配性・既約性・閉条件によるD2/D6全域延長は複数のAI担当が論理点検した。両境界の全点排除とcanonical AS⇒束条件は、標準Betti型・canonical exact-rank locusに限定した結論である。
+MUの実際のZariski被覆では、H不変graph切片、excellent性によるactual成分分離、A1不変idealのNakayama証明、古典77次元族のétale性、境界の開像、全幾何学的点と非被約schemeの区別を複数AIで論理点検した。逆向き像の滑らかな因子は68+49−15=102であり、一般の形式冪級数環のcancellationは使わない。
+
+`verify_reverse_mu_fiber.py` を拡張し、β側Petri50、結合Petri50、β障害33、接114、基底変更軌道102、横断重みV8⊕V2をQ上で実行確認した。重み部分の次元和114/102も確認した。`verify_reverse_jordanian_scaling.py` はUDF第二積の多項式可逆factorizationと第一・第二積のトーラス共変性をQ[t,s,s^-1]上で確認する。全量子化直線の射影的fiber認識は、これらの恒等式に加え、本文のMU一点性・proper伝播・既知切断の証明による。
+
+滑らかな定階数6の第二net全体への幾何的AS存在は、Kuznetsov Thm4.1とPolishchuk §1(1.1)を一次本文で確認し、helix rotation・逆順双対・Hom次元3とcontractionによる元の積の符号込みの同定を論理点検した。既存の幾何的thread用BBW・Chern/Eulerの有理数検算も再実行した。既知の幾何定理の適用であり、新しい存在定理としての先行性を主張しない。
+
+主稿は三部構成で、第I部は全域復元・incidence・逆Serre・両側の有限候補・Petri制限、第II部は固定関係式の両側の分類と古典幾何、第III部は量子化・剛性・MU局所環・中心を扱う。既存の有効な証明、反例、計算コード、証明書を保持する。詳しい主張索引は [研究ノート](../notes/research_notes.md) に置く。
+
+保存した境界証明の検証では、D2の六変数支配族について、Q(u,v,w,x,y,z)上の8成分Petri核、κの左核、独立した零積検査、有理点の全基底・分母・s=t=0、gauge97・核追加98・Petri49を実行確認した。最終コードは構成担当と別担当が独立実行してexit 0を確認した。D6の関数体証明書も追加依存を入れた環境で再実行し、gauge97・核追加100・Petri47を確認した。支配性・既約性・閉条件によるD2/D6全域延長は複数のAI担当が論理点検した。両境界の全点排除とcanonical AS⇒束条件は、標準Betti型・canonical exact-rank locusに限定した結論である。
 
 端因子では、D4のsyzygy基底・apolar minor恒等式・固定点の共通因子排除・6変数の普遍HomをQ上で独立実行した。D4≅X_MUの族上復元（共通直線束twistを含む）、proper性とsource平坦性による古典開への伝播、四対三型のSchur障害を独立に論理点検した。滑らかなdet Nに対するD3(N)≅Cは非被約な基底上の相互復元まで点検し、非対称な厳密例のJacobian三chart、symmetrizer次元0、κrank7、Petri rank5、接空間1を再実行した。これらは新しいAS対象の存在を認定する計算ではない。
 
@@ -27,6 +35,7 @@ python3 scripts/verify_destabilizing_factors.py
 python3 scripts/verify_d3_rank_locus.py
 python3 scripts/verify_d4_point_reconstruction.py
 python3 scripts/verify_reverse_mu_fiber.py
+python3 scripts/verify_reverse_jordanian_scaling.py
 python3 scripts/verify_smooth_quartic_endpoint.py
 python3 scripts/verify_symmetric_boundary.py
 python3 scripts/verify_symmetric_boundary.py --d2-example
@@ -105,7 +114,8 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_destabilizing_factors.py` | (3,2)/(4,3)の全3/7型、open-orbit witnesses、全係数のminor恒等式、安定性、κrank7/10、Petri rank4/9、接空間重み、D4の三変数族・定数10-minor・多項式恒等式・微分の独立性をQ上で確認。`verify_borel_boundary.py`・`verify_classification.py`の線型代数を利用。 |
 | `verify_symmetric_boundary.py` | defaultはD6の18列・3本の関数体Petri核、gauge97・追加100・Petri47。`--d2-generic` はD2の8列・1本の関数体Petri核、gauge97・追加98・Petri49、P6²=1を検査。いずれも全基底・分母・s=t=0・ell14・κ20を確認。全境界への延長は本文の支配性・既約性・閉条件による。`--d2-example` は独立なD2一点の末端rank(1,48,49)だけを検査。 |
 | `verify_d4_point_reconstruction.py` | 既存族から対称netへの定数基底変更、2×3 syzygy行列とapolar minorsの全パラメーター恒等式、固定点の独立性・gcd1、6変数の非零Homと対角の3微分をQ上で検査。D4の全scheme認識と古典開伝播は本文の証明による。 |
-| `verify_reverse_mu_fiber.py` | n≤4の全Borel型に対するκrank6,14,21 / 20,27,28,27、End次元、全真分割のrank24,26,28,27、canonical点のPetri17・gauge31・PG=0、既存MU第一関係との基底同一視をQ上で確認。全scheme認識と開近傍での閉埋め込みは本文のGIT・proper性の証明による。 |
+| `verify_reverse_mu_fiber.py` | n≤4全Borel型・全真分割のκ階数、MU点のPetri17・gauge31・商接0・既存MU第一関係との同一視。βを動かしたPetri50・結合50・障害33・接114・軌道102・横断V8⊕V2もQ上で確認。全scheme認識は本文の証明による。 |
+| `verify_reverse_jordanian_scaling.py` | Q[t,s,s^-1]上でUDF第二積のfactorizationと多項式逆、第一・第二積のトーラス共変性を確認。全fiberの分類の幾何的部分は本文を参照。 |
 | `verify_smooth_quartic_endpoint.py` | 非対称化可能な4×4 netでdetのJacobian三chartのideal=(1)、symmetrizer次元0、安定(3,2)端因子、κrank7、Petri rank5、接空間1をQ上で確認。一般のD3(N)≅Cは本文の族上復元による。 |
 | `verify_d3_rank_locus.py` | 独立な標準sl2基底、安定代表、κrank7、四三次maximal minors、六S-polynomial、初期ideal(b,c)^3、Hilbert級数、C[b,u]/(u²)、古典的Jacobian schemeとのidealの一致をQで確認。scheme同型は本文の族上復元の証明による。 |
 | `verify_classical_bbw.py` | 3×3 boxの20partition、Cauchy–Pieri展開、Bott列を整数で全列挙し、五つのbundle twistの非零cohomology表を確認。Mukai束とnetの復元は一次資料を用いる本文の幾何的証明と合わせる。 |
@@ -141,7 +151,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.13をLuaLaTeX・latexmkで組版し、156頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、始点gate、逆向き射影MU fiberの階数表と証明、開近傍の閉埋め込み、canonical束条件の系を現行PDFで表示確認した。D4の点認識・行列・束twist・古典開伝播、滑らかなD3のscheme復元、D2の正規形・関数体証明、一般corank一netの安定性も、今回の組版過程で代表頁を表示して点検した。341ラベル、50文献項目中46引用の整合性と82個のMarkdown相対リンクを検査し、参照切れはない。全頁を拡大して再点検したという意味ではない。
+**組版確認の状態：** 2026-12-05に現行v0.14をLuaLaTeX・latexmkで組版し、166頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、逆向き量子化直線、全smooth古典的第二netへの存在、二対二標準形と全strataの次元表、A1不変ideal、MUのZariski被覆、逆向き像の認識を現行PDFの9代表頁で表示確認した。359ラベル、51文献項目中47引用、82個のMarkdown相対リンクを検査し、参照切れはない。全166頁を拡大して再点検したという意味ではない。
 
 実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 

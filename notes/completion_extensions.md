@@ -1,10 +1,10 @@
-# 不安定な completion：Petri 制限と extension 問題
+# completion の境界：Petri 制限と extension 問題
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 ## 範囲と再開先
 
-W が第二netのKing半安定性を強制するという証明・反例は未完成である。第一netの半安定性は証明済みであり、現在の主経路は逆向き射影rank locusの像の認識（主稿 `rev:projective-section`）。本ノートは第二netの不安定候補を除く補助経路を扱う。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
+W が第二netのKing半安定性を強制するという証明・反例は未完成である。第一netの半安定性は証明済みであり、現在の主経路は逆向き射影rank locusの像の認識（主稿 `rev:projective-section`）。本ノートの§1–9は第二netの不安定候補を除く補助経路、§10は逆向きの厳密半安定な第一netを扱う。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
 
 ## 1. Schur 性と Petri 写像が残す三型
 
@@ -144,3 +144,18 @@ Faenziの自然な対角解消が成立するXに限定する。一般のXはThe
 rank27→4の束写像の余核はExt³(O_Δ,O)というΔ上の直線束であり、零次Fitting idealはI_Δである。従ってcochain写像の4-minor rank-drop schemeは対角になる。Ext¹自体の次元は対角で跳ぶので、一定階数のExt束の間の写像としては記述しない。この条件付き比較の人手監査と先行性の最終確認は未了であり、本文の四対三型排除はこの精密化に依存しない。
 
 [verify_petri_defect.py](../scripts/verify_petri_defect.py) はEuler数・Hom上界・Petri不等式の整数帰結を独立に検算する。候補の存在は認定しない。形式証明器は未使用である。
+
+## 10. 定階数六の第二netで残る厳密半安定な第一net
+
+この節ではβを固定して(4,4)の第一net Nを動かす。全非零β_bがrank6なら、既知理論で交代化でき、第二net自身はSchurである。主稿 `rev:two-factor-rank-bound` により安定(2,2)因子のκrankは10以上。証明はNをSym²C²の標準三矢印へ移し、κ=[[β0,β1],[β1,β2]]のrank≤8 locusをsymplectic factorizationで数える。全三strataの次元上界36/47/48に対し、Schur βのGL7合同軌道は49次元なので矛盾する。
+
+| 第一netの安定因子分割 | rankκ≤20が残す条件 |
+| --- | --- |
+| 1+1+1+1 | 階数24で排除 |
+| 2+1+1 | 階数22以上で排除 |
+| 2+2 | 両因子の階数が10、拡大のμ(e)=0 |
+| 3+1 | 三次元因子の階数が14以下 |
+
+2+2で始点gateを満たす候補はSchurなので、安定因子U,Vは異なり、Homの両方向が零、Ext¹(V,U)は4次元である。核・余核はいずれも4次元であり、拡大類によるμ_β:Ext¹(V,U)→Hom(kerκ_V,cokerκ_U)は4→16の線型写像となる。rankκ_N=20+rankμ_β(e)だから、非零核に属する非分裂拡大だけが残る。μの単射性と、安定三次元因子のrank≤14 locusの空性は未証明である。まずこの二つを調べ、全第一net安定性を早まって結論しない。
+
+幾何的AS completionの存在は滑らかな古典的第二net全体で得られたが、properな候補射の一般fiberの一点性だけから特殊fiberを一点とはできない。追加の特殊fiberや厳密半安定なSchur拡大を排除する役割が、この二つの有限問題にある。

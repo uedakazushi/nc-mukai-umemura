@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\section{MU 点における被約形式変形空間の決定}
+\section{MU 点の形式変形空間と Zariski 近傍の分類}
 \label{loc:section}
 
 本節では $B=B_0=\End_X(T)^{\mathrm{op}}$ とする．
@@ -396,6 +396,232 @@ $\mathcal I_8$ の completion は68個の形式変数と変形 hull の積にな
 従って，形式冪級数環を一般に打ち消す議論を使わずに表示を得る．
 被約成分とその交わりは Theorem~\ref{loc:reduced-hull} から従う．
 \end{proof}
+
+\subsection{MU の実際の Zariski 近傍を覆う二つの族}
+\label{loc:zariski-section}
+
+以下の群は隣接矢印の基底変更の実効群
+\[
+ G=\PGL(A)\times\PGL(B)\times\PGL(C),\qquad \dim G=71
+\]
+とする．MU 点を $u_0$，非零 Jordanian 点を $u_1$ と書く．
+$u_0$ の stabilizer の単位成分は $H\simeq\PGL_2$ であり，
+$\dim Gu_0=68$，$\dim Gu_1=70$ である．
+ここでは既知の代数的な族によって実際の点を覆う．
+形式変形の保存だけから無限の AS 条件の開性を推論するのではない．
+
+\begin{lemma}[二次元横断成分の不変 ideal]
+\label{loc:a1-invariant-ideal}
+$H=\PGL_2$ が完備局所 $\kk$ 代数 $(D,\mathfrak m)$ に連続に作用し，
+各 $D/\mathfrak m^r$ の作用は代数的であるとする．
+通常の局所環として
+\[
+ D\simeq\kk[[a,b,c]]/(a^2+bc),\qquad
+ (\mathfrak m/\mathfrak m^2)^*\simeq V_2
+\]
+と仮定する．非零の $H$ 不変 ideal $J\subset D$ は，ある $d\ge0$ に対して
+$J=\mathfrak m^d$ となる．特に真の非空な不変閉部分の支持は閉点だけである．
+\end{lemma}
+\begin{proof}
+接錐の関係は $\Sym^2V_2^*$ の $H$ 不変な非退化二次形式の直線である．
+この直線は一意なので，
+\[
+ \operatorname{gr}_{\mathfrak m}D\simeq\kk[V_2]/(q),\qquad
+ \mathfrak m^d/\mathfrak m^{d+1}\simeq V_{2d}
+\]
+が $H$ 加群として成り立つ．最後の同型は二次 Veronese 環
+$\kk[s^2,st,t^2]$ の各次数の表示からも従う．
+各商は既約である．$J$ の元の最小消滅次数を $d$ とすれば，
+$J\subset\mathfrak m^d$ で，その $\mathfrak m^d/\mathfrak m^{d+1}$ への像は
+非零の不変部分加群なので全体である．従って
+$\mathfrak m^d=J+\mathfrak m^{d+1}$ となる．
+有限生成 $D$ 加群 $\mathfrak m^d/J$ に Nakayama の補題を適用すると
+$J=\mathfrak m^d$ を得る．
+この証明は hull の同型が $H$ 同変であるという追加仮定を用いていない．
+\end{proof}
+
+\begin{lemma}[実際の二成分と横断切片]
+\label{loc:algebraic-two-components}
+$u_0$ を含む $\mathcal I_8$ の Zariski 開近傍を十分小さく取ると，
+その被約スキームには二つの既約成分 $\mathcal C,\mathcal D$ だけがあり，
+\[
+ \dim\mathcal C=77,\qquad \dim\mathcal D=70,
+ \qquad \mathcal D=\overline{Gu_1}
+\]
+である．$\mathcal C$ は $u_0$ で滑らかである．
+また $H$ 不変な代数的横断切片 $\Sigma$ を取れ，その $\mathcal D$ 側
+$\Sigma_{\mathrm{nc}}$ の完成局所環と接加群は
+\[
+ \widehat{\OO}_{\Sigma_{\mathrm{nc}},u_0}
+       \simeq\kk[[a,b,c]]/(a^2+bc),\qquad
+ T_{u_0}\Sigma_{\mathrm{nc}}\simeq V_2
+\]
+となる．
+\end{lemma}
+\begin{proof}
+まず実際の成分と完成の枝を区別する．
+有限型 $\kk$ スキームの局所環は excellent であり，
+被約環の完成は被約である\cite[Tags 07QS, 07NU]{StacksProject}．
+さらに universally catenary な局所整域の完成は等次元である
+\cite[Tag 0AW6]{StacksProject}．
+Corollary~\ref{loc:incidence-scheme} の二つの極小素 ideal の quotient は
+次元 $77,70$ である．従ってこの二つが同じ実際の極小素 ideal に縮約することはない．
+完成の忠実平坦性により，実際の極小素 ideal はちょうどこの二つである．
+各被約成分の完成は被約かつ等次元なので，対応する一つの形式枝だけになる．
+既知の $70$ 次元の軌道閉包は後者の成分であり，前者の完成は正則である．
+完成による正則性の判定から $\mathcal C$ は $u_0$ で滑らかである．
+$u_0$ を通らない有限個の成分は開近傍を縮めて除ける．
+
+次に切片を代数的かつ $H$ 不変に選ぶ．ambient の
+$\operatorname{Gr}(4,A\otimes B)\times\operatorname{Gr}(14,B\otimes C)$ で，
+$u_0$ の二つの部分空間に $H$ 不変な補空間を選ぶ．
+$H$ は reductive なので可能であり，graph 座標は $H$ の線形な
+$130$ 次元 affine chart を与える．
+軌道接空間 $T_{u_0}(Gu_0)$ に $H$ 不変な線形補空間 $L$ を取り，
+この chart の $L$ と $\mathcal I_8$ との交わりを $\Sigma$ とする．
+群 $G$ 内で $\operatorname{Lie}(H)$ に横断する滑らかな $68$ 次元切片 $W$
+を単位元で選ぶと，作用写像
+\[
+ W\times L\longrightarrow
+ \operatorname{Gr}(4,A\otimes B)\times\operatorname{Gr}(14,B\otimes C)
+\]
+の $(1,u_0)$ での微分は同型である．よって同点の近傍で \textup{\'etale} である．
+$\mathcal I_8$ が $G$ 不変であることから，その基底変換は
+$W\times\Sigma\to\mathcal I_8$ となり，これも同点で \textup{\'etale} である．
+
+この横断切片の完成は，Corollary~\ref{loc:incidence-scheme} と同じ変形関手の
+議論により hull である．従って hull の非標準的一意性と
+Theorem~\ref{loc:reduced-hull} により，$\Sigma_{\mathrm{nc}}$ の完成は表示した
+$A_1$ 環である．形式冪級数環の一般的な cancellation を用いる必要はない．
+横断接加群は $\HH^2(B_0)=V_8\oplus V_2$ であり，
+二次元成分の接空間は三次元の不変部分加群だから $V_2$ に等しい．
+\end{proof}
+
+\begin{theorem}[MU の Zariski 近傍における既知族の被覆]
+\label{loc:zariski-known-cover}
+$u_0$ を含む $\mathcal I_8$ の Zariski 開集合 $U$ が存在し，
+そのすべての幾何学的点は，次のいずれかである．
+\begin{enumerate}
+ \item 滑らかな可換 $V_{22}$ の Faenzi 型 thread に由来する canonical completion；
+ \item 非零 Jordanian completion．
+\end{enumerate}
+従って $U$ のすべての幾何学的点が本稿の AS 条件を満たす．
+被約スキーム $U_{\mathrm{red}}$ の二成分は次元 $77,70$ であり，
+その交わりは，近傍をさらに縮めると $Gu_0$ の開部分に等しい滑らかな
+$68$ 次元スキームである．第二成分にはこの近傍で
+$Gu_1$ と $Gu_0$ 以外の軌道はない．
+\end{theorem}
+\begin{proof}
+古典側を実際の代数族で覆う．
+$\mathcal S_{29}$ のうち束条件と等方三様体の滑らかさを満たす
+開集合 $T$ は $R_0$ を含む．必要な核束と quotient 束を局所自明化すると，
+Corollary~\ref{geo:canonical-AS} の構成は代数的な canonical completion の族を与える．
+従って $R_0$ の近傍で
+\[
+ T\times\PGL(C)\longrightarrow\mathcal I_8
+\]
+を得る．第一射影の接写像は $29$ 次元で，垂直な $\PGL(C)$ の軌道は
+Schur 性により $48$ 次元である．したがってこの射の $(R_0,1)$ での
+接写像の階数は $77$ である．
+この既約な源の局所像は $77$ 次元の成分 $\mathcal C$ に入り，
+両者は同点で滑らかな同次元のスキームなので，射は同点で \textup{\'etale} である．
+その開像は $\mathcal C$ の $u_0$ を含む開近傍を覆う．
+これは Proposition~\ref{net:classical-germ} の代数的な被覆とも一致する．
+この族の全点が AS であることは既知の幾何的構成から従う．
+
+Jordanian 側の境界を考える．
+$\mathcal D_0=\overline{Gu_1}$ を $\mathcal I_8$ 全体での軌道閉包とし，
+$\partial\mathcal D_0=\mathcal D_0\setminus Gu_1$ を被約な閉部分スキームとする．
+以下ではこれらを上の開近傍へ制限し，$\mathcal D$ と $\partial\mathcal D$ と書く．
+$Gu_1$ は $\mathcal D$ の開軌道なので，これは真の $G$ 不変閉部分であり，
+$Gu_0$ を含む．前補題の横断切片へ引き戻し，
+$\widehat{\OO}_{\Sigma_{\mathrm{nc}},u_0}$ におけるその ideal を $J$ とする．
+これは $H$ 不変かつ真の ideal である．また $J\ne0$ である．
+実際，$J=0$ なら完成の忠実平坦性と ideal の有限生成性により，
+切片のある近傍全体が境界へ入る．すると \textup{\'etale} な作用写像により，
+境界が $\mathcal D$ の非空開部分を含み，軌道 $Gu_1$ の稠密性に反する．
+ここで $W\times\Sigma_{\mathrm{nc}}\to\mathcal D$ も，
+$\mathcal D_0$ の $G$ 不変性による作用写像の基底変換として \textup{\'etale} である．
+Lemma~\ref{loc:a1-invariant-ideal} より $J$ の根基は極大 ideal である．
+従って $u_0$ は $\Sigma_{\mathrm{nc}}\cap\partial\mathcal D$ の孤立点であり，
+切片を縮めれば，この交わりの支持は $u_0$ だけとなる．
+作用写像の \textup{\'etale} な開像を取ると，$\mathcal D$ の実際の Zariski 近傍で
+境界の全点は $Gu_0$ に属する．
+従ってその近傍は $Gu_1\cup Gu_0$ によって覆われ，両軌道は既知の AS 対象である．
+
+二つの成分内で得た開近傍の補集合は，各成分の閉部分である．
+それらと $u_0$ を通らない成分を除いて，求める $U$ を得る．
+二成分の交差の完成は
+$\kk[[z_1,\ldots,z_{68}]]$ なので，交差は $u_0$ で被約かつ滑らかである．
+そこには同次元の滑らかな軌道 $Gu_0$ が含まれるから，さらに縮めると
+交差はその軌道の開部分になる．
+
+ここで被覆は閉複素点だけの主張ではない．
+用いた有限型の族と軌道写像の像は構成可能であり，その補集合も構成可能である．
+有限型 $\kk$ スキームの非空な構成可能部分は閉点を含むので，
+閉複素点をすべて覆えば全点を覆う．任意の代数閉拡大体への基底変換後も，
+像の幾何学的点には族の幾何学的持上げがある．
+既知族の AS 性と体拡大との両立性から，全幾何学的点について結論を得る．
+\end{proof}
+
+\begin{corollary}[MU 近傍における逆向き像の認識]
+\label{loc:reverse-zariski-image}
+Corollary~\ref{rev:open-at-most-one} の $\Omega$ をさらに縮め，
+\[
+ Z=p_{\mathrm{rev}}^{-1}(\Omega)\hookrightarrow\Omega
+       \subset\operatorname{Surj}(B\otimes C,F)
+\]
+と書く．このとき $Z$ のすべての幾何学的点は既知の古典または Jordanian な
+AS completion を一意に与える．従って $\Omega$ における AS completion の
+存在 locus は集合として $|Z|$ に等しい．
+MU 点において
+\[
+ \widehat{\OO}_{Z,\beta_{\mathrm{MU}}}\simeq R[[z_1,\ldots,z_{102}]]
+\]
+であり，被約な二成分の次元は $111,104$，その交差は滑らかな
+$102$ 次元である．全スキームの接空間の次元は $114$ である．
+\end{corollary}
+\begin{proof}
+$\mathcal I_8$ に第二 quotient の基底を加えると $\operatorname{GL}(F)$ の
+主束となり，次元は $49$ 増える．第一 net が安定な部分で
+$\PGL(A)$ の自由な作用によって割ると逆向きの rank locus $Z$ になり，
+次元は $15$ 減る．前定理の $U$ は $G$ 飽和を取って不変な開集合にできる．
+その引戻しと商は $Z$ の MU 点を含む開集合を与える．
+$Z\hookrightarrow\Omega$ は閉埋め込みなので，この開集合の閉補集合の像を
+$\Omega$ から除けば，$Z$ 全体が前定理の範囲に入る．
+任意の AS completion の第一 net は半安定であり，逆向き GIT class はこの
+$Z$ に入る．逆に今得た $Z$ の全幾何学的点が AS なので，存在 locus が一致する．
+
+完成局所環の表示では，$\PGL(A)$ の $15$ 方向を，
+$u_0$ での $68$ 次元軌道方向の一部として選べる．
+群の単位元で $\PGL(A)$ と残る軌道方向の積の局所座標を選び，
+第二関係のみに依存する quotient frame の局所自明化を用いる．
+この群は第二関係とその quotient の基底を変えない．
+従って横断切片を残したまま形式的な自由作用の $15$ 方向を除き，
+quotient の基底の $49$ 方向を加えると，smooth factor は
+\[
+ 68-15+49=102
+\]
+となる．これは主束の局所座標による積分解であり，任意の形式冪級数環の
+cancellation を仮定していない．
+Theorem~\ref{loc:reduced-hull} から次元は
+$102+9=111$，$102+2=104$，交差次元は $102$，接空間次元は $102+12=114$ である．
+独立の一次検算として，$\kappa$ の変位を $N$ と $\beta$ に分けた Petri 写像の
+階数はそれぞれ $17,50$，結合写像の階数は $50$ となる．
+$N$ の変位を消去した $147$ 変数の $\beta$ 方程式の線型階数は $33$，
+基底変更の軌道階数は $102$ であり，横断接加群の重み指標は $V_8\oplus V_2$ と一致する．
+この有理数上の検算は \texttt{verify\_reverse\_mu\_fiber.py} に収めた．
+実際の成分と完成の枝の対応，交差の滑らかさは
+Lemma~\ref{loc:algebraic-two-components} と同じ excellent 局所環の議論から従う．
+\end{proof}
+
+\begin{remark}[被約な被覆と全スキーム]
+本定理は，MU を含む実際の Zariski 開集合の全幾何学的対象を分類する．
+既知の被約な族の像の和を，非被約な $\mathcal I_8$ や $Z$ そのものと
+スキームとして同一視する主張ではない．全 hull の nilpotent 構造は保持される．
+また，MU のこの近傍と交わらない AS 成分や，その外側の追加対象は排除していない．
+\end{remark}
+
 
 \begin{remark}\label{loc:higher-equations}
 相対 Poisson 模型ではすべての方程式が $\pi$ に関して二次なので，

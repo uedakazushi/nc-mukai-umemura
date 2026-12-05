@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -133,6 +133,12 @@ Faenzi, *Bundles over Fano threefolds of type $V_{22}$*, Ann. Mat. Pura Appl. 18
 Bondal–Polishchuk, *Homological properties of associative algebras: the method of helices*, Russian Acad. Sci. Izv. Math. 42 (1994), 219–260, [一次資料](https://www.mathnet.ru/eng/im877), Proposition 1.5（英訳 p.225）を確認した。強例外列で生成される helix において、全ての $i<j$ で負次数の Hom が消えれば、その helix は geometric であるという判定である。英語 PDF を取得して該当本文を確認した。Proposition 3.3（p.231）は、滑らかな射影 $n$ 次元多様体上の完全例外 coherent sheaf 列が geometric であることと、その長さが $n+1$ であることの同値を直接述べる。
 
 Faenzi の四項の完全強例外列は束からなり、$\dim X=3$ なので helix の周期は $T_{i+4}=S^{-1}(T_i)[3]=T_i\otimes\omega_X^{-1}$ となる。従って全ての helix 項は束であり、負次数 Hom が消えるため BP94 の判定が適用できる。Faenzi §8.1 はこの周期と変異を具体的な完全列で記述している。この議論は「強例外列なら一般に geometric」と仮定するものではなく、長さと次元の一致、および中央ファイバーで全項が束であることを使う。
+
+### KuzFano09：任意の滑らかなV22の完全例外列
+
+Kuznetsov, *Derived categories of Fano threefolds*, Proc. Steklov Inst. Math. 264 (2009), 110–122, [DOI](https://doi.org/10.1134/S0081543809010143), [書誌](https://www.mathnet.ru/eng/tm800), [arXiv:0809.0225](https://arxiv.org/abs/0809.0225), [本文](https://arxiv.org/pdf/0809.0225) の§4.1、Theorem 4.1（arXiv v1 p.6）を2026-12-05に確認した。任意のsmooth prime X22に対し、Mukai束E2,E3とQ=V/E3を用いた(Q(−H),E3*(−H),E2,O)がfull exceptionalである。古いKuz96の稠密部分集合に限定された主張とは適用範囲が異なる。Polishchuk §1(1.1)による三回のhelix rotation、rank2のE2(H)=E2*、逆順双対から本稿の(E2,U,Q*,O)を得る。さらにhelix定理を適用して高次Ext消滅を保証し、fullという語だけからstrong性を推測しない。
+
+`rev:constant-beta-existence` はこの既知の入力を滑らかな交代第二net全体に適用し、同定理のHom次元3とtautological完全列から第二積が元のβとなることを符号込みで明示する。第一netの全域一意性や対称化はこの文献の結論には含めない。
 
 ### Polishchuk11、ELO11、DDL11：very strong と形式変形比較
 
@@ -432,3 +438,11 @@ D3とMUの直線Hilbert schemeの自然な同定は未証明。D4の点評価同
 `rec:first-net-semistable` は四対四Schur表現のEuler不等式から全AS第一netの半安定性を証明する。これとKingの射影的GIT、Borel固定点定理、既存の四次元以下の全interval型を組み合わせ、`rev:projective-mu` では固定β_MUの射影的rank locus全体を被約一点と決定した。Reynolds演算子による相対GITの基底変更、有限射の単位写像とNakayamaにより、`rev:open-at-most-one` のMU開近傍での閉埋め込みを得る。これらの一般的な道具は既知であり、具体的な階数排除・固定第二netの全AS一意性・近傍への適用の先行性は未確認。全βの存在や全AS像の網羅性は未証明である。
 
 Faenzi Theorem7.2の一般XおよびProposition8.3のMUの自然な対角解消は、端因子の拡大接続写像μのrank-dropを対角として読む条件付き計算にも使う。一般の滑らかなXへ仮定なしに延長せず、計算の式・限界は [completion_extensions.md](completion_extensions.md) §9に置く。
+
+### MUのZariski被覆で用いる代数幾何
+
+2026-12-05に Stacks Project の [07QS](https://stacks.math.columbia.edu/tag/07QS)、[07NU](https://stacks.math.columbia.edu/tag/07NU)、[0AW6](https://stacks.math.columbia.edu/tag/0AW6)、[0257](https://stacks.math.columbia.edu/tag/0257) を一次本文で確認した。有限型複素局所環のexcellent性、被約性・正則性の完成判定、universally catenary local domainの完成の等次元性、étale判定と開性に用いる。
+
+`loc:zariski-known-cover` の追加部分は、H不変な代数的横断切片、A1接錐の既約次数成分による不変境界排除、古典族のétale開像を組み合わせる点である。これによって実際のMU近傍を覆うが、全域の二成分性は主張しない。一般道具は既知であり、この具体的分類への適用と逆向き閉像の認識の独立した先行性は最終未確認である。
+
+`rev:two-factor-rank-bound` のrank下界10は、交代ブロックの低階数locusの全次元評価とSchur合同軌道49次元の比較による。全定階数6 netの交代化はManivel–Miró-Roig Proposition39と直前の議論を既知入力とする。この具体的階数評価・厳密半安定第一netへの適用の先行性は未確認である。

@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数：現行研究方針
 
-2026-12-05 / v0.13
+2026-12-05 / v0.14
 
 ## 1. 最優先目標と完全分類の達成基準
 
@@ -36,10 +36,12 @@
 | 小さい末端検査 W | `rec:terminal-gate`。二行列の階数 (48,50) が Schur 性・固定第一関係での剛性を与える。AS⊂U1⊂W。 |
 | 候補の有限性と一様な候補数上界 | `rec:finite-completions`, `rec:uniform-candidate-count`。Q=W/PGL7 は第一 Grassmann 上で準有限・非分岐。各 fiber の候補数は一様有界。判定段数の一様上界とは異なる。 |
 | 固定第二関係の有限候補 | `rec:initial-schur-tangent`, `rec:finite-first-relations`。始点ブロック(1,16,32,64)の階数(15,17)で第一netもSchur・相対剛的。PGL4商は第二Grassmann上で準有限・非分岐。対称性・滑らかさは不要。第一netは自動的にθ半安定（`rec:first-net-semistable`）。 |
-| 逆向き射影空間のMU fiberと伝播 | `rev:projective-mu`, `rev:open-at-most-one`。固定β_MUの半安定(4,4) rankκ≤20空間はSpec C。第二netのMU開近傍Ωでは相対射は閉埋め込みとなり、AS第一関係は高々一つ。全βでの存在や、Ω外の網羅は未主張。 |
+| 逆向き射影空間と量子化直線 | `rev:projective-mu`, `rev:quantization-line`。MU/Jordanianの第二netの射影的fiberはSpec C、量子化直線への全scheme引戻しはA1。全AS第一関係は各一同型類。 |
+| MUの実際のZariski近傍 | `loc:zariski-known-cover`, `loc:reverse-zariski-image`。I8の開近傍は全幾何学的点が古典またはJordanianでAS。逆向き閉像の完成はR[[102]]、被約成分111/104・交差102・接114。近傍外は未分類。 |
+| 定階数6での厳密半安定な第一net | `rev:two-factor-rank-bound`, `rev:strict-first-partitions`。安定(2,2)因子のκrank≥10から1+1+1+1と2+1+1を全排除。2+2（両rank10、μの4→16線型写像）と3+1（rank3因子≤14）が残る。 |
 | 一様有限判定の正確な条件 | `rec:constructibility-equivalence`。全幾何学的点の AS locus が構成可能 ⇔ 開 ⇔ ある有限段階 Q_N と一致。成立自体と有効上界は未証明。 |
 | MU/Jordanian の固定第一関係 | `mug:global-uniqueness`, `juc:uniqueness`。同変性を仮定せず各一同型類。両 fiber では W=AS。 |
-| 古典側の構成 | `apo:betti`, `apo:finite-bundle-gate`, `geo:canonical-AS`。標準 Betti 型上で束条件を有限認識。束条件と等方三様体の滑らかさから canonical AS completion を構成。 |
+| 古典側の構成 | `geo:canonical-AS`, `rev:constant-beta-existence`。第一関係側の束条件＋滑らかさに加え、全点rank6で等方三様体が滑らかな任意の第二netに幾何的AS completionを構成。第二netのMU開近傍では全AS一意。全域一意性は未証明。 |
 | canonical 束境界の全排除 | `apo:pfaffian-non-as`, `apo:d2-non-as`, `apo:canonical-bundle-necessary`。s=t=0・canonical exact-rank locusではD6の全点で末端Ext²≥3、D2の全点で≥1。canonical AS⇒束条件。同じ第一関係の別completionを排除しない。 |
 | 射影的 MU fiber と伝播 | `bfb:projective-mu`, `cpp:classical-open-uniqueness`。半安定 MU fiber は Spec C。MU を含む古典側開集合では半安定 completion は canonical。第二 net の全 AS 半安定性は未解決。 |
 | 不安定候補の端因子 | MUのD3は既知Jacobian二重twisted cubic、D4は点評価によりMU三様体そのもの（`ep:four-point-recognition`）。認識は古典開へ伝播し、(4,3)/(3,4)型のSchur拡大を排除（`ep:four-classical-open`）。 |
@@ -62,9 +64,11 @@
 
 **最優先の経路は、第二 net β を固定し、半安定な (4,4) 第一 net を動かす射影的 rankκ≤20 空間の像を分類することである。** 始点gateから第一netはSchurとなり、四次元のEuler不等式だけで半安定性が従う。この射影空間は全AS候補を受け止めるので、第二netのAS⇒半安定を分類の必須前提に置く必要はなくなった。
 
-MUの第二netに対するfiber全体はSpec Cと決定した。Borel固定の安定因子は四次元以下の七型だけを調べればよく、真のpolystable分割のκ階数は24,26,28,27となって閾値20を超える。唯一残るMU点はPetri階数17・軌道階数31で接空間が零である。相対射のproper性と有限射の単位写像により、MUを含む第二netの開近傍Ωでは相対rank locusがΩへ閉埋め込まれる。従ってこの範囲ではAS第一関係は高々一つであり、既知の候補族の上へ引き戻せば全候補がその切断に一致する。Ωの各βに候補が存在するという意味ではない。
+MUの第二netに対する射影的fiber全体はSpec Cであり、proper性からMU開近傍Ωで相対射が閉埋め込みとなる。量子化族のトーラス作用により、Jordanianの第二netも同じ一点性を持ち、全量子化直線への引戻しは直線そのものとなる。
 
-次はこの閉像の方程式・成分・AS部分を決め、既知の古典族とJordanian族の像を比較する。Ω外の成分排除は独立に必要であり、MUの局所結論を全分類へ拡張しない。さらにΩ外では第一netが厳密半安定になり得る。射影的GITはS同値で割るため、異なるSchur候補を同一視する可能性があり、境界では拡大データも回収する必要がある。
+MUの形式二枝を実際のZariski近傍へ移す問題も解決した。古典77次元族のétale被覆と、PGL2不変なA1横断切片の境界排除により、I8のMU開近傍は全幾何学的点が古典またはJordanianである。逆向き閉像Zの全点もASで、完成はR[[102]]、被約成分111/104、交差102、接114となる。Ωの全βに候補が存在するのではなく、存在locusがこの閉像の支持に一致する。
+
+**次はΩ外に集中する。** 滑らかな定階数6の第二net全体には、Kuznetsovの完全例外列とPolishchukのhelix定理から幾何的AS completionが存在する。MUを含む開集合では全AS一意だが、全域で他の候補がないことは未証明である。安定(2,2)因子のκrank≥10により、厳密半安定分割は2+2と3+1へ縮約した。次は前者の拡大写像μ:Ext¹(V,U)→Hom(kerκ_V,cokerκ_U)（次元4→16）の非零核と、後者の三次元因子のrank≤14 locusを調べる。安定な別候補と追加成分も独立に排除する必要がある。GITはS同値で割るため、境界ではSchur拡大の同型類も回収する必要がある。
 
 第二netの不安定候補を除外する従来の方法も補助経路として保持する。可逆成分があれば半安定、全点rank6なら交代性なしで安定なので、不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。MUのD4を点評価の三様体として認識し古典開へ伝播した結果、純粋な(4,3)/(3,4)端因子の拡大は非零HomによりSchurでない。残る(3,2)部分因子・(2,3)商はD3の曲線表示、中央m≤2、connecting map μとともに扱う。詳細の正本は[extensionノート](notes/completion_extensions.md)。
 
@@ -80,11 +84,11 @@ s=t=0かつcanonical exact-rank locusでは、束条件の二境界D6・D2の全
 
 MU/Jordanian の二つの第一関係軌道の分類は完了している。次は Q→Gr(4,12) の像、特に対称化不可能で Jordanian 軌道にも入らない第一関係を調べる。可換族と既知の剛的非可換軌道が全対象を尽くすことは予想的な候補であり、全分類定理ではない。滑らかなdet Nの範囲では、一般の第一netを(C,L)、deg L=2・H*(L)=0で表し、対称化可能性をL²=ω_Cという具体的な条件へ移した。ただし非thetaの場合にもD3(N)≅Cは非空である。端因子の存在だけではLをthetaへ制限できない。
 
-第二netがconstant rank6なら既知理論で交代化でき、dual-socle quarticを得る。しかしその四次曲線とdet NはScorza対応を介する別対象であり、κrank20の任意のNがcanonicalな対称表示になるという網羅性は未証明。固定βで4×4の第一netを動かす反対向きの有限候補定理を証明した。始点の二行列の階数(15,17)がSchur性・相対剛性を与え、PGL4商は第二Grassmann上で準有限・非分岐である。MU fiberの全排除と開近傍での閉埋め込みまで進み、この小さい候補問題を主経路として7×7側と併用する。Jordanianのβ(1,1,1)は可逆であり、全ASにconstant rank6を課すことはできない。
+第二netがconstant rank6なら既知理論で交代化でき、dual-socle quarticを得る。しかしその四次曲線とdet NはScorza対応を介する別対象である。等方三様体が滑らかなら幾何的AS completionの存在はScorzaの一般性を使わず全域で得られた。なお、rankκ20を満たす任意のNのcanonical性・対称性・一意性は未証明である。Jordanianのβ(1,1,1)は可逆であり、全ASにconstant rank6を課すことはできない。
 
 ## 5. 着手順と停止基準
 
-1. **逆向き射影rank locusの像と全域の被覆。** MUの第二netの開近傍で得た閉埋め込みの像を、既知の古典族・Jordanian族の像と比較する。局所方程式とAS locusを分け、Ω外の追加成分・rank境界も扱う。定階数6の第二netから得るdual-socle quarticと第一判別四次曲線のScorza対応を用い、canonicalな第一netの網羅性を狙う。二つの四次曲線を無条件に同一視しない。
+1. **逆向き射影rank locusのMU近傍外と厳密半安定境界。** MU近傍の既知二族被覆は入力として使う。定階数6の第二netでは、幾何的AS切断の全域一意性を狙い、残る2+2型の4→16拡大写像μの核と、3+1型の安定三次元因子のrank≤14 locusを調べる。一般の第二netでも追加成分・rank境界を扱い、同じGIT点にある別のSchur表現を見落とさない。幾何的な補助経路として、未知Nからの束複体K_N⊗O→R⊗Q→A⊗U*の点別cohomologyを調べ、AS⇒h_N(U)=h_{N^T}(U)=2を狙う。正確な線型代数と適用上の障害はapolar幾何ノート§8に置く。
 2. **残る最小端因子とtheta条件。** 古典開で残る(3,2)部分表現・(2,3)商を、D3(N)の曲線表示、μ(e)=0、Hom消滅、中央m≤2、第二netのrank-drop、他の逆Serreブロックで検査する。det Nが滑らかな範囲ではAS⇒L²=ωを狙う。第二netの半安定性は有力な補助命題であり、逆向き分類の前提ではない。
 3. **canonical 必要性と全被覆。** 束境界の排除を入力として、特異な等方三様体、s,tの不良、非canonical completionを検査する。得られた候補族の全幾何学的点での網羅を示した範囲で `rec:algebraic-cover-criterion` を適用する。
 
