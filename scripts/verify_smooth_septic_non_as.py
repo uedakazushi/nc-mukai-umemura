@@ -766,6 +766,66 @@ def check_rank_three_scalar_invariant():
     return True
 
 
+def check_index_two_rank_three_initial_petri():
+    """Compute the contraction and initial Petri rank for both remaining forms."""
+    skew = [
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    ]
+    right_block = [
+        sp.eye(2).row_join(sp.zeros(2, 1)),
+        sp.zeros(2, 1).row_join(sp.eye(2)),
+        sp.zeros(2, 3),
+    ]
+    results = {}
+    for repeated in (False, True):
+        if repeated:
+            matrix = sp.zeros(4)
+            matrix[0, 2] = matrix[1, 3] = 1
+            first_row, second_row = sp.eye(4)[0, :], sp.eye(4)[1, :]
+        else:
+            matrix = sp.diag(0, 0, 1, 1)
+            first_row = sp.Matrix([[1, 0, 1, 0]])
+            second_row = sp.Matrix([[0, 1, 0, 1]])
+        quotient = [
+            sp.zeros(4, 4).col_join(first_row),
+            matrix.col_join(second_row),
+            sp.eye(4).col_join(sp.zeros(1, 4)),
+        ]
+        off_diagonal = [
+            sp.zeros(2, 4),
+            (first_row*matrix).col_join(sp.zeros(1, 4)),
+            sp.zeros(2, 4),
+        ]
+        beta = [
+            block.row_join(extension).col_join(sp.zeros(5, 3).row_join(arrow))
+            for block, extension, arrow in zip(right_block, off_diagonal, quotient)
+        ]
+        columns = [sp.zeros(3, 1), sp.Matrix([0, 1, 0]),
+                   sp.Matrix([0, 0 if repeated else -1, 0])]
+        first_net = [
+            arrow.row_join(column).col_join(sp.Matrix([[0, 0, 0, int(index == 0)]]))
+            for index, (arrow, column) in enumerate(zip(skew, columns))
+        ]
+        contraction = sum(
+            (sp.kronecker_product(a, b) for a, b in zip(first_net, beta)), sp.zeros(28))
+        assert rank(contraction) == 20
+        kernel = sp.Matrix.hstack(*contraction.nullspace())
+        cokernel = sp.Matrix.hstack(*contraction.T.nullspace()).T
+        petri_columns = []
+        for arrow in beta:
+            for row in range(4):
+                for column in range(4):
+                    unit = sp.zeros(4)
+                    unit[row, column] = 1
+                    petri_columns.append((cokernel*sp.kronecker_product(unit, arrow)*kernel).reshape(64, 1))
+        petri_rank = rank(sp.Matrix.hstack(*petri_columns))
+        assert petri_rank == 8
+        results["repeated" if repeated else "distinct"] = petri_rank
+    return results
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -852,6 +912,7 @@ def main(rational=False):
         'three_two_centralizer_dimension_Q': check_three_two_centralizer_determinants(),
         'rank_three_operator_polynomial_domain_dimension_Q': check_rank_three_operator_polynomial(),
         'rank_three_scalar_invariant_Q': check_rank_three_scalar_invariant(),
+        'index_two_rank_three_initial_petri_ranks_Q': check_index_two_rank_three_initial_petri(),
         'AS': False,
     }, indent=2))
 

@@ -4316,6 +4316,113 @@ $A$ に固有値 $\beta$ が現れる．
 系~\ref{sep:both-zero-rank-six-pencil-index-two-contraction} から商への射影が零である．
 \end{proof}
 
+\begin{corollary}[右最小指数二・指定点階数三での商の二標準形]
+\label{sep:both-zero-rank-six-pencil-two-rank-three-two-forms}
+系~\ref{sep:both-zero-rank-six-pencil-two-rank-three-kernel-one} の状況では，
+商 $V$ は Schur であり，第二拡大の縮約連結写像は零である．
+$V$ の三矢印を
+\[
+ B_V=\binom{0}{l},\qquad X_V=\binom{M}{m},\qquad Y_V=\binom{I_4}{0}
+\]
+と取れる．ここで $aM^2+bM+cI=0$ であり，固定第一関係に対し，
+次の該当する一形のみが候補となる．
+\begin{enumerate}
+ \item $at^2+bt+c$ が相異なる根 $\lambda,\mu$ を持つなら，
+ $M=\lambda I_2\oplus\mu I_2$，$l=(1,0,1,0)$，$m=(0,1,0,1)$．
+ \item 重根 $\lambda$ を持つなら，
+ $M=\left(\begin{smallmatrix}\lambda I_2&I_2\\0&\lambda I_2\end{smallmatrix}\right)$，
+ $l=(1,0,0,0)$，$m=(0,1,0,0)$．
+\end{enumerate}
+第二拡大の非対角成分は $E_B=E_Y=0$，$E_X=\binom{lM}{0}$ に取れる．
+\end{corollary}
+\begin{proof}
+系~\ref{sep:both-zero-rank-six-pencil-index-two-nonzero-a} の二次元空間 $S$ は，
+$\kappa_{T,V}$ の第一，第二成分の核であり，その二成分への射影は全射である．
+第二成分から $\im Y_V+\im B_V=F_V$ であり，$\rank B_V=1$ なので
+$Y_V$ は単射で，$\im B_V$ はその像の補空間である．
+この分解により表示中の $B_V,X_V,Y_V$ を得る．
+$z_0=0$ の $S$ の元は $(0,Mz_2,z_2)$ で，$l(z_2)=m(z_2)=0$ を満たすものだから，
+二次元以上であり $S$ 全体をなす．従って $l,m$ は独立である．
+第三成分の $S$ 上の像は $\im B_V$ に含まれ，
+$\dim\ker\kappa_{T,V}=1$ なのでこれに等しい．
+また第三成分は $-lMz_2$ を下段に持つので，$lM$ は $l,m$ から独立である．
+
+$F_V/\im B_V$ での第三成分は，最初の二成分の線型関数
+$(u,v)\mapsto L_1u+L_2v$ となる．三列を比較すると
+$L_1Y_V=0$，$L_2Y_V=-M$，$L_1X_V=L_2B_V$ である．
+$\im B_V$ の生成元 $i$ について最後の式は
+$(L_1i)m=(L_2i)l$ となるので，両方とも零である．
+従って $L_1=0$，$L_2$ は上段に $-M$ を掛ける写像である．
+第一拡大の連結写像の商への射影は零なので，$z\in\ker l$ 上で
+$aM^2+bM+cI$ は零である．この多項式作用素が非零なら，その核は $\ker l$ に等しく，
+$M$ 不変となるから，$lM$ が $l$ の倍数になって矛盾する．
+
+$V$ の自己準同型は始点作用素 $T$ と終点の下段スカラー $s$ により，
+$TM=MT$，$lT=sl$，$mT=sm$ と書ける．
+終点作用素がこの形になるのは $\im Y_V$ と $\im B_V$ を保つためである．
+恒等写像の倍数を引けば，$M$ と可換で $lT=mT=0$ の部分空間の次元は
+系~\ref{sep:both-zero-rank-six-pencil-index-two-contraction} により高々一である．
+
+二根が相異なる場合，各固有空間の次元を $n$，
+そこにおける二行の階数を $h$ とすると，この部分空間には
+その固有空間のみに支持を持つ $n(n-h)$ 次元の空間が入る．
+$n\ge3$ または $n=2,h<2$ は上界一に反する．従って固有空間は各二次元で，
+二行は各空間で独立である．基底を変えると第一の形を得る．
+
+重根の場合，$J=M-\lambda I$ は $J^2=0$ を満たす．
+$\rank J\le1$ なら $\ker J\cap\ker l\cap\ker m$ は非零である．
+この空間を像に持ち，$\im J$ を殺す任意の写像は $J$ と可換で，
+その全体は三次元以上となって矛盾する．
+従って Jordan 型は $(2,2)$ であり，底・頂点の順で基底を取る．
+$J$ と可換な写像は $\left(\begin{smallmatrix}S&T\\0&S\end{smallmatrix}\right)$ である．
+$l,m$ の底への制限が階数二未満なら，$S=0$ として両行に殺される
+$T$ の空間が二次元以上となって矛盾する．
+底における二行を単位行列にし，さらに上三角の基底変更で頂点における二行を零にすると，
+第二の標準形を得る．
+
+いずれの標準形もスカラー以外の自己準同型を持たないことは上の式から従う．
+従って第二拡大の連結写像は零である．
+分裂変更でまず $E_Y=0$ とする．残る終点分裂変更は $\im B_V$ の生成元の像
+$(u_0,u_1)$ で決まる．始点分裂変更の最初の二行で $E_B=0$，
+最後の行で $E_X$ の第二行を零にできる．
+その後 $E_X$ の第一行は $(u_1l-u_0m)$ だけ動くので，
+第一行 $w$ の $\langle l,m\rangle$ による剰余類が第二拡大を表す．
+商縮約核の生成元は $(0,Mz,z)$，$0\ne z\in\ker l\cap\ker m\cap\ker(lM)$ であり，
+連結写像の零条件は $wz=0$ である．
+$l,m,lM$ は独立なので，拡大の非分裂性から $w$ はスカラー倍と分裂変更により $lM$ に取れる．
+\end{proof}
+
+\begin{corollary}[一般右核像一次元では右最小指数二は現れない]
+\label{sep:both-zero-rank-six-pencil-index-two-excluded}
+系~\ref{sep:both-zero-rank-six-pencil-first-character-quotient} の状況では
+$(e,r)=(3,4)$ である．
+\end{corollary}
+\begin{proof}
+系~\ref{sep:both-zero-rank-six-pencil-two-rank-four-excluded} により指数二では指定点階数三に限る．
+前系の表示を取り，$X$ に $Y$ を加えてスカラー倍する係数変換により，
+$M$ の根を相異なる場合は $0,1$，重根の場合は $0$ に正規化する．
+これは $p,q_0$ を保つので，再び前系の標準形に取れる．
+$M$ の最小多項式は二次であり，$aM^2+bM+cI=0$ を満たす第一拡大類は一意である．
+従って相異なる場合は $(a,b,c)=(1,-1,0)$，重根の場合は $(1,0,0)$ と取れる．
+第一 net の拡大列の正規化と第二 net の前系の表示を組み合わせると，
+有理数上の二つの行列の組を得る．
+
+両組について $\rank\kappa_{N,\beta}=20$ であり，
+固定第二 net 上で第一 net を変形する Petri 微分
+\[
+ \dot N\longmapsto
+ \left[\sum_j\dot N_j\otimes\beta_j\right]\in
+ \Hom(\ker\kappa_{N,\beta},\operatorname{coker}\kappa_{N,\beta})
+\]
+の階数は八である．この計算は，上の二組の縮約の左右の核の基底を求め，
+三矢印の各成分の単位変形を縮約して六十四行四十八列の行列を作り，
+有理数上で行簡約するものである．
+\path{scripts/verify_smooth_septic_non_as.py} が両組の縮約階数と微分の階数を再現する．
+始点条件のもとでは命題~\ref{rec:initial-schur-tangent} により
+基底付き階数層の接空間が基底変更の軌道接空間に等しく，その次元は三十一である．
+しかし計算した接空間は $48-8=40$ 次元なので，両組とも始点条件に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
