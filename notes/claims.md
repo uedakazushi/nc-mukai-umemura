@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.35 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.36 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -132,6 +132,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指数2・指定点階数4の作用素分岐 | `sep:both-zero-rank-six-pencil-two-rank-four-structure` | 指数2・指定点階数4で指定点の商核 D の Q 生成空間の最小多項式は第一拡大の二次式。D が Q 不変なら生成空間は二次元，そうでなければ三次元の ker P に等しく P,Q は可換。二次式の根が相異なる場合は生成空間が全固有空間の和であり，三次元可換分岐は同時共役不変量の変形で排除。残る二次元分岐では Jordan block は二個で，交換子は階数一。 |
 | 指数2・指定点階数4は重根 | `sep:both-zero-rank-six-pencil-two-rank-four-repeated` | 指数2・指定点階数4では第一拡大の二次式は重根を持ち，Q の Jordan block は二つ以上。長い単一 block 上の P の変形が，Q と超平面を保つ同時共役では吸収できないことによる。 |
 | 指数2・指定点階数4の重根 Jordan 型 | `sep:both-zero-rank-six-pencil-two-repeated-jordan-types` | 指数2・指定点階数4の重根では，指定点の商核が不変なら Jordan 型 (4,1) で商核は長短鎖を結ぶ形。不変でなければ (3,2) で生成空間は一方の鎖の高さ二以下と他方の底からなる二形。 |
+| 右最小指数2では指定点階数4を全排除 | `sep:both-zero-rank-six-pencil-two-rank-four-excluded` | 一般右核像が一次元で右最小指数2なら指定点階数3のみ。階数4の残る (3,2) の二配置と (4,1) を同時共役不変量の変形と固定第一関係の有限性で全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

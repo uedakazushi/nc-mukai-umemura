@@ -4148,6 +4148,72 @@ $(3,2)$ では $v$ は上記の基底変更により $e_1$ または $f_1$ に�
 残りの固有ベクトルはもう一つの鎖の底に取れるので第二項の二形になる．
 \end{proof}
 
+\begin{corollary}[一般右核像が一次元かつ右最小指数二の場合の階数四の排除]
+\label{sep:both-zero-rank-six-pencil-two-rank-four-excluded}
+系~\ref{sep:both-zero-rank-six-pencil-first-character-quotient} で $e=2$ なら $r=3$ である．
+\end{corollary}
+\begin{proof}
+$r=4$ と仮定し，前系の二つの Jordan 型を考える．
+商の作用素表示を用いる．$H,J,D$ を固定し，$D$ を殺す $J$ 可換作用素を
+$P$ に加える変形，または $P$ のスカラー変形は，
+系~\ref{sep:both-zero-rank-six-pencil-two-spectrum} の議論により
+第一関係と縮約階数を保つ．同型ならその商の作用素は $J$ と可換な
+終点基底変更により共役になる．
+
+まず型 $(3,2)$ では $P,J$ は可換であり，$K_D=\ker P$ を保つ基底変更を考える．
+$K_D=\langle f_0,f_1,e_0\rangle$ なら $P e_1=\alpha e_0+\eta f_0$ である．
+実際 $Pe_1$ は $JPe_2$ であり，$JPe_1=Pe_0=0$ である．
+$J$ と可換で $K_D$ を保つ基底変更 $A$ は，
+\[
+ Ae_0=\gamma e_0,\qquad Af_0=\delta f_0,\qquad
+ Ae_1\equiv\gamma e_1\pmod{K_D},\qquad \gamma\ne0
+\]
+を満たす．ここで $Af_0$ に $e_0$ 成分がないのは，
+$Af_1\in K_D$ と $Af_0=JAf_1$ による．
+従って $Pe_1$ の $e_0$ 係数 $\alpha$ は共役不変である．
+長さ三の鎖に $J$，長さ二の鎖に零として定めた作用素を加えると，
+$\alpha$ を変形できるため固定第一関係の有限性に反する．
+
+$K_D=\langle e_0,e_1,f_0\rangle$ なら $J(F_V)\subset K_D$ であり，
+$P$ は $F_V/K_D$ から $\ker J=\langle e_0,f_0\rangle$ への同型
+$M$ を誘導する．$J$ と可換な可逆写像は，
+この商と $\ker J$ の基底 $(\overline e_2,\overline f_1)$ と $(e_0,f_0)$ 上で，
+それぞれ下三角，上三角に作用し，両方の対角成分は同じである．
+実際 $J^2$ を $e_2$ に適用すると長い鎖の対角成分が一致し，
+$J$ を $f_1$ に適用すると短い鎖の対角成分が一致する．
+よって $\det M$ は同時共役不変である．
+$P$ のスカラー変形によりこの非零の値が変わり，矛盾する．
+
+次に型 $(4,1)$ で $D=\langle e_0,e_1+f_0\rangle$ とする．
+$H=\ker\ell$，$l=\ell(e_1)=-\ell(f_0)$，$v=Pf_0=-Pe_1$ と書く．
+$[P,J]=u\ell$ と書けるから，$Jv=lu$ である．
+$l=0$ なら $v\in\ker J=\langle e_0,f_0\rangle$ であり，
+この空間での $P$ の冪零性により $v=\alpha e_0$ である．
+このとき $\ker J$ と $e_1$ が全て $H$ に属し，$v=0$ なら
+$H\cap\ker P$ が三次元以上となるので $\alpha\ne0$ である．
+
+$l\ne0$ とする．$[P,J]$ の長い鎖上の対角成分に対して
+系~\ref{sep:both-zero-rank-six-pencil-two-rank-four-repeated} と同じ跡の等式を適用すると，
+$u$ の長い鎖への成分は $e_0$ のスカラー倍である．
+また $[P,J]e_1=Jv$ は $f_0$ 成分を持たないので，$u$ にも $f_0$ 成分がない．
+よって $u=\nu e_0$ で，$Jv=l\nu e_0$ より
+$v=l\nu e_1+\alpha e_0+\beta f_0$ と書ける．
+$[P,J]e_2=-v-JPe_2=u\ell(e_2)$ を比較すると $\beta=0$ である．
+従って $\langle e_0,e_1\rangle$ は $P$ 不変であり，冪零性により $l\nu=0$ となる．
+従ってこの場合も $v=\alpha e_0$ であり，さらに $P,J$ は可換である．
+
+いずれの場合も $\alpha\ne0$ なら，任意の $J$ 可換基底変更 $A$ は
+$Ae_0=\gamma e_0$，$Ae_1\equiv\gamma e_1\pmod{\langle e_0\rangle}$ を満たすので，
+$Pe_1=-\alpha e_0$ の係数は共役で変わらない．
+従って $P$ のスカラー変形は有限性に反する．
+残る $l\ne0,\alpha=0$ の場合，$\ker P$ は $\langle e_0,e_1,f_0\rangle$ を含み，
+$\rank(P|_H)=2$ なのでこれに等しい．
+$P,J$ は可換で，$Pe_2\in\im J\cap\ker J=\langle e_0\rangle$ であり，
+$e_2\notin\ker P$ なのでその係数は非零である．
+$Ae_2\equiv\gamma e_2\pmod{\ker P}$ を使うと，前系の $(4,1)$ の排除と同様に
+スカラー変形は有限性に反する．以上で $r=4$ は排除された．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

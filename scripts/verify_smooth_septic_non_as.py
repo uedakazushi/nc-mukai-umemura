@@ -715,6 +715,28 @@ def check_repeated_root_centralizer_coefficients():
     return results
 
 
+def check_three_two_centralizer_determinants():
+    """Verify the matched triangular actions on the two induced spaces."""
+    jordan = sp.zeros(5)
+    jordan[0, 1] = jordan[1, 2] = jordan[3, 4] = 1
+    equations = []
+    for row in range(5):
+        for column in range(5):
+            unit = sp.zeros(5)
+            unit[row, column] = 1
+            equations.append((unit*jordan-jordan*unit).reshape(25, 1))
+    centralizer = sp.Matrix.hstack(*equations).nullspace()
+    coefficients = sp.symbols(f"s:{len(centralizer)}")
+    change = sp.zeros(5)
+    for coefficient, vector in zip(coefficients, centralizer):
+        change += coefficient*vector.reshape(5, 5)
+    on_socle = change.extract([0, 3], [0, 3])
+    on_quotient = change.extract([2, 4], [2, 4])
+    assert on_socle[1, 0] == on_quotient[0, 1] == 0
+    assert on_socle.det() == on_quotient.det()
+    return len(centralizer)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -798,6 +820,7 @@ def main(rational=False):
         'jordan_projection_away_from_socle_line_rank_Q': check_jordan_projection_away_from_socle_line(),
         'long_jordan_commutator_entry_checks_Q': check_long_jordan_commutator_entry(),
         'repeated_root_centralizer_dimensions_Q': check_repeated_root_centralizer_coefficients(),
+        'three_two_centralizer_dimension_Q': check_three_two_centralizer_determinants(),
         'AS': False,
     }, indent=2))
 
