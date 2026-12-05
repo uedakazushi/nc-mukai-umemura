@@ -2357,6 +2357,33 @@ def check_rank_three_cubic_system_projection():
     return 2
 
 
+def check_rank_three_five_row_invertible_corner():
+    """Check the complementary syzygies and the nonalternating correction."""
+    x, y, z, u, v, w = sp.symbols('x y z u v w')
+    left, right = (x, y, z), (u, v, w)
+    left_forms = (x*x, x*z, z*z, x*y, y*z)
+    right_forms = (u*u, u*v, v*v, u*w, v*w)
+    arrows = []
+    for i, j in ((0, 1), (1, 2), (2, 0)):
+        polynomial = sp.Poly((x*u+z*v)*(left[i]*right[j]-left[j]*right[i]), *left, *right)
+        arrows.append(sp.Matrix(5, 5, lambda a, b: polynomial.coeff_monomial(
+            left_forms[a]*right_forms[b])))
+
+    def contraction(B, X, Y):
+        zero = sp.zeros(B.rows, B.cols)
+        return sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+
+    e1, e2 = (sp.eye(5)[:, i] for i in range(2))
+    row = (sp.zeros(1, 5), -e2.T, e1.T)
+    column = (-e1, e2, sp.zeros(5, 1))
+    assert sp.Matrix.hstack(*arrows).col_join(sp.Matrix.hstack(*row)).rank() == 6
+    transposed_rows = sp.Matrix.hstack(*(arrow.T for arrow in arrows))
+    assert transposed_rows.col_join(sp.Matrix.hstack(*(arrow.T for arrow in column))).rank() == 6
+    correction = contraction(*row)*contraction(*arrows).inv()*contraction(*column)
+    assert correction == sp.Matrix([[0, 0, 1], [0, -2, 0], [0, 0, 0]])
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2489,6 +2516,7 @@ def main(rational=False):
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
         'rank_three_cubic_system_projection_Q': check_rank_three_cubic_system_projection(),
+        'rank_three_five_row_invertible_corner_Q': check_rank_three_five_row_invertible_corner(),
         'AS': False,
     }, indent=2))
 
