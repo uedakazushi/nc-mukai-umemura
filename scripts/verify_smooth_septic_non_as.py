@@ -429,6 +429,21 @@ def check_skew_three_one_mobius_deformations():
     return len(cases)
 
 
+def check_skew_three_one_shear():
+    """Check the polynomial difference on the kernel of the fixed arrow."""
+    identity = sp.eye(4)
+    b = identity[:, 0]*identity[1, :] + identity[:, 1]*identity[2, :]
+    y = sp.Matrix([[0, 1, 2, 3], [4, 0, 2, 1], [1, 4, 3, 1], [2, 0, 3, 1]])
+    t, linear, quadratic = sp.symbols("t linear quadratic")
+    changed_y = y + t*b
+    kernel = sp.Matrix.hstack(*b.nullspace())
+    commutator = b*y-y*b
+    assert b*changed_y-changed_y*b == commutator
+    difference = linear*(changed_y-y) + quadratic*(changed_y**2-y**2)
+    assert ((difference-quadratic*t*commutator)*kernel).applyfunc(sp.expand).is_zero_matrix
+    return True
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -501,6 +516,7 @@ def main(rational=False):
         'skew_factor_singular_pivot_residual_rank_Q': check_skew_factor_pivots(),
         'skew_three_one_polynomial_extension_checked': check_skew_three_one_extension(),
         'skew_three_one_mobius_deformation_checks': check_skew_three_one_mobius_deformations(),
+        'skew_three_one_shear_checked': check_skew_three_one_shear(),
         'AS': False,
     }, indent=2))
 
