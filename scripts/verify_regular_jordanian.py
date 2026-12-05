@@ -128,6 +128,26 @@ def check_tangent_small_factors():
     assert rank_minor(nonsplit_curve.subs({a: 1, lam: -1}))[0] == 6
 
 
+    # On the rank-seven stratum these derivatives specialize as bundle maps.
+    def over_field(matrix):
+        return sp.polys.matrices.DomainMatrix.from_Matrix(matrix).to_field()
+
+    for arrows, factor, expected in (
+        (split, curve, 3), (split, line, 3),
+        (nonsplit, fat, 2), (nonsplit, curve, 3), (nonsplit, line, 3),
+    ):
+        kappa = over_field(contraction(arrows, factor))
+        assert kappa.rank() == 7
+        kernel = kappa.nullspace().to_Matrix().T
+        cokernel = kappa.transpose().nullspace().to_Matrix()
+        columns = [
+            cokernel * sp.kronecker_product(arrow, sp.eye(3)[:, i]*sp.eye(2)[j, :])
+            * kernel
+            for arrow in arrows for i in range(3) for j in range(2)
+        ]
+        assert over_field(sp.Matrix.hstack(*columns)).rank() == expected
+
+
 def check_tangent_four_three_pairs():
     """Check the factor ranks, Hom table and terminal obstruction for (4,4)."""
     x, y, z, a, b, lam = sp.symbols('x y z a b lambda_tangent')
@@ -187,6 +207,29 @@ def check_tangent_four_three_pairs():
         [2, 3, 2, 0, 2],
     ]
 
+
+    # For the remaining (4,5) flag, compare the maximal quotient with
+    # the minimal subnet. The parameters of the two factors are independent.
+    small_quotients = [
+        sp.Matrix([[z, 0], [b*y, z], [-x, -y]]),
+        sp.Matrix([[x, y], [z, 0], [0, z]]),
+    ]
+    small_source = sp.Matrix(4, 2, sp.symbols('small_source:8'))
+    small_target = sp.Matrix(3, 3, sp.symbols('small_target:9'))
+    hom_dimensions = []
+    for dual_subnet in factors:
+        row = []
+        for quotient in small_quotients:
+            equations = [
+                entry for variable in (x, y, z)
+                for entry in small_target*quotient.diff(variable)
+                - dual_subnet.T.diff(variable)*small_source
+            ]
+            differential, _ = sp.linear_eq_to_matrix(
+                equations, list(small_source)+list(small_target))
+            row.append(17-field_matrix(differential).rank())
+        hom_dimensions.append(row)
+    assert hom_dimensions == [[2, 4], [3, 4], [2, 3], [1, 1], [2, 2]]
 
     # The remaining pairs admit generic rank-preserving extension directions.
     for arrows, expected in ((split, 1), (nonsplit, 2)):

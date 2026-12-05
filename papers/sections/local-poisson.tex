@@ -1492,6 +1492,97 @@ $\mathbb Q(\lambda)$ 上で二十六である．全縮約階数二十の開集�
 式\eqref{rec:terminal-gate} の要求する階数五十に反する．
 \end{proof}
 
+\begin{proposition}[最大商の Petri 階数による制限]
+\label{loc:jordanian-tangent-maximal-quotient-petri}
+第一判別式が $L^2Q$ の Jordanian AS 境界点を
+Proposition~\ref{loc:jordanian-tangent-no-three} の向きに揃える．
+このとき $(c_-,c_+)=(4,5)$ であり，最大商 $V=T/U_+$ は
+$H_a$ または $H_{\mathrm{line}}$ に限る．さらに
+$\dim\End(U_+)=2$ であり，縮約の連結写像
+\[
+ \mu:\Ext^1(V,U_+)\longrightarrow
+ \Hom(\ker\kappa_V,\operatorname{coker}\kappa_{U_+})
+\]
+は恒等的に零である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{loc:jordanian-tangent-four-four-excluded} により
+$c_+=5$ である．$U=U_+$ と置く．
+Theorem~\ref{ptd:rank-reduction} の $c=5$ の行より
+$\dim Q_U=3$，$K/K_U\simeq\ker\kappa_V$ は一次元，
+$Q/Q_U\simeq\operatorname{coker}\kappa_V$ は五次元である．
+Lemma~\ref{ptd:two-inequalities} で用いた部分変形空間
+$\mathcal E_V$ の次元は $8-\dim\Hom(U,T)=8-\dim\End(U)$ である
+（Lemma~\ref{ptd:hom-bounds} により $\Hom(U,V)=0$）．
+その Petri 像は $\Hom(K/K_U,Q)$ に入り，
+$\Hom(K/K_U,Q/Q_U)$ への射影は $V$ の矢印の変位だけで決まる．
+実際，$U$ 上で零となる変位の代表を商へ射影し，
+縮約の核と余核の完全列を用いれば，この射影は
+\[
+ \dot V\longmapsto
+ [\textstyle\sum_b N_b\otimes\dot V_b]_
+   {\ker\kappa_V\to\operatorname{coker}\kappa_V}
+\]
+の像に入る．この写像の階数を $p_V$ とすると，
+Petri 単射性より $8-\dim\End(U)\le 3+p_V$ である．
+
+縮約階数七の箇所で，この小さい Petri 写像は
+核・余核の束を用いて定義される．
+\texttt{scripts/verify\_regular\_jordanian.py} の有理函数体上の行簡約で，
+$H_{\mathrm{fat}}$ の場合（非分裂商の第一標準形）に $p_V=2$，
+$H_a,H_{\mathrm{line}}$ の場合（第一標準形の両方）に $p_V=3$
+を得る．各パラメーター空間は既約で，縮約の一般階数は七なので，
+階数七の開集合では特殊値でこれらの値を超えない．
+Lemma~\ref{ptd:hom-bounds} の $\dim\End(U)\le2$ と合わせて
+$H_{\mathrm{fat}}$ を排除し，残る場合は $\dim\End(U)=2$ を得る．
+$c_-=c_+=5$ ならば $U=U_-$ は安定で自己準同型はスカラーなので，
+$(c_-,c_+)=(4,5)$ に限られる．
+
+拡大類を $e\in\Ext^1(V,U)$ とする．
+$\Hom(T,U)=0$ である．実際，$T\to U\hookrightarrow T$ は
+Schur 性からスカラーであり，像が真部分 $U$ に入るので零である．
+従って $\Hom(-,U)$ の完全列で $u\mapsto u_*e$ は
+$\End(U)$ から $\Ext^1(V,U)$ への単射となる．
+後者も二次元なので同型である．
+縮約の自然性から $\mu(u_*e)$ は $\mu(e)$ と
+$\operatorname{coker}\kappa_U$ 上の $u$ の誘導作用の合成であり，
+Theorem~\ref{ptd:rank-reduction} の $r=0$ により零である．
+従って $\mu$ 全体が零となる．
+\end{proof}
+
+\begin{corollary}[第一判別式 $L^2Q$ の排除]
+\label{loc:jordanian-tangent-excluded}
+第一判別式が $L^2Q$ の Jordanian AS 境界点は存在しない．
+\end{corollary}
+\begin{proof}
+Proposition~\ref{loc:jordanian-tangent-maximal-quotient-petri}
+により $U_-$ は次元 $(4,3)$，最大商 $V$ は
+Proposition~\ref{loc:jordanian-tangent-no-three} の
+$H_a$ または $H_{\mathrm{line}}$ である．
+最小部分 $U_-$ は安定で，その一意性から Borel 固定である．
+従って $U_-^{\mathsf T}$ は
+Proposition~\ref{loc:jordanian-tangent-four-three-forms} の五形に入る．
+$U_-^{\mathsf T}$ を同命題の順に，$V$ を
+$(H_a,H_{\mathrm{line}})$ の順に並べると，
+$\dim\Hom(V,U_-)$ の有理函数体上の値は
+\[
+ \begin{pmatrix}
+  2&4\\
+  3&4\\
+  2&3\\
+  1&1\\
+  2&2
+ \end{pmatrix}
+\]
+となる．これは三矢印の可換条件の行簡約であり，
+両因子にパラメーターがある場合は独立に取る．
+\texttt{scripts/verify\_regular\_jordanian.py} で再現でき，
+特殊値で Hom 次元は減らない．
+ところが非零射 $V\to U_-$ は
+$T\twoheadrightarrow V\to U_-\hookrightarrow T$ により
+非零の平方零自己準同型を与えるため Schur 性に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
