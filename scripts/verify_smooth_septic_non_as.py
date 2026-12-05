@@ -2205,6 +2205,42 @@ def check_moving_image_terminal_petri():
     return 37
 
 
+def check_rank_three_quadratic_system_first():
+    """Check the first connecting map of the six-by-five coefficient net."""
+    Kx = sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]])
+    Ky = sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]])
+    Kz = sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]])
+    U = sp.Matrix([[1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1], [0, 0, 0]])
+    V = sp.Matrix([[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 0], [0, 0, 1]])
+    B, X, Y = [(K*U.T).col_join(K*V.T) for K in (Kz, Kx, Ky)]
+
+    def contraction(B, X, Y):
+        zero = sp.zeros(B.rows, B.cols)
+        return sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+
+    a, b, c = sp.symbols('a b c')
+    transpose_kernel = contraction(B.T, X.T, Y.T).nullspace()
+    values = [
+        ((a*X.T+b*Y.T)*v[6:12, 0]+c*Y.T*v[12:18, 0])[3:5, 0]
+        for v in (transpose_kernel[0], transpose_kernel[2])
+    ]
+    assert values == [sp.Matrix([b, -2*a]), sp.Matrix([-2*c, b])]
+
+    h0, h1, h2, h3 = sp.symbols('h0:4')
+    Cx = sp.Matrix([-h1/2, -2*h3, 0, h0, h1, 0])
+    Cy = sp.Matrix([0, h2, 0, 0, h3, 0])
+    corner = contraction(sp.zeros(6, 1), Cx, Cy)
+    core = contraction(B, X, Y)
+    lift = sp.Matrix.hstack(*(core.gauss_jordan_solve(-corner[:, i])[0] for i in range(3)))
+    projector = sp.Matrix.vstack(*(v.T for v in B.T.nullspace()))
+    connecting = projector*((a*X+b*Y)*lift[5:10, :]+c*Y*lift[10:15, :]
+                           +(a*Cx+b*Cy)*sp.eye(3)[1, :]+c*Cy*sp.eye(3)[2, :])
+    d1 = a*h1/2+b*h3-c*h2
+    d2 = -a*h0-b*h1/2-c*h3
+    assert connecting.applyfunc(sp.expand) == sp.Matrix([[d1, 0, 0], [0, d1, d2], [d2, 0, 0]])
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2333,6 +2369,7 @@ def main(rational=False):
         'square_quotient_connecting_conditions_Q': check_square_quotient_connecting_conditions(),
         'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
         'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
+        'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'AS': False,
     }, indent=2))
 
