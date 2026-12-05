@@ -3224,6 +3224,63 @@ $20\ge\rank\kappa_{T,\beta}+\rank\beta(p)\ge 12+s+t+\rank\beta(p)$ となり，
 結論を得る．最後の不安定性は同命題の半安定な場合の上界 $\rank\beta(p)\le4$ から従う．
 \end{proof}
 
+\begin{proposition}[指定点が階数五の場合の最小不安定化部分]
+\label{sep:both-zero-rank-six-at-p-five-minimal}
+系~\ref{sep:both-zero-rank-six-at-p-five} で $\rank\beta(p)=5$ とする．
+同時転置で一般右核の全矢印像の和を一次元に取る．
+第二 net の最小不安定化部分 $U$ は次元 $(e+1,e)$，
+$e\in\{2,3,4\}$ であり，一般右核の fiber の直線束の中心 $q_0$ における
+矢印は $U$ 上で零である．$p,q_0$ をそれぞれ第一，第三係数方向に取ると，
+$U$ の矢印は $(B_U,X_U,0)=((I_e\mid0),(0\mid I_e),0)$ に取れる．
+$e=4$ なら第一 net の一次因子は商であり，
+命題~\ref{sep:skew-three-one-regular-second} の列の正規化で $a=0$ である．
+\end{proposition}
+\begin{proof}
+命題~\ref{sep:both-zero-second-rank-four} の一般右核の議論を適用する．
+一般右核を殺す係数は直線をなし，異なる二直線の交点は階数五以下である．
+固定した一般 fiber の直線は階数低下集合に含まれないため交点は有限個であり，
+fiber の族の既約性により共通中心 $q_0$ を得る．
+$q_0$ を避ける一般直線上の pencil には唯一の右最小 block があり，
+その指数を $e$ とする．全一般右核を張る始点部分とその矢印像から
+次元 $(e+1,e)$ の部分 $U$ が得られ，$\beta(q_0)$ はその始点を殺す．
+$U$ の真部分の始点は一般右核の全てを含まないので，その部分の一般評価は単射である．
+従って真部分の defect は非正であり，補題~\ref{ptd:extremal} により $U=U_-$ となる．
+命題~\ref{ptd:three-types} から $2\le e\le4$，また
+$\rank\beta(q_0)\le6-e<5$ なので $p\ne q_0$ である．
+係数空間を中心方向で割った二次元空間で $p$ を含む基底を選び，
+右最小 block の標準形を取ると所望の矢印を得る．
+
+$e=4$ とする．$T$ の縮約を交代標準形で書くと，
+$\kappa_{T,U}$ の核は $(v_0,v_1,0)$ で $X_Uv_0=B_Uv_1$ を満たすものだから
+次元は $e+2=6$ である．これは系~\ref{sep:both-zero-rank-six-at-p-five} による
+$\ker\kappa_{T,\beta}$ の次元に等しい．一次因子が部分であるとき，
+縮約の連結写像は $\ker\kappa_{T,\beta}\to\operatorname{coker}\beta(p)$ である．
+どの拡大行もこの核を $U$ の終点に移し，$B_U$ は全射なので連結写像は零である．
+よって全射影拡大平面で縮約階数は二十である．
+始点条件の開性と，非同型安定因子の拡大のスカラー同値性により，
+固定第二 net に対する有限性（定理~\ref{rec:finite-first-relations}）に反する．
+
+一次因子が商の場合，$V=\beta/U$ は次元 $(2,3)$ で安定である．
+実際，次元から $U_-=U_+$ であり，補題~\ref{ptd:extremal} を適用できる．
+$B_U$ の全射性から $\rank V(p)=5-4=1$ である．
+ここで $\kappa_{T,V}$ は単射である．その核の元は係数空間から $V$ の
+始点への線型写像 $f$ で $V(x)f(y)=V(y)f(x)$ を満たす．
+$f$ が階数一なら $\im f$ の全矢印像の和は高々一次元であり，安定性に反する．
+$f$ が階数二なら $\ker f$ 上で $V$ の矢印が零である．残る二矢印の
+任意の非零係数評価が核直線を持つと，その直線の全矢印像の和は
+高々一次元であり，同じく安定性に反する．従って評価階数は零または二となり，
+$\rank V(p)=1$ に反する．
+
+命題~\ref{sep:skew-three-one-regular-second} と同じ coboundary により，
+拡大列を $e_0=0,\ e_1=(0,a,0)^{\mathsf T},\ e_2=(0,b,c)^{\mathsf T}$ とする．
+零でない $w\in\ker B_U$ に対する連結写像の値は
+$(0,aX_Uw,0)$ の $\operatorname{coker}\kappa_{T,\beta}$ における類である．
+縮約階数二十によりこの類は零である．$\kappa_{T,V}$ の単射性により，
+その原像は $U$ 上にあり，第三成分 $z$ は
+$X_Uz=0,\ B_Uz=aX_Uw$ を満たす．標準形では
+$B_U(\ker X_U)$ と $X_U(\ker B_U)$ は異なる座標直線なので $a=0$ である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

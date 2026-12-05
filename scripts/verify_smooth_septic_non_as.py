@@ -568,7 +568,7 @@ def check_skew_three_one_connecting_rows():
     """Check the right-block kernel and the induced extension row."""
     a, b, c = sp.symbols("a b c")
     results = {}
-    for index in (2, 3):
+    for index in (2, 3, 4):
         x = sp.eye(index).row_join(sp.zeros(index, 1))
         y = sp.zeros(index, 1).row_join(sp.eye(index))
         zero = sp.zeros(index, index+1)
@@ -580,6 +580,9 @@ def check_skew_three_one_connecting_rows():
         row = zero.row_join(a*x+b*y).row_join(c*y)
         expected = (a*identity[:index, :] + b*identity[1:index+1, :] + c*identity[2:, :])
         assert row*vectors == expected
+        left_image = x*y.nullspace()[0]
+        right_image = y*x.nullspace()[0]
+        assert rank(left_image.row_join(right_image)) == 2
         results[index] = vectors.cols
     return results
 
