@@ -691,6 +691,30 @@ def check_long_jordan_commutator_entry():
     return checked
 
 
+def check_repeated_root_centralizer_coefficients():
+    """Check the linked coefficients in the two excluded Jordan types."""
+    results = {}
+    for length in (3, 4):
+        jordan = sp.zeros(5)
+        for index in range(length-1):
+            jordan[index, index+1] = 1
+        units = []
+        for row in range(5):
+            for column in range(5):
+                unit = sp.zeros(5)
+                unit[row, column] = 1
+                units.append((unit*jordan-jordan*unit).reshape(25, 1))
+        centralizer = sp.Matrix.hstack(*units).nullspace()
+        for vector in centralizer:
+            change = vector.reshape(5, 5)
+            assert change[:, 0] == change[0, 0]*sp.eye(5)[:, 0]
+            height = length-2
+            difference = change[:, height]-change[0, 0]*sp.eye(5)[:, height]
+            assert difference[height:, :] == sp.zeros(5-height, 1)
+        results[length] = len(centralizer)
+    return results
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -773,6 +797,7 @@ def main(rational=False):
         'index_two_operator_graph_evaluation_kernel_dimension_Q': check_index_two_operator_graph(),
         'jordan_projection_away_from_socle_line_rank_Q': check_jordan_projection_away_from_socle_line(),
         'long_jordan_commutator_entry_checks_Q': check_long_jordan_commutator_entry(),
+        'repeated_root_centralizer_dimensions_Q': check_repeated_root_centralizer_coefficients(),
         'AS': False,
     }, indent=2))
 
