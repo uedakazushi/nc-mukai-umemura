@@ -8870,6 +8870,62 @@ $W$ の自己同型はスカラーで，その作用は $V$ のスカラーに�
 固定第一関係で無限個の非同型候補が残り，有限性に反する．
 \end{proof}
 
+\begin{theorem}[指定点階数三・零双対式の四次正方商]
+\label{sep:both-zero-marked-rank-three-square-quotient-form}
+指定点階数三，双対式零の候補を，階数二側が商 $W$ となる向きに取る．
+商 $W$ は，三次交代 net $T$ と一次元因子 $S_\ell=(1,1;\ell)$ の非分裂拡大
+\[
+ 0\longrightarrow T\longrightarrow W\longrightarrow S_\ell\longrightarrow0
+\]
+であり，$\ell(p)=0$ である．
+その拡大の射影類は，直線 $\ell=0$ 上で $p$ を根に持つ非零二次式の射影類で決まる．
+特に $\rank\kappa_{T,W}=11$ である．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:both-zero-marked-rank-three-minimal-spans-excluded} と
+定理~\ref{sep:both-zero-marked-rank-three-alternating-quotient-excluded} により，
+$W$ は四次正方で一般階数三，指定階数二である．
+また左核の張りは四次元で，その矢印像も四次元である．
+従って $W$ に共通右核はない．共通左核も，全体に左核として持ち上がるため存在しない．
+左原始核は四次元を張るので次数が二以上であり，
+次数三の余因子行列から右原始核は一次，左原始核は二次である．
+右一次核の成分の張りが二次元なら，
+命題~\ref{sep:both-zero-minimal-kernel-span} の小行列式の議論により
+その全矢印像は一次元となる．ところが右核はここで最小張りを持つので，
+その $(2,1)$ 部分から $(2,3)$ 商を得る．この商の一般評価が特異なら
+元の一般階数三に達しないため，一般単射である．
+その左核は元の左原始核を与えるので，その張りは三次元以下となって矛盾する．
+従って右一次核の張りは三次元である．
+
+その一次 syzygy は三次交代 net の行で張られる．
+従って右核から得る部分は，次元 $(3,2)$ の交代 net の商，または三次交代 net 自身である．
+前者なら $W$ は次元 $(1,2)$ の商を持ち，$\beta$ も同じ商を持つ．
+その商を $P$，$\beta\to P$ の核を $H$ とすれば $\dim H=(6,5)$ であり，
+Euler 形式は
+\[
+ \chi(P,H)=1\cdot6+2\cdot5-3\cdot1\cdot5=1
+\]
+となる．従って $\Hom(P,H)\ne0$ であり，合成すると第二 net の非スカラー自己準同型となる．
+Schur 性に反する．
+
+従って右核から得る部分は三次交代 net $T$ で，商が $(1,1;\ell)$ である．
+一般階数三から $\ell\ne0$，指定階数二から $\ell(p)=0$ で，
+指定評価の連結も零である．
+係数ベクトルを $q$ と書き，$T(q)$ の左右核を $q,q^{\mathsf T}$ に取る．
+拡大を非対角列 $D(q)$ で表すと，二次式 $G(q)=q^{\mathsf T}D(q)$ を得る．
+三成分の一次式から二次式へのこの写像は全射であり，その核は
+三次交代 net による始点の分裂変更 $D(q)\mapsto D(q)+T(q)s$ である．
+終点の分裂変更は $G$ に $\ell$ の任意の一次倍を加える．
+従って拡大類は $G|_{\ell=0}$ で表され，指定評価連結零は $G(p)=0$ である．
+余因子の形から左核は $(\ell(q)q^{\mathsf T},-G(q))$ である．
+その張りが四次元であるため $G$ は $\ell$ で割れず，拡大は非分裂である．
+スカラー倍を除けば，直線 $\ell=0$ 上の $p$ ともう一つの根がこの拡大を定める．
+
+交代縮約では $T$ の縮約は可逆で階数九，
+$S_\ell$ の縮約は階数二である．
+$T$ の縮約余核は零なので階数は加法的であり，$\rank\kappa_{T,W}=11$ となる．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
