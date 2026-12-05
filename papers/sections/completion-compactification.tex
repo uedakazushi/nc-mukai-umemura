@@ -652,8 +652,8 @@ $\mathcal E_2$ は $X$ の一意な rank $2$ Mukai bundle である．
 この構成に第一 net の対称性，Scorza 対応の一般性，
 あるいは第一 net から始めた syzygy の束条件を追加する必要はない．
 
-この主張は幾何的 completion の存在であり，固定 $\beta$ のすべての
-AS completion の一意性を主張するものではない．
+この定理は幾何的 completion の存在を与える．固定 $\beta$ の全 AS completion の
+一意性は，Corollary~\ref{rev:constant-beta-all-as-unique} で別に証明する．
 \end{theorem}
 \begin{proof}
 Lemma~\ref{clr:smooth-prime-image} により $X$ は smooth prime $V_{22}$ である．
@@ -766,8 +766,9 @@ $T^\circ\subset T$ で
  \overline{\mathcal Z}_{\mathrm{rev}}\times_{\mathcal B}T^\circ\simeq T^\circ
 \]
 となる．従ってこの範囲の全 AS completion は上の幾何的 completion に一致する．
-$T\setminus T^\circ$ での他の AS completion の不存在，および任意の第一 net の
-canonical な Scorza theta pair への認識は，なお別に証明する必要がある．
+$T\setminus T^\circ$ にも全 AS 一意性を延長するのが
+Corollary~\ref{rev:constant-beta-all-as-unique} である．ただし全射影的 rank locus の
+余分な非 AS 成分の不存在や，Scorza theta pair の全域での記述とは区別する．
 \end{remark}
 
 
@@ -877,7 +878,9 @@ $b$ により誘導される写像を $\rho:\ker c\to\operatorname{coker}a$ と�
 \end{enumerate}
 このとき \eqref{rev:fiber-complex-definition} の両端 cohomology はそれぞれ
 $\mathcal E_2,\mathcal E_2^*$ であり，中央 cohomology は零である．
-これは第一関係の幾何的認識であり，AS 条件から (2) が従うという主張ではない．
+この定理自体は第一関係の幾何的認識である．
+AS 条件から (2) が従うことは，後の Theorem~\ref{rev:rigid-geometric-recognition}
+と Corollary~\ref{rev:constant-beta-all-as-unique} で証明する．
 \end{theorem}
 \begin{proof}
 まず (2) を仮定する．式 \eqref{rev:fiber-cohomology-dimensions} と定階数性により
@@ -1049,6 +1052,336 @@ $\operatorname{diag}(d_{-2},d_{-1})$ の階数が $15$ 以下となる閉部分�
 認識定理によってちょうど幾何的第一関係の集合となる．
 ここでは幾何学的点と開集合を同定しており，非被約候補空間を
 幾何的族の非被約な表現スキームと同一視してはいない．
+\end{proof}
+
+\subsection{K3 切断上の剛性による全点認識}
+
+本節では Theorem~\ref{rev:fiberwise-mukai-recognition} と同じく，
+$\beta:B\otimes V\to V^*$ を全非零成分の階数が六の交代 net，
+$X=X_\beta$ を滑らかな等方三様体とする．
+$N:R\hookrightarrow A\otimes B$ は $\dim A=\dim R=4$，
+$\operatorname{rank}\kappa_N=20$ を満たす第一関係で，
+$K_N=\ker\kappa_N$ とする．
+$H=-K_X$ と書き，束複体
+\[
+ \mathcal F_N=[K_N\otimes\mathcal O_X\longrightarrow
+ R\otimes\mathcal Q\longrightarrow A\otimes\mathcal U^*]
+\]
+の次数を $(-2,-1,0)$ とする．
+本節の入力は $\operatorname{Ext}^1_X(\mathcal F_N,\mathcal F_N)=0$ という
+一つの剛性条件であり，無限に続く AS 判定を証明中に用いる必要はない．
+
+\begin{lemma}[K3 上の剛な複体の cohomology]
+\label{rev:k3-rigid-cohomology}
+$S$ を滑らかな射影 K3 曲面，$F\in D^b(S)$ を
+$\operatorname{Ext}^1_S(F,F)=0$ を満たす対象とする．
+各 cohomology sheaf $\mathcal H^i(F)$ は剛である．
+さらに $\operatorname{Pic}(S)=\mathbb ZH_S$ で $H_S$ が ample なら，
+これらの sheaf は局所自由である．
+\end{lemma}
+\begin{proof}
+滑らかな曲面上の hyper-Ext spectral sequence
+\[
+ E_2^{p,q}=\bigoplus_i
+ \operatorname{Ext}^p_S(\mathcal H^i(F),\mathcal H^{i+q}(F))
+ \Longrightarrow \operatorname{Ext}^{p+q}_S(F,F)
+\]
+を用いる（\cite[\S3, (3.1)]{IshiiUehara05}）．
+$p$ は $0,1,2$ に限られ，$d_r$ の bidegree は $(r,1-r)$ である．
+従って $E_2^{1,0}$ には $r\ge2$ の微分が出入りせず，
+$E_\infty^{1,0}=E_2^{1,0}$ である．極限の全次数一の部分は零なので，
+各 $\operatorname{Ext}^1_S(\mathcal H^i(F),\mathcal H^i(F))$ は零となる．
+この議論に $F$ の負次数の自己 Hom 消滅は不要である．
+
+Picard 群の仮定の下で，剛な coherent sheaf $G$ の torsion 部分を $T$ とする．
+$G/T$ は torsion free で $\operatorname{Hom}(T,G/T)=0$ だから，
+\cite[Lemma 3.11]{BKMBundles26} により $T$ も剛である．
+もし $T\ne0$ なら，$v(T)=(0,dH_S,s)$ と書け，K3 の Riemann--Roch と
+Serre 双対性から
+\[
+ \chi(T,T)=-d^2H_S^2\le0,
+ \qquad
+ \chi(T,T)=2\dim\operatorname{End}(T)>0
+\]
+となって矛盾する．従って $G$ は torsion free であり，
+任意の剛な torsion-free sheaf が K3 上で局所自由であるという
+\cite[Proposition 3.10]{BKMBundles26} を適用する．
+\end{proof}
+
+\begin{lemma}[反標準切断への剛性の制限]
+\label{rev:rigid-anticanonical-restriction}
+$F\in D^b(X)$ が $\operatorname{Ext}^1_X(F,F)=0$ を満たすなら，
+任意の滑らかな反標準切断 $i:S\hookrightarrow X$ に対して
+$Li^*F$ は剛である．
+\end{lemma}
+\begin{proof}
+三角 $F(-H)\to F\to i_*Li^*F$ に $\operatorname{RHom}_X(F,-)$ を適用する．
+随伴により得られる完全列の一部は
+\[
+ \operatorname{Ext}^1_X(F,F)
+ \longrightarrow \operatorname{Ext}^1_S(Li^*F,Li^*F)
+ \longrightarrow \operatorname{Ext}^2_X(F,F(-H)).
+\]
+最後の項は Serre 双対性により
+$\operatorname{Ext}^1_X(F,F)^*$ であり，両端が零なので結論を得る．
+\end{proof}
+
+\begin{theorem}[剛性による全点の幾何的認識]
+\label{rev:rigid-geometric-recognition}
+上の $N$ について
+$\operatorname{Ext}^1_X(\mathcal F_N,\mathcal F_N)=0$
+ならば，すべての $U\in X$ に対して
+\[
+ h_N(U)=h_{N^{\mathsf T}}(U)=2
+\]
+である．従って $N$ は幾何的 thread
+$(\mathcal E_2,\mathcal U,\mathcal Q^*,\mathcal O_X)$ の第一関係と同型である．
+\end{theorem}
+\begin{proof}
+まず非常に一般の滑らかな反標準切断 $S$ を一つ選び，
+$\operatorname{Pic}(S)=\mathbb ZH_S$ とする．この存在は
+\cite[Lemma 5.2]{BKMBundles26} による．
+$H_S^2=22$ である．$\mathcal Q$ は例外束だから，反標準切断と Serre 双対性により
+$\mathcal Q_S$ は spherical bundle となる．従って
+\cite[Proposition 3.9]{BKMBundles26} により $\mathcal Q_S$ は slope 安定である．
+
+$F=\mathcal F_N|_S$ は前補題で剛であり，
+Lemma~\ref{rev:k3-rigid-cohomology} により
+\[
+ \mathcal E=\mathcal H^{-2}(F),\qquad
+ \mathcal T=\mathcal H^{-1}(F),\qquad
+ \mathcal G=\mathcal H^0(F)
+\]
+は束である．局所自由な cohomology を持つ有界束複体は局所的に split するので，
+二つの微分の像も部分束であり，fiber cohomology と sheaf cohomology は一致する．
+端の rank を $a,b$ とすると，既存の block 公式により
+\begin{equation}\label{rev:k3-end-ranks}
+ a+b\ge4,\qquad \operatorname{rank}\mathcal T=a+b-4.
+\end{equation}
+また $\mathcal G^*=\mathcal H^{-2}(\mathcal F_{N^{\mathsf T}}|_S)$ である．
+これは最後の微分の双対が，符号を除き
+$\kappa_{N^{\mathsf T}}$ の $A^*\otimes\mathcal U_S$ への制限になるためである．
+
+評価完全列と $\mathcal U,\mathcal Q^*$ の acyclic 性から，
+$\mathcal Q(-H)$ と $\mathcal U^*(-H)$ も Serre 双対性により acyclic である．
+従って
+\begin{equation}\label{rev:k3-tautological-sections}
+ H^0(\mathcal Q_S)=V,\qquad H^0(\mathcal U_S^*)=V^*,
+ \qquad H^{>0}(\mathcal Q_S)=H^{>0}(\mathcal U_S^*)=0.
+\end{equation}
+$\mathcal I=\operatorname{im}(K_N\otimes\mathcal O_S\to R\otimes\mathcal Q_S)$
+と置く．$H^0(\mathcal I)$ の $R\otimes V$ における像は
+最後の微分の核 $\ker\kappa_N=K_N$ に含まれ，
+$K_N\otimes\mathcal O_S$ から既に $K_N$ 全体が入っている．よって
+\begin{equation}\label{rev:k3-end-cohomology}
+ H^0(\mathcal I)=K_N,\qquad
+ H^0(\mathcal E)=H^1(\mathcal E)=0.
+\end{equation}
+ここでは $H^1(\mathcal O_S)=0$ を用いる．
+同じ議論は転置 net にも適用でき，$\mathcal G^*$ にも \eqref{rev:k3-end-cohomology} が成立する．
+実際，両端の rank が一定なので転置側の最初の微分も定階数である．
+
+$a>0$ とする．$\mathcal E$ は $K_N\otimes\mathcal O_S$ の部分束だから，
+$\det\mathcal E=\mathcal O_S(-dH_S)$，$d\ge0$ と書ける．
+$d=0$ なら大域生成な $\mathcal E^*$ は自明束となって \eqref{rev:k3-end-cohomology} に反するので $d\ge1$ である．
+$H^0(\mathcal I)=K_N\ne0$ なので $8-a>0$ である．
+$\mathcal I$ の rank は $8-a$，第一 Chern 類は $dH_S$ であるから，
+$\mathcal I\subset\mathcal Q_S^{\oplus4}$ の slope 不等式は
+\begin{equation}\label{rev:k3-slope-bound}
+ \frac{d}{8-a}\le\frac14.
+\end{equation}
+従って $a\le4$，$d=1$ である．$a=4$ なら \eqref{rev:k3-slope-bound} で等号となり，
+$\mathcal I$ は $\mathcal Q_S$ と同 rank・同 slope の半安定束となる．
+いずれかの射影 $\mathcal I\to\mathcal Q_S$ は非零であり，
+安定性から全 rank を持つ．両束の行列式は同じなのでこの射は同型である．
+しかし \eqref{rev:k3-tautological-sections},\eqref{rev:k3-end-cohomology} は $h^0(\mathcal I)=8$ と $h^0(\mathcal Q_S)=7$ を与えるため矛盾する．
+よって $a>0$ なら $a\le3$ である．同様に $b>0$ なら $b\le3$ である．
+式 \eqref{rev:k3-end-ranks} より $a=0$ または $b=0$ は不可能で，従って
+\begin{equation}\label{rev:k3-end-c1}
+ 1\le a,b\le3,\qquad
+ c_1(\mathcal E)=-H_S,\quad c_1(\mathcal G)=H_S.
+\end{equation}
+
+$\mathcal E$ は slope 安定である．実際，rank $c<a$ の飽和 destabilizing subsheaf
+$J\subset\mathcal E$ の第一 Chern 類を $mH_S$ とすると，
+$m/c\ge-1/a$ は $m\ge0$ を強制する．
+$J\subset\mathcal O_S^{\oplus8}$ より $m\le0$ なので $m=0$ である．
+滑らかな曲面上で束の飽和部分層は reflexive なので局所自由である．
+従ってこのような部分束は自明束となる（例えば \cite[Lemma 3.7(a)]{BKMBundles26}）．
+これは $H^0(\mathcal E)=0$ に反する．
+同じ議論から $\mathcal G^*$ も安定であり，従って $\mathcal G$ も安定である．
+両者は剛でもあるから spherical である．
+K3 の Mukai pairing を使うと，それぞれの Mukai vector は
+\begin{equation}\label{rev:k3-end-vectors}
+ v(\mathcal E)=(a,-H_S,12/a),\qquad
+ v(\mathcal G)=(b,H_S,12/b),
+\end{equation}
+となる．実際，$v^2=-2$ と $H_S^2=22$ が $a\,s=12$ を与える．
+
+一方，束複体の K 類から
+\begin{equation}\label{rev:k3-middle-vector}
+ v(F)=(4,0,12),\qquad
+ v(\mathcal T)=
+ (a+b-4,0,12/a+12/b-12).
+\end{equation}
+式 \eqref{rev:k3-end-ranks},\eqref{rev:k3-end-c1} の候補は
+\[
+ (a,b)=(1,3),(3,1),(2,2),(2,3),(3,2),(3,3)
+\]
+である．前二者では $\mathcal T$ は rank 零の束なので零だが，\eqref{rev:k3-middle-vector} は
+$v(\mathcal T)=(0,0,4)$ となって矛盾する．
+$(2,3),(3,2)$ では $v(\mathcal T)=(1,0,-2)$，
+$(3,3)$ では $(2,0,-4)$ で，いずれも $v(\mathcal T)^2>0$ である．
+これは剛性と Serre 双対性による
+$-v(\mathcal T)^2=\chi(\mathcal T,\mathcal T)
+=2\dim\operatorname{End}(\mathcal T)>0$ に反する．
+従って唯一の可能性は $(a,b)=(2,2)$，$\mathcal T=0$ である．
+よって $S$ のすべての点で $h_N=h_{N^{\mathsf T}}=2$ となる．
+
+ここから $X$ の全点へ進む．中央 fiber cohomology が非零となる locus を $D$ とする．
+これは二つの微分の block diagonal 行列の rank が $15$ 以下となる閉集合である．
+今選んだ ample divisor $S$ と交わらないので，$D$ は有限集合である．
+実際，射影的な正次元部分多様体は ample divisor と必ず交わる．
+$X\setminus D$ は連結であり，ここでは二つの上半連続函数
+$h_N,h_{N^{\mathsf T}}$ の和が四なので各々が局所定数である．
+$S\subset X\setminus D$ 上の値が二であることから，
+$X\setminus D$ 全体で端の fiber rank は二，中央は零である．
+
+任意の $x\in D$ を取り，$x$ を通る滑らかな反標準切断 $S'$ を選ぶ．
+$-K_X$ は very ample なので，$x$ を通る hyperplane のうち一般のものは
+$x$ でも横断的であり，その他の点では Bertini により滑らかとなる．
+ここでは $S'$ の Picard 群については仮定しない．
+$\mathcal F_N|_{S'}$ は依然として剛だから，各 cohomology sheaf は剛である．
+中央 cohomology は $S'\setminus D$ で零なので有限支持であり，
+非零な有限支持 sheaf は K3 上で剛になれないため零である．
+両端は $S'\setminus D$ で rank 二の束である．その torsion 部分も有限支持であり，
+\cite[Lemma 3.11]{BKMBundles26} によって剛だから零である．
+従って両端は torsion free で，
+\cite[Proposition 3.10]{BKMBundles26} により局所自由になる．
+よって $S'$ 上の束複体は局所的に split し，$x$ でも中央 fiber cohomology は零である．
+これは $x\in D$ に反する．従って $D=\varnothing$ である．
+Corollary~\ref{rev:fiber-middle-gate} と Theorem~\ref{rev:fiberwise-mukai-recognition}
+により全点の等式と幾何的認識を得る．
+\end{proof}
+
+\begin{corollary}[滑らかな古典的第二 net に対する全 AS 一意性]
+\label{rev:constant-beta-all-as-unique}
+全非零成分が階数六で等方三様体が滑らかな第二 net $\beta$ に対し，
+Faenzi 型 AS-regular $\mathbb Z$ 代数の第一関係は，基底変更を除いて一意であり，
+幾何的 thread の第一関係である．
+さらに全 AS 条件を課す代わりに，固定第二関係の始点 gate の階数
+$(15,17)$ を課した範囲でも同じ一意性が成り立つ．
+\end{corollary}
+\begin{proof}
+存在は Theorem~\ref{rev:constant-beta-existence} による．
+一意性のため，任意の AS 候補の有限 thread を $\Lambda_N$ とし，
+頂点 $1,2,3$ の部分代数を $\Gamma$ とする．
+右加群 $M_N=(e_0\Lambda_N)|_\Gamma$ は
+\[
+ 0\longrightarrow K_N\otimes e_3\Gamma
+ \longrightarrow R\otimes e_2\Gamma
+ \longrightarrow A\otimes e_1\Gamma
+ \longrightarrow M_N\longrightarrow0
+\]
+という射影解消を持つ．
+右 $\Gamma$-加群の射影 $e_1\Gamma,e_2\Gamma,e_3\Gamma$ に対応する束は
+それぞれ $\mathcal U^*,\mathcal Q,\mathcal O_X$ である．
+実際，$\operatorname{Hom}_\Gamma(e_i\Gamma,e_j\Gamma)=e_j\Gamma e_i$ なので，
+元の幾何的束の双対が右加群の向きに一致する．
+強例外列 $(\mathcal O_X,\mathcal Q,\mathcal U^*)$ が生成する部分圏との同値により，
+この射影解消はまさに $\mathcal F_N$ に送られる．
+
+$\operatorname{RHom}_\Gamma(M_N,M_N)$ の三項複体の次元は $(16,32,64)$ であり，
+始点 gate の二つの微分の階数は $(15,17)$ である．従って
+\[
+ \dim\operatorname{Ext}^1_X(\mathcal F_N,\mathcal F_N)
+ =\dim\operatorname{Ext}^1_\Gamma(M_N,M_N)
+ =32-15-17=0.
+\]
+Theorem~\ref{rev:rigid-geometric-recognition} を適用する．
+AS 条件から始点 gate が従うことは Theorem~\ref{rec:finite-first-relations}
+で証明済みである．最後に，全 AS 代数は有限 thread から一意に復元されるので，
+第一関係の一意性は添字付き AS 代数の同型類の一意性を与える．
+\end{proof}
+
+\begin{corollary}[滑らかな古典側での一つの Ext 条件による有限 AS 判定]
+\label{rev:classical-finite-as-gate}
+上の第二 net $\beta$ を固定し，$\mathcal I_8$ の任意の第一関係 $N$ と
+対応する有限 thread $\Lambda_N$ を取る．次は同値である．
+\begin{enumerate}
+\item $\Lambda_N$ は指定された Faenzi 型 AS-regular $\mathbb Z$ 代数へ延長される．
+\item $\operatorname{Ext}^2_{\Lambda_N}(I_0,P_0)=0$．
+\item $\operatorname{Ext}^1_X(\mathcal F_N,\mathcal F_N)=0$．
+\item $N$ は幾何的第一関係である．
+\end{enumerate}
+従って，始点の有限行列で
+\[
+ \operatorname{rank}\epsilon^1+\operatorname{rank}\epsilon^2=32
+\]
+を検査すれば十分かつ必要であり，成立時の階数は必ず $(15,17)$ となる．
+特に第一 net が半安定ならば，この条件は
+$\operatorname{rank}\epsilon^2=17$ 一つに等しい．
+\end{corollary}
+\begin{proof}
+前系の射影解消と Proposition~\ref{rec:initial-schur-tangent} の複体を比べると
+\[
+ \operatorname{Ext}^2_{\Lambda_N}(I_0,P_0)
+ \simeq\operatorname{Ext}^1_\Gamma(M_N,M_N)
+ \simeq\operatorname{Ext}^1_X(\mathcal F_N,\mathcal F_N)
+\]
+となる．AS 条件はこの空間を零にし，剛性認識は幾何的第一関係を与え，
+幾何的第一関係は存在定理によって AS 延長を持つ．従って四条件は同値である．
+三項自己 Ext 複体の中央次元は $32$ なので階数和の判定を得る．
+認識された第一 net は AS であり，始点 gate の階数は $(15,17)$ となる．
+最後に半安定なら，後の Corollary~\ref{rev:smooth-first-stable} によって安定なので
+$\operatorname{rank}\epsilon^1=15$ である．
+\end{proof}
+
+この判定は滑らかな定階数六の第二 net という仮定の下での必要十分条件である．
+特異な $X_\beta$，定階数六でない第二 net，全域の一様有限判定については
+同じ結論を主張しない．また，全射影的 rank locus の非 AS 点までが
+幾何的第一関係に一致するという主張でもない．
+
+\begin{corollary}[滑らかな古典的第二 net 上の始点商の全スキーム認識]
+\label{rev:constant-beta-family-isomorphism}
+$T\subset\operatorname{Hom}(B,\bigwedge^2V^*)$ を，
+全非零成分が階数六であり等方三様体が滑らかである交代 net の開集合とする．
+第二関係の Grassmannian を $\mathsf H=\operatorname{Gr}(14,B\otimes V)$ とし，
+$T\to\mathsf H$ は $\beta\mapsto\ker\beta$ とする．
+Theorem~\ref{rec:finite-first-relations} の始点商について
+\[
+ \mathcal Q_{\mathrm{in}}\times_{\mathsf H}T\xrightarrow{\sim}T
+\]
+が成立する．逆射は幾何的 thread から構成した切断である．
+従ってこれは幾何学的点だけでなく，任意の非被約基底への基底変換を含む
+代数空間の同型である．特に左辺はスキームである．
+\end{corollary}
+\begin{proof}
+$Y=\mathcal Q_{\mathrm{in}}\times_{\mathsf H}T$，$g:Y\to T$ と置く．
+Theorem~\ref{rec:finite-first-relations} と基底変換により，$g$ は有限型で非分岐である．
+Theorem~\ref{rev:constant-beta-existence} の相対構成を用いると，
+$T$ の étale 被覆 $T_i\to T$ 上に rank 二の Mukai 束が存在し，
+Hom 束の局所 frame を選ぶことで幾何的第一関係の族を得る．
+各 fiber は AS なので，この族は始点 gate の開部分に入り，
+$g_i:Y\times_TT_i\to T_i$ の切断 $s_i$ を定める．
+
+この切断は重なり上で一致する．束の記述を使うなら，二つの Mukai 束の
+相対 Hom は例外性と基底変換により直線束であり，その評価は fiber ごとに同型なので
+族としても同型となる．従って二つの第一関係は共通直線束 twist と $A$ の frame
+変更だけ異なり，$\operatorname{PGL}(A)$ 商では同じ射を定める．
+別証として，非分岐な $g$ の対角は開埋込みである
+\cite[Tag 05W1]{StacksProject}．従って二つの切断の等化子は開部分であり，
+Corollary~\ref{rev:constant-beta-all-as-unique} によってすべての幾何学的点を含むので
+重なり全体に等しい．
+これにより étale 降下で切断 $s:T\to Y$ が得られる．
+
+非分岐射の切断は，その対角の基底変換なので開埋込みである
+\cite[Tags 05W1 and 024T]{StacksProject}．
+Corollary~\ref{rev:constant-beta-all-as-unique} の始点 gate に対する一意性により，
+すべての幾何学的点が $s(T)$ に入る．従って $s(T)=Y$ であり，$s$ は同型である．
+ここでは $g$ の proper 性や平坦性を別途仮定する必要はない．
+なお，閉複素点についての一意性だけを用いてもよい：$s(T)$ の補集合は
+有限型な代数空間の閉部分であり，非空なら閉複素点を持つからである．
 \end{proof}
 
 \subsection{定階数六の第二 net に対する二次元第一因子の階数下界}
@@ -1749,5 +2082,6 @@ $3+1$ の和も $21>20$ となる．
 
 
 この安定性は，滑らかな等方三様体を持つ定階数六の第二 net に限定した結論である．
-追加の安定な第一 net の不存在，AS 性による点別完全性の強制，
-特異な等方三様体や定階数六でない第二 net の分類は，ここからは従わない．
+この安定性だけでは追加の安定候補は排除されない．AS 性による点別完全性と
+幾何的認識は，Theorem~\ref{rev:rigid-geometric-recognition} で別に証明した．
+特異な古典側と定階数六でない第二 net の分類は残る．

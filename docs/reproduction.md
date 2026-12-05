@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.15
+2026-12-05 / v0.16
 
 ## 1. 現行証明と今回の検証範囲
 
@@ -10,7 +10,17 @@
 
 `verify_three_factor_pencils.py` を構成担当と別担当が有理数上で実行し、三型のconormal線型解、mixed型のdet=a³、二つのcommon-kernel pencilからのHankel対称形、三次交代空間の忠実な誘導作用、conicの二次minorを確認した。この小さい証明書は係数恒等式だけを検査し、幾何的な排除は本文の証明による。既存の `verify_geometric_thread_bbw.py` のChern character・Euler数も今回再実行して確認した。
 
-点別認識では、二つのtautological束の安定性、端束のdet=−H、H0/H1消滅からSerre双対によるacyclic性、転置による両端のMukai認識、RHomによる元Nの回収、h+hT4から2/2への帰着を独立点検した。BKM arXiv v3のDefinition5.1、Theorem5.3、Corollary5.9を親担当と独立担当が一次本文で確認した。AS⇒このgate、全域の唯一性、非被約moduliの同定は今回の結論に含まない。
+点別認識では、二つのtautological束の安定性、端束のdet=−H、H0/H1消滅からSerre双対によるacyclic性、転置による両端のMukai認識、RHomによる元Nの回収、h+hT4から2/2への帰着を独立点検した。BKM arXiv v3のDefinition5.1、Theorem5.3、Corollary5.9を親担当と独立担当が一次本文で確認した。この点別認識に、以下のK3剛性による全点化を組み合わせた。
+
+K3による全域認識は、反標準切断とSerre双対、hyperExtのE2^{1,0}の永久性、Picard数1のK3上の剛層の局所自由性、端束のrank4排除（大域切断8対7）、端束の安定性とMukai vector、全候補(a,b)の排除、有限不良点を通る任意のsmooth K3でのtorsion消滅を親担当と三つの独立AI担当が点検した。Γの右射影とU*,Q,Oの向き、16→32→64の自己Ext複体、始点Ext²との次数のずれも確認した。BKM Propositions3.9–3.10、Lemmas3.7,3.11,5.2、Ishii–Uehara §3(3.1)を一次本文で確認した。数値標本を一般化した証明ではなく、幾何的な証明である。
+
+相対Mukai族からの切断、非分岐対角による降下、全点を覆う開埋込みからQ_in×T≅Tとなる族の認識も独立点検した。Stacks Tags05W1,024Tを一次資料で確認。全smooth定階数6の第二netでのAS一意性と、始点Ext²=0の有限必要十分性を得るが、全射影rank locusの非AS成分を同定してはいない。
+
+補助ノートでは、固定二平面に支持されるκ核の次元≤2と4×3定階数二空間の分類を論理点検した。`verify_four_factor_conormal_barrier.py` を構成担当と別担当がQ上で実行し、安定Hankel4のdetの滑らかさ（三Jacobian chart）、全conormal恒等式、rank2 minor、実際のκ核関係を不可能にするdet−109を確認した。この例はconormal条件だけの不十分性を示し、実際のAS候補の反例とは扱わない。
+
+特異境界では、conormal tensorのrank1/2排除と3×3可逆行列空間の次元上界からJacobian rank8・局所hypersurface性を論理点検した。`verify_singular_beta_hessian.py` はAの四maximal minors、六点のrank、九式のJacobian、接空間、唯一のconormal、Hessian rank3とdet0を構成担当と別担当がQ上で再実行した。全域rank6はmaximal minorsによる六点への帰着と合わせる。零方向の縮約cubic=0は計算的観察として出力するが、高次型・孤立性の結論には使用しない。
+
+`verify_smooth_septic_non_as.py` では、滑らかな判別七次曲線の三Jacobian chartを構成担当と親担当がQ上で確認し、F_101上の軽量モードも別途確認した。κの因子階数8,6,6・全階数20、End次元3、始点Petri rank17・Ext¹/Ext²の各次元2をQ上で検算した。指定点の検算と、曲線上の異なる二点を動かす二次元の非AS族の証明を区別する。`verify_regular_jordanian.py` も親担当が再実行し、既知正規形の七次判別式がzq(q+15z²)(q+120z²)の27/8倍である恒等式を追加確認した。いずれも他の候補のAS性や全域の網羅を判定しない。
 
 定階数6のβに対する安定(2,2)因子のrankκ≥10は、全三strataの次元36/47/48、独立な線型条件27/28、symplectic factorizationのfiber、Schur合同軌道49を複数AIで独立点検した。標本計算に依存しない証明であり、この下界自体に標本の大量計算や重複コードは不要である。この一般下界は特異Xを含む範囲で保持する。滑らかな場合は上記の強い下界で全厳密半安定分割を排除し、2+2のμ（4→16）と3+1のrank≤14は特異境界の残存条件として区別した。
 
@@ -68,6 +78,10 @@ python3 scripts/verify_borel_seven.py
 python3 scripts/verify_pencil_product.py
 python3 scripts/verify_geometric_thread_bbw.py
 python3 scripts/verify_three_factor_pencils.py
+python3 scripts/verify_four_factor_conormal_barrier.py
+python3 scripts/verify_singular_beta_hessian.py
+python3 scripts/verify_smooth_septic_non_as.py
+python3 scripts/verify_smooth_septic_non_as.py --rational-smoothness
 python3 scripts/verify_petri_defect.py
 python3 scripts/verify_extension_obstruction.py
 python3 scripts/verify_torus_boundary.py
@@ -109,6 +123,9 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_borel_seven.py` | 全373型から普遍支持で59、開軌道13・多項式End29・I5三型・I3+I3二型を排除。11型でSchur補行列の5-minorを再生成しgcd=1を確認、余次元と軌道次元から8型を排除。双対2型のgauge正規化と非零minor、最後の86型の零係数二枝と非零枝をすべて検査し、非canonicalな残存型は空。証明書は `certificates/borel_seven.json`。全373型の列挙を別実行した出力で最終証明書も再検算した。 |
 | `verify_geometric_thread_bbw.py` | U*⊗U*とその−1 twistの全20partitionのBBW項、E_XのChern character、Euler行列、χ(E_X*)=8、ξ⁴=8を厳密確認。幾何的完全性とfullnessは原稿の証明による。 |
 | `verify_three_factor_pencils.py` | smooth βの三次元因子排除に使う三つの定階数二pencilとconormalの全線型解、mixedのdet=a³、Hankel形、交代三次空間、Veronese conic minorのQQ上の恒等式。全域排除・相対conic・Chern類の議論は本文による。 |
+| `verify_four_factor_conormal_barrier.py` | 安定Hankel4 netの三Jacobian chart ideal=(1)、三次元rank2空間のconormal恒等式、rank2 minor、実際のκ核を否定する六関係のdet−109をQ上で確認。一般βのAS性は検査しない。 |
+| `verify_singular_beta_hessian.py` | 定階数6の特異例の四maximal minors・六例外点・Jacobian rank8・四次元接空間・Hessian rank3をQ上で確認。高次型や孤立性は判定しない。 |
+| `verify_smooth_septic_non_as.py` | 滑らかな判別七次曲線を三chartのJacobian ideal=(1)で確認。defaultはF_101＋射影的proper性、`--rational-smoothness` はQ上で直接確認。κrank8+6+6=20、End次元3、ε1/ε2階数13/17をQ上で確認。固定βの別の安定NのAS性は未判定。 |
 | `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
 | `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、保存済みの(0,0) MU/Jordanian二例はQ直接消去で確認済み。 |
@@ -116,7 +133,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_defect_one.py` | 整数行列の独立入力から一因子(4,3,7,8)、隣接支持(4,14,4,14)、全三次overlap(8,4,3,7)、四次(1,1,1,5)、末端Ext(0,4,10,20)を確認。四次まで通る反例ではない。 |
 | `verify_ga_completions.py --repo-root .` | 七次元 Jordan 型225組から必要条件で113組、自己準同型複体の Jordan 埋込み条件で103組へ絞る。第一関係R1のtracefree安定化次元1、A=J4・B=J3、生成元 −log(1−E)/2 をQ上で確認。候補の実現性・W・ASの判定ではない。 |
 | `verify_jordanian_untwist.py` | 既知積のtwist恒等式をQ上で確認。異なるJordan型と双対数行列で作用素変換・三重tensor・exp/logの逆関係を検算。作用素変形の冪零指数増加とtracefree非保存も確認。通常Schur・剛性の保存は本文の普遍証明による。 |
-| `verify_regular_jordanian.py` | 19変数のGa同変表示、七変数標準形、定数20minor=820125/256、rank20 idealの六つの逐次一次式、残余gaugeの推移性と既知Jordanian積との一致をQ上で確認。全Jordan型の排除は相対逆twistの別証明による。 |
+| `verify_regular_jordanian.py` | 19変数のGa同変表示、七変数標準形、定数20minor=820125/256、rank20 idealの六つの逐次一次式、残余gaugeの推移性と既知Jordanian積との一致をQ上で確認。第二判別式=(27/8)zq(q+15z²)(q+120z²)もQ[x,y,z]上で確認。全Jordan型の排除は相対逆twistの別証明による。 |
 | `verify_ga_schur.py` | 型(4,3)/(3,3,1)の非正則Ga同変Schur例をQ上で検査し、surjective rank7、End複体rank97、κ rank26を確認。I8に入らない。任意のオプション `--scan` は103型の指定三specializationで47型のSchur witnessをmod1009で証明し、56型は未判定。非Schur性の排除計算ではない。 |
 | `verify_apolar_completion.py` | 30係数のKoszul/symmetrizer恒等式、MU・Schur非AS境界・非二次生成境界・s=3対角netの全Tor表を検算。境界の全一因子・pair・三次・四次をQで消去し(4,3,7,8),(4,14,4,14),(8,4,3,7),(1,1,1,1)を確認。末端rank(1,48,36)、MUは(1,48,50)。Tor netの共通radical3、点wise syzygy rank5、行列Hilbert恒等式と半安定性の14×14minor証明書det=−1984も厳密検算。Frobenius・非Koszul性は本文の証明と合わせる。 |
 | `verify_mu_git_fixed.py` | 小次元のSL2 Schur必要型を整数fusionで列挙。n=2,3,4,5の既約型κはQ上可逆、V2⊕V0型のdetκ=36000000 a^8b^4c^4、MUはrank20。全SL2固定polystable点の分類は本文の幾何・安定性証明と合わせる。Borel固定点や境界全体の検査ではない。 |
@@ -161,7 +178,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.15をLuaLaTeX・latexmkで組版し、177頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、点別完全性による幾何的認識、開条件、滑らかな古典側での二次元・三次元因子の排除、定階数行列空間、相対conicの議論を現行PDFの7代表頁（1, 121, 123, 126, 129, 131, 132頁）で表示確認した。386ラベル、51文献項目中47引用、83個のMarkdown相対リンクを検査し、参照切れはない。全177頁を拡大して再点検したという意味ではない。
+**組版確認の状態：** 2026-12-05に現行v0.16をLuaLaTeX・latexmkで組版し、183頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、特異点のconormal命題とHessian退化例、K3剛性認識の証明、有限AS判定、全schemeの認識を現行PDFの8代表頁（1, 69, 71, 125, 126, 127, 128, 129頁）で表示確認した。401ラベル、52文献項目中48引用、89個のMarkdown相対リンクを検査し、参照切れはない。全183頁を拡大して再点検したという意味ではない。
 
 実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 

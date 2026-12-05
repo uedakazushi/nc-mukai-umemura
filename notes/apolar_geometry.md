@@ -1,6 +1,6 @@
 # 対称第一関係から幾何的 thread への認識
 
-2026-12-05 / v0.15
+2026-12-05 / v0.16
 
 主稿 `atr:constant-rank` と `geo:section` に、束条件と滑らかさから canonical completion の AS-regular 性を得る証明を収めた。このノートは仮定・写像・残る分類問題を整理し、本文の証明は複製しない。
 
@@ -62,15 +62,17 @@ canonical completionでK=ZとS=im ell2を固定すると、δκ Z=0はδβ ell2=
 
 βが7×7で全非零成分rank6なら、Manivel–Miró-Roig Proposition39により基底変更で交代化できる。その最大PfaffianはHilbert関数(1,3,6,3,1)のArtin Gorenstein環を与え、dual-socle quartic f_βを復元する。この構成は第一net Nを使わない。
 
+一般の第二net β_b:C7→F7に対して、共通交代化の空間L_β={g:F→C* | gβ_b+(gβ_b)^t=0 for all b}は84×49の線型行列の核である。βがθ安定なら、非零gは必ず可逆で、dim L_βは0または1となる。実際、singular gでは(ker g^t⊂C, ker g⊂F)が正で等しい次元の部分表現となり安定性に反する。可逆g,hがあれば(g^−1h,(g^t)^−1h^t)がβの自己準同型となり、Schur性から比例する。従ってstable βの交代化は有限線型代数で判定できる。ただしAS⇒第二net安定は一般には未証明であり、交代化可能でも成分のrank-dropは別に調べる。可逆成分を持つβは奇数次交代行列と両立しないので、この空間に可逆gを持たない。
+
 一方、det Nが滑らかな四次曲線C_Nなら、Beauvilleの次数2の非有効線束L_Nを持つ。対称化はL_N²=ω_Cと同値である。第一判別四次曲線とf_βは別対象であり、Schreyer §6、Theorem6.1・Corollary6.3では一般netのScorza対応を介して結び付けられる。κ(N,β)rank20から **任意のNがcanonicalなScorza theta pairに対応すること** は未証明である。既存のcanonicalな構成の輪を、他のNの不存在の証明として使わない。
 
-このため固定βで4×4の第一netを動かす反対向きの有限候補問題が有用となる。始点ブロックの階数(15,17)から固定βの第一net候補は有限個であると証明した（`rec:finite-first-relations`）。Schur(4,4)表現のEuler制限により第一netは自動的に半安定である（`rec:first-net-semistable`）。MUの第二netの全射影的fiberはSpec Cで、量子化直線への引戻しはA1と決定した。MU開近傍の全候補も既知二族で覆われる。次はその近傍外のrankκ≤20 locusから非canonicalな候補を排除する。非零Jordanianではβ(1,1,1)が可逆（det=107053056）なので、AS⇒constant rank6は全域では成立しない。
+このため固定βで4×4の第一netを動かす反対向きの有限候補問題が有用となる。始点ブロックの階数(15,17)から固定βの第一net候補は有限個であると証明した（`rec:finite-first-relations`）。Schur(4,4)表現のEuler制限により第一netは自動的に半安定である（`rec:first-net-semistable`）。MUの第二netの全射影的fiberはSpec Cで、量子化直線への引戻しはA1と決定した。MU開近傍の全候補も既知二族で覆われる。smooth定階数6側の始点gateは§9により全域で幾何的第一関係に一致する。一般βの近傍外と特異境界は未分類である。非零Jordanianではβ(1,1,1)が可逆（det=107053056）なので、AS⇒constant rank6は全域では成立しない。
 
 ## 7. 滑らかな古典的第二netからの存在
 
 `rev:constant-beta-existence` は全点rank6でX_βが滑らかな任意の第二netに対し、(E2,U,Q*,O)から元のβを第二積に持つAS completionを与える。Kuznetsov Thm4.1の完全例外列、Polishchuk §1(1.1)のhelix延長、KuznetsovのHom次元3とtautological評価のcontraction同定による。第一netの対称性、apolar syzygy束条件、Scorza対応の一般性を追加しない。これは既知の幾何的定理からの構成であり、存在そのものの新規性を主張しない。
 
-Mukai束の例外性・大域生成性から相対Quotにétale局所切断を作り、一意性により相対GITへ降下する。逆向きproper伝播と合わせると、第二netのMU開近傍では全AS completionが一意である。第一関係を固定する前向きの一意性とは基底が異なるため、§3の未解決点を無条件に解消したとはしない。全smooth古典的第二netでの唯一性と第一netのcanonicalなScorza認識が次の問題である。
+Mukai束の例外性・大域生成性から相対Quotにétale局所切断を作り、一意性により相対GITへ降下する。逆向きproper伝播と合わせると、第二netのMU開近傍では全AS completionが一意である。第一関係を固定する前向きの一意性とは基底が異なるため、§3の未解決点を無条件に解消したとはしない。全smooth古典的第二netでの唯一性は§9のK3剛性認識で解決した。一般第一関係のScorza theta pairへの全域表示や、同じ第一関係の別の第二netの排除とは区別する。
 
 ## 8. 点別完全性と幾何的第一関係の同値
 
@@ -99,12 +101,108 @@ Mukai束の例外性・大域生成性から相対Quotにétale局所切断を�
 
 `rev:geometric-open-gate` はこの認識を有限な開条件へ移す。普遍X上のblockdiag(d−2,d−1)の16-minorが全て消える閉locusを候補空間へproper射影し、その像の補集合を取ればよい。非被約moduliのscheme同型を主張せず、幾何学的点の認識として用いる。
 
-**AS⇒中央fiber完全性は未証明**である。一般点での完全性だけでは足りず、全X上のrank-dropを排除する必要がある。これが滑らかな古典的第二net上での全AS一意性に向けた、現在の具体的な目標である。
+**AS⇒中央fiber完全性は§9で証明した。** 一般点での完全性だけでは足りず、K3剛性を用いて全X上のrank-dropを排除する。
 
-別の近道の障害も明確である。Γを頂点1,2,3の部分代数、M_N=P0|_Γとすると、次元ベクトルは(4,8,8)で、射影分解は
+剛性認識に用いる制限加群を記す。Γを頂点1,2,3の部分代数、M_N=P0|_Γとすると、次元ベクトルは(4,8,8)で、射影分解は
 
 \[
 0\to K_N\otimes P_3\to R\otimes P_2\to A\otimes P_1\to M_N\to0.
 \]
 
 自己Ext複体の項は(16,32,64)、始点gateで微分rank(15,17)なので(End,Ext¹,Ext²)の次元は(1,0,47)となる。M_Nは剛的でも例外対象ではない。Mukai束の一意性をこの制限加群へ直接適用できない理由であり、これは計算的推測ではなく始点複体の帰結である。
+
+
+## 9. K3切断による全域認識と有限AS判定
+
+主稿 `rev:k3-rigid-cohomology`–`rev:constant-beta-family-isomorphism` に完全な証明を収めた。仮定はβの全非零成分rank6、X_βの滑らかさ、Nの包含とrankκ=20である。第一netの対称性やdet Nの条件は追加しない。
+
+Γの右射影e1Γ,e2Γ,e3Γは、強例外列(O,Q,U*)が生成する部分圏のU*,Q,Oに対応する。従って§8のM_Nの射影解消はF_Nへ送られ、
+
+\[
+\operatorname{Ext}^2_{\Lambda_N}(I_0,P_0)
+\cong\operatorname{Ext}^1_\Gamma(M_N,M_N)
+\cong\operatorname{Ext}^1_X(F_N,F_N).
+\]
+
+この一つの空間の消滅から幾何的第一関係を認識できる。例外性をM_Nに誤って課さず、その剛性を使う。
+
+- 反標準切断Sへの制限三角と三次元Serre双対により、F_Nの剛性は任意のsmooth K3切断へ制限される。surface hyperExtのE2^{1,0}は永久項なので、各cohomology sheafも剛的である。
+- 非常に一般のSはPic(S)=ZH。剛な層のtorsion部分も剛的であり、K3上のχ(T,T)=−c1(T)²≤0とχ=2End>0が矛盾する。従ってcohomologyはtorsionfree、既知の剛層の局所自由性により束となる。
+- 両端E,Gのrankをa,bとするとa+b≥4。EとG*のH0,H1は零で、Q_Sの安定性から正の端はc1=−H、rank≤4。rank4では像束I≅Q_Sなのにh0(I)=8,h0(Q_S)=7となる。従って1≤a,b≤3である。
+- E,G*はPicard数1とH0=0から安定、剛的なのでspherical。v(E)=(a,−H,12/a)、v(G)=(b,H,12/b)、v(F_N|S)=(4,0,12)。中央Tのvectorは(a+b−4,0,12/a+12/b−12)で、rank零・局所自由性とrigidityを合わせると(a,b)=(2,2),T=0だけが残る。
+- 不良点の閉集合Dはample Sと交わらないため有限。任意のx∈Dを通る別のsmooth K3切断S'を選ぶ。中央cohomologyと端のtorsionは有限支持で剛的となるので零。端は剛torsionfreeなので局所自由となり、xでもfiber完全性を得る。S'にPicard数1は要求しない。
+
+これで **AS ⇔ 始点Ext²(I0,P0)=0 ⇔ F_N剛性 ⇔ 全点中央完全性 ⇔ 幾何的第一関係** となる。行列の判定はrankε1+rankε2=32で、成立時に(15,17)となる。半安定候補は主稿 `rev:smooth-first-stable` により安定なので、単一条件rankε2=17だけでよい。
+
+さらにTをsmooth定階数6交代βの空間とすると、始点候補商Q_in×T→Tは非分岐で、Mukai束のétale局所族から切断を持つ。一意性で切断が貼り合い、非分岐射の切断は開埋込み、全幾何学的点を覆うのでQ_in×T≅Tとなる。非被約基底へのbase changeも含む。全射影rank≤20空間の非AS成分やrank<20の点まで排除したとは言わない。
+
+既知入力はBKM Bundles Propositions3.9–3.10、Lemmas3.7,3.11,5.2、およびIshii–Uehara §3 (3.1)。主稿の証明を複数AIで独立点検し、一次本文を確認した。形式証明器、人手の全体監査、独立した先行性の最終確認は未了。
+
+## 10. 四次元第一netの核の制限とconormalだけを使う方法の障害
+
+以下は完全分類の境界研究に使う補助結果であり、§9の証明には不要である。
+
+### 固定二平面に支持される核は高々二次元
+
+βが定階数6、Nが安定な(4,4) netなら、任意の二平面L⊂Vについて
+
+\[
+\dim\bigl(\ker\kappa_N\cap(R\otimes L)\bigr)\le2.
+\]
+
+X_βの滑らかさ、rankκ=20、Nの対称性は不要である。
+
+**証明。** βの核写像φ:P(B)→P(V)は閉埋込みでφ*O(1)=O(3)である（BKM Models Appendix B.1, Lemma B.1）。像に直線や非退化conicがあれば、その逆像のO(3)の次数が1または2となり不可能である。また二つの独立なβ_bが同じ核直線を持つと、六次元商に降りるpencilのPfaffian三次式が零点を持つので定階数に反する。従ってT_u:B→V*, b↦β_buは全u≠0でrank≥2、各P(L)の一般点ではrank3である。後者はrank2が全点で続くなら核写像b:P(L)→P(B)がφ∘b=直線包含を与え、1=3deg b*O(1)となることからも分かる。
+
+Nの安定性から非零rについてB*→A,b*↦N_brはrank≥2であり、上のT_uもrank≥2なので、κ_Nの核にrank1 tensorはない。三次元P⊂kerκ_N∩(R⊗L)を仮定し、T_{u0}が単射となる基底(u0,u1)を選ぶ。任意の射影pencil P→Rは単射なので、P1上で
+
+\[
+0\longrightarrow P\otimes O(-1)\longrightarrow R\otimes O
+\longrightarrow O(3)\longrightarrow0
+\]
+
+を得る。大域切断のR≅H0(O(3))と標準syzygyから、Lの基底を変えずにPの基底をr_j⊗u0+r_{j+1}⊗u1（j=0,1,2）とできる。各α∈A*に対しv_j=Σ_b α(N_b r_j)b∈Bと置くとT_{u0}v_j+T_{u1}v_{j+1}=0。T_{u0}は単射なので、この四項列はv3∈Bで一意に決まり、その空間は次元≤3。一方A*からこの列への写像は、Nの全像がAを張るため単射であり、dim A*=4に反する。□
+
+### 4×3の定階数二の空間と残るrank3 tensor
+
+P⊂Hom(U*,R)、dim U=3,dim R=4の全非零元がrank2ならdim P≤3である。dim P=3なら、共通核直線を持つ型、または固定R'3に値を取り三次交代行列に同値な型だけである。
+
+**証明。** P(P)上の3O(−1)→4Oの核をO(−a)、余核を大域生成rank2束Fとする。a≥1で、
+
+\[
+c(F)=\frac{1-az}{(1-z)^3}
+=1+(3-a)z+(6-3a)z^2+(10-6a)z^3+\cdots.
+\]
+
+dim P≥4ならP3上のc3(F)=0から10−6a=0となり不可能。dim P=3では大域生成性によりc2(F)≥0、従ってa≤2。a=1なら核が定数なので共通核線を持つ。a=2ならc1(F)=z,c2(F)=0。一般切断は消えず、0→O→F→O(1)→0が分裂する。F→Oへの定数商から行列の像はR'3に入り、主稿 `rev:three-matrix-spaces` が交代標準形を与える。□
+
+smooth X_βの点UでH_U=kerκ_N∩(R⊗U)、Ht_U=kerκ_Nt∩(A*⊗U)とする。dim H_U≥3かつHt_U≠0ならH_Uはrank3 tensorを含む。さもなくば上の二型に入り、共通核型は固定L2上界に反する。交代型では非零w∈Ht_Uに対し全skew3行列vについて(w^tN_b|R')vが対称となる。Λ²C³上のLie作用の忠実性からw^tN_b|R'=0、従ってN_b(R'3)⊂ker w^t（次元≤2）となり安定性に反する。dim H_U≥4ならHt_Uの仮定なしでrank3 tensorが必要である。この結果だけではrank3の場合を排除しない。
+
+### conormalの形式的条件だけでは次元和を抑えられない
+
+安定Hankel4 net N_j=(n_{j,r+s})と、H=Htを次の三次元空間とする：
+
+\[
+D(a,b,c)=\begin{pmatrix}a&0&0\b&a&0\c&b&0\0&c&0\end{pmatrix}.
+\]
+
+Hankel係数を
+
+\[
+(n_{0,k})=(1,0,2,-1,1,3,0),\quad
+(n_{1,k})=(0,1,-1,2,0,1,2),\quad
+(n_{2,k})=(2,-1,0,1,3,-2,1)
+\]
+
+とする。det(xN0+yN1+zN2)は滑らかな平面四次式であり、その既約性が等次元圧縮を排除するのでNは安定。Dの二次minor a²,c²,b²−acから非零元は全てrank2だが、任意v,w∈Hについてw^tN_jvは対称である。従って安定性・rank1の不存在・conormal式だけではdim H+dim Ht≤4は従わない。
+
+これは実際のβを持つκ核の反例ではない。実際にH⊂kerκ_Nなら、p_j=β_j u0,q_j=β_j u1はΣ_j(n_{j,k}p_j+n_{j,k+1}q_j)=0（k=0,…,5）を満たす。この六本の係数行列のdetは−109で、全p_j,q_j=0となりrank6に反する。[厳密検算](../scripts/verify_four_factor_conormal_barrier.py)は三つのJacobian chartのideal=(1)、対称式、rank2のminor、det−109をQ上で確認する。一般の固定L2上界は上の証明による。
+
+
+## 11. 特異な定階数六境界の具体的な入口
+
+主稿 `cnb:singular-conormal-rank` は、任意の等方点UでJacobian双対の核C_U⊂B⊗Λ²Uの非零元が必ずrank3であることを示す。rank1は一つのβの二次元核を、rank2は二つの独立なβの共通核線を強制し、いずれも定階数6に反する。全非零元が可逆な3×3行列空間は次元≤1なので、特異点ではJacobian rank8、embedding dimension4となる。BKM Models PropositionB.6のpure3 lciと合わせ、局所hypersurface表示を得る。
+
+全特異点がnodeになるとは限らない。`cnb:degenerate-hessian` は既存の4×3行列Aを保って下段交代blockを変え、全パラメータでβrank6であるにもかかわらず、指定点のJacobian rank8・Hessian rank3となる例を与える。四つのA-maximal minorsで例外パラメータを六点へ限定し、それ以外と六点の双方でrank6を証明する。[再現コード](../scripts/verify_singular_beta_hessian.py)の有限点計算だけから全域を推定していない。高次の局所解析型、孤立性、全特異locusは未判定である。
+
+既知の関連結果として、Prokhorov, *Singular Fano threefolds of genus 12*, [arXiv:1508.04371v3](https://arxiv.org/abs/1508.04371), Theorem1.1は、terminal Gorenstein・Pic=ZK・Q-factorialという仮定の下で種数12のFano三様体が滑らかであると述べる。定階数6だけからこれらの仮定を足すことはできない。BKM Models §1.3はnonfactorial側でK3 hyperplaneのPicard rankが少なくとも2となる障害を明記する。従って次は、AS条件が必要な特異点条件や因子性を強制するか、またはPicard数の大きいK3上で現れる剛torsionと端束のMukai vectorをどう排除するかである。さらに、embedding dimension4の特異点xを通るCartier surfaceはembedding dimensionが少なくとも3なので、二次元のsmooth曲面にはならない。従って§9の最後の「任意の不良点を通るsmooth K3切断」という操作も、特異点では使えない。smooth切断への剛性制限自体はGorenstein lci上のperfect複体へ延長できるが、Picard格子と特異点上の切断の両方に別の排除原理が必要である。局所hypersurface性だけではこの橋を閉じていない。

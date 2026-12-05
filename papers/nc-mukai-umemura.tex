@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.15}
+\newcommand{\PaperVersion}{0.16}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -75,7 +75,11 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 逆向きには，滑らかな等方三様体を持つ任意の定階数六の第二 net に対し，
 既知の例外列から元の第二の積を持つ幾何的 AS completion を構成する．
 この範囲では，自然な三項束複体の全点での中央完全性と，第一関係が幾何的であることを
-同値とし，有限な開条件で認識する．また，安定な二次元第一因子の縮約階数が
+同値とし，有限な開条件で認識する．さらに K3 切断上の剛性を用いて，
+始点の $\operatorname{Ext}^2(I_0,P_0)$ の消滅から全点完全性を証明する．
+これにより滑らかな古典的第二 net 全体で全 AS completion は一意となり，
+この一つの有限 Ext 条件が AS 性の必要十分条件となる．始点候補商も
+第二 net の基底空間とスキームとして同型になる．また，安定な二次元第一因子の縮約階数が
 十以下なら等方三様体の特異点を構成する．三次元因子の縮約階数も十五以上と評価し，
 滑らかな古典側では階数二十以下の半安定な四対四第一 net はすべて安定と示す．
 射影的な半安定 MU completion 空間は被約一点であり，
@@ -226,8 +230,18 @@ Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三
 Bayer--Kuznetsov--Macr\`i\cite[Definition 5.1, Theorem 5.3]{BKMBundles26} の
 Mukai 束の特徴付けを適用し，最後に元の評価写像の関係を回収する．
 既知の Mukai 束の一意性と，本稿の有限な点別条件による第一関係の認識を区別する．
-これらの直接的な認識・排除の独立した先行性は未確認であり，AS 性による
-点別完全性の強制と，滑らかな古典側全域での AS 一意性は未証明である．
+Theorem~\ref{rev:rigid-geometric-recognition} はさらに，始点の剛性から全点完全性を導く．
+Ishii--Uehara\cite[\S3, (3.1)]{IshiiUehara05} の hyper-Ext spectral sequence と
+Bayer--Kuznetsov--Macr\`i\cite[Propositions 3.9--3.10, Lemmas 3.11 and 5.2]{BKMBundles26}
+にある K3 束の既知の結果を用いる．非常に一般の反標準 K3 上で端束の rank と
+Mukai vector を限定し，残る有限個の不良点を別の滑らかな K3 切断で排除する．
+これにより Corollaries~\ref{rev:constant-beta-all-as-unique},
+\ref{rev:classical-finite-as-gate} で，滑らかな古典的第二 net 全域の全 AS 一意性と，
+始点の $\operatorname{Ext}^2(I_0,P_0)=0$ という有限必要十分条件を得る．
+Corollary~\ref{rev:constant-beta-family-isomorphism} では，非分岐商と幾何的切断を使い，
+始点 gate の商を第二 net の基底空間とスキームとして同定する．
+これらの認識・排除の独立した先行性は未確認である．
+特異な古典側と定階数六の外における全分類は未解決である．
 第\ref{apo:section}節では，Schreyer の一般 net の Betti 表を，
 任意の concise net の Koszul 複体と symmetrizer による公式へ拡張する．
 束の定階数条件を，polar cubic とその積分条件から

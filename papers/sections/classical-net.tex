@@ -122,6 +122,59 @@ $\omega_{X_N}\simeq\OO_{X_N}(-1)$ であることが従う
 lift $\widetilde\phi$ の取り方によらない．これは階数 $9$ の束の正則切断の
 零点に対する Jacobian criterion そのものである．
 
+\begin{proposition}[特異点の conormal と局所 hypersurface 表示]
+\label{cnb:singular-conormal-rank}
+$\beta:B\hookrightarrow\bigwedge^2V^*$ を $\dim B=3$，$\dim V=7$ の交代 net とし，
+すべての非零成分が階数六であるとする．
+等方三様体 $X_\beta\subset\operatorname{Gr}(3,V)$ の各点 $U$ で，
+Jacobian の双対の核
+\[
+ C_U=\ker\left(
+ B\otimes\bigwedge^2U\longrightarrow U\otimes(V/U)^*
+ \right)
+\]
+の非零元は，$B^*\to\bigwedge^2U$ と見たとき必ず階数三である．
+従って $\dim C_U\le1$ であり，特異点では Jacobian の階数は正確に八である．
+特にすべての特異点は embedding dimension 四の局所 hypersurface 特異点である．
+\end{proposition}
+\begin{proof}
+まず独立な二形式が共通核直線を持つことはない．
+もし共通核 $\kk u$ があれば，その pencil の形式は六次元商 $V/\kk u$ に降りる．
+商上の Pfaffian は二変数三次式であり射影直線上に零点を持つので，
+ある非零形式の階数が四以下となり，定階数六に反する．
+
+conormal 写像は，$\sigma_b=v_b\wedge w_b$ に対して
+\[
+ (\sigma_b)_b\longmapsto
+ \sum_b(w_b\otimes\beta_bv_b-v_b\otimes\beta_bw_b)
+\]
+を線型に拡張したものである．$U$ は等方なので $\beta_bu$ は $(V/U)^*$ に入る．
+もし $0\ne\sigma\in C_U$ の階数が一なら，基底を選んで
+$\sigma=(u_0\wedge u_1,0,0)$ とできる．
+$u_1\otimes\beta_0u_0-u_0\otimes\beta_0u_1=0$ と $u_0,u_1$ の独立性から
+$\beta_0u_0=\beta_0u_1=0$ を得るが，階数六の形式の核は一次元なので矛盾する．
+
+階数が二なら，$\bigwedge^2U$ の任意の二次元部分空間が共通 wedge 因子を持つことから，
+基底を選んで $\sigma=(u_0\wedge u_1,u_0\wedge u_2,0)$ とできる．
+その像は
+\[
+ u_1\otimes\beta_0u_0+u_2\otimes\beta_1u_0
+ -u_0\otimes(\beta_0u_1+\beta_1u_2)
+\]
+であり，$u_0,u_1,u_2$ の独立性から
+$\beta_0u_0=\beta_1u_0=0$ を得る．これは最初に示した共通核の不存在に反する．
+従って $C_U$ の非零元はすべて階数三である．
+もし $\dim C_U\ge2$ なら，その二次元部分空間上の行列式は
+二変数三次斉次式となり，非零の特異行列を与える零点を持つ．従って $\dim C_U\le1$ である．
+
+\cite[Proposition B.6]{BKMModels26} により $X_\beta$ は
+十二次元の滑らかな Grassmann 多様体内の，余次元九，純次元三の局所完全交叉である．
+特異点で $C_U=0$ なら Jacobian criterion に反するので，$\dim C_U=1$，
+Jacobian の階数は八となる．八つの独立な線型項を局所的に消去すれば，
+残る一つの方程式が四変数の滑らかな局所空間内で $X_\beta$ を定める．
+その一次項は零であり，embedding dimension は四である．
+\end{proof}
+
 \begin{proposition}[定階数 $6$ で特異な例]\label{cnb:node}
 \[
  A(a,b,c)=\begin{pmatrix}
@@ -202,6 +255,102 @@ $(F_a)_{12}-(F_b)_{02}+(F_c)_{01}$ に対応する．
 生成されることはない．そのような列で生成される対象は perfect だが，
 特異点の剰余体は perfect でないからである．ただし，これだけから
 関連する第一関係がすべての非可換 completion を失うとは結論できない．
+
+\begin{proposition}[定階数六だが退化 Hessian を持つ例]
+\label{cnb:degenerate-hessian}
+Proposition~\ref{cnb:node} の $4\times3$ 行列
+\[
+ A(a,b,c)=\begin{pmatrix}
+ a&0&0\\0&b&0\\0&0&c\\b+c&a+c&a+b
+ \end{pmatrix}
+\]
+を用い，$4\times4$ 交代行列を
+\[
+ B'(a,b,c)=\begin{pmatrix}
+ 0&c&-b&-c\\
+ -c&0&a&-a\\
+ b&-a&0&2b\\
+ c&a&-2b&0
+ \end{pmatrix}
+\]
+とする．$V=\kk^3\oplus\kk^4$ 上の net
+\[
+ \Omega'(a,b,c)=
+ \begin{pmatrix}0&A(a,b,c)^{\mathsf T}\\-A(a,b,c)&B'(a,b,c)\end{pmatrix}
+\]
+はすべての $(a,b,c)\ne0$ で階数六である．
+しかし $X_{\Omega'}$ の点 $U_0=\kk^3\oplus0$ は，
+Jacobian の階数が八，局所 hypersurface 方程式の Hessian の階数が三の特異点である．
+従ってこの特異点は通常二重点ではない．
+\end{proposition}
+\begin{proof}
+$A$ の四つの極大小行列式は，符号を表示どおり取ると
+\[
+ abc,\qquad ab(a+b),\qquad-ac(a+c),\qquad bc(b+c)
+\]
+である．その共通零点は射影平面の六点
+\[
+ [0:0:1],\ [0:-1:0],\ [1:0:0],\
+ [0:-1:1],\ [1:0:-1],\ [-1:1:0]
+\]
+に限られ，各点で $A$ の階数は二である．これは $abc=0$ を用いて
+座標直線ごとに残る三式を解けば直接分かる．
+これらの点の外では $\rank A=3$ なので，$\Omega'$ の階数は少なくとも六であり，
+奇数次交代行列であることから正確に六である．
+
+$\kk^4$ の標準基底を $q_0,q_1,q_2,q_4$ とし，
+$q_3=q_0+q_1+q_2+q_4$ と置く．上の六点を順に
+$01,02,12,03,13,23$ と対応させると，それぞれで
+\[
+ \ker A^{\mathsf T}=\langle q_i,q_j\rangle,
+ \qquad B'(q_i,q_j)=1,1,1,1,1,4
+\]
+となる．従って $B'$ のこの二次元核への制限はすべて非退化である．
+$\rank A=2$ の場合，$\Omega'$ の階数は
+$4+\rank(B'|_{\ker A^{\mathsf T}})$ であるから，六点でも階数六を得る．
+これで全パラメータについての定階数性を証明した．
+
+$U_0$ の Grassmann chart を $Z\in\operatorname{Mat}_{4\times3}$ による graph とし，
+等方性の九式を
+\[
+ A_b^{\mathsf T}Z-Z^{\mathsf T}A_b+Z^{\mathsf T}B'_bZ=0,
+ \qquad b=0,1,2
+\]
+の上三角成分で書く．線型部分の階数は八であり，その四次元核は
+\[
+ Z(t)=\begin{pmatrix}
+ t_0+t_3&t_3&t_3\\
+ t_3&t_1+t_3&t_3\\
+ t_3&t_3&t_2+t_3\\
+ t_3&t_3&t_3
+ \end{pmatrix}
+\]
+で与えられる．九式を $b$ の順，各 $b$ で $01,02,12$ の順に並べると，
+線型部分の左核は $(0,0,1,0,-1,0,1,0,0)$ が生成する．
+この左核で縮約した二次項を上の接空間へ制限すると
+\[
+ q(t)=t_0t_1+t_0t_2+t_0t_3+t_1t_2+t_1t_3+4t_2t_3
+\]
+である．八つの独立な線型方程式を消去した後の hypersurface の二次項も，
+非零スカラーを除いてこの $q$ に一致する．その Hessian は
+\[
+ \begin{pmatrix}
+ 0&1&1&1\\1&0&1&1\\1&1&0&4\\1&1&4&0
+ \end{pmatrix},\qquad
+ \ker=\kk(2,2,-1,-1)
+\]
+であり，階数は三である．従って通常二重点ではない．
+\end{proof}
+
+\begin{remark}[検算と主張の範囲]
+上の六点での階数，Jacobian，接空間，二次障害と Hessian は
+\path{scripts/verify_singular_beta_hessian.py} が有理数上で再現する．
+全域の定階数性は四つの極大小行列式による六点への帰着と合わせた証明であり，
+有限標本からの外挿ではない．
+この例の高次局所解析型，特異点の孤立性，および全特異 locus はここでは判定しない．
+従って「定階数六なら特異点はすべて node」とする短絡は使えないが，
+この例だけから特異側の AS completion の有無は結論しない．
+\end{remark}
 
 \begin{remark}[文献の非退化性と一般性]\label{cnb:literature-scope}
 Mukai~\cite[Definition 5.3, Theorem 5.4, p.~137]{Mukai02Survey} の非退化性は

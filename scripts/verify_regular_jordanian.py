@@ -89,6 +89,13 @@ def main(repo_root):
     assert change == -q(3,2)*t*e**5+2*b[0]*t*e**6
     representative={**dict(zip(b[:5],expected)),b[5]:q(1,30),b[6]:0}
     beta_star=[m.subs(representative) for m in beta]
+    # The homogeneous septic of the second net in this fixed normal form.
+    x, y, z = sp.symbols('x y z')
+    septic_quadric = 4*x*z-y**2-2*y*z
+    septic_determinant = sp.Rational(27, 8)*z*septic_quadric*\
+        (septic_quadric+15*z**2)*(septic_quadric+120*z**2)
+    assert sp.expand((x*beta_star[0]+y*beta_star[1]+z*beta_star[2]).det(
+        method='domain-ge')-septic_determinant) == 0
     # Check the existing Jordanian model has this exact normal form.
     sys.path.insert(0,str(repo_root/'scripts'))
     import verify_classification as vc
@@ -115,6 +122,7 @@ def main(repo_root):
         'residual_gauge':'b5 -> b5-3*t/2, b6 -> b6+12*t',
         'canonical_b':[str(representative[x]) for x in b],
         'known_Jordanian_product_exactly_identified':True,
+        'second_net_septic_factorization':str(septic_determinant),
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

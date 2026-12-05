@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.15
+2026-12-05 / v0.16
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -376,6 +376,20 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 
 `geo:relations` の自然なHom同型と元の二つの積の一致は本稿の直接証明による。`rev:fiberwise-mukai-recognition`–`rev:geometric-open-gate` は、未知の第一関係に対する中央fiber完全性を幾何的第一関係と同値にする。Mukai束の既知の一意性の適用と、元の関係式の回収を分けている。`rev:smooth-two-factor-bound` の特異点構成は定階数pencilの評価列とGrothendieck分裂を用いる。`rev:three-factor-smooth-bound` の三次定階数二の空間・pencil分類はP1/P2/P3上の核と余核の直線束および線型syzygyから本文で証明し、未確認の行列空間分類の文献に依存しない。三次元因子の排除と全第一net安定性は本稿のconormal・相対conic・Chern類の議論による。これらの認識・排除の独立した先行性は未確認である。
 
+### K3切断上の剛性と始点の有限AS判定
+
+2026-12-05に以下の一次本文を親担当・独立担当で確認した。
+
+- BKM Bundles [arXiv:2402.07154v3](https://arxiv.org/html/2402.07154v3)、Proposition3.9（Picard数1のK3上のspherical束はslope安定）、Proposition3.10（剛torsionfree層は局所自由）、Lemma3.11（Hom(F1,F2)=0の完全列で剛性が両端へ移る）、Lemma5.2（very general antiK3のPicard数1）。これらはMukaiの既知結果を含み、本研究の独自定理と扱わない。Lemma3.7(a)は次数零の部分層のdouble dualを自明化するために用いる。
+- Akira Ishii–Hokuto Uehara, *Autoequivalences of derived categories on the minimal resolutions of A_n-singularities on surfaces*, J. Differential Geom.71 (2005),385–435、[arXiv:math/0409151v2](https://arxiv.org/abs/math/0409151)。§3,式(3.1)のhyperExt spectral sequenceを確認。surface上のE2^{1,0}の永久性から剛複体の各cohomologyが剛となる帰結を本文で示す。原論文のspherical objectの分類を今回のF_Nへそのまま適用しない。
+- Stacks [Tag05W1](https://stacks.math.columbia.edu/tag/05W1)（代数空間の非分岐射の対角は開埋込み）と [Tag024T](https://stacks.math.columbia.edu/tag/024T)（その切断は開埋込み）。相対Mukai束による切断と全点一意性から始点商Q_in×T≅Tを得る。properやflatの追加仮定は用いない。
+
+`rev:rigid-geometric-recognition` の新たな認識は、Γの制限加群の剛性をF_Nへ移し、Picard数1のK3上で端rankとMukai vectorを絞った後、有限不良点を別のsmooth K3切断で除くものである。既知の剛層定理だけでは元の第一関係は認識されず、三項複体の数値・大域切断と元Nの回収を合わせる必要がある。`rev:classical-finite-as-gate` のExt²Λ(I0,P0)=0という有限AS必要十分条件と、`rev:constant-beta-family-isomorphism` の族上の同型の独立した先行性は未確認である。適用は全smooth定階数6の第二netであり、特異境界・非定階数の全AS分類とは区別する。
+
+補助的な固定二平面κ核の上界では、Pfaffian核写像の閉埋込みとO(3)の性質はBKM Models [Appendix B.1, Lemma B.1](https://arxiv.org/html/2501.16157v2#A2.SS1)の既知結果である。直線・conicの不存在、三次Veronese評価列とNのconcise性を合わせた核次元≤2の証明はapolar幾何ノート§10に記す。conormalだけの形式的反例は実際のβのκ核ではなく、証明の不足する入力を区別するために保持する。
+
+特異側の適用範囲は、Yuri Prokhorov, *Singular Fano threefolds of genus 12*, [arXiv:1508.04371v3](https://arxiv.org/abs/1508.04371), §1 Theorem1.1（terminal Gorenstein・main series・Q-factorialならsmooth）と、BKM Models §1.3（nonfactorial側のK3 Picard rankの障害）を2026-12-05に一次本文で確認した。定階数6はBKM Models PropositionB.6のlci/Fano性を与えるが、terminal・Q-factorial性を与えるとは書かない。主稿 `cnb:singular-conormal-rank` の局所hypersurface性と `cnb:degenerate-hessian` のHessian rank3例はこの仮定の差を保った補助結果であり、特異側の全AS排除を主張しない。
+
 ## 7. 現在の成果の分類と残る比較
 
 | 内容 | 現在の位置付け | 未確認・未解決部分 |
@@ -393,6 +407,7 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 | 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
 | 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。束条件・滑らかさ下のcanonical AS比較は証明。全AS completionへの網羅は未解決 |
 | apolar全Betti表・束の有限判定・Faenzi比較・88次元反例 | [apolar節](../papers/sections/apolar-completion.tex)にKoszul/symmetrizer公式と厳密計算付き反例 | 束条件下の比較・η自動全射・Tor定階数6・全列は証明。滑らかさの下でcanonical AS認識も証明。全ASの網羅と別AS completionの排除は未解決。直接証明の先行性未確認 |
+| smooth古典第二netの全AS一意性と有限認識 | `rev:rigid-geometric-recognition`–`rev:constant-beta-family-isomorphism`。K3上の剛性、Mukai vector、有限不良点の排除、始点候補商のsection | 全smooth定階数6 βで全AS一意、Ext²始点消滅が必要十分、Q_in×T≅T。既知K3層理論の適用と本型の認識を区別。独立した先行性は未確認。 |
 | 射影的MU fiberと古典側の半安定completion | [射影的境界節](../papers/sections/completion-compactification.tex)。Borel固定点の全分類とMU局所環からfiberはSpec C、proper性で古典側の開集合へ一意性が伝播 | 第二netの全AS半安定性と全第一関係の網羅は未証明。具体的帰結の先行性未確認 |
 | 不安定候補のPetri制限とBorel固定点の全分類 | [Petri節](../papers/sections/completion-petri.tex)・[Borel節](../papers/sections/borel-boundary.tex)に証明と厳密な有限列挙 | 三つの欠損組を決定。17/55型から五・六次元因子を排除し、七次元の全373型のうち非canonicalな全型を排除。数値的Petri制限だけでは第二netの全AS半安定性は未決。先行性未確認 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |

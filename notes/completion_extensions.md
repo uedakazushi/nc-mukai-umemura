@@ -1,10 +1,10 @@
 # completion の境界：Petri 制限と extension 問題
 
-2026-12-05 / v0.15
+2026-12-05 / v0.16
 
 ## 範囲と再開先
 
-W が第二netのKing半安定性を強制するという証明・反例は未完成である。第一netの半安定性は証明済みであり、現在の主経路は逆向き射影rank locusの像の認識（主稿 `rev:projective-section`）。本ノートの§1–9は第二netの不安定候補を除く補助経路、§10は逆向きの厳密半安定な第一netを扱う。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
+W が第二netのKing半安定性を強制するという証明・反例は未完成である。第一netの半安定性は証明済みであり、現在の主経路は始点gateを保った逆向き射影rank locusの像の認識（主稿 `rev:projective-section`）。本ノートの§1–9は第二netの不安定候補を除く補助経路、§10は逆向きの厳密半安定な第一net、§11は定階数六の外の判別七次曲線を扱う。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
 
 ## 1. Schur 性と Petri 写像が残す三型
 
@@ -162,4 +162,96 @@ rank27→4の束写像の余核はExt³(O_Δ,O)というΔ上の直線束であ�
 
 特異なX_βでは二つの残存型を引き続き区別する。2+2の始点gate候補はSchurなので、安定因子U,Vは異なり、Homの両方向が零、Ext¹(V,U)は4次元である。核・余核はいずれも4次元であり、μ_β:Ext¹(V,U)→Hom(kerκ_V,cokerκ_U)は4→16の線型写像となる。rankκ_N=20+rankμ_β(e)だから、非零核に属する非分裂拡大だけが残る。特異境界でのμの単射性と、三次元因子のrank≤14 locusの空性は未証明である。
 
-滑らかな場合の次の対象は厳密半安定拡大ではなく追加の安定候補である。点別の中央完全性による幾何的認識と、ASからその条件を得る残る問題は [apolar_geometry.md](apolar_geometry.md) §8に置く。
+滑らかな定階数六の場合は、始点Ext²(I0,P0)=0からK3切断上の剛性を使って中央完全性を導き、全AS第一関係の一意性まで解決した（主稿 `rev:rigid-geometric-recognition`–`rev:constant-beta-family-isomorphism`、[apolar_geometry.md](apolar_geometry.md) §8–9）。以下では定階数六の外で、この有限判定をそのまま使えない理由を具体化する。
+
+## 11. 定階数六の外：判別七次曲線と始点gate
+
+### 11.1. 既知Jordanian軌道の判別式
+
+`verify_regular_jordanian.py` の正規形で、E_{i−1,i}=i、F_{i,i−1}=7−i（1≤i≤6）、H=diag(3,2,1,0,−1,−2,−3) と置く。
+
+\[
+\beta_0=E,\qquad \beta_1=-H/2,\qquad
+\beta_2=-F/4-H/2+6I-5E+2E^2-E^3/5-2E^4/15+E^5/30.
+\]
+
+この基底では、q=4xz−y²−2yz として
+
+\[
+\det(x\beta_0+y\beta_1+z\beta_2)
+=\frac{27}{8}zq(q+15z^2)(q+120z^2).
+\]
+
+これはQ[x,y,z]上で検算した恒等式である。判別曲線は直線z=0と三つの滑らかなconicの和となり、conicは[1:0:0]だけで互いに交わり、各交点数は4である。既知Jordanian軌道を認識する不変量として使えるが、任意の非古典AS候補にこの因数分解が必要だという証明はない。検算は既存の [verify_regular_jordanian.py](../scripts/verify_regular_jordanian.py) に統合した。
+
+### 11.2. 滑らかな七次曲線を持つ非AS候補
+
+逆向きの射影的rank条件だけでは、滑らかな判別七次曲線を排除できない。具体的に
+
+\[
+D=\operatorname{diag}(0,1,2,3,4,5,6),\quad
+u=(1,1,1,1,1,1,1)^t,\quad v=(1,2,3,5,7,11,13)^t,
+\]
+\[
+\beta_0=I_7,\qquad\beta_1=D,\qquad\beta_2=D^2+uv^t
+\]
+
+とする。L_i=x+iy+i²z、a_i=v_i（0≤i≤6）なら、行列式補題は
+
+\[
+p(x,y,z)=\prod_{i=0}^6L_i+
+z\sum_{i=0}^6a_i\prod_{j\ne i}L_j
+\]
+
+を与える。C=V(p)は滑らかである。三偏微分が生成するidealは、x,y,zを一つずつ1とする三つのchartですべて(1)となることをQ上のGröbner計算で確認した。軽い再現ではF_101上で同じ計算を行う。この有限体計算から標数零へ移れる理由は、射影的Jacobian零点集合のSpec Zへの像が閉であり、一般点を含めば全ての閉点を含むためである。有限体の標本から一般性を推測してはいない。
+
+安定な(2,2) netを
+
+\[
+T_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+T_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+T_2=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+\]
+
+と取る。任意の非零source直線の三矢印による像は二次元なので安定であり、Schur complementから
+
+\[
+\kappa_{T,\beta}=
+\begin{pmatrix}I_7&D\\D&D^2+uv^t\end{pmatrix},\qquad
+\operatorname{rank}\kappa_{T,\beta}=8
+\]
+
+となる。P=(0,−1,1)、Q=(2,−3,1)はそれぞれ(L_0,L_1)、(L_1,L_2)の共通零点で、β(P)、β(Q)の階数は6である。そこで
+
+\[
+N_b=T_b\oplus P_b\oplus Q_b\quad(b=0,1,2)
+\]
+
+と置くと、Nは(2,2)+(1,1)+(1,1)型のpolystable第一netで、κの階数は8+6+6=20となる。Nの矢印を縦に積んだ行列はrank4、βは全射なので、これはI8と逆向き射影rank locusの点を与える。
+
+三つの安定因子は互いに非同型なのでEnd(N)の次元は3であり、始点検査では
+
+\[
+\operatorname{rank}\epsilon^1=13,\qquad
+\dim\operatorname{Ext}^1_\Lambda(I_0,P_0)=2.
+\]
+
+従ってASではない。さらにこの具体点ではQ上のPetri行列の階数が17であり、Ext²_Λ(I0,P0)の次元も32−13−17=2である。**rank ε²=17だけを使う判定には、滑らかな定階数六という仮定が不可欠である。** なおdiag(v_i)β_bはすべて対称であり、この非AS例は第二netの対称化可能性も満たす。
+
+固定したβのままP,QをCの異なる二点に動かしても、各β(P),β(Q)はrank6であり、同じ構成が成立する。Jordan–Hölder因子は unordered pair {P,Q} を識別するので、固定βの射影fiberにはSym²Cの対角外でパラメーター付けられる二次元の非AS polystable点族がある。この議論は同じβの別の安定第一netによるAS completionの存在・不存在を決めない。また、Petri rank17をこの二次元族の全点について主張してはいない。
+
+再現は [verify_smooth_septic_non_as.py](../scripts/verify_smooth_septic_non_as.py)。`--rational-smoothness` を付けると三chartをQ上で直接検算し、指定のP,Qに対するEnd、κ、Petriの階数も厳密に確認する。
+
+### 11.3. 残る曲線上の認識問題
+
+一般の7×7 net βでdet βが滑らかな七次曲線Cなら、線型解消
+
+\[
+0\longrightarrow C_0\otimes O_{\mathbb P^2}(-1)
+\xrightarrow{\beta}F_0\otimes O_{\mathbb P^2}
+\longrightarrow i_*L\longrightarrow0
+\]
+
+の余核はC上の直線束である。ここでdim C_0=dim F_0=7。Hilbert多項式からg(C)=15、deg L=21となり、解消をO(−1)で捻ればL(−1)は次数14のacyclic直線束となる。
+
+次の課題は、この曲線・直線束データと、第一netのEnd(N)=Cおよび始点の剛性Ext¹_Γ(M_N,M_N)=0を結ぶことである。rankκ=20だけから判別曲線の特異性やJordanian因数分解を導く経路は上の例で遮られる。始点gateを保持した候補商の像を調べ、特定の非AS族を排除したことと、そのβにAS対象が全くないことを区別する。
