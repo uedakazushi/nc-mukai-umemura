@@ -237,4 +237,8 @@ python3 scripts/verify_ga_schur.py --scan
 
 `loc:jordanian-boundary-line-small-stable-quotient`。最大安定商V=(2,3)のpencilの一般階数一は右最小指数一だけで、Xの残りの二次元への射影は可逆。一般階数二では左最小指数二は対角階数和八、指数一はGa方程式の左・正則対角成分が逆符号となり排除。指数零では二次元正則pencilにより、有限根3と無限遠の鎖型、または有限重根2の鎖型を得る。三形のPetri階数は1,2,3で、最後のV*だけが8−dim End(U₊)≤3+p_Vを満たし、End次元2、連結写像は恒等的に零。
 
-`loc:jordanian-boundary-line-destabilizer-indices`。転置と第一基底の反転で最小部分(3,2)にも双対制限。End次元2により(3,3),(5,5)を排除し、(3,5)は最大商V*から最小部分への非零HomがSchur性に反する。残る(3,4),(4,4),(4,5)の拡大と厳密半安定第二netは未判定。
+`loc:jordanian-boundary-line-destabilizer-indices`。転置と第一基底の反転で最小部分(3,2)にも双対制限。End次元2により(3,3),(5,5)を排除し、(3,5)は最大商V*から最小部分への非零HomがSchur性に反する。中央因子が一次元の(3,4),(4,5)は次の系で排除する。
+
+### 中央が一次因子の場合の排除
+
+`loc:jordanian-boundary-line-middle-one-excluded`。(4,5)で中央因子SはGaとトーラスの固定性からxまたはz。後者は縮約階数4で、最小部分Aの階数10と最大部分Uの階数13に反する。V*からS=xへ最初の座標を取る非零射があり、Euler形式からExt¹(V*,S)の次元は二以上。Schur性とEnd(U)の次元二からEnd(U)→Ext¹(V*,U)は押し出しで同型、遺伝性からExt¹(V*,S)への合成は全射。しかしUの自己準同型は全て最小部分Aを保つので、合成は一次元のEnd(S)を経由し矛盾。転置で(3,4)も排除。不安定な場合は(4,4)の両安定因子だけが残る。

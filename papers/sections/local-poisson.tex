@@ -2174,6 +2174,48 @@ $(3,5)$ なら，同命題で与えた $V_*$ から
 残る三組は Lemma~\ref{ptd:extremal} から従う．
 \end{proof}
 
+\begin{corollary}[中央が一次因子の場合の排除]
+\label{loc:jordanian-boundary-line-middle-one-excluded}
+Corollary~\ref{loc:jordanian-boundary-line-destabilizer-indices} の
+階数三の直線型で第二 net が不安定なら，
+$(c_-,c_+)=(4,4)$ に限る．
+\end{corollary}
+\begin{proof}
+$(4,5)$ と仮定し，$A=U_-$，$U=U_+$，$S=U/A$，$V=T/U$ と置く．
+$S$ は半安定な次元 $(1,1)$ の表現なので三矢印は同時には零でない．
+二つの不安定化部分の一意性からトーラスと冪単群は $S$ の同型類を固定する．
+冪単群の持上げの式 $PX-XQ=Y$ で両頂点は一次元なので，$Y_S=0$ である．
+また矢印 $x$ のトーラス重みは $z$ と異なるため，
+一次因子 $S$ は $x$ または $z$ である．
+Theorem~\ref{ptd:rank-reduction} により
+$\rank\kappa_U=13$，$\rank\kappa_A=10$ である．
+$S=z$ なら $\kappa_S=I_4$ であり，
+block 三角性は $\rank\kappa_U\ge10+4$ を与えて矛盾する．
+従って $S=x$ である．
+
+Proposition~\ref{loc:jordanian-boundary-line-small-stable-quotient}
+の $V=V_*$ から $S=x$ へ，両頂点で最初の座標を取ると非零射になる．
+Euler 形式は $\chi(V,S)=2+3-3\cdot2=-1$ なので，
+$\dim\Ext^1(V,S)=1+\dim\Hom(V,S)\ge2$ である．
+その一方で，拡大類 $e\in\Ext^1(V,U)$ の押し出し
+\[
+      \End(U)\longrightarrow\Ext^1(V,U),\qquad u\longmapsto u_*e
+\]
+は同型である．実際，Schur 性により $\Hom(T,U)=0$ なので単射であり，
+両辺は同命題と Euler 形式から二次元である．
+Kronecker quiver の遺伝性から $\Ext^1(V,U)\to\Ext^1(V,S)$ は全射となる．
+従ってこれらの合成も全射である．
+
+ところが $U$ の任意の自己同型は $A$ を保つ．
+実際，$A$ の像は $T$ の defect 一の部分表現なので $A$ を含み，
+次元が同じなので一致する．
+任意の自己準同型には適当なスカラー倍の恒等写像を足して自己同型にできるから，
+自己準同型も $A$ を保つ．
+ゆえにこの合成は $\End(S)$ を経由する．
+$\dim\End(S)=1$ は上の全射性に反する．
+両側の転置と第一基底の反転で $(3,4)$ も同様に排除される．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
