@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.112 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.113 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -210,6 +210,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一次外積の四次核を全排除 | `sep:both-zero-marked-rank-three-linear-bezout-opposite-quartic-mark` | 非零指定評価の可換三型を動かし、局所次元二十八以上と同型軌道二十七以下の差から排除。両外側評価零の場合も第一拡大二次式が三次特性多項式を割るため残る根を変形でき、同じ次元差で排除。 |
 | 一次外積で両側最小張りの四ブロック形 | `sep:both-zero-marked-rank-three-linear-bezout-minimal-spans` | 三次交代部分と三正則因子。外側行列式は外積因子、全正則因子は可換、第二縮約十七。指定対角階数が三なら第一連結は各因子でも零。 |
 | 一次外積で張りの和九・可動外側像の標準形 | `sep:both-zero-marked-rank-three-linear-bezout-moving-image` | 両核二次。三次外側因子は同じ像を持つ独立階数一矢印。第一の一次因子が商なら第一拡大二次式は重根を持つ。 |
+| 張りの和九・可動像を外積因子一致・単根に限定 | `sep:both-zero-marked-rank-three-linear-bezout-moving-image-orientation` | 右核から中間拡大を標準化。商の向きは第一指定余核への非零値で排除。部分の向きでは外積因子の不一致または重根から一次核が生じる。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
