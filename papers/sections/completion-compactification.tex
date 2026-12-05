@@ -3448,3 +3448,128 @@ Theorem~\ref{sep:generic-three-four-excluded}）．
 全体の次元は $147$ であり，すべての厳密半安定分割は以前の結果により
 両端検査で排除されているので結論を得る．
 \end{proof}
+
+\begin{lemma}[小さい部分 net が正次元族をなす第二 net]
+\label{sep:positive-flag-fibers}
+滑らかな七次判別曲線を持つ基底付き第二 net のうち，
+$(2,3)$ 部分 net または $(3,4)$ 部分 net が正次元族をなす点の
+locus の閉包は次元 $140$ 以下である．
+\end{lemma}
+\begin{proof}
+$(3,4)$ については Proposition~\ref{sep:three-four-locus} により，
+異なる二旗を添えたデータの次元は高々 $141$ である．正次元の族があるなら
+二旗を選ぶ fiber は二次元以上なので，像の次元は高々 $139$ である．
+
+$(2,3)$ については Proposition~\ref{sep:two-three-exceptional-locus} の二旗の
+数え上げで，二つの source と二つの target がそれぞれ交わらない場合のみ
+次元 $143$ となり得る．他の交わりの型は全て次元 $142$ 以下である．
+前者の型の incidence は既約であり，第一の旗 $H$ の
+固定 $\beta$ における接空間 $\operatorname{Hom}(H,\beta/H)$ が
+非零である条件は真の閉条件である．接空間の表示は，
+二つの部分空間の一階変形を商への写像のグラフで書き，
+矢印がグラフを保つ条件を取れば得られる．
+
+閉条件が真であることを示すため，定まった互いに素な二旗を用いる．
+第一の旗上で，最初の二矢印を
+$(e_1,e_2)$，$(e_2,e_3)$，第三を零と書く（列を表示した）．
+第一の旗で割った商の三矢印を $\Gamma_0,\Gamma_1,\Gamma_2$ とし，
+$\Gamma_2=[I_4\mid0]$，$\Gamma_0 e_5=e_1$，$\Gamma_1 e_5=e_2$ と取る．
+$\Gamma_0,\Gamma_1$ の他の列は零とし，商における第二の旗は
+source・target の最初の二・三座標とすれば，全矢印がこれを保つ．
+第一の旗から商への射の source 成分は $\ker\Gamma_2=\mathbb C e_5$ に入る．
+その二列を $a e_5,b e_5$ とすると，二矢印の共通列 $e_2$ に関する可換性は
+$b e_1=a e_2$ である．よって source 成分は零で，target 成分も零である．
+従ってこの閉条件は真であり，滑らかな locus での次元も高々 $142$ となる．
+
+正次元の族から二つの異なる旗を選べば，第一の旗における接空間は非零である．
+その二旗のデータの次元は上の議論で高々 $142$，選択の fiber は二次元以上なので，
+像は次元 $140$ 以下である．
+\end{proof}
+
+\begin{theorem}[滑らかな七次判別曲線の AS 候補像の余次元七]
+\label{sep:septic-as-codim-seven}
+滑らかな七次判別曲線を持つ基底付き第二 net の空間で，
+AS 対象を持つ点の像の閉包は余次元七以上である．
+\end{theorem}
+\begin{proof}
+前補題により $(2,3)$ と $(3,4)$ の旗がともに有限個である場合に帰着する．
+$N$ が安定で縮約階数が二十であると仮定する．
+超平面縮約の退化スキームは非空かつ次元一以上である
+（Theorem~\ref{sep:generic-septic-excluded}，
+Proposition~\ref{sep:septic-hyperplane-degeneracy} の議論）．
+そこにある核テンソルの射影 incidence は，少なくとも退化スキームの次元より
+一次元大きい．
+
+階数二テンソルの各第二側支持 $D_0$ について，
+Theorem~\ref{sep:generic-two-three-excluded} の定階数 pencil の議論は，
+$(2,3)$ 旗の一意性を仮定せず，固定 $D_0$ 毎に適用できる．
+従って固定した超平面で，この支持を持つ階数二テンソルの射影化は高々一点である．
+支持が有限個なので，退化スキーム上の階数二テンソルの incidence は，
+退化スキーム自身より大きい次元を持たない．
+また，各 $(3,4)$ 旗の source $D_0$ について，
+Theorem~\ref{sep:generic-three-four-excluded} と同様に階数三テンソルの族は
+$5\times4$ の定階数四の空間に入るため射影次元は高々一である．
+従ってこれらを除いた incidence にも二次元以上の部分が存在する．
+残る階数三テンソルの支持 $D$ は $(3,5)$ 旗を定める．
+支持写像の fiber は高々一点である
+（$A^*\to W_D$ の行列式による Proposition~\ref{sep:rank-three-reconstruction} の議論）．
+ゆえに固定 $\beta$ の下で $r\le19$ のこのような旗が二次元以上ある．
+
+各旗 $H_D$ は安定である．実際，$D$ が $(2,3)$ 旗の source を含むなら
+その annihilator から $N$ の $(1,1)$ 部分 net が得られ，矛盾する
+（Theorem~\ref{sep:generic-two-three-excluded}）．
+従って $H_D$ の二次元 source の像は四次元以上であり，安定性が従う．
+$r\le19$ なので $H_D\to\beta$ の独立な二つの射で，第一の射が包含となるものを取る．
+非零射の像は傾きから $(3,5),(2,3),(3,4)$ のいずれかとなる．
+pencil の退化点には，像の次元が $(2,3)$ の型 A，$(3,4)$ の型 B がある．
+
+この二重埋め込みの全データを数える．型 A の各点では source 側 pencil $P$ の余核の
+torsion は長さ $m$ の巡回層，target 側 pencil $Q$ の余核の torsion は長さ
+$u\ge v\ge1$ の二つの巡回層に分かれる．型 B の各点では source 側の torsion はなく，
+target に長さ $w\ge1$ の巡回層がある．ここで型 A について
+\[
+ m\le v
+\]
+が必要である．実際，$P$ の torsion の socle 直線は $C_0=H^0(\operatorname{coker}P)$ に入る．
+$m>v$ なら，長さ $v$ の巡回層への任意の射はこの直線を殺し，
+長さ $u$ の巡回層への像もその socle に含まれる．
+異なる台や局所自由な部分への射は零なので，全矢印によるこの直線の像は
+高々一次元となり，$\beta$ の安定性に反する．
+
+全 source torsion の長さを $M$，全 target torsion の長さを $L'$ とし，
+退化点の個数を $s$ と置く．局所自由部分の分裂型を
+$k$（四本，次数和 $3-M$），$l$（二本，次数和 $5-L'$）とする．
+$h(k,l)$ は Proposition~\ref{sep:rank-three-double-embedding} の記号である．
+target torsion の自己準同型次元を
+$E=\sum_{\mathrm A}(u+3v)+\sum_{\mathrm B}w$ と置くと，
+$\dim\operatorname{End}(P)=h(k,k)+5M$，
+$\dim\operatorname{End}(Q)=h(l,l)+2L'+E$，
+$\dim\operatorname{Hom}(P,Q)=h(k,l)+4L'+2M$ である．
+従って全データの次元は
+\[
+ 132+s-h(k,k)-h(l,l)+3h(k,l)+M+10L'-E
+\]
+である．$m\le v\le u$，$L'\le5$ より，型 A と型 B の個数で場合分けした
+最大値は次の表になる．横は型 B の個数，縦は型 A の個数である．
+\[
+ \begin{array}{c|rrrrrr}
+ &0&1&2&3&4&5\\ \hline
+ 0&178&176&174&172&173&174\\
+ 1&178&176&174&175&-&-\\
+ 2&178&176&-&-&-&-
+ \end{array}
+\]
+表の計算は，型 A で $1\le m\le v\le u$ と $u+v\le5$，
+型 B で $1\le w\le5$ を列挙し，$L'\le5$ の組に対し
+$3-M,5-L'$ の非負分割をそれぞれ四本・二本まで取るだけである．
+特に全データの次元は $178$ 以下となる．
+
+第一の射の像として旗を残すと，固定旗での fiber は
+$H_D$ の基底変更と第一の射の直線を保つ二つの射の基底変更により
+少なくとも三十六次元である．従って旗付きデータの像は次元 $142$ 以下である．
+候補が存在する固定 $\beta$ ではこの旗が少なくとも二次元動くので，
+その $\beta$ 像の閉包は $140$ 次元以下となる．
+小さい旗が正次元動く場合も前補題により同じ上界である．
+全体は次元 $147$ であり，厳密半安定な第一 net はすでに両端条件で
+排除されているので結論が従う．
+\end{proof}

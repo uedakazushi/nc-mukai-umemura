@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.31 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.32 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -71,7 +71,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一般smooth septicの排除 | `sep:rank-three-double-embedding`, `sep:generic-septic-excluded` | 二重埋め込みの旗は次元≤142、第二net像は次元≤141。超平面縮約のChern類から候補は階数≤19の旗を持つ。二つの部分net例外と二重埋め込み例外の閉包を除けばAS対象はない。 |
 | 一般域を外れるsmooth septic候補の超平面退化 | `sep:septic-hyperplane-degeneracy` | (2,3)・(3,4)部分netがない範囲でr≤19の旗が固定βに次元≥2あるため候補像は余次元≥7。退化が曲面以上かrank5点ありなら余次元≥8。他の場合、退化は次数28・算術種数85の局所完全交叉曲線で、階数三テンソルはそのblow-up。 |
 | smooth septicの(3,4)例外の一般点の排除 | `sep:three-four-locus`, `sep:generic-three-four-excluded` | (3,4)例外は既約次元144で一般の旗は一意。(2,3)例外との交叉は次元≤143。一意旗の支持に退化核を収められず、別の(3,5)支持の二重埋め込みの像は次元≤141。 |
-| smooth septicの(2,3)例外の一般点と全候補像の余次元 | `sep:generic-two-three-excluded`, `sep:septic-as-codim-four` | 一意の(2,3)旗に対応する階数二核pencilは超平面退化を尽くせない。別の階数三支持の二重埋め込みの像は次元≤143。第二net全体でAS候補像の閉包は余次元≥4。 |
+| smooth septicの(2,3)例外の一般点と全候補像の余次元 | `sep:generic-two-three-excluded`, `sep:septic-as-codim-four` | 一意の(2,3)旗に対応する階数二核pencilは超平面退化を尽くせない。別の階数三支持の二重埋め込みの像は次元≤143。第二netAS候補像の閉包は余次元≥4。強化は下の定理を参照。 |
+| 滑らかな七次判別曲線上の候補像の余次元七 | `sep:positive-flag-fibers`, `sep:septic-as-codim-seven` | 小さい旗が正次元動く第二net像は次元≤140。有限の場合は階数低下旗のfiberが次元≥2で、二重埋め込みのtorsionに対する安定性から旗像全体が次元≤142。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
