@@ -1580,6 +1580,94 @@ def check_degree_six_pairing_forms():
     return [item[-1] for item in forms]
 
 
+def check_two_four_pairing_contraction():
+    """Check the four coefficient blocks and the proportional-case equations."""
+    x,y,z,u,v,w = sp.symbols("x y z u v w")
+    p = sp.Matrix(sp.symbols("k:18"))
+    a0,a1,a2,b0,b1,b2 = sp.symbols("a0 a1 a2 b0 b1 b2")
+    a = a0*x*x+a1*x*y+a2*y*y
+    b = b0*x*x+b1*x*y+b2*y*y
+    q_vars, r_vars = (x,y,z), (u,v,w)
+    quartic = [(i,j,4-i-j) for i in range(5) for j in range(5-i)]
+    quadratic = [(i,j,2-i-j) for i in range(3) for j in range(3-i)]
+
+    def coefficient_contraction(h):
+        matrices = []
+        for i,j in ((1,2), (2,0), (0,1)):
+            form = sp.Poly(h*(q_vars[i]*r_vars[j]-q_vars[j]*r_vars[i]),
+                           *q_vars,*r_vars)
+            matrices.append(sp.Matrix(15,6,lambda i,j:
+                form.coeff_monomial(quartic[i]+quadratic[j])))
+        first,second,third = matrices
+        zero = sp.zeros(15,6)
+        return sp.BlockMatrix([[zero,-third,second],[third,zero,-first],
+                               [-second,first,zero]]).as_explicit()
+
+    contraction = coefficient_contraction(z*(a*u+b*v)-(x*a+y*b)*w)
+    supports = (
+        ([34,38,41,43,44], [0,6]),
+        ([4,8,11,13,14,19,23,26,28,29,33,37,40,42], [1,3,7,9,12]),
+        ([3,7,10,12,18,22,25,27,32,36,39], [2,4,5,8,10,11,13,15]),
+        ([2,6,9,17,21,24], [14,16,17]),
+    )
+    for rows,cols in supports:
+        other_rows = sorted(set(range(contraction.rows))-set(rows))
+        assert contraction.extract(other_rows,cols).is_zero_matrix
+
+    f = x*a+y*b
+    degree_four = sp.Matrix([y**4,x*y**3,x*x*y*y,x**3*y,x**4])
+    l0,l1,l2 = sp.symbols("l0 l1 l2")
+    first = (contraction.extract(*supports[0])*sp.Matrix([l0,l1])).T*degree_four
+    assert sp.expand(first[0]+f*(x*l0+y*l1)) == 0
+    last = contraction.extract(*supports[3])*sp.Matrix([l0,l1,l2])
+    degree_two = sp.Matrix([y*y,x*y,x*x])
+    assert sp.expand((last[:3,0].T*degree_two)[0]-b*l1-a*l2) == 0
+    assert sp.expand((last[3:,0].T*degree_two)[0]-b*l0-a*l1) == 0
+
+    block = contraction.extract(*supports[1])
+    alpha,beta,gamma,delta,epsilon = sp.symbols("alpha beta gamma delta epsilon")
+    values = block*sp.Matrix([alpha,beta,gamma,delta,epsilon])
+    assert sp.expand((values[:5,0].T*degree_four)[0]-f*(x*(gamma+epsilon)-y*delta)) == 0
+    assert sp.expand((values[5:10,0].T*degree_four)[0]-f*(y*(beta+epsilon)-x*alpha)) == 0
+    tail = values[10:,0].subs({alpha:0,delta:0,beta:-epsilon,gamma:-epsilon})
+    assert (tail+3*epsilon*sp.Matrix([b2,a2+b1,a1+b0,a0])).applyfunc(sp.expand).is_zero_matrix
+
+    block = contraction.extract(*supports[2])
+    u0,u1,u2,v0,v1,v2,w0,w1 = sp.symbols("u0 u1 u2 v0 v1 v2 w0 w1")
+    values = block*sp.Matrix([u0,u1,u2,v0,v1,v2,w0,w1])
+    degree_three = sp.Matrix([y**3,x*y*y,x*x*y,x**3])
+    link = x*(u1-w0)-y*(u2+w1)
+    reduced = values.subs({v0:-u1,v1:-u2})
+    assert sp.expand((values[8:,0].T*degree_two)[0]+b*(u1+v0)+a*(u2+v1)) == 0
+    assert sp.expand((reduced[:4,0].T*degree_three)[0]
+                     -a*(y*v2+x*(u2-2*w1))-b*link) == 0
+    assert sp.expand((reduced[4:8,0].T*degree_three)[0]
+                     -a*link-b*(x*u0-y*(u1+2*w0))) == 0
+
+    contraction = coefficient_contraction(a*(z*u-x*w)+b*(x*v-y*u))
+    # Reassemble the three quartic outputs, then inspect their z coefficients.
+    values = contraction*p
+    monomials = sp.Matrix([x**i*y**j*z**k for i,j,k in quartic])
+    outputs = [(values[15*i:15*(i+1),0].T*monomials)[0].expand() for i in range(3)]
+    lead = [p[17],p[16],-p[10]-p[5]]
+    assert all(sp.expand(f.coeff(z,2)-a*l) == 0 for f,l in zip(outputs,lead))
+    reduced = [f.subs({p[17]:0,p[16]:0,p[10]:-p[5]}) for f in outputs]
+    assert sp.expand(reduced[0].coeff(z,1)-a*((p[5]-2*p[15])*x+p[11]*y)) == 0
+    sub = {p[5]:2*p[15],p[11]:0}
+    expected = (a*((p[4]-p[13])*x-3*p[15]*y)+b*p[14]*x,
+                a*((2*p[3]+p[7])*x+p[9]*y)-b*(p[4]+p[8])*x)
+    assert all(sp.expand(f.coeff(z,1).subs(sub)-g) == 0
+               for f,g in zip(reduced[1:],expected))
+    sub.update({p[14]:0,p[8]:-p[4],p[13]:p[4],p[15]:0,p[7]:-2*p[3],p[9]:0,
+                p[5]:0})
+    low = [f.coeff(z,0).subs(sub, simultaneous=True) for f in reduced]
+    assert sp.expand(low[0]-a*(p[12]-2*p[3])*x*x) == 0
+    expected = (x*(a*(-p[1]*x+3*p[3]*y)+b*(p[2]*x-3*p[4]*y)),
+                x*(a*(-p[0]*x-p[6]*y)+b*(p[1]*x-3*p[3]*y)))
+    assert all(sp.expand(f.subs(p[12],2*p[3])-g) == 0 for f,g in zip(low[1:],expected))
+    return [len(cols) for _,cols in supports]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1695,6 +1783,7 @@ def main(rational=False):
         'cubic_rank_one_first_row_coefficients_Q': check_cubic_rank_one_first_row(),
         'cubic_mixed_split_obstruction_coefficients_Q': check_cubic_mixed_split_obstruction(),
         'degree_six_pairing_form_dimensions_Q': check_degree_six_pairing_forms(),
+        'two_four_pairing_contraction_block_columns_Q': check_two_four_pairing_contraction(),
         'AS': False,
     }, indent=2))
 

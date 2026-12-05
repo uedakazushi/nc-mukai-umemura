@@ -7251,6 +7251,100 @@ $A=r_1 L$，$C=-r_0 M$，$B=r_1M-r_0L$ と書ける．
 $L,M$ も $r_2$ を含まない．
 \end{proof}
 
+\begin{theorem}[指定点階数四では次数対 $(2,4)$ は現れない]
+\label{sep:two-four-rank-four-excluded}
+定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で，
+指定点階数四の原始核次数対は $(2,4)$ またはその転置にならない．
+従って残る次数対は $(3,3)$ に限られる．
+\end{theorem}
+\begin{proof}
+命題~\ref{sep:rank-four-degree-six-kernel-base-pairings} の形を用い，
+$q=(x,y,z),\,r=(u,v,w)$ に対して
+\[
+ h=z(Au+Bv)-(xA+yB)w+D(xv-yu),\qquad F=xA+yB\ne0
+\]
+と書く．$A,B,D$ は二変数二次式である．
+$h(q,r)\det(q,r,t)$ の係数 net の交代縮約階数が十八であることを示す．
+これは定理~\ref{sep:both-zero-rank-four-two-three-pairing-zero} と同じく
+$\beta$ の縮約階数の下界であり，十六に反する．
+
+まず $A,B$ が独立とする．$z,w$ を同じ非零スカラー $\lambda$ で伸縮し，
+$h$ を $\lambda$ で割ると $D$ の係数だけが $\lambda^{-1}$ 倍される．
+これは係数基底変更と全体のスカラー倍なので，$\lambda^{-1}=0$ の極限で
+$D=0$ とした係数縮約の階数が元の階数の下界である．
+この極限の係数縮約を $z,w$ の次数で分けると，並べ替えにより
+列数 $2,5,8,3$ の四つの独立なブロックを得る．
+以下の等式は，各出力の同じ次数の係数を二変数多項式としてまとめたものである
+（係数の照合は再現スクリプト参照）．
+
+第一ブロックでは $xF,yF$ が独立なので階数二である．
+第二ブロックの五変数を $(\alpha,\beta,\gamma,\delta,\epsilon)$ とすると，
+最初の二つの出力は
+$F(x(\gamma+\epsilon)-y\delta)$ と
+$F(y(\beta+\epsilon)-x\alpha)$ である．
+従って核では $\alpha=\delta=0,\ \beta=\gamma=-\epsilon$ であり，
+この代入で残る出力は $-3\epsilon F$ となる．よって階数五である．
+
+第三ブロックの八変数を $(u_0,u_1,u_2,v_0,v_1,v_2,w_0,w_1)$ とすると，
+最後の出力は $-B(u_1+v_0)-A(u_2+v_1)$ である．
+従って核では $v_0=-u_1,\ v_1=-u_2$ である．
+他の二つの出力は代入後，
+\[
+ \begin{aligned}
+ &A\big(yv_2+x(u_2-2w_1)\big)
+     +B\big(x(u_1-w_0)-y(u_2+w_1)\big),\\
+ &A\big(x(u_1-w_0)-y(u_2+w_1)\big)
+     +B\big(xu_0-y(u_1+2w_0)\big)
+ \end{aligned}
+\]
+である．$A,B$ が互いに素なら一次式の関係がなく，括弧はすべて零になる．
+一次の共通因子を持つなら，それを割った互いに独立な一次式を $A',B'$ とする．
+それらの一次関係式は $(B',-A')$ の定数倍である．
+二式で共有される中央の括弧は $A'$ の倍数かつ $B'$ の倍数なので零となり，
+やはり全括弧が零となる．従って全変数が零で，階数は八である．
+第四ブロックの出力は三変数 $(\alpha,\beta,\gamma)$ に対して
+$B\beta+A\gamma,\ B\alpha+A\beta$ であり，独立性から階数三である．
+以上から極限でも階数十八である．
+
+次に $A,B$ が従属とする．二変数の基底変換により $B=0$ としてよく，
+$A\ne0$ である．従って
+$h=A(zu-xw)+D(xv-yu)$ となる．
+$D$ が $A$ の定数倍なら補題~\ref{sep:rank-four-factorized-pairing-excluded} の
+直線因子型に帰着するため，$A,D$ は独立である．
+もし $A$ が $xD$ を割るなら，共通一次因子を $L$ として $A=xL,\ D=ML$
+（非零定数は吸収する）と書ける．
+$M=\alpha x+\beta y$ で $\beta\ne0$ なので，
+$h/L=\det(q,r,x e_1+M e_2)$ である．ここで $(e_0,e_1,e_2)$ は係数基底である．
+作用素 $q\mapsto x e_1+M e_2$ は三次の冪零 Jordan block である．
+定理~\ref{sep:both-zero-rank-four-two-three-pairing-zero} の対応する係数縮約は階数十八であり，
+$q$ 側の多項式 $L$ の乗算は単射なので階数は変わらない．
+
+残りは $A\nmid xD$ の場合である．
+係数縮約の十八入力を，$r$ の二次単項式の順序を
+$(w^2,vw,v^2,uw,uv,u^2)$ として $k_0,\ldots,k_{17}$ とする．
+核方程式の $z^2$ 係数から $k_{17}=k_{16}=0,\ k_{10}=-k_5$ となる．
+第一成分の $z$ 係数から $k_{11}=0,\ k_{10}=-2k_{15}$ を得る．
+他の二成分の $z$ 係数はこの代入の後，
+\[
+ A\big((k_4-k_{13})x-3k_{15}y\big)+Dk_{14}x,\qquad
+ A\big((2k_3+k_7)x+k_9y\big)-D(k_4+k_8)x
+\]
+となる．$A\nmid xD$ なので
+$k_{14}=0,\ k_8=-k_4,\ k_{13}=k_4,\ k_{15}=0,\ k_7=-2k_3,\ k_9=0$
+でなければならない．
+定数項の第一成分から $k_{12}=2k_3$，残りの二成分から
+\[
+ A(-k_1x+3k_3y)+D(k_2x-3k_4y)=0,\qquad
+ A(-k_0x-k_6y)+D(k_1x-3k_3y)=0
+\]
+を得る（共通因子 $x$ を割った）．
+よって $k_1x-3k_3y$ は $A,D$ を最大公約因子で割った二つの互いに素な形式の
+両方で割れる．その次数和は二以上なので零である．
+すると上の二式及び既得の等式から全入力が零となる．
+従ってこの場合も階数十八であり，$(2,4)$ は排除された．
+残る次数対が $(3,3)$ だけであることは前の次数制約と排除定理から従う．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
