@@ -861,3 +861,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.139. 右側二次系の五行型では係数縮約十五を排除
 
 `sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-fifteen-excluded`。可逆な係数縮約を消すと外側の補 syzygy の積は対角成分 −2 を持ち、一次式の交代縮約では打ち消せない。残余階数二の条件を両張り五および張り五・六に適用すると、共通核・余核または一般階数不足。残る係数縮約は十三・十四。
+
+### 11.140. 右側二次系の五行型では係数縮約十四も排除
+
+`sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-fourteen-excluded`。五つの二次形式の全一次 syzygy net は縮約単射。従って係数縮約十四の場合、補行・列は一次元の核・余核に非零に作用する。張り五・六と両側五で残余階数上限三に反するか、共通核・余核が生じる。階数三に残るのは係数縮約十三の特殊型で片側二次核。
