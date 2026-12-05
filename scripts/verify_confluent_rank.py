@@ -628,6 +628,51 @@ def check_left_evaluation_equations():
     print("Exact left-evaluation block identities and primary socle map checked")
 
 
+def check_five_quotient_deformation():
+    # Kronecker blocks in target sizes (1, 2, 2) and source sizes (2, 2, 1).
+    y = sp.zeros(5)
+    z = sp.zeros(5)
+    y[0, 0] = y[1, 3] = y[3, 4] = 1
+    z[0, 1] = z[1, 2] = z[2, 3] = z[4, 4] = 1
+    b = sp.Matrix([
+        [0, 0, 0, 0, 1],
+        [1, 2, 3, 4, 5],
+        [0, 1, 6, 7, 8],
+        [0, 0, 1, 2, 3],
+        [0, 0, 1, 3, 5],
+    ])
+    v = sp.eye(5)[:, 2]
+    ell = sp.Matrix([[0, 0, 0, 1, 1]])
+    c = (ell * b * v)[0]
+    assert c != 0 and y * v == sp.zeros(5, 1)
+    assert ell * (y - z) == sp.zeros(1, 5)
+    assert ell * b[:, :2] == sp.zeros(1, 2)
+
+    changed = b - u * b * v * ell * b / (1 + u * c)
+    assert (changed * (b.inv() + u * v * ell) - sp.eye(5)).applyfunc(sp.cancel).is_zero_matrix
+    assert changed[3:, :2] == sp.zeros(2)
+    assert changed[1:3, :2] == b[1:3, :2]
+    for old, new in ((b, changed), (b[3:, 2:4], changed[3:, 2:4])):
+        assert sp.cancel(new.det() * (1 + u * c) - old.det()) == 0
+
+    # Adjoin the two scalar subobjects in the source and target.
+    y_full = sp.diag(y, sp.zeros(2))
+    z_full = sp.diag(z, sp.zeros(2))
+    z_full[5:, :5] = sp.Matrix([[1, 0, 0, 0, 0], [2, 3, 5, 7, 11]])
+    b_full_inverse = sp.diag(b.inv(), sp.eye(2))
+    updated_inverse = b_full_inverse + u * v.col_join(sp.zeros(2, 1)) * ell.row_join(sp.zeros(1, 2))
+
+    def reduced_contraction(inverse):
+        plus = y_full + z_full
+        minus = y_full - z_full
+        return (y_full * inverse * plus).row_join(y_full + z_full * inverse * minus).col_join(
+            sp.zeros(7).row_join(y_full * inverse * minus)
+        )
+
+    assert reduced_contraction(updated_inverse) == reduced_contraction(b_full_inverse)
+    print("Exact five-dimensional quotient deformation and determinant factors checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -644,3 +689,4 @@ if __name__ == "__main__":
     check_zero_root_and_j31_constituent()
     check_extension_rows_and_small_primary()
     check_left_evaluation_equations()
+    check_five_quotient_deformation()

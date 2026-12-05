@@ -7132,6 +7132,84 @@ $r_0=3$ なら二 block であり，正則部の大きさは二または三で�
 これが表示の組合せを与える．
 \end{proof}
 
+\begin{theorem}[Jordan 型 $(3,1)$ における分割 $5+1+1$ の排除]
+\label{loc:jordanian-boundary-three-lines-j31-five-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の状況で
+分割 $5+1+1$ は末端条件を満たさない．
+\end{theorem}
+\begin{proof}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-five-extension} により
+一次因子部分は $x\oplus x$ で，安定商 $A$ の pencil は左右指数一，
+正則部 $W$ は二次元で $J=0$ または $J^2=0$ の階数一である．
+補題~\ref{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded}
+の記号と五つの block 方程式を用いるが，ここでは左評価条件を仮定しない．
+まず $Z$ 方向の方程式だけで $K=0$ を示す．
+この方向では $\beta=1$ であり，$CJ=JC=0$ である．
+
+$k_{22}\ne0$ なら $JCs_2=0$ と $h_2CJ=0$ から $Jg=pJ=0$ となる．
+従って $Cs_2=-k_{22}g$，$h_2C=-k_{22}p$ であり，
+正則方程式は $I_W=[C,T_0-s_2h_2/k_{22}]$ となって矛盾する．
+よって $k_{22}=0$ である．
+さらに $JCs_1=0$ と $h_1CJ=0$ より $k_{21}Jg=k_{12}pJ=0$ である．
+$k_{21},k_{12}$ がともに非零なら $Jg=pJ=0$ となり，
+$h_2Cs_1$ と $h_1Cs_2$ の二通りの計算から $h_2g=ps_2=0$ である．
+これは正則方程式の跡に反する．
+$k_{21}$ のみ非零なら $Jg=0$，$ps_2=1$ で，
+$h_2Cs_1$ の二通りの計算から $pJs_1=-h_2g$ となる．
+$k_{12}$ のみ非零なら $pJ=0$，$h_2g=-1$ で，
+$h_1Cs_2$ の二通りの計算から $h_1Jg=-ps_2$ となる．
+どちらも正則方程式の跡は $-1$ となるので矛盾する．
+従って $k_{12}=k_{21}=0$ である．
+このとき $ps_2=1$，$h_2g=-1$ なので，正則方程式の跡から
+$pJs_1-h_1Jg=4$ を得る．
+特に $J\ne0$ であり，$h_1Cs_1$ の二通りの計算から
+$k_{11}(pJs_1-h_1Jg)=0$ なので $K=0$ である．
+安定性により $S,H$ は可逆である．
+実際 $S$ に核があればその直線と右特異終点が傾き零の部分表現を作り，
+$H$ の可逆性は双対に従う．
+
+$\ell$ を $A$ 上の $L_-=Y-Z$ の非零左核行とし，
+これを全体の終点へ引き戻す．
+$K_0=\ker Y_A=\mathbb C e_2\oplus\im J$ であり，
+$K=0$ により $\ell B_A e_2=0$ である．
+左評価条件の補題から $v\in\im J$ で $c=\ell B_Av\ne0$ となるものがある．
+系~\ref{loc:jordanian-boundary-three-lines-j31-five-middle-pencil} の拡大表示では
+二つの拡大行の $Y$ 成分は零なので，$v$ を中間項の $\ker Y$ に持ち上げられる．
+この持上げも $v$ と書く．また引き戻した $\ell$ は中間項の $L_-$ も殺す．
+
+中間項の可逆矢印を $B$ とし，$B_u^{-1}=B^{-1}+u v\ell$ と変形する．
+これは $u=0$ の近傍で定義され，安定商上で同じ式を誘導する．
+縮約で $B_u$ の二 pivot を消去すると残る行列は
+\[
+ \begin{pmatrix}
+ YB_u^{-1}L_+ & Y+ZB_u^{-1}L_-\\
+ 0 & YB_u^{-1}L_-
+ \end{pmatrix}.
+\]
+$Yv=0$ と $\ell L_-=0$ により全成分が一定である．
+従って縮約階数二十と，開条件である末端条件は近傍で保たれる．
+
+安定商の pencil を固定した基底で，
+\[
+ I(B_A)=\frac{(\det B_A)^2}{\det S\det H}
+\]
+は $K=0$ の場所で pencil の自己同型に不変である．
+実際，自己同型は $R\subset R\oplus W$ の旗を保ち，
+右・左特異 block 上でそれぞれスカラー $a,b$，
+正則部の両頂点で同じ行列として作用する．
+従って $\det B_A$ は $b/a$ 倍される．
+$K=0$ なら $S,H$ の変換には非対角成分が寄与せず，
+その行列式の積は $(b/a)^2$ 倍される．
+一方この変形では $\ell B_A|_{E_R}=0$ なので $K,S$ は固定される．
+$B_{A,u}=B_A-uB_Av\ell B_A/(1+uc)$ より
+$\det B_A$ と $\det H$ はともに $(1+uc)^{-1}$ 倍される．
+後者は $H_u=H-uHv\ell|_{F_L}H/(1+uc)$ から従う．
+ゆえに $I(B_{A,u})=I(B_A)/(1+uc)$ は非定数である．
+変形後も $x\oplus x$ と安定商が残り，末端 Schur 性からこの安定商は一意である．
+従って無限個の非同型な中間項が末端条件を満たし，
+固定第一関係の有限性に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
