@@ -2238,6 +2238,14 @@ def check_rank_three_quadratic_system_first():
     d1 = a*h1/2+b*h3-c*h2
     d2 = -a*h0-b*h1/2-c*h3
     assert connecting.applyfunc(sp.expand) == sp.Matrix([[d1, 0, 0], [0, d1, d2], [d2, 0, 0]])
+
+    column_embedding = sp.eye(6).col_join(sp.zeros(12, 6))
+    lifts = column_embedding.row_join(core).nullspace()
+    expected_inputs = (0, 3, 1, 4)
+    assert [vector[:6, 0] for vector in lifts] == [sp.eye(6)[:, i] for i in expected_inputs]
+    values = [projector*(Y*vector[11:16, 0]+vector[:6, 0]) for vector in lifts]
+    assert all(value.is_zero_matrix for value in values[:3])
+    assert not values[3].is_zero_matrix
     return 2
 
 

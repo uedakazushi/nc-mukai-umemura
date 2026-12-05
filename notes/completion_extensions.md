@@ -837,3 +837,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.133. 指定双対係数階数三の偏導関数型を排除
 
 `sep:both-zero-marked-rank-three-rank-three-quadratic-system-gradient-excluded`。二因子を x,y に取ると第七列の縮約持ち上げは固定。最後の指定余核への第一連結は (q₃,d+p₁,−q₅−p₃)。その消滅で右核の第六成分が x で割れ、原始性に反する。右二次系の六行係数部分では残る右核次数は二。次はこの場合と五行係数部分を調べる。
+
+### 11.134. 指定双対係数階数三・右側二次系の六行型を全排除
+
+`sep:both-zero-marked-rank-three-rank-three-quadratic-system-six-rows-excluded`。右二次核では第七行の五列上を syzygy で消し，第七列の縮約と左核から共通因子を除いた偏導関数表示を回復。第一連結で第六列の非対角を消すと一次因子が分裂し末端 Schur 性に反する。次は右二次系の五行型と右側の高次係数系。
