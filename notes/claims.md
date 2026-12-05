@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.25 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.26 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -122,6 +122,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指定点階数五の指数2排除と指数3の必要条件 | `sep:both-zero-rank-six-at-p-five-index-two` | 商の縮約核次元は 4−e で，縮約階数は部分と商で加法的。指数2は非分裂の階数保存拡大がなく排除。指数3では商を固定すると第二拡大は高々一つ。一次因子が商なら a=0 かつ指定点の商核の全矢印像は一次元，部分なら商縮約核の生成テンソルの階数は二以上。 |
 | 指定点階数五の一次因子の向き | `sep:both-zero-rank-six-at-p-five-character-quotient` | 指数3で一次因子が商なら，第二の最大不安定化商を動かして同じ第一 net と縮約階数20を保てる。末端有限性に反するので一次因子は部分。 |
 | 第一恒等零で指定点階数は高々四 | `sep:both-zero-rank-six-at-p-four` | 指数3で一次因子が部分の場合，商縮約核の生成テンソルが階数2なら始点有限性，階数3なら末端有限性に反する。指定点階数5を全排除し，両判別式零では指定点階数≤4。 |
+| 一般右核像が一次元の低階数指定点 | `sep:both-zero-rank-six-index-four-general`, `sep:both-zero-rank-six-pencil-orientation` | 一般右核の全矢印像が一次元なら右最小指数4は指定点階数によらず排除。残る指数2・3では，指定点が中心外で一次因子が部分なら指数2・指定点階数4，中心で一次因子が部分なら商の指定点階数≥2，商ならその縮約核次元<4−e。指定点階数0は Schur 性で排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

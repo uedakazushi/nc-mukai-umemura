@@ -3493,6 +3493,104 @@ $U$ は第二 net から最小不安定化部分として復元されるので�
 これは固定第一関係の有限性に反する．
 \end{proof}
 
+\begin{corollary}[一般右核の矢印像が一次元の場合の指数四の排除]
+\label{sep:both-zero-rank-six-index-four-general}
+系~\ref{sep:both-zero-rank-six-at-p-four} の状況で，一般右核の全矢印像の和が一次元なら，
+第二 net の最小不安定化部分は，その一般右核の直線束の中心 $q_0$ で零となる
+右最小 block であり，指数は $2$ または $3$ である．
+\end{corollary}
+\begin{proof}
+命題~\ref{sep:both-zero-rank-six-at-p-five-minimal} の直線束と pencil の議論は，
+$\rank\beta(p)=5$ を用いる箇所の前まで適用できる．
+従って最小不安定化部分 $U$ は指数 $e\in\{2,3,4\}$ の右最小 block である．
+$e=4$ と仮定し，$V=\beta/U$ と置く．$V$ は次元 $(2,3)$ であり，一般評価は単射である．
+一般係数 $q$ の左核は $V(q)$ の左核から引き戻され，
+その全矢印像の和の次元 $t$ は二以上である．
+これは系~\ref{sep:both-zero-rank-six-at-p-five} の証明における $s+t\ge3$ と $s=1$ から従う．
+他方，$V$ の始点は二次元なので $t=2$ である．
+系~\ref{sep:both-zero-rank-six-at-p-five-index-two} の評価による核の上界は
+指定点を用いないので，$\kappa_{T,V}$ は単射である．
+$\rank\kappa_{T,U}=9$ と合わせ，$\rank\kappa_{T,\beta}=15$ で，
+その核は $U$ 上にあり，$\operatorname{coker}\kappa_{T,U}$ は
+$\operatorname{coker}\kappa_{T,\beta}$ に単射で入る．
+
+$p\ne q_0$ なら $U(p)$ は全射で，$\rank\beta(p)\le4$ から $V(p)=0$ となる．
+従って $V$ は高々二つの独立な矢印を持ち，一般の $q$ では
+左核を掛けた矢印間に $V(q)$ から来る非自明な関係があるため $t\le1$ となる．
+これは $t=2$ に反するので $p=q_0$ である．
+$p$ を第一係数方向とし，$U$ の矢印を $B_U=0,\ X_U=(I_4\mid0),\
+Y_U=(0\mid I_4)$ とする．$r=\rank B$ とすると $r\le2$ である．
+
+一次因子が部分なら，縮約核 $\ker\kappa_{T,U}$ の元は
+$(0,v_1,v_2)$ で $Y_Uv_1=X_Uv_2$ を満たす．
+第一拡大行の標準形 $(0,a,0),(0,b,c)$ を取る．
+拡大行はこの核上で $(aX_U+bY_U)v_1+cY_Uv_2$ を与え，
+これは任意の非零 $(a,b,c)$ に対して $U$ の終点を張る．
+実際，$v_1=(w_0,\ldots,w_4)$，$v_2=(w_1,\ldots,w_5)$ と置けば，
+四成分は $aw_i+bw_{i+1}+cw_{i+2}$ であり，最初の非零係数により行は独立である．
+連結写像の階数は従って $U$ の終点の $\operatorname{coker}B$ への像の次元で，
+第一拡大によらない．縮約階数二十を満たす候補があれば，
+全射影拡大平面で同じ階数となり，始点有限性に反する．
+
+一次因子が商なら，$\ker B$ は $U$ の五次元始点を含む．
+その上で拡大列の値は $(0,(aX_U+bY_U)w,cY_Uw)$ の余核類である．
+$\operatorname{coker}\kappa_{T,U}$ は後二成分の
+$\operatorname{coker}(-Y_U,X_U)$ と同一視され，
+$(P,Q)$ の余核座標を $(P_i+Q_{i+1})_{i=0,1,2}$ に取れる．
+ゆえに拡大列の像の三成分は $aw_i+bw_{i+1}+cw_{i+2}$ であり，
+前と同じ理由で階数三である．この余核は全体の縮約余核に単射で入る．
+残る $2-r$ 次元の $\ker B$ の商を加えても連結写像の階数は高々 $5-r$ なので，
+全射影拡大平面で縮約階数は高々 $15+r+(5-r)=20$ である．
+候補を含む開近傍では階数が二十に等しく始点条件も成り立つため，
+この場合も固定第二 net に対する第一関係の有限性に反する．
+\end{proof}
+
+\begin{corollary}[指数二・三での指定点と一次因子の向き]
+\label{sep:both-zero-rank-six-pencil-orientation}
+前系の記号で $r=\rank\beta(p)$，$r_V=\rank V(p)$，
+$k=\dim\ker\kappa_{T,V}$ とする．$1\le r\le4$ である．
+\begin{enumerate}
+ \item $p\ne q_0$ で一次因子が部分なら，$(e,r)=(2,4)$ が必要である．
+ \item $p=q_0$ で一次因子が部分なら，$r_V\ge2$ が必要である．
+ \item $p=q_0$ で一次因子が商なら，$k<4-e$ が必要である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$r=0$ なら第二 net は二矢印 pencil である．Schur 性により indecomposable であるが，
+Kronecker 標準形で正方の indecomposable pencil は正則一 block であり，
+次元 $(7,7)$ ではその自己準同型環は七次元である．これは Schur 性に反する．
+
+$R=\rank\kappa_{T,\beta}$ とし，$d$ を第二拡大の連結写像
+$\ker\kappa_{T,V}\to\operatorname{coker}\kappa_{T,U}$ の階数とする．
+このとき
+\[
+ R=(2e+1)+3(6-e)-k+d,\qquad
+ \dim\bigl(\ker\kappa_{T,\beta}/\ker\kappa_{T,U}\bigr)=k-d .
+\]
+以下，第一拡大を固定第二 net 上で動かす．
+全射影拡大平面で縮約階数が二十以下ならば，階数二十の候補を含む開集合で
+階数二十と始点条件が成り立ち，固定第二 net に対する第一関係の有限性に反する．
+
+$p\ne q_0$ なら $B_U$ は全射である．一次因子が部分の場合，
+第一拡大の連結写像は $\ker\kappa_{T,U}$ 上で零なので階数は高々 $k-d$ であり，
+全体の縮約階数は高々 $R+r+k-d=19-e+r$ となる．
+したがって $r\ge e+2$ が必要であり，$r\le4$ から第一項を得る．
+
+$p=q_0$ なら $B_U=0$ である．一次因子が部分の場合，
+前系で計算した三項の行は指数 $e$ でも $\ker\kappa_{T,U}$ から
+$U$ の終点への全射を与える．この終点の $\operatorname{coker}B$ への
+像は $e-(r-r_V)$ 次元であり，残りの核からの補正は高々 $k-d$ である．
+従って全体の縮約階数は高々 $R+r+e-r+r_V+k-d=19+r_V$ であり，
+第二項を得る．
+
+一次因子が商の場合，前系と同じ三項の式により，
+$U$ の始点から $\operatorname{coker}\kappa_{T,U}$ への拡大列は全射である．
+全体の縮約余核に移した像は $e-1-d$ 次元である．
+$\ker B$ のうち $U$ の始点で割った商の次元は $6-e-r$ なので，
+全体の縮約階数は高々 $R+r+e-1-d+6-e-r=24-e-k$ となる．
+これは $k\ge4-e$ なら二十以下であるから，第三項を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
