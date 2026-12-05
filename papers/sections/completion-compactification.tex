@@ -3915,3 +3915,82 @@ $38$ 次元以上となる locus は次元 $178-2=176$ 以下である．
 接空間が $38$ 次元以上であるデータの fiber が次元 $38$ 以上である．
 従ってその第二 net の像の閉包は次元 $176-38=138$ 以下である．
 \end{proof}
+
+\begin{proposition}[復元部分を固定した拡大と始点検査]
+\label{sep:septic-extension-initial-gate}
+第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
+$U=N|_H$ を source の超平面 $H$ による制限とする．
+第二 net $\beta$ を固定し，$\rank\kappa_{N,\beta}=20$ と仮定する．
+$E=\operatorname{Ext}^1(S,U)$，ただし $S$ は次元 $(1,0)$ の単純表現とし，
+$[e]\in\mathbb P(E)$ をこの拡大類とする．
+$r=\rank\kappa_{U,\beta}$ とし，
+$\phi_a:C_0\to\operatorname{coker}\kappa_{U,\beta}$ を拡大類 $a\in E$ の追加列写像とする．
+$\phi_e$ の階数は $20-r$ である．
+
+異なる超平面の制限は互いに非同型であり，
+超平面の移動による $\operatorname{Ext}^1(U,U)$ への写像は単射である．
+始点条件を満たすなら，写像
+\[
+ E/\mathbb C e\longrightarrow
+ \operatorname{Hom}(\ker\phi_e,\operatorname{coker}\phi_e),
+ \qquad a\longmapsto [\phi_a]|_{\ker\phi_e}
+\]
+は単射である．従って，固定 $U$ で縮約階数二十を保つ射影拡大スキームにおいて，
+$[e]$ は被約孤立点である．
+特に $r<20$ では $a\mapsto\phi_a$ は単射であり，
+$r=20$ ではその核はちょうど $\mathbb C e$ である．
+
+さらに，$\beta$ を固定して $N$ と $H$ を同時に変形し，
+縮約階数二十を保つ接空間を基底変更で割ったものを $T$ とする．
+制限写像 $\rho:T\to\operatorname{Ext}^1(U,U)$ に対し，始点条件は
+上の単射性と $\dim\im\rho=3$ がともに成り立つことと同値である．
+\end{proposition}
+\begin{proof}
+安定性から $U$ は次元 $(3,4)$ で傾き $4/3$ の安定表現である．
+実際，source が一次元または二次元ならその矢印像の和は
+それぞれ二次元以上または三次元以上で，全 source の像は四次元である．
+$U$ の共通核は零なので，$E$ は十二個の追加列成分を三次元の
+coboundary で割った九次元空間である．
+拡大が分裂すれば $S$ が $N$ の部分になり，安定性に反するので $e\ne0$ である．
+追加列を $\operatorname{coker}\kappa_{U,\beta}$ に射影すれば
+階数加法 $\rank\kappa_{N,\beta}=r+\rank\phi_e$ が従う．
+
+任意の非零射 $U\to N$ は両頂点で単射であり，終点上で同型である．
+実際，その像の source 次元が零なら $U$ の矢印像が全終点を張ることから射は零である．
+source 次元が一または二なら，$U$ の真の商として像の傾きは $4/3$ 未満，
+$N$ の部分としてその傾きは $1$ より大きいが，
+この source 次元では両方を満たす整数次元はない．
+source 次元が三なら $N$ の安定性で終点次元は四である．
+従って $\operatorname{Hom}(U,N)$ の非零元は全て終点上で可逆であり，
+この空間の次元は一である．実際，二つの独立な元があれば
+その終点成分の行列式は射影直線上の正次数の斉次式となり，零点を持つ．
+終点成分が零の非零射も先の議論で排除されている．
+別の超平面の制限が $U$ と同型なら，その包含と合成して別の source 像を持つ射を得るので矛盾する．
+
+$0\to U\to N\to S\to0$ に対する $\operatorname{Hom}(U,-)$ の列では
+$\operatorname{Hom}(U,U)\to\operatorname{Hom}(U,N)$ は同型である．
+従って $\operatorname{Hom}(U,S)\to\operatorname{Ext}^1(U,U)$ は単射である．
+これは $N$ を固定して $H$ を動かしたときの $U$ の変形を与える写像である．
+実際，$N$ の source を $H\oplus\mathbb C$ とし，新しい超平面を
+$\varepsilon h$ のグラフとして書けば，制限の矢印は $U_b+\varepsilon e_b h$ となる．
+これで三次元の超平面移動の像は $\operatorname{Ext}^1(U,U)$ に単射に入る．
+
+一方，$\ker\rho$ は固定 $U$ の拡大スキームの接空間である．
+まず $U$ の制限変位が coboundary なら，基底変位でこれを零にできる．
+そのあと制限を零に保つ基底変位は，$U$ のスカラー，商 $S$ のスカラー，
+および source 補空間の持ち上げの変更を与える．
+従って追加列変位は $E/\mathbb C e$ で表され，階数二十を保つ条件は
+$\phi_e$ の定階数層の接条件，すなわち上の写像の消滅である．
+よって上の単射性は $\ker\rho=0$ と同値である．
+
+最後に，$T$ から $H$ を忘れた接空間への写像は全射で，核は
+超平面変位の三次元である．これは超平面を選ぶ相対 Grassmannian の滑らかさから従い，
+基底変更で割っても，安定な $N$ の自己準同型がスカラーであるため核は変わらない．
+命題~\ref{rec:initial-schur-tangent} により，始点条件はこの忘却先の接空間が
+零であること，すなわち $\dim T=3$ と同値である．
+三次元の超平面移動は $\rho$ で単射なので，
+これは $\ker\rho=0$ かつ $\dim\im\rho=3$ と同値である．
+また $r<20$ なら $e$ は $a\mapsto\phi_a$ の核に入らないため，
+上の単射性はこの核が零であることを強制する．$r=20$ なら $\phi_e=0$ なので
+同じ単射性から核は $\mathbb C e$ である．
+\end{proof}
