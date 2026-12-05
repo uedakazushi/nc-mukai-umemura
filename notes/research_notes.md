@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -40,8 +40,12 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 可換枝の長さ4とnilradical指数3 | `sq:normal-cartan`, `sq:punctured-square-zero`, `nil:mu-index-three` | 本文に証明、独立点検。1155×1755整数行列の非零minor411 mod1009を再実行。 |
 | 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
 | apolar全Betti表とcanonical開部分 | `apo:betti`, `apo:s29-betti`, `apo:canonical-open` | Koszul/symmetrizer同定と密度による階数上界を証明・独立点検。30記号の恒等式と4つのnetを厳密検算。 |
+| apolar束の有限認識と二境界 | `apo:finite-bundle-gate`, `apo:bundle-boundary-components` | s=t=0上でP6非消滅とrank≤2形式の不存在に同値。証明と独立例を点検・Q上で検算。AS成分数ではない。 |
+| Faenzi比較とTor積の余核 | `fex:comparison`, `fex:exactness`, `fex:eta-obstruction` | 束条件からSym²Vの単射、rankℓ2=11+rankη、cokerηのcohomology表示を証明・独立点検。全AS認識は未完成。 |
 | 88次元Frobenius・非Koszulの二次双対 | `apo:non-as-boundary`, `apo:frobenius-overlaps`, `apo:frobenius-not-koszul` | 全4次overlap・Schur性を通るが末端Ext²=14。全高次消滅と完全対は本文の証明、基礎階数はQで再現。別のAS completionは未排除。 |
 | 交代net安定性・MU射影的固定点 | `cpp:alternating-stable`, `cpp:mu-fixed`, `cpp:proper-propagation` | 安定性・全SL2固定点は証明。一般一意性への還元は追加仮定付き。Borel固定点全体・境界有限性は未解決。 |
+| 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
+| Borel固定境界の有限還元 | `bfb:section` | n≤4のκ核は高々1、残る分割は7,6+1,5+2,5+1+1。17/55は必要型数、実現性・大因子の階数条件は未分類。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
 | MU の被約形式 hull | `loc:reduced-hull`、Keller / LVdB / VdB / Yekutieli / LPT | 本文に完全証明、複数AIの独立監査。9次元と2次元の二成分、full hull は非被約 |
 | 法則空間と I8 の完成局所環 | `loc:law-scheme`, `loc:transverse-a1`, `loc:incidence-scheme` | 軌道の滑らかな因子245 / 68。全域の成分分類ではない |
@@ -122,7 +126,7 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 
 C=V3⊕V2、F=V1⊕V4、β=T2⊕T0を用いると、R0とR1の両方でκの二ブロックはrank8,12、KはCの最初の4次元だけを支持する。既知completionの支持次元7と異なるので遠方の別completionであり、AS延長を持たない。固定Rの接次元60、GL7軌道41、全I8接次元92。C_-4の選択12、S∩BC_-が10次元というSchubert stratum48、Rの選択32を合わせたflag模型が92次元の既約成分を与える。閉条件support_C K≤4により全成分が非AS。第一Grassmannへの射影は支配的であり、一般のRにcompletionが存在することだけではAS候補を選別できない。
 
-次に調べる部分空間条件：KがC-conciseならすべてのC'に対し dim β(BC')≥dim C'−1（`cmp:subspace-bound`）。差が2以上なら制限κの核が8次元以上になりK全体がC'に支持されるためである。Schur性も課すと、差1は(c,f)=(3,2),(4,3),(5,4)だけに限られる（`def:only-three-dimensions`）。c=1,2,6は商から部分表現へのHomが作る平方零endomorphismで排除できる。残る三層が3RIを持ち得るか、AS性からKronecker半安定性が従うかは未決。一般の差2のflag模型は c=dim C',f=c−2 として期待次元 c²−9c+112 を持つが、c=4以外の非空性・接次元・成分性は未検証であり、確定した成分数に加えない。
+一般のI8でKがC-conciseなら、すべてのC'に対し dim β(BC')≥dim C'−1（`cmp:subspace-bound`）。差が2以上なら制限κの核が8次元以上になりK全体がC'に支持されるためである。一方、Schur部分ではconcise性を使わず、商から部分表現へのHomが作る平方零endomorphismとEuler形式により、正の差は1、次元型は(c,f)=(3,2),(4,3),(5,4)だけに限られる（`ptd:three-types`）。残る三層が3RIを持ち得るか、AS性からKronecker半安定性が従うかは未決。一般の差2のflag模型は c=dim C',f=c−2 として期待次元 c²−9c+112 を持つが、c=4以外の非空性・接次元・成分性は未検証であり、確定した成分数に加えない。
 
 すべての一因子・隣接支持・三次overlapを満たすdefect一の非AS例を `def:concise-counterexample` に記載した。四次overlapは(1,1,1,5)、末端Extは(0,4,10,20)となる。これは三次までの検査の限界であり、四次や末端検査も通る反例ではない。行列入力と再現コードは `scripts/verify_defect_one.py`。
 
@@ -206,12 +210,16 @@ f_F\beta_b=\beta_bf_C
 
 全 AS 分類へ残る橋は次の通り。
 
-- S29上では二次生成から全Betti表が従い、rankℓ2=14・rankκ=20の非空開上でcanonical completionが構成できる（主稿 `apo:section`）。残るのは束の全点rank6、Tor netの定階数・滑らかさ、canonical AS性の関係と、その範囲の完全な記述である。
+- S29上では二次生成から全Betti表が従い、rankℓ2=14・rankκ=20の非空開上でcanonical completionが構成できる（主稿 `apo:section`）。束の全点rank6はP6≠0かつrank≤2quadricなしという有限条件へ還元した。残るのはTor netの定階数・滑らかさ、幾何的threadとの比較、canonical AS性の必要十分条件である。
 - S29全域がapolar構成を満たすわけではない。rank-one quadricを含む明示例は二次生成を失うが、別の非可換AS完成の不存在はまだ示していない。
 - 良い古典第一関係にcanonical AS completionが存在することと、同じRの全W/AS候補がそれに一致することを分ける。後者の一般的な一意性は未証明。
 - 非対称化可能な一般RにおけるW/PGL7の像と、既知Jordanian以外の有限候補の有無を調べる。
 
 MUおよび非零Jordanianの全AS fiberは既に一軌道と決定した。incidenceには非AS completionもあるため、上のAS一意性を全I8の一意性と読み替えない。
+
+### apolar束の二つの境界
+
+s=t=0とする。p∈P(W*)でH_p={f cubic : ∂u f∈U for u∈ker p}と置くと、rank L(p)=7−dim H_p。余分なcubicのpolar mapのrank1/2/3を調べ、rank2を共通symmetrizerで排除すると、束条件はP6≠0とrank≤2quadricなしに同値となる。P6は古典的polar Pfaffianで、その既約性はOttavianiのsecant記述による。rank≤2因子の既約性は6次元の低階数形式とGr(2,9)のincidenceで証明した。証明と独立例は主稿 `apo:polar-rank`–`apo:bundle-boundary-components`、検算は `scripts/verify_apolar_bundle_gate.py`。両因子の交わりは空でなく、既存の三偏微分非AS例もその一つである。この二因子をAS moduliの二成分と読み替えない。
 
 ### apolar境界が示すKoszul exactnessの独立性
 
@@ -219,15 +227,15 @@ MUおよび非零Jordanianの全AS fiberは既に一軌道と決定した。inci
 
 f=x0(x1²+x2²+x3²)+x1³+x1x2x3の三偏微分netはt=s=0で、ℓ2rank14・κrank20、Schurかつθ半安定、全巡回の三次(8,4,3,7)・四次(1,1,1,1)を満たす。しかし末端δ2rank36で相対接空間14次元となり、ASでない。二次双対はHilbert(4,22,36,22,4)の88次元Frobenius代数で全高次は零、しかも非Koszulである。これは全次数の二次双対の次元・Frobenius性を確認しても無限延長のKoszul複体の完全性が残ることを示す。一般の有限AS判定の不存在という主張ではない。
 
-この例の線型syzygy行列は[1:0:0:0]でrank5。Tor積は全射だが交代netの共通radicalは3次元で、等方Grassmannianは6次元Schubert locusを含む。同じ第一関係の別のAS completionは未排除。Tor2,4≅B*の同定は、全点rank6の束条件とdeterminant lineの自明化を付けて証明した。Faenzi Thm4.5全体の一般性をこの束条件だけへ置換する部分はまだ証明していない。
+この例の線型syzygy行列は[1:0:0:0]でrank5。Tor積は全射だが交代netの共通radicalは3次元で、等方Grassmannianは6次元Schubert locusを含む。同じ第一関係の別のAS completionは未排除。Tor2,4≅B*の同定は、全点rank6の束条件とdeterminant lineの自明化を付けて証明した。Čech二次extensionによりSym²V→D4の単射性と余核V*⊗Mを得た。Faenzi列の唯一の障害はcokerη≅H0(Sym²E*(2))*⊗detW^-1であり、rankℓ2=11+rankη。従ってU_canと束条件の交わりでは完全列とTor contractionの同定が成立する。束条件単独からのη全射性とAS認識は未解決である。
 
 ### properな候補空間と不安定completion
 
 主稿 [completionの射影的境界](../papers/sections/completion-compactification.tex) に、一定最大階数の奇数交代netのθ安定性と、rankκ≤20の射影的MU fiberにおける全SL2固定点の分類を収めた。固定点は孤立被約なcanonical MUだけだが、Borel固定点とは異なる。残余境界があれば必ず閉P1軌道を含む。W内の有限性からこの境界を除くことはできない。
 
-一般一意性への条件付き手順は、canonical安定AS切断、射影的MU fiberの有限性、任意のAS completionのθ半安定性を確保することである。最初の切断があっても、単に準有限・非分岐・分離であるだけでは足りない。T⊔(T−{t0})→Tという反例があり、proper性と境界排除が必要となる。次はBorel固定点を全分類するか、境界のP1閉軌道を直接排除する。
+一般一意性への条件付き手順は、canonical安定AS切断、射影的MU fiberの有限性、任意のAS completionのθ半安定性を確保することである。最初の切断があっても、単に準有限・非分岐・分離であるだけでは足りない。T⊔(T−{t0})→Tという反例があり、proper性と境界排除が必要となる。Borel固定stable因子を有限intervalへ還元し、n≤4の小因子を排除した。残る分割は7,6+1,5+2,5+1+1。n=5,6の必要interval型は17,55組で、各rank locusは未分類。n=7の全列挙も未実行である。証明は `bfb:section`、再現は `scripts/verify_borel_boundary.py --max-dim 6`。
 
-不安定側の現在有効な還元は [completion_extensions.md](completion_extensions.md) に記す。ASに必要なKのC-concise性を付けたSchur候補のdestabilizing次元は(3,2),(4,3),(5,4)。因子を固定するとExt¹次元は2,3,2であり、incidenceはconnecting map μ(e)のrank条件になる。追加のHom/End仮定を満たすと相対剛性の必要不等式を得る。既存P⊕Pᵗの上三角extensionはすべてHom(V,U)から平方零自己準同型を持ち、Schurにならない。一般の不安定候補の排除は未完である。apolar非AS反例は2×2行列代入の14×14det=−1984により半安定なので、半安定性だけではこの反例を排除できない。
+不安定側の現行還元は [completion_extensions.md](completion_extensions.md) と主稿 `ptd:section` に記す。Schur性だけでdestabilizerは(3,2),(4,3),(5,4)へ限定でき、W上のPetri単射性から(a,b,r)=(1,3,0),(2,2,0),(3,1,0)となる。最小・最大destabilizerの両端は安定、中央はdim(m,m),m≤2の半安定因子。両端が一致する場合のHom/End仮定は自動となり、固定因子のμの必要階数は1,2,1。これらは数値的に矛盾せず、一般の不安定W候補はまだ排除していない。既存P⊕Pᵗの全上三角拡大が非Schurである障害は同ノートに保持する。apolar非AS反例は2×2行列代入の14×14det=−1984により半安定なので、半安定性だけでも排除できない。
 
 ## 6. 混合高次障害の具体的な課題
 
@@ -283,3 +291,5 @@ Pym の Painlevé VI と同変束の提案は既知の研究提案である。�
 ## 9. 保存と次の再開
 
 現在の主稿・コード・証明書・文献だけで有限次元計算を再開できる。最優先は I8 の全域における AS 条件と全軌道の分類である。MU の被約形式局所環は決定済みで、full hull の冪零係数は追加課題。切断環・Serre 偏極の比較は分類への寄与に応じて進める。原稿の生成、数学的点検、計算、LuaLaTeX組版、GitHub反映の状態は [再現手順](../docs/reproduction.md) を参照する。
+
+幾何的threadへの残る橋は [apolar_geometry.md](apolar_geometry.md) に整理した。全点CM twisted cubic対応という未証明部分と、対応する点での束の完全列という証明済みの条件付き補題を分ける。

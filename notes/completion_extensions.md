@@ -1,148 +1,84 @@
-# defect 一の不安定候補：extension 空間への還元
+# 不安定な completion：Petri 制限と extension 問題
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
-## 範囲と未解決点
+## 範囲と再開先
 
-W が通常の King 半安定性を強制するという証明・反例はまだ得ていない。
-既存の (3,2),(4,3),(5,4) への限定には、Schur 性のほかに canonical overlap K の C 側の concise 性が必要である。
-W の定義（普通 Schur＋固定第一関係で相対接空間零）だけから concise 性が従うことは現行資料では未証明なので、W 全体と AS に必要な非退化部分を区別する。
+W が King 半安定性を強制するという証明・反例は未完成である。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
 
-以下は、その非退化部分の不安定候補に対する有限次元の還元である。
+## 1. Schur 性と Petri 写像が残す三型
 
-## 1. extension 次元は2,3,2
+全射 β:B⊗C→F、dim(C,F)=(7,7) に対し、Schur 性だけから正 defect の部分表現 U は dim U=(c,c−1), c=3,4,5 に限られる。根拠は Hom(T/U,U)=0 と三矢印 Kronecker の Euler 形式である。defect d≥2 は判別式49−42d+5d²<0に反する。
 
-不安定な Schur 表現 T=(C,F;β) に、部分表現
+Wでは50次元のExt¹(T,T)からHom(kerκ,cokerκ)へのPetri写像が単射である。片側の因子を動かす二つの部分変形に適用すると、追加のHom/End仮定なしに次の表を得る（主稿 `ptd:rank-reduction`）。
 
-\[
-U=(C',F'),\quad\dim U=(c,c-1),\quad
-V=T/U,\quad\dim V=(7-c,8-c)
-\]
+| c | dim U | dim V=T/U | a=dim cokerκU | b=dim kerκV | rank μ(e) | rank κU,κV |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| 3 | (3,2) | (4,5) | 1 | 3 | 0 | (7,13) |
+| 4 | (4,3) | (3,4) | 2 | 2 | 0 | (10,10) |
+| 5 | (5,4) | (2,3) | 3 | 1 | 0 | (13,7) |
 
-を取る。c∈{3,4,5} とする。任意の h:V→U は
-T→V→U→T という平方零自己準同型を与える。この対応は単射なので、Schur 性から
+第一関係のA-supportもWでは自動的に全体となる（`ptd:first-support`）。支持が3次元ならPetri像は高々8次元となり、単射性に矛盾する。
 
-\[
-\operatorname{Hom}(V,U)=0.
-\]
+## 2. 固定因子の extension と接方向
 
-三矢印 Kronecker quiver の二項複体を使えば
+任意の不安定 Schur T に対し Hom(V,U)=0 なので
 
 \[
-\dim\operatorname{Ext}^1(V,U)
-=-\chi(V,U)=-c^2+8c-13
-=\begin{cases}2&c=3,5,\\3&c=4.\end{cases}
+ d=\dim\operatorname{Ext}^1(V,U)=-c^2+8c-13
+ =2,3,2.
 \]
 
-従って、因子 U,V を固定した不安定候補は、高次元の矢印行列全体ではなく2次元または3次元の extension 空間にある。分裂 extension は Schur でないので、非零 class の射影化で考えられる。ただし U,V 自体の変動は別に残る。
-
-## 2. incidence は connecting map の階数条件
-
-第一関係の net N_b を固定する。κ_U,κ_V を式κ=ΣN_b⊗β_bの各因子への適用とし、
+因子U,Vのsplittingを選んでβを上三角ブロックに書くと、拡大class e のconnecting mapは
 
 \[
-a=\dim\operatorname{coker}\kappa_U,\qquad
-b=\dim\ker\kappa_V
+ \mu(e):\ker\kappa_V\longrightarrow\operatorname{coker}\kappa_U,
+ \qquad\mu(e)=[\sum_b N_b\otimes e_b].
 \]
 
-と置く。U,V の次元差から
+coboundaryは左右のκで消えるため、これはExt¹(V,U)上の線型写像μを定める。r=rankμ(e)とすると
 
 \[
-\dim\ker\kappa_U=4+a,\qquad
-\dim\operatorname{coker}\kappa_V=4+b.
+ \dim\ker\kappa_T=4+a+b-r,
+ \qquad (R,S)\in\mathcal I_8\iff a+b-r=4.
 \]
 
-extension class e の行列を
+一般のincidence点で固定因子の一次extension変位は
 
 \[
-\beta_i=\begin{pmatrix}u_i&e_i\\0&v_i\end{pmatrix}
+ Z_e=\{\dot e:\mu(\dot e)(\ker\mu(e))\subset\operatorname{im}\mu(e)\},
+ \quad\dim Z_e\ge d-(a-r)(b-r).
 \]
 
-と書くと、κも同じ二段ブロック形式となる。核・余核の完全列の connecting map は
+End(U)=End(V)=CとHom(U,V)=0を仮定すると、基底変更で自明な方向はCeだけであり、Z_e/Ceは通常の相対接空間へ単射する。従ってWには(a−r)(b−r)≥d−1が必要である。例えばc=4,a=b=3,r=2は排除されるが、現在では上表のより強い必要条件が追加仮定なしでこの例を排除する。
+
+## 3. 最小・最大 destabilizer と残余条件
+
+defect一の部分表現は和・交わりで閉じ、一意な最小U_-と最大U_+を持つ。両端U_-とT/U_+はそれぞれのslopeで安定。中央M=U_+/U_-はdim(m,m), m≤2のθ半安定表現であり、W上ではkerκM,cokerκMともm次元である。
+
+m=1ならMの矢印をℓ=(ℓ0,ℓ1,ℓ2)としてrank(Σℓb Nb)=3。m=2なら8×8のκMはrank6。この小さい条件を、第一netの判別曲線に沿って検査できる。
+
+U_-=U_+の場合、両因子のSchur性とHom(U,V)=0は自動である。上表のr=0と相対剛性から
 
 \[
-\mu(e):\ker\kappa_V\longrightarrow\operatorname{coker}\kappa_U,
-\qquad [\sum_iN_i\otimes e_i].
+ \ker\mu=\mathbb Ce,\qquad\operatorname{rank}\mu=d-1=1,2,1.
 \]
 
-因子のsplittingの変更は coboundary であり、左右のκで消えるため、この写像は
+ただしμ(e)=0は線型写像μ全体が零という意味ではない。標的Hom(kerκV,cokerκU)の次元は3,4,3なので、これらの階数条件は数値的に両立する。不安定なW点の存在・不存在は依然未決定。
 
-\[
-\mu:\operatorname{Ext}^1(V,U)\longrightarrow
-\operatorname{Hom}(\ker\kappa_V,\operatorname{coker}\kappa_U)
-\]
+## 4. 既存 defect-one 例を上三角に変形する方法の障害
 
-上の線型写像として定まる。r=rankμ(e) とすれば
+主稿の既存反例U=P,V=Pᵗについて、有理数上で次を確認した。
 
-\[
-\dim\ker\kappa_T=4+a+b-r.
-\]
-
-従って **I8 の条件は a+b−r=4** である。なお、K がC側でconciseなら b−r>0 である。b−r=0ならκ_Tの核がR⊗C'内に入り、concise性に反するからである。
-
-固定U,Vのもとで、incidenceを保つ一次extension変位の空間は
-
-\[
-Z_e=\{\dot e\in\operatorname{Ext}^1(V,U):
-\mu(\dot e)(\ker\mu(e))\subset\operatorname{im}\mu(e)\}.
-\]
-
-従って、d=dim Ext¹(V,U) として
-
-\[
-\dim Z_e\ge d-(a-r)(b-r).
-\]
-
-ここでも単なる下界を等号とは扱わない。
-
-## 3. W から得られる追加の必要条件
-
-特に
-
-\[
-\operatorname{End}(U)=\operatorname{End}(V)=\mathbb C,
-\qquad\operatorname{Hom}(U,V)=0
-\]
-
-を追加仮定する。この条件をすべての不安定候補に自動適用してはいけない。
-
-このとき、extension classの一次変位のうち基底変更で自明となるものは Ce だけである。
-実際、Tの二段ブロック分解に沿って infinitesimal basis change を書くと、下左ブロックはHom(U,V)を与えるので零である。対角ブロックはU,Vの自己準同型なのでスカラーであり、上右ブロックの coboundary を除くとCeだけが残る。
-従って Z_e/Ce は固定Rの通常の相対接空間へ単射する。
-
-**W に属するためには dim Z_e=1 が必要**であり、特に
-
-\[
-(a-r)(b-r)\ge d-1
-=\begin{cases}1&c=3,5,\\2&c=4\end{cases}
-\]
-
-が必要となる。
-
-例えば c=4, a=b=3, r=2 は I8 の数値条件を満たすが、上の追加仮定の下では
-3−(3−2)(3−2)=2 次元以上のextension接方向が残るので W から排除される。
-またμ(e)が全射なら固定因子のextension変形がすべてincidenceを保ち、d≥2なのでWにならない。
-
-一般の因子では上の単射の証明に使ったHom(U,V)=0とSchur条件が欠ける。
-したがってこの必要条件をそれらの仮定なしに引用しない。
-
-## 4. 既存defect-one例のextensionによるSchur化の障害
-
-主稿の既存反例 U=P, V=P^T について、有理数上で次を計算した。
-
-- κ_U:16→12, κ_V:12→16 はともにrank10。従ってa=b=2。
+- κU:16→12とκV:12→16はともにrank10で、a=b=2。
 - extension cocycle空間は27次元、coboundaryはrank21。
-- Hom(V,U) は3次元で、Ext¹(V,U) は6次元。
-- μ:Ext¹(V,U)→Mat(2,2) のrankは3。incidenceを保つextension classesは3次元の線型空間となる。
+- Hom(V,U)は3次元、Ext¹(V,U)は6次元。
+- μ:Ext¹(V,U)→Mat(2,2)はrank3で、incidenceを保つ拡大classは3次元。
 
-したがって非分裂extensionは存在するが、**どれもHom(V,U)から少なくとも3次元の平方零自己準同型を持ち、Schurではない**。
-元の直和例を上右ブロックだけ動かしてもW候補には到達しない。これは一般の不安定Schur表現を排除するものではない。
+非分裂拡大もすべてHom(V,U)由来の少なくとも3次元の平方零自己準同型を持ち、Schurにならない。元の直和の上右ブロックだけを動かしてもW候補へ到達しない。入力は `scripts/verify_defect_one.py`、再現は [verify_extension_obstruction.py](../scripts/verify_extension_obstruction.py)。
 
-再現入力は`scripts/verify_defect_one.py` の整数行列であり、`scripts/verify_extension_obstruction.py` がκとcoboundary・connecting mapを厳密に再生成する。
-探索ログや生成行列の保存は必要ない。
+## 5. 次に必要な検査
 
-## 次に必要な検査
+三型の安定因子または中央m≤2を持つ因子について、表のBrill–Noether条件とconnecting mapの階数条件を同時に解く。残った候補には他の逆Serreブロックを適用する。準有限性・開軌道性だけでGIT半安定性やpropernessを推論しない。
 
-U,VのBrill–Noether条件（a,b）とHom/End条件を同時に制御する必要がある。
-固定因子の2/3/2次元extension空間では、上の小さい determinantal rank stratum の零次元点を調べればよいが、因子自身の変形方向がまだ残る。
-Wの準有限性や開軌道性だけでGIT半安定性・propernessを結論してはいけない。rank stratumの外へ退化する軌道閉包は、それらの性質と両立する。
+[verify_petri_defect.py](../scripts/verify_petri_defect.py) はEuler数、Hom上界、Petri不等式の有限な整数帰結を独立に検算する。候補の存在を認定するコードではない。数学的証明と実行計算、形式証明器による確認は区別し、形式証明器は未使用である。

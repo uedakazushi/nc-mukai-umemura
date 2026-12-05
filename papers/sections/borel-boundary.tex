@@ -1,0 +1,232 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\subsection{Borel 固定境界の有限候補化と小次元因子の排除}
+\label{bfb:section}
+
+$\mathsf B\subset\operatorname{SL}_2$ を上三角 Borel とする．
+矢印空間は引き続き $B=V_2$ である．本節で安定性というときは
+$\theta(c,f)=f-c$ を用いる．
+$\overline{\mathcal Z}_{R_0}$ の残余部分が非空ならば $\mathsf B$ 固定点を持つので，
+その stable 因子を具体的に制限する．
+以下の小次元排除は有限列挙と有理数上の証明書に依存する．
+残る次元 $5,6,7$ の rank locus の分類は未完成である．
+
+\begin{lemma}[重み付き interval への還元]\label{bfb:interval-bound}
+次元 $(n,n)$ の安定 Kronecker 表現 $T=(C,F;\beta)$ の同型類が
+$\mathsf B$ に固定されているとする．
+$C,F$ には $\beta:B\otimes C\to F$ を同変にする Borel 作用を入れられる．
+共通の character による twist を除くと，その重みは
+\[
+ 0,1,\ldots,2n-1
+\]
+の範囲に正規化できる．ここでトーラスの通常の重みを $2$ で割り，
+$E$ が重みを $1$ 上げる規約を用いる．
+$C,F$ は，この範囲内の interval
+\[
+ I(a,\ell):\quad a,a+1,\ldots,a+\ell-1,
+ \qquad E e_j=e_{j+1}\ (j<\ell-1)
+\]
+の直和である．従って各 $n$ について検討する interval の組は有限である．
+\end{lemma}
+\begin{proof}
+同型類の固定性から，$\mathsf B$ とその作用の持上げからなる群 $H$ には
+\[
+ 1\longrightarrow\mathbb G_m\longrightarrow H
+ \longrightarrow\mathsf B\longrightarrow1
+\]
+がある．kernel がスカラー群であるのは安定性から従う Schur 性による．
+これは連結可解群の中心拡大である．標数零でその unipotent radical は
+$\mathsf B$ の $\mathbb G_a$ に同型に写る．
+最大トーラスの列は $\mathbb G_m$ の $\mathbb G_m$ による拡大であり，
+character lattice が自由加群なので分裂する．
+分裂トーラスの unipotent radical への作用は射影先の作用と一致するため，
+この二つを合わせて $\mathsf B\to H$ の分裂を得る．
+従って真の Borel 作用を入れられる．
+
+$-I$ は矢印空間 $V_2$ で自明である．Schur 性により，
+その $C,F$ 上の作用は共通のスカラーである．従って両空間の全重みは
+共通の parity を持つ．共通 character で最小重みを零に直して $2$ で割ると，
+重みは非負整数となり，矢印の重みは $-1,0,1$ になる．
+
+$C$ と $F$ の各非零重み空間を別々の頂点として，
+$\beta$ の非零成分を辺とする二部グラフを作る．
+グラフが非連結なら表現が非自明な直和に分解するので，これは連結である．
+頂点数は高々 $2n$，一辺の両端の重み差は高々 $1$ である．
+よって最大重みと最小重みの差は高々 $2n-1$ となる．
+最後に，重みを $1$ 上げる nilpotent 写像は有限な直線型 quiver の表現なので，
+重み付き Jordan 基底を選べば表示した interval の直和に分解する．
+\end{proof}
+
+\begin{lemma}[両側が一つの interval の場合]\label{bfb:single-interval}
+前補題の仮定に加えて，$C,F$ の $E$ の Jordan 型がともに $(n)$ であるとする．
+$n>1$ ならば $C,F$ の interval は共通 character を除いて一致し，
+$\beta$ は $V_2\otimes V_{n-1}\to V_{n-1}$ の第一 transvectant の
+非零定数倍である．$n=1$ では最低重みの矢印だけが非零な一同型類になる．
+\end{lemma}
+\begin{proof}
+$C=I(a,n)$，$F=I(b,n)$ と置く．interval の公式
+\begin{align*}
+ I(a,\ell)\otimes I(b,m)
+ &=\bigoplus_{j=0}^{\min(\ell,m)-1}
+       I(a+b+j,\ell+m-1-2j),\\
+ \dim\Hom_{\mathsf B}(I(a,\ell),I(b,m))
+ &=\begin{cases}1&b\le a\le b+m-1\le a+\ell-1,\\0&\text{それ以外}
+   \end{cases}
+\end{align*}
+を使う．$V_2=I(-1,3)$ である．
+$n>1$ のとき，非零な $\Hom_{\mathsf B}(V_2\otimes C,F)$ には $b\le a$ が必要である．
+一方，$\beta$ の全射性から，$F$ の最小重みは $C$ の最小重みから
+$1$ より低くなれないので $b\ge a-1$ である．
+従って $b=a$ または $b=a-1$ だけが残る．
+
+$b=a$ では tensor 分解の中央の $I(a,n)$ からの写像だけが許され，
+その空間は一次元である．これは第一 transvectant であり，
+零写像は全射でないので係数は非零である．
+$b=a-1$ では，重みの条件だけで三つの矢印が添字をそれぞれ
+$0,1,2$ 上げる行列になる．従って任意の $1\le k<n$ について
+両 interval の最後の $k$ 個の基底が次元 $(k,k)$ の部分表現を与え，安定性に反する．
+この排除は係数の非消滅を仮定しないので，係数零の境界もすべて含む．
+$n=1$ は同じ Hom 公式から $b=a-1$，最低重みの一矢印だけが非零となる．
+\end{proof}
+
+小次元の有限列挙に用いる必要条件を明示する．
+\[
+ U=\End(C)\oplus\End(F),\qquad
+ V=V_2^*\otimes C^*\otimes F
+\]
+とすると，Schur 性から $\mathsf B$ 加群の単射
+$U/\mathbb C\hookrightarrow V$ を得る．ここで diagonal identity の直線は
+$\operatorname{tr}(g_C)/n$ により直和因子になる．
+特に $\mathbb G_a$ への制限で，長さ $m$ 以上の Jordan block の個数を
+$b_m(-)$ と書くと，
+\[
+ b_m(U)-\delta_{m1}\le b_m(V)\qquad(m\ge1)
+\]
+が必要である．これは単射が各 $E^{m-1}$ の像の socle 上にも単射を誘導することから従う．
+この条件を最初に課して Jordan 型の組を有限に絞る．
+従って各重みの次元について
+\[
+ \dim U_j-\delta_{j0}\le\dim V_j
+\]
+が必要であり，すべての interval $J$ について
+\begin{equation}\label{bfb:hom-inequalities}
+ \dim\Hom_{\mathsf B}(J,U)
+   -\dim\Hom_{\mathsf B}(J,I(0,1))
+ \le\dim\Hom_{\mathsf B}(J,V)
+\end{equation}
+も必要である．$U,V$ の支持範囲内の始点と終点を調べれば十分なので，
+これは有限個の整数不等式である．さらに $c_w=\dim C_w$，$f_v=\dim F_v$ とし，source の重み空間の和
+$C_J=\bigoplus_{w\in J}C_w$ を考える．各重み差には矢印が一本だけなので，
+その像の $F_v$ 成分の次元は
+$\min\{f_v,\sum_{w\in J,\,|v-w|\le1}c_w\}$ 以下である．
+従って真の非零部分和では
+\begin{equation}\label{bfb:strong-hall}
+ \sum_v\min\left\{f_v,\sum_{\substack{w\in J\\|v-w|\le1}}c_w\right\}
+ >\sum_{w\in J}c_w
+\end{equation}
+が必要である．全 source では，左辺が $n$ 以上という全射性の条件を課す．
+双対表現にも同じ検査を課す．
+これらはすべて必要条件であり，通過した型の安定性を主張するものではない．
+
+\begin{lemma}[Borel Hom 空間の開軌道による判定]\label{bfb:open-orbit}
+interval の型 $(C,F)$ を固定し，
+$h=\dim\Hom_{\mathsf B}(V_2\otimes C,F)$ とする．
+\[
+ h=\dim\End_{\mathsf B}(C)+\dim\End_{\mathsf B}(F)-1
+\]
+であり，ある $\beta$ について
+$\dim\End_{\mathrm{Kr}_3}(T_\beta)^{\mathsf B}=1$ であると仮定する．
+このとき $\operatorname{Aut}_{\mathsf B}(C)\times\operatorname{Aut}_{\mathsf B}(F)$ の
+$\beta$ の軌道は Hom 空間の唯一の開軌道である．
+その点の通常の Kronecker End 次元が $1$ なら全 Schur 点がその軌道に属する．
+それが $1$ より大きければ，この Hom 空間には Schur 点が存在しない．
+\end{lemma}
+\begin{proof}
+自己同型群は自己準同型空間の開部分なので，軌道の次元は
+表示した $h$ に等しい．従って軌道は既約なアフィン Hom 空間の開集合である．
+異なる二つの開軌道は存在しない．通常の Schur 点では不変 End も一次元なので，
+その軌道も開になり，最初の開軌道に一致する．
+最後の主張は通常の End 次元の上半連続性からも従う．
+\end{proof}
+
+\begin{proposition}[四次元以下の安定因子]\label{bfb:small-factors}
+$n\le4$ とし，$T$ を $\mathsf B$ 固定の安定な次元 $(n,n)$ の Kronecker 表現とする．
+MU の第一関係に対する $\kappa_T$ について
+\[
+ \dim\ker\kappa_T\le1
+\]
+が成り立つ．$n=2,3$ では $\kappa_T$ は可逆である．
+\end{proposition}
+\begin{proof}
+$n=1,2$ は前の single-interval 補題と直接の階数計算で従う．
+$n=2$ で他の Jordan 型がないことは，$U/\mathbb C\hookrightarrow V$ の
+$\mathbb G_a$ 加群としての必要条件からも直接確認できる．
+$n=3,4$ では Lemma~\ref{bfb:interval-bound} の全 interval 型に対して，
+上の整数不等式と Hall 型条件をすべて検査する．
+残る型は次の表の一組および四組だけである．
+$I_{a,\ell}=I(a,\ell)$ と略記する．
+\[
+\begin{array}{c|c|c|r|r|r}
+ n&C&F&h&\dim\End_{\mathrm{Kr}_3}&\rank\kappa\\\hline
+ 3&I_{0,3}&I_{0,3}&1&1&12\\
+\hline
+ 4&I_{0,4}&I_{0,4}&1&1&16\\
+ 4&I_{0,3}\oplus I_{1,1}&I_{0,3}\oplus I_{0,1}&4&1&15\\
+ 4&I_{0,3}\oplus I_{1,1}&I_{0,3}\oplus I_{1,1}&3&4&16\\
+ 4&I_{0,3}\oplus I_{2,1}&I_{0,3}\oplus I_{1,1}&4&1&15\\
+\end{array}
+\]
+表の最後の二列は，それぞれの Hom 空間の開軌道の一点における値である．
+すべての行で $h=\dim\End_{\mathsf B}(C)+\dim\End_{\mathsf B}(F)-1$ であり，
+その明示点の不変 End 次元は $1$ である．
+従って Lemma~\ref{bfb:open-orbit} を適用できる．
+通常の End 次元が $4$ の一行には Schur 点がない．
+その他の行では全 Schur 点の $\kappa$ の階数が表の値に固定され，結論を得る．
+
+\path{scripts/verify_borel_boundary.py} はこの有限列挙を最初から生成し，
+各 Hom 空間を重みと $E$ の線型方程式で構成する．
+有理数の係数による各 witness で，不変 End 次元，通常の End 次元，
+$\kappa$ の階数を厳密消去で確認する．
+列挙段階は整数演算であり，標本抽出による網羅性の推測を用いていない．
+表の一点を型全体の結論へ移す根拠は上の開軌道補題である．
+\end{proof}
+
+\begin{corollary}[残る大因子と階数閾値]\label{bfb:remaining-partitions}
+$\overline{\mathcal Z}_{R_0}$ の $\mathsf B$ 固定点を polystable 表現で代表させる．
+stable 因子の次元を $(n_j,n_j)$ と書くと，その分割は
+\[
+ 7,\qquad6+1,\qquad5+2,\qquad5+1+1
+\]
+のいずれかでなければならない．
+それぞれの大きい stable 因子に対して必要な条件は
+\[
+\begin{array}{c|c}
+\text{分割}&\text{大因子の }\kappa\text{ の必要階数}\\\hline
+7&\rank\kappa_7\le20\\
+6+1&\rank\kappa_6\le17\\
+5+2&\rank\kappa_5\le12\\
+5+1+1&\rank\kappa_5\le14
+\end{array}
+\]
+である．特に $7$ の stable 因子で $C,F$ がともに regular Jordan 型の場合は
+canonical MU しかない．
+\end{corollary}
+\begin{proof}
+$\mathsf B$ は連結なので各 stable 因子の同型類を保つ．
+全因子が $n_j\le4$ なら前命題から
+$\dim\ker\kappa\le\#\{j\}\le7$ となり，$\rank\kappa\le20$ に反する．
+従って $5$ 以上の因子を持ち，分割は表示した四つに限られる．
+一次元因子の $\kappa$ の階数は $3$，二次元因子では $8$ なので，
+直和での階数の加法性から各閾値を得る．
+最後の主張は Lemma~\ref{bfb:single-interval} による．
+\end{proof}
+
+\begin{remark}[実行済みの有限候補化と未解決範囲]\label{bfb:scope}
+同じ必要条件の全列挙を次元 $5,6$ まで実行すると，
+残る interval 型はそれぞれ $17,55$ 組である．
+これらを stable 表現の存在する型と認定したわけではなく，
+上の rank 閾値を通る locus の排除もまだ行っていない．
+次元 $7$ では $\mathbb G_a$ の Jordan 型の組は既存の必要条件により
+$103$ 組となり，重みの範囲は $0,\ldots,13$ に限られる．
+その全 interval 列挙および rank locus の分類は未実行である．
+射影的 MU fiber の有限性または境界不存在は，本節でも結論しない．
+\end{remark}

@@ -99,7 +99,7 @@ $\mathcal S_{29}$ 上では $s=0$ である．従って Theorem~\ref{apo:betti} 
 $t=0$ と (3) は同値であり，残りは Lemma~\ref{cnb:apolar} による．
 \end{proof}
 
-\subsection{束の条件を付けた双対性}
+\subsection{束の有限認識と双対性}
 
 以下 $s=t=0$ とし，$Z=\ker(W\otimes V\to D_3)$ と置く．
 その八個の線型 syzygy が与える写像を
@@ -110,6 +110,166 @@ $t=0$ と (3) は同値であり，残りは Lemma~\ref{cnb:apolar} による．
 と書く．二次生成性から右の評価写像は全射であり，
 $\mathcal K=\ker(V\otimes\OO(-2)\to\OO)$ は rank $6$ の束である．
 $L$ の像は $\mathcal K$ に入る．
+
+\begin{lemma}[polar cubic による点ごとの階数]\label{apo:polar-rank}
+$U=\im q^*\subset\Sym^2W^*$ と置く．$0\ne p\in W^*$ に対し
+\[
+ H_p=\{f\in\Sym^3W^*:\partial_u f\in U
+                         \text{ for every }u\in\ker p\}
+\]
+と定める．$L(p)$ は非零ベクトル $p$ を使って捩じりを自明化した
+$7\times8$ の評価行列とする．この規約の下で
+自然な同型 $H_p\simeq\operatorname{coker}(L(p))^*$ があり，
+\begin{equation}\label{apo:polar-rank-formula}
+ \rank L(p)=7-\dim H_p.
+\end{equation}
+特に $\kk p^3\subset H_p$ であり，$L$ が $[p]$ で階数 $6$ を失うことは
+$H_p\ne\kk p^3$ と同値である．
+\end{lemma}
+\begin{proof}
+$t=0$ なので積 $\mu:W\otimes V\to D_3$ は全射で，その核は $Z$ である．
+従ってその双対は $D_3^*$ を $(W\otimes V)^*$ の部分空間と同定し，
+$\mu^*(f)(u\otimes v)=\langle v,\partial_u f\rangle$ である．
+$L(p)$ の像を消す $\lambda\in V^*$ について，
+$p\otimes\lambda$ は $Z$ を消すから，一意な $f$ について
+$p\otimes\lambda=\mu^*(f)$ と書ける．この等式は
+$\partial_u f\in U=V^\perp$ for $u\in\ker p$ を意味する．
+逆にこの条件を満たす $f$ は $\mu^*(f)\in\kk p\otimes V^*$ を与えるので，
+二つの構成は逆である．$p^3$ は非零であり，$\mu^*$ は単射なので，
+その像も非零である．次元を取れば結論を得る．
+\end{proof}
+
+三つの対称行列から交代行列とその Pfaffian を作る．
+\begin{equation}\label{apo:polar-pfaffian}
+ \mathcal P(q)=
+ \begin{pmatrix}
+ 0&Q_2&-Q_1\\-Q_2&0&Q_0\\Q_1&-Q_0&0
+ \end{pmatrix},\qquad P_6(q)=\operatorname{Pf}(\mathcal P(q)).
+\end{equation}
+$P_6$ は係数について次数 $6$ の古典的な相対不変式である．
+これは Ottaviani--Sernesi~\cite[\S2]{OttavianiSernesi11} の polar net の
+Pfaffian および Ottaviani~\cite[\S4]{Ottaviani07} の対称 Strassen 行列と，
+基底の置換と符号を除いて同じである．以下の判定は，その古典的名称や
+一般点での解釈に依存せず，退化した入力も含む線型代数で証明する．
+
+\begin{theorem}[apolar 束の有限判定]\label{apo:finite-bundle-gate}
+concise net $q$ が $s=t=0$ を満たすとする．次は同値である．
+\begin{enumerate}
+ \item $L$ は $\PP(W^*)$ のすべての点で階数 $6$ を持つ．
+ \item $P_6(q)\ne0$ であり，$U$ の非零二次形式はすべて階数 $3$ 以上である．
+\end{enumerate}
+従って束の条件は，一つの $12\times12$ 交代行列の非退化性と，
+$Q(b)=\sum b_iQ_i$ の $3\times3$ 小行列式の射影的共通零点の不存在で判定できる．
+後者は $\PP^2$ の三つの標準 affine chart における ideal の単位性を調べればよい．
+\end{theorem}
+\begin{proof}
+まず二つの独立な二次形式 $Q_0,Q_1\in U$ が共通 radical ベクトル
+$0\ne u\in W$ を持つと仮定する．第三の基底元 $Q_2$ について
+$\ell=Q_2u\ne0$ である．これは concise 性による．
+$T=u\otimes\ell\in\End(W)$ とすると
+$Q_0T=Q_1T=0$，$Q_2T=\ell\otimes\ell$ は対称である．
+$T$ は階数 $1$ の非零写像なのでスカラーではなく，$s=0$ に反する．
+従ってこのような共通 radical は存在しない．
+
+$0\ne f\in H_p\setminus\kk p^3$ を取る．写像
+$\ker p\to U,\ u\mapsto\partial_u f$ の階数を $r$ とすると，
+$r=0$ なら $f\in\kk p^3$ なので，$1\le r\le3$ である．
+$r=1$ のとき $f$ は二つの一次形式 $p,z$ の三次式であり，
+非零の $\partial_u f$ は $\Sym^2\langle p,z\rangle$ に属する．
+従って $U$ は階数 $2$ 以下の二次形式を含む．
+$r=2$ のとき，$\ker p$ 内に $\partial_u f=0$ となる
+$0\ne u$ があり，像の二つの独立な二次形式はともに $u$ を radical に持つ．
+これは前段に反する．$r=3$ のとき，$\ker p$ の基底 $u_0,u_1,u_2$ を選び，
+$Q_i=\partial_{u_i}f$ と基底を取り直す．偏微分の可換性により
+$Q_i u_j=Q_j u_i$ であり，
+$(u_0,u_1,u_2)$ は $\mathcal P(q)$ の非零核元となる．
+従って $P_6(q)=0$ である．この議論と Lemma~\ref{apo:polar-rank} により
+(2) から (1) が従う．
+
+逆に $U$ が階数 $2$ 以下の非零形式 $Q$ を含めば，
+独立な $p,z\in W^*$ を選んで $Q\in\Sym^2\langle p,z\rangle$ と書ける．
+$Q$ を $z$ に関して積分した三次式 $f$ は
+$\partial_u f\in\kk Q$ for $u\in\ker p$ を満たし，
+$f\notin\kk p^3$ である．従って (1) はこの場合を排除する．
+
+さらに $P_6(q)=0$ と仮定して非零核元 $(u_0,u_1,u_2)$ を取る．
+これは $Q_i u_j=Q_j u_i$ を満たす．$U$ の基底と添字空間を同時に変更してよい．
+$\langle u_0,u_1,u_2\rangle$ の次元が $1$ なら
+$u_1=u_2=0$ とでき，$Q_1,Q_2$ が $u_0$ を共通 radical に持つため不可能である．
+次元 $2$ なら $u_2=0$ とでき，$Q_2$ は二次元の空間
+$\langle u_0,u_1\rangle$ を radical に持つため階数 $2$ 以下となり，既に排除された．
+従って次元は $3$ である．その張る超平面を $\ker p$ と書く．
+$u_i$ を座標方向とすると条件 $Q_i u_j=Q_j u_i$ は
+三つの二次式をこれらの方向の偏微分として積分できることを意味する．
+具体的には残る座標 $p$ を係数変数とする多項式環上の閉じた polynomial
+$1$-form $\sum_i Q_i\,dx_i$ を積分すればよい．
+標数零なので三次の原始関数 $f$ が存在し，その不定性は $\kk p^3$ である．
+得られた $f$ は $H_p\setminus\kk p^3$ に属し，再び (1) に反する．
+これで (1) から (2) も従う．
+\end{proof}
+
+\begin{example}[二つの障害の独立性]\label{apo:two-bundle-obstructions}
+次の二つの net はともに $s=t=0$ を満たす．
+\begin{enumerate}
+ \item $Q_0=\operatorname{diag}(1,1,0,0)$，$Q_1=1_4$，
+ \[
+ Q_2=\begin{pmatrix}1&1&1&0\\1&2&0&1\\1&0&5&1\\0&1&1&4\end{pmatrix}.
+ \]
+ このとき $P_6=-1$ だが $Q_0$ は階数 $2$ であり，$L(1,0,0,0)$ の階数は $5$ である．
+ \item $J$ を全成分が $1$ の $4\times4$ 行列として
+ \[
+ Q_0=\operatorname{diag}(-2,1,0,0)-J,\quad
+ Q_1=\operatorname{diag}(-3,0,1,0)-2J,\quad
+ Q_2=\operatorname{diag}(-4,0,0,1)-3J.
+ \]
+ この net は階数 $2$ 以下の形式を含まないが，$P_6=0$ である．
+ $f=(\sum x_i^3+(\sum x_i)^3)/6$ と $p=x_0+2x_1+3x_2+4x_3$ に対し，
+ 三つの $Q_i$ は方向 $(-2,1,0,0)$，$(-3,0,1,0)$，$(-4,0,0,1)$ の
+ polar quadric の行列である．$\dim H_p=2$，従って $\rank L(p)=5$ となる．
+\end{enumerate}
+再現コード \path{scripts/verify_apolar_bundle_gate.py} は以上を有理数上で確認する．
+特に (2) の低階数形式の不存在について，三つの affine chart すべてで
+小行列式 ideal の Gr\"obner 基底が $\{1\}$ となることを検査する．
+同じコードは MU net について $P_6=5$ と低階数形式の不存在を確認するので，
+Theorem~\ref{apo:finite-bundle-gate} の開条件は非空である．
+これらの例だけから，その第一関係上のすべての completion が非 AS だとは結論しない．
+\end{example}
+
+\begin{corollary}[束の条件が破れる二つの既約因子]\label{apo:bundle-boundary-components}
+全射・concise・$s=t=0$ の net の開集合
+$\mathcal U_{0}\subset\PP(\Sym^2W^*\otimes B)$ 上で，
+$L$ が至る所階数 $6$ となる開集合の補集合は，被約閉集合として
+ちょうど二つの既約因子
+\[
+ D_6\cap\mathcal U_0,\qquad D_2\cap\mathcal U_0
+\]
+からなる．ここで $D_6=\{P_6=0\}$，$D_2$ は階数 $2$ 以下の二次形式を含む net の locus である．
+これは対称第一関係の入力空間における束の境界であり，
+AS-regular 代数の moduli の既約成分数を述べるものではない．
+\end{corollary}
+\begin{proof}
+補集合の集合としての記述は Theorem~\ref{apo:finite-bundle-gate} による．
+$D_6$ は $\OO(1,2)$ で埋め込んだ $\PP^2\times\PP^3$ の五次 secant variety
+であり，既約な超曲面である\cite[\S4, Theorem 4.1 と直後の Remark]{Ottaviani07}．
+
+$D_2$ の既約性を確認する．$\PP(\Sym^2W^*)=\PP^9$ の階数 $2$ 以下の
+対称行列の多様体は既約で次元 $6$ である．このことは二次元の支持空間を選び，
+その上の二次式を選ぶ表示から従う．その一点を含む三次元 net の空間は
+$\operatorname{Gr}(2,9)$ なので，対応する incidence は既約で次元 $6+14=20$ である．
+その射影的な像が $\operatorname{Gr}(3,10)$ 上の $D_2$ である．
+Example~\ref{apo:two-bundle-obstructions}(1) では，$b_2\ne0$ の chart に
+低階数形式はなく，$b_2=0$ 上では
+\[
+ b_0Q_0+b_1Q_1=\operatorname{diag}(b_0+b_1,b_0+b_1,b_1,b_1)
+\]
+なので，低階数形式は $[Q_0]$ と $[Q_0-Q_1]$ の二点だけである．
+従って incidence のある fiber は零次元であり，像の次元も $20$ である．
+すなわち $D_2$ は $21$ 次元の Grassmann 多様体の既約因子である．
+射影化された frame を付ける写像は Zariski 局所自明な
+$\PGL_3$-束なので，$\PP^{29}$ の全射 locus に戻しても既約因子となる．
+二つの例がそれぞれ一方の因子だけに属し，ともに $\mathcal U_0$ に入るので，
+両因子は相異なり，この開集合でどちらも消えない．
+\end{proof}
 
 \begin{proposition}\label{apo:bundle-duality}
 $L$ がすべての点で階数 $6$ を持つと仮定する．このとき
@@ -213,6 +373,8 @@ MU では後述の厳密計算により二つの階数が $(14,20)$ であり，
 Theorem~\ref{apo:betti} により全 Betti 表は既に固定されている．
 さらに末端二行列の階数が $(48,50)$ となる部分を取ることも有限な開条件であるが，
 一般の第一関係について，これを AS 性の十分条件とする証明はない．
+
+\input{sections/apolar-comparison}
 
 \subsection{全 Betti 表と四次までの条件を満たす非 AS 例}
 

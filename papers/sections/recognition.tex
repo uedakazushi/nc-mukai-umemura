@@ -262,7 +262,6 @@ AS 点では上の四次 overlap は一次元である．
 
 \begin{proposition}\label{def:only-three-dimensions}
 $(R,S)\in\mathcal I_8$ について，
-canonical tensor が $C$ 側で concise であり，
 $T_\beta$ が Schur であると仮定する．
 半安定性に反する部分空間 $C'\subset C$ が存在するならば，
 \[
@@ -272,27 +271,10 @@ $T_\beta$ が Schur であると仮定する．
 である．特にこの三つの場合以外は，AS completion の候補から排除できる．
 \end{proposition}
 \begin{proof}
-Lemma~\ref{cmp:subspace-bound} により，半安定性への違反は
-$f=c-1$ に限られる．
-$F'=\beta(B\otimes C')$ として部分表現
-$U=(C',F')\subset T_\beta$ と商 $V=T_\beta/U$ を取る．
-その次元ベクトルは
-\[
- \dim U=(c,c-1),\qquad\dim V=(7-c,8-c)
-\]
-である．任意の射 $h:V\to U$ に対し，
-$T_\beta\twoheadrightarrow V\xrightarrow{h}U\hookrightarrow T_\beta$
-は平方零の endomorphism となる．この対応は単射なので，
-Schur 条件から $\Hom(V,U)=0$ である．
-
-三矢印 Kronecker quiver の Euler 形式により，
-\begin{align*}
- \dim\Hom(V,U)-\dim\Ext^1(V,U)
- &=c(7-c)+(c-1)(8-c)-3(7-c)(c-1)\\
- &=c^2-8c+13 .
-\end{align*}
-左辺は非正である．$1\le c\le6$ のうち
-$c^2-8c+13\le0$ を満たすのは $c=3,4,5$ だけである．
+後の Proposition~\ref{ptd:three-types} は，$\beta$ の全射性と Schur 性だけで，
+任意の正 defect の部分表現がこの三型に限られることを示す．
+$F'=\beta(B\otimes C')$ として適用すればよい．
+この還元に canonical tensor の concise 性を仮定する必要はない．
 \end{proof}
 
 この命題は残る三つの場合を排除するものではない．

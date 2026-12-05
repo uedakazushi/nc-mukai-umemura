@@ -1,0 +1,294 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\subsection{束条件上の Faenzi 比較と Tor 積の障害}
+\label{fex:section}
+
+この節では，線型 syzygy 行列が射影三空間の全点で階数 $6$ を持つ
+という明示的条件から，Faenzi~\cite[Theorem 4.5]{Faenzi04} の証明に現れる
+比較写像と対称積の単射性を導く．Tor 積の全射性は独立の階数条件として残す．
+従って以下は，一般性の仮定を除いた AS 分類定理ではなく，
+canonical completion の認識に必要な有限条件を分離する補題である．
+具体的な整理の独立した新規性は未確認である．
+
+\subsubsection{束と二次 extension の記法}
+
+$q:\Sym^2W\twoheadrightarrow B$ は concise で二次生成な対称 net とし，
+$\dim W=4$，$\dim B=3$，$D=\Sym W$ とする．
+$V=\ker q$，$Z=\ker(W\otimes V\to D_3)$ と置くと次元は $7,8$ である．
+$\mathbb P=\PP(W^*)$ 上で線型 syzygy 写像が全点で階数 $6$ を持つと仮定する．
+既存の構成により
+\begin{equation}\label{fex:resolution}
+0\longrightarrow\mathcal E(-3)\longrightarrow Z\otimes\OO(-1)
+\longrightarrow V\otimes\OO\longrightarrow\OO(2)\longrightarrow0
+\end{equation}
+を得る．以下
+\[
+ \mathcal E_0=\mathcal E(-3),\quad
+ \mathcal H=Z\otimes\OO(-1),\quad
+ \mathcal P=V\otimes\OO,\quad
+ \mathcal L=\OO(2),\quad
+ \mathcal G=\ker(\mathcal P\to\mathcal L)
+\]
+と書く．$\mathcal E_0$ の階数は $2$ である．定数直線を
+\[
+ L_0=\det Z\otimes(\det V)^{-1},\qquad
+ M=L_0\otimes(\det W)^{-1}
+\]
+と置く．従って $\det\mathcal E=L_0\otimes\OO$，
+$\det\mathcal E_0=L_0\otimes\OO(-6)$ である．
+
+式\eqref{fex:resolution}の二次 extension class を
+\[
+ \xi\in\operatorname{Ext}^2(\mathcal L,\mathcal E_0)
+       =H^2(\mathcal E(-5))
+\]
+とする．$H^2(\mathcal E(-5))\simeq\mathcal A_0=\kk$ の下で，
+$\xi$ は $1$ に対応する．そのため $f\in D_2=H^0(\mathcal L)$ について
+\begin{equation}\label{fex:boundary-q}
+ f\xi\in H^2(\mathcal E_0)=H^2(\mathcal E(-3))\simeq B
+ \quad\text{は }q(f)\text{ に等しい．}
+\end{equation}
+
+束の条件だけでも $s=0$ が従うことを付記する．
+式\eqref{fex:resolution}の双対と
+$\mathcal E^*=\mathcal E\otimes L_0^{-1}$ から
+$H^0(\mathcal E(d))=0$ $(d\le1)$ を得る．
+特に $H^0(\mathcal E(-1))=0$ は
+$W\otimes Z\to\ker(V\otimes D_2\to D_4)$ の単射性，すなわち
+$\beta_{3,4}=s=0$ を意味する．
+
+同じ完全列から $c_1(\mathcal E)=0$，$c_2(\mathcal E)=3$，
+$H^1(\mathcal E(-2))=0$ が従う．$\mathcal E$ は安定な charge-$3$
+instanton bundle であり，natural cohomology を持ち，
+双対完全列の $2$-twist の全射 $Z^*\otimes\OO\twoheadrightarrow\mathcal E^*(2)$
+から $\mathcal E(2)$ は大域切断で生成される．この種類の
+$7\times8$ 定階数行列の既知の記述は
+Manivel--Mir\'o-Roig~\cite[Theorem 52]{ManivelMiroRoig23} を参照されたい．
+
+\subsubsection{比較写像の \v Cech 記述}
+
+\[
+ \mathcal F=\ker(\Sym^2\mathcal P\to\mathcal L^2),\quad
+ \mathcal C_3=\operatorname{coker}(\det\mathcal E_0\to\bigwedge^2\mathcal H),\quad
+ \mathcal C_4=\ker(\mathcal H\otimes\mathcal P\to\mathcal F)
+\]
+と定める．最後の写像は
+$h\otimes p\mapsto\pi(h)p$ であり，$\pi:\mathcal H\to\mathcal G\subset\mathcal P$
+とする．これらは束であり，次の完全列を持つ．
+\begin{align}
+0&\longrightarrow\det\mathcal E_0
+ \longrightarrow\bigwedge^2\mathcal H
+ \longrightarrow\mathcal C_3\longrightarrow0,\label{fex:c3}\\
+0&\longrightarrow\mathcal C_3\longrightarrow\mathcal C_4
+ \longrightarrow\mathcal E_0\otimes\mathcal L\longrightarrow0,\label{fex:c4}\\
+0&\longrightarrow\mathcal C_4\longrightarrow\mathcal H\otimes\mathcal P
+ \longrightarrow\mathcal F\longrightarrow0.\label{fex:f}
+\end{align}
+実際，局所的に $\mathcal H=\mathcal E_0\oplus\mathcal G$，
+$\mathcal P=\mathcal G\oplus\mathcal L$ と分裂させると，
+$\mathcal C_4$ は
+$(\mathcal E_0\otimes\mathcal G)\oplus
+ (\mathcal E_0\otimes\mathcal L)\oplus\bigwedge^2\mathcal G$
+となり，$\mathcal C_3$ は最初と最後の直和である．
+
+\begin{lemma}[比較写像]\label{fex:comparison}
+式\eqref{fex:c3}--\eqref{fex:c4}の接続写像
+\[
+ H^1(\mathcal E_0\otimes\mathcal L)
+  \longrightarrow H^2(\mathcal C_3)
+  =H^3(\det\mathcal E_0)
+\]
+は，既存の同定
+$H^1(\mathcal E_0\otimes\mathcal L)=B^*\otimes M$ および
+$H^3(\det\mathcal E_0)=D_2^*\otimes M$ の下で
+$q^*\otimes1_M$ に等しい．全体の符号は wedge pairing の規約に合わせる．
+\end{lemma}
+\begin{proof}
+$\mathcal P\twoheadrightarrow\mathcal L$ の局所分裂を
+$s_i:\mathcal L\to\mathcal P$ とする．
+$s_j-s_i$ は $\mathcal G$ に値を持つので，これを
+$b_{ij}:\mathcal L\to\mathcal H$ に持ち上げる．
+$c_{ijk}=b_{jk}-b_{ik}+b_{ij}$ は $\mathcal E_0$ に値を持ち，
+$\xi$ を表す \v Cech $2$-cocycle である．
+
+式\eqref{fex:c4}の局所分裂は
+$u\otimes l\mapsto u\otimes s_i(l)$ である．二つの分裂の差は
+$u\otimes(s_j-s_i)(l)$ で，これは
+\[
+ \bigwedge^2\mathcal H\longrightarrow\mathcal H\otimes\mathcal P,
+ \quad h_1\wedge h_2\longmapsto
+ h_1\otimes\pi(h_2)-h_2\otimes\pi(h_1)
+\]
+の下で $u\wedge b_{ij}(l)$ の像である．さらにその coboundary は
+$u\wedge c_{ijk}(l)$ となる．従って二つの完全列を接合した
+二次 extension は，$\xi$ と rank-$2$ 束の wedge pairing による
+$u\mapsto u\wedge\xi$ である．
+
+よって表示した接続写像は $\xi$ との cup product に等しい．
+Serre 双対性の下でその双対写像は
+$D_2\to H^2(\mathcal E_0)=B$，$f\mapsto f\xi$ である．
+式\eqref{fex:boundary-q}より，これは $q$ に等しい．
+\end{proof}
+
+\begin{proposition}[対称積の単射性]\label{fex:symmetric-product}
+束の条件の下で，完全列
+\begin{equation}\label{fex:symmetric-exact}
+0\longrightarrow\Sym^2V\longrightarrow D_4
+ \longrightarrow V^*\otimes M\longrightarrow0
+\end{equation}
+が存在する．最初の写像は二次式の通常の積である．
+\end{proposition}
+\begin{proof}
+$\bigwedge^2\mathcal H=\bigwedge^2Z\otimes\OO(-2)$ と
+$\mathcal H\otimes\mathcal P=Z\otimes V\otimes\OO(-1)$ はともに acyclic である．
+従って $\mathcal C_3$ の唯一の非零 cohomology は
+$H^2(\mathcal C_3)=D_2^*\otimes M$ である．
+また $\mathcal E_0\otimes\mathcal L=\mathcal E(-1)$ の唯一の非零 cohomology は
+$H^1(\mathcal E(-1))=B^*\otimes M$ である．
+Lemma~\ref{fex:comparison} と $q$ の全射性から
+\[
+ H^1(\mathcal C_4)=0,\qquad
+ H^2(\mathcal C_4)=\operatorname{coker}q^*\otimes M
+                    =V^*\otimes M.
+\]
+式\eqref{fex:f}より $H^0(\mathcal F)=0$，
+$H^1(\mathcal F)=V^*\otimes M$ となる．
+$0\to\mathcal F\to\Sym^2V\otimes\OO\to\OO(4)\to0$
+の global section の列が式\eqref{fex:symmetric-exact}である．
+\end{proof}
+
+\subsubsection{Tor 積と完全性を妨げる唯一の空間}
+
+$T=\operatorname{Tor}_{2,4}^D(\mathcal A,\kk)=B^*\otimes M$，
+$\eta:\bigwedge^2V\to T$ を Tor 積とする．次数 $4$ の syzygy 全体を
+\[
+ J=\ker(D_2\otimes V\to D_4)
+\]
+と書けば，$W\otimes Z\subset J$ は単射で，$J/(W\otimes Z)=T$ である．
+$\eta$ は Koszul 関係
+$v\wedge w\mapsto v\otimes w-w\otimes v\in J$
+のこの商への射影である．
+
+通常の積から写像
+\[
+ \gamma:B\otimes V\longrightarrow D_4/\Sym^2V=V^*\otimes M,
+ \quad \gamma(q(f)\otimes v)=[fv]
+\]
+が定まる．$f$ の lift を変えた差は $V^2$ に入るので well-defined であり，
+$D_2V=D_4$ より全射である．
+
+\begin{proposition}[Faenzi の列の明示的な追加条件]\label{fex:exactness}
+束の条件の下で，複体
+\begin{equation}\label{fex:complex}
+0\longrightarrow\ker\eta\longrightarrow W\otimes Z
+ \xrightarrow{\ell_2}B\otimes V
+ \xrightarrow{\gamma}V^*\otimes M\longrightarrow0
+\end{equation}
+は $\ker\eta$，$W\otimes Z$，$V^*\otimes M$ で完全であり，
+$B\otimes V$ における cohomology は $\operatorname{coker}\eta$ である．
+特に
+\[
+ \rank\ell_2=11+\rank\eta,
+\]
+であり，次の三条件は同値である．
+\begin{enumerate}
+ \item $\eta$ は全射である．
+ \item $\rank\ell_2=14$．
+ \item 式\eqref{fex:complex}は全ての項で完全である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Proposition~\ref{fex:symmetric-product} により
+$J\cap(V\otimes V)=\bigwedge^2V$ である．従って通常の積の図式から
+\[
+0\longrightarrow\bigwedge^2V\longrightarrow J
+ \xrightarrow{q\otimes1_V}B\otimes V
+ \xrightarrow{\gamma}D_4/\Sym^2V\longrightarrow0
+\]
+が完全である．$W\otimes Z\subset J$ に制限すれば，その核は
+$\ker\eta$ であり，$B\otimes V$ における cohomology は
+\[
+ J/(W\otimes Z+\bigwedge^2V)=\operatorname{coker}\eta
+\]
+となる．$\dim(W\otimes Z)=32$，
+$\dim\ker\eta=21-\rank\eta$ から階数公式が従う．
+\end{proof}
+
+\begin{proposition}[追加消滅の内在的表示]\label{fex:eta-obstruction}
+束の条件の下で
+\[
+ \operatorname{coker}\eta
+ \simeq H^0\bigl(\Sym^2\mathcal E^*(2)\bigr)^*
+               \otimes(\det W)^{-1}.
+\]
+従って $\eta$ の全射性は
+$H^0(\Sym^2\mathcal E(2))=0$ と同値である．
+\end{proposition}
+\begin{proof}
+式\eqref{fex:resolution}の双対を適切に twist すると
+\[
+0\longrightarrow\OO(-4)\longrightarrow V^*\otimes\OO(-2)
+ \longrightarrow Z^*\otimes\OO(-1)
+ \longrightarrow\mathcal E^*(1)\longrightarrow0
+\]
+となる．最初の三項を cohomological degree $-2,-1,0$ に置き，
+その複体の対称二乗を Koszul 符号付きで取る．
+標数零であり，元の束の分解は局所的に split するので，これは
+$\Sym^2\mathcal E^*(2)$ の locally free resolution である．
+次数 $-4$ から $0$ の項は順に
+\[
+\begin{split}
+ &\OO(-8),\quad V^*\otimes\OO(-6),\\
+ &(Z^*\otimes\OO(-5))\oplus(\bigwedge^2V^*\otimes\OO(-4)),\\
+ &V^*\otimes Z^*\otimes\OO(-3),\quad
+ \Sym^2Z^*\otimes\OO(-2).
+\end{split}
+\]
+最後の二項は acyclic であり，最初の三項には $H^3$ だけが現れる．
+Serre 双対性を取ったその三項複体は，非零の定数倍を除いて
+\[
+ (W\otimes Z)\oplus\bigwedge^2V
+ \longrightarrow D_2\otimes V\longrightarrow D_4
+\]
+である．右の写像は積であり，左の二成分は一次 syzygy の一次式倍と
+Koszul 関係である．その中央の homology は
+$J/(W\otimes Z+\bigwedge^2V)=\operatorname{coker}\eta$ である．
+$\omega_{\PP(W^*)}=\OO(-4)\otimes\det W$ の定数因子を戻せば表示式を得る．
+最後の同値は
+$\Sym^2\mathcal E^*=\Sym^2\mathcal E\otimes L_0^{-2}$ による．
+\end{proof}
+
+\paragraph{交代 contraction との同定に使う既知の恒等式.}
+比較写像と式\eqref{fex:symmetric-exact}の余核同型は，
+Faenzi~\cite[Theorem 4.5, diagrams (14)--(21)]{Faenzi04} と同じ
+cohomology の構成である．一般の net で同定される写像の恒等式は
+\begin{equation}\label{fex:tor-contraction}
+ \gamma(b\otimes v)(w)=\langle b,\eta(v\wedge w)\rangle.
+\end{equation}
+偏極と wedge pairing の非零の全体定数は一度合わせる．
+この恒等式は束の条件の開集合全体へ延長する．実際，その開集合は
+$\PP^{29}$ の非空開集合なので既約被約である．上で用いた束の完全列，
+cohomology の同型，Serre 双対性はこの開集合上で基底変更に両立し，
+射影化に伴う定数直線は tautological line とともに保持する．
+同値に，入力 $q$ 自体を持つ affine cone 上でこの比較を行って降下させればよい．
+式の両辺は同じ Hom 束の正則切断を定める．一般点での一致は従って
+全体での一致を与える．ここでは非零小行列式の延長を使っていない．
+
+従って $\rank\eta=3$ を加えれば，canonical quotient
+$\operatorname{coker}\ell_2$ と $V^*\otimes M$ が同定され，
+canonical 第二の積は Tor net の交代 contraction に一致する．
+束の条件だけから $\rank\eta=3$ が従うかは，この節では未解決として残す．
+この条件は有限な行列の階数条件であり，一般 net と既知の MU 模型では成立する．
+
+特に，既存の canonical open $\mathcal U_{\mathrm{can}}$ では
+$\rank\ell_2=14$ が定義の一部であるため，
+$\mathcal U_{\mathrm{can}}$ と束の条件の交わりでは追加条件は自動である．
+この交わり上では Faenzi の完全列と Tor contraction による第二の積の同定が成立する．
+
+\paragraph{AS 認識への残る橋.}
+$\rank\eta=3$，すべての非零 Tor 交代形式の階数 $6$，等方 Grassmannian の
+滑らかさを確認すれば，既存の古典復元定理から smooth prime $V_{22}$ を得る．
+一方，この三様体の幾何的 thread と現在の canonical thread の一致を，
+全てのそのような入力で証明するには，twisted-cubic モデルとその束の比較を
+さらに追う必要がある．Faenzi の一般点の対角解消を無条件に全 locus へ
+拡張したとは扱わない．現時点の有限 incidence 条件には
+$\rank\kappa=20$ を明示的に残し，AS 性には既存の inverse-Serre 条件を用いる．

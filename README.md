@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
 **最初に [現行研究方針](00_research_plan.md) を読む。最優先目標は、genus 12 の prime Fano 三様体の Faenzi 型と同じ数値型を持つ AS-regular Z 代数の全分類である。** 添字を保つ同型を最初の分類関係とし、全対象を覆う構成、AS 条件、同型判定、全成分と交差を目指す。Mukai–Umemura 三様体の既知の Jordanian 量子化、導来圏の剛性、二十面体中心の成果を分類の入力として保持する。
 
@@ -21,8 +21,11 @@
 | Jordanian の明示標準形 | 正則型のSchur候補19変数を七変数へ正規化。定数20minorとSchur補行列からrank20 idealは被約直線、その直線は残余gaugeの一軌道と厳密に決定。 |
 | トーラス chart の明示式 | 指定した13係数の非消滅条件下の正規化 incidence ideal は MU 一点の maximal ideal。上の大域的一意性とは別の具体的計算。 |
 | 対称netの全Betti表とcanonical構成 | concise netの全Betti表を三次生成欠損tとsymmetrizer超過次元sから決定。S29では二次生成だけでSchreyer表が従う。rankℓ2=14・rankκ=20の非空開集合上で第二関係を構成。 |
+| apolar束の有限判定と二つの境界 | s=t=0の下で全点syzygy rank6は、次数6 Pfaffian P6≠0とrank≤2 quadricなしに同値。束条件の不良locusは二つの既約因子。双方の独立例を厳密確認。AS moduliの成分数ではない。 |
+| Faenzi比較写像とTor積の障害 | 束条件下でSym²V→D4は単射、余核はV*（定数line付き）。Faenzi列の唯一のcohomologyはcokerηで、rankℓ2=11+rankη。canonical開集合との交わりでは全列と交代contraction同定が成立。 |
+| 不安定候補へのPetri制限 | Schur性だけでdestabilizerは(3,2),(4,3),(5,4)。W上では(cokerκU,kerκV,rank接続写像)=(1,3,0),(2,2,0),(3,1,0)に限られる。半安定性の証明は未完。 |
 | Frobenius双対でもASにならない例 | 全Betti表・Schur性・θ半安定性・全巡回四次条件を満たす具体例で末端Ext²=14。二次双対は**88次元Frobeniusかつ非Koszul**。有限threadのKoszul性とは別。 |
-| 交代netの安定性と射影的MU境界 | 一定最大階数の奇数サイズ交代netはθ安定。射影的rankκ≤20 MU fiberのSL2固定点はcanonical一点。残余境界があれば閉P1軌道を含む。fiber有限性・全AS半安定性・一般一意性は未証明。 |
+| 交代netの安定性と射影的MU境界 | 一定最大階数の奇数サイズ交代netはθ安定。射影的rankκ≤20 MU fiberのSL2固定点はcanonical一点。残余境界があれば閉P1軌道を含み、そのBorel固定点の因子分割は7,6+1,5+2,5+1+1。n=5,6の必要interval型は17,55組。fiber有限性・全AS半安定性・一般一意性は未証明。 |
 | 古典的 net の境界 | 対称・concise netのapolar二次生成はrank-one quadricなしと同値。対称化可能でも二次生成が破れる例、全skew formがrank6でも等方三様体にnodeを持つ例を明示。 |
 | MU の被約形式局所分類 | hull の被約環は `C[[μ1,…,μ9]] ×_C C[[a,b,c]]/(a²+bc)`。**9次元と2次元のちょうど二成分**が原点で交わる。全結合変形と Poisson pair の比較・代数的スライス・LPT の分類から証明。 |
 | full hull の冪零構造 | 法方向微分は非零 Cartan 積。原点を除く可換枝は長さ4の square-zero thickening、非零 Poisson 錐上は滑らか。**N²≠0, N³=0、N²の長さ699**、そのHilbert関数は(108,261,330)。正規化後のfull idealはμ4-jetで決まり、接錐は純Cartan環。残る有限係数の同値類は未決定。 |
@@ -56,7 +59,8 @@
 - [分類の有限計算](scripts/verify_classification.py)：tensor、overlap、接空間、completion、第一 net の厳密検証。
 - [逆 Serre 検査](scripts/verify_inverse_serre.py)、[MU completion の表現論](scripts/verify_sl2_completions.py)、[defect一の境界例](scripts/verify_defect_one.py)の再現コード。
 - [Jordanian completion の全分類と方法上の障害](notes/jordanian-completions.md)、[相対逆twistの検算](scripts/verify_jordanian_untwist.py)、[明示標準形](scripts/verify_regular_jordanian.py)、[非正則Schur例](scripts/verify_ga_schur.py)。
-- [対称net・非Koszul境界の検算](scripts/verify_apolar_completion.py)、[射影的MU fiberの固定点検算](scripts/verify_mu_git_fixed.py)、[不安定候補のextension還元](notes/completion_extensions.md)。
+- [apolar束の有限判定](scripts/verify_apolar_bundle_gate.py)、[対称net・非Koszul境界の検算](scripts/verify_apolar_completion.py)、[射影的MU fiberの固定点検算](scripts/verify_mu_git_fixed.py)、[不安定候補のextension還元](notes/completion_extensions.md)。
+- [Borel固定境界の有限列挙](scripts/verify_borel_boundary.py)、[Petri制限の整数検算](scripts/verify_petri_defect.py)、[幾何的threadへの橋](notes/apolar_geometry.md)。
 - [Ga 表現型の必要条件](scripts/verify_ga_completions.py)。AS候補の全分類は相対逆twist定理で完了し、型別探索は不要。
 - [高次係数のgauge障害](notes/quartic-gauge.md)と[共変式の厳密検算](scripts/verify_schouten_quartic.py)。実際のMU係数は未計算。
 - [4-jetの有限階数](scripts/verify_schouten_module.py)と[nilradicalの長さ](scripts/verify_schouten_nilradical.py)の再現コード。
@@ -77,7 +81,10 @@ python3 scripts/verify_defect_one.py
 python3 scripts/verify_ga_completions.py --repo-root .
 python3 scripts/verify_classical_bbw.py
 python3 scripts/verify_apolar_completion.py
+python3 scripts/verify_apolar_bundle_gate.py
 python3 scripts/verify_mu_git_fixed.py
+python3 scripts/verify_borel_boundary.py --max-dim 6
+python3 scripts/verify_petri_defect.py
 python3 scripts/verify_extension_obstruction.py
 python3 scripts/verify_jordanian_untwist.py
 python3 scripts/verify_regular_jordanian.py

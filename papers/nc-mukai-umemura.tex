@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.8}
+\newcommand{\PaperVersion}{0.9}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -83,10 +83,16 @@ $\operatorname{length}\mathcal N^2=699$ と決定する．
 既知の Jordanian 量子化について，非零点の Hochschild 次元
 $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を非可換枝と同定する．
 対称 net の全 Betti 表を三次生成元と共通 symmetrizer の二つの欠損量から決定し，
-非空開部分上で第二関係を構成する．全 Betti 表と全巡回四次条件を満たす Schur 例でも
+非空開部分上で第二関係を構成する．束の条件は次数 $6$ の Pfaffian の非消滅と
+階数 $2$ 以下の二次形式の不存在に同値であり，その二つの既約な境界を明示する．
+全 Betti 表と全巡回四次条件を満たす Schur 例でも
 逆 Serre 条件が破れることを示し，八十八次元の非 Koszul な Frobenius 二次双対を得る．
 一定階数の奇数サイズ交代 net の Kronecker 安定性を証明し，
 射影的な MU completion 空間の全 $\SL_2$ 固定点を一つに分類する．
+不安定な Schur 候補の部分表現を三つの次元型に限定し，相対 Petri 単射性から
+二つの核・余核の次元と extension の接続写像をさらに決定する．
+Borel 固定の安定因子を重み付き interval に有限化し，
+射影的 MU 境界で可能な因子分割を四つに限定する．
 この空間全体の有限性と，一般 AS completion の半安定性は未解決として区別する．
 第一関係の行列 net の判別曲線と対称化可能性を計算し，
 第一関係を固定した completion の局所一意性も示す．
@@ -181,6 +187,15 @@ Bayer--Kuznetsov--Macr\`i\cite{BKMModels26} の交代 net の条件を区別し�
 これは既知の古典的分類の具体化であり，一般の第一関係の AS completion の一意性は含まない．
 第\ref{apo:section}節では，Schreyer の一般 net の Betti 表を，
 任意の concise net の Koszul 複体と symmetrizer による公式へ拡張する．
+束の定階数条件を，polar cubic とその積分条件から
+Theorem~\ref{apo:finite-bundle-gate} の有限判定へ置き換える．
+次数 $6$ の Pfaffian とその既約性は古典的な不変式論の結果
+\cite[\S4]{Ottaviani07}\cite[\S2]{OttavianiSernesi11}である．
+また $7\times8$ の定階数 $6$ 行列と，natural cohomology および
+$\mathcal E(2)$ の大域生成性を持つ charge $3$ instanton の関係は
+\cite[Theorem 52]{ManivelMiroRoig23}で既に扱われている．
+これらを AS-regular 代数の既存分類と読み替えず，本稿では第一関係からの
+有限な束の判定と completion への比較を区別する．
 Faenzi\cite[Theorem 4.5]{Faenzi04}の一般点での階数から，
 第二関係の構成が定義される非空開部分を得る．
 その開部分の非 AS 境界は，Frobenius 二次双対から Koszul 性を推論できないことを示す．
@@ -188,6 +203,11 @@ Faenzi\cite[Theorem 4.5]{Faenzi04}の一般点での階数から，
 一定階数の交代 net の安定性を直接証明する．
 MU の射影的 rank locus の全 $\SL_2$ 固定点は決定するが，
 Borel 固定点の全分類や，境界全体の不存在は含めない．
+第\ref{ptd:section}節では，Schur 性から不安定な部分表現を三つの次元型に限定し，
+相対 Petri 写像の単射性を extension の核・余核への数値制限に変換する．
+第\ref{bfb:section}節では Borel 固定の安定因子の重みを有限範囲に規格化し，
+四次元以下の因子を分類して，未解決の境界を五・六・七次元の因子へ還元する．
+五・六次元では必要条件を通る型の数を決定するが，その全型の実現性・階数条件は未決定である．
 
 局所構造には Keller\cite{Keller03} と Lowen--Van den Bergh\cite{LVdB05}
 による Hochschild complex の高次構造の比較，Van den Bergh\cite{VdB07}
@@ -301,6 +321,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/classical-recovery}
 \input{sections/completion-obstruction}
 \input{sections/recognition}
+\input{sections/completion-petri}
 \input{sections/mu-completion}
 \input{sections/jordanian-completion}
 \input{sections/equivariant-completion}

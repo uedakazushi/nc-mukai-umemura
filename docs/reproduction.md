@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
 ## 1. 数学・計算の状態
 
@@ -20,6 +20,8 @@
 非零Jordanian第一関係の全AS completionも相対逆twistで一軌道と決定した。通常Schur性のtrace分裂、作用素付き接空間の次元49+dim(Q^Ga)、Ga liftの一意性と正則性を独立点検した。一般次元の候補空間同型と量子化直線上のA1×PGL7の自明化も主稿に証明した。さらに古典的netの復元をBKMの一次資料・有限BBW表から点検し、S29の明示的大域座標と幾何的有限認識を記載した。
 
 対称netの全Betti表をKoszul複体とsymmetrizerから決定し、密度によるℓ2rank上界とcanonical completionの非空開を証明した。determinant lineを残した束条件付き双対同定も独立点検した。Schurで全巡回四次条件を通る非AS例は、別基底・別のTor代表・別の商による独立検算を行った。88次元Frobenius双対の全高次消滅と非Koszul性は本文の証明による。さらに奇数交代netのθ安定性、射影的MU rank locusの全SL2固定点分類、追加仮定付きproper伝播を証明・独立点検した。全AS半安定性と射影的MU fiberの有限性は未証明である。
+
+束の有限判定はpolar cubicと積分条件による手証明を本文へ記載し、独立担当も三つのrank分岐を確認した。P6とrank≤2の二障害の独立例、およびMUの通過を `verify_apolar_bundle_gate.py` でQ上に検算した。Faenzi比較はČech二次extensionとSerre双対性、追加障害はderived Sym²のhypercohomologyで証明し、次数・符号・determinant lineを独立点検した。これらはAS十分条件の証明ではない。
 
 既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の残るμ次数2,3,4の係数の同値類、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
 
@@ -42,7 +44,10 @@ python3 scripts/verify_regular_jordanian.py
 python3 scripts/verify_ga_schur.py
 python3 scripts/verify_classical_bbw.py
 python3 scripts/verify_apolar_completion.py
+python3 scripts/verify_apolar_bundle_gate.py
 python3 scripts/verify_mu_git_fixed.py
+python3 scripts/verify_borel_boundary.py --max-dim 6
+python3 scripts/verify_petri_defect.py
 python3 scripts/verify_extension_obstruction.py
 python3 scripts/verify_torus_boundary.py
 python3 scripts/verify_schouten_module.py
@@ -72,10 +77,13 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 
 ### 新しい分類結果の再現
 
-以下は現行コードに対して確認済みの結果である。v0.8で新たに実行したのは構造参照検査、apolar completion、射影的MU固定点、extension障害の各コード。変更のない既存計算については、それまでの最終コードのexit 0確認を保持し、全件を今回再実行したとはしない。
+以下は現行コードに対して確認済みの結果である。v0.9では構造参照検査と、apolar束の有限判定、不安定候補のPetri整数制限、Borel固定境界の有限列挙を実行した。変更のない既存計算については、それまでの最終コードのexit 0確認を保持し、全件を今回再実行したとはしない。
 
 | コード | 確認結果と証明への使い方 |
 | --- | --- |
+| `verify_petri_defect.py` | Schur性のEuler制限、Hom上界とPetri不等式から三組(a,b,r)のみを整数全列挙。候補の存在は認定しない。 |
+| `verify_borel_boundary.py --max-dim 6` | 重み0..2n−1の全interval、Schur/Hom/強いHall必要条件を列挙。型数1,1,1,4,17,55、小次元の開軌道witnessと通常End・κrankをQ上で確認。n=7全列挙と大因子rank locus分類は未実行。 |
+| `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
 | `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 |
 | `verify_sl2_completions.py` | 7次元SL2表現15種の225組にEuler指標のSchur必要条件を課すと(V6,V6)だけ。整数算術のみ。本文の手証明を独立に検算。 |
@@ -120,7 +128,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.8をLuaLaTeX・latexmkで組版し、100頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。全100頁の一覧画像を独立担当が視認し、親担当が全Betti表、determinant lineを含む束の双対性、canonical構成、Schur半安定非AS例、88次元Frobenius双対、交代net安定性、射影的MU固定点と条件付き伝播の主要頁を拡大して視認した。43文献entry、39引用entry、234ラベルについて未解決の引用・参照はなく、Markdownの相対リンクにも欠落はない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
+**組版確認の状態：** 2026-12-05に現行v0.9をLuaLaTeX・latexmkで組版し、115頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。全115頁の一覧画像を独立担当が視認し、親担当が束の有限判定、二つの既約境界、Faenzi列とTor余核、不安定候補のPetri制限表、Borel固定境界の残存分割を含む主要頁を拡大して視認した。46文献entry、42引用entry、276ラベルについて未解決の引用・参照はなく、Markdownの相対リンクにも欠落はない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
 
 ## 3. 保存と再開可能性
 

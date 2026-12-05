@@ -1,0 +1,309 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{不安定な completion に対する Petri 写像の制限}
+\label{ptd:section}
+
+本節では，末端必要条件 $W$ が不安定な Kronecker 表現に課す条件を精密化する．
+$T=(C,F;\beta)$，$\dim C=\dim F=7$ とし，
+$\beta:B\otimes C\twoheadrightarrow F$ は全射とする．
+部分表現 $U=(C',F')$ の defect を
+$\delta(U)=\dim C'-\dim F'$ と書く．
+$\theta(c,f)=f-c$ に関する半安定性は，全ての部分表現で $\delta\le0$ となることである．
+以下の必要条件には canonical overlap の concise 性を仮定しない．
+これらの条件だけから半安定性が従うかは未解決である．
+
+\subsection{Schur 性による三型への還元}
+
+\begin{proposition}\label{ptd:three-types}
+$T$ が Schur ならば，任意の正 defect の部分表現 $U$ は
+\[
+ \dim U=(c,c-1),\qquad c\in\{3,4,5\}
+\]
+のいずれかである．
+\end{proposition}
+\begin{proof}
+$V=T/U$ とする．$h:V\to U$ に
+$T\twoheadrightarrow V\xrightarrow{h}U\hookrightarrow T$ を対応させる写像は
+単射であり，その像は平方零の自己準同型である．従って
+$\Hom(V,U)=0$ である．
+
+$\dim U=(c,c-d)$，$d\ge1$ とすると，全射性から
+$1\le d\le c\le6$ である．三本矢印 Kronecker quiver の Euler 形式は
+\[
+ \chi((c,f),(c',f'))=cc'+ff'-3cf'
+\]
+なので，遺伝性と $\Hom(V,U)=0$ により
+\[
+ \chi(V,U)=c^2-(7+d)c+14d-d^2\le0
+\]
+が必要となる．$2\le d\le6$ では右辺の $c$ に関する判別式
+$49-42d+5d^2$ は負である．実際，$42d-5d^2-49$ は区間 $[2,6]$ 上で
+凹であり，両端の値は $15,23$ である．従って $d=1$ に限られ，
+$c^2-8c+13\le0$ の整数解は $c=3,4,5$ である．
+\end{proof}
+
+\begin{lemma}[最小・最大の destabilizer]\label{ptd:extremal}
+不安定な Schur 表現 $T$ の defect 一の部分表現全体には，包含に関する
+一意な最小元 $U_-$ と一意な最大元 $U_+$ が存在する．その次元を
+$(c_-,c_--1)$，$(c_+,c_+-1)$ とすると
+\[
+ 3\le c_-\le c_+\le5.
+\]
+$U_-$ と $T/U_+$ はそれぞれの slope に関して安定であり，
+$M=U_+/U_-$ は次元 $(m,m)$，$m=c_+-c_-\le2$ の $\theta$ 半安定表現である．
+\end{lemma}
+\begin{proof}
+defect 一の部分表現 $U_1,U_2$ に対して
+\[
+ \delta(U_1\cap U_2)+\delta(U_1+U_2)=2
+\]
+である．各項は Proposition~\ref{ptd:three-types} により高々 $1$ だから，
+両者とも $1$ である．従って defect 一の部分表現は和と交わりで閉じる．
+有限次元性により，全体の交わりと和は有限回で実現でき，最小元と最大元を与える．
+
+slope を $\sigma(c,f)=c/(c+f)$ とし，安定性の規約を
+非零真部分表現の slope が本体より小さいこととする．
+$U_-$ の非零真部分表現は defect が非正なので slope は高々 $1/2$ であり，
+$U_-$ 自身の slope は $1/2$ より大きい．従って $U_-$ は安定である．
+
+$T/U_+$ の非零真部分表現 $J$ に $\delta(J)\ge0$ があれば，その逆像は
+$U_+$ を真に含む defect 一以上の部分表現となり，最大性または
+Proposition~\ref{ptd:three-types} に反する．従って $\delta(J)<0$ である．
+$\dim(T/U_+)=(v,v+1)$ とすると，$0<x<v$ に対して
+$x/(2x+1)<v/(2v+1)$ である．始点次元が $v$ の真部分表現は負 defect 条件と
+両立せず，始点次元が零の場合の slope も零なので，$T/U_+$ は安定である．
+
+最後に，$J\subset M$ の逆像 $\widetilde J\subset U_+$ は
+$\delta(\widetilde J)=1+\delta(J)\le1$ を満たす．従って $M$ は半安定である．
+\end{proof}
+
+\begin{lemma}[交差する Hom の上界]\label{ptd:hom-bounds}
+defect 一の $U=(c,c-1)\subset T$ と $V=T/U$ を取る．このとき
+\[
+ \dim\Hom(U,V)=0\quad(c=3,5),\qquad
+ \dim\Hom(U,V)\le1\quad(c=4).
+\]
+また
+\begin{center}
+\begin{tabular}{c|cc}
+$c$ & $\dim\Hom(U,T)$ & $\dim\Hom(T,V)$\\\hline
+$3$ & $1$ & $\le2$\\
+$4$ & $\le4$ & $\le4$\\
+$5$ & $\le2$ & $1$
+\end{tabular}
+\end{center}
+である．
+\end{lemma}
+\begin{proof}
+非零射 $f:U\to V$ の核を $H$，像を $J$，$J$ の $T$ での逆像を $P$ とする．
+$\delta(H),\delta(P)\le1$ から
+\[
+ 0\le\delta(J)=1-\delta(H)=\delta(P)-1\le0
+\]
+となる．$\dim J=(x,x)$ とすると $x\ge1$ であり，
+Proposition~\ref{ptd:three-types} により $c-x\ge3$，$c+x\le5$ である．
+従って $c=4,x=1$ に限られる．この場合 $H=U_-$，$P=U_+$ であり，
+全ての射は固定した二つの $(1,1)$ 表現の間の射
+\[
+ U/U_-\longrightarrow U_+/U
+\]
+を通って因子化する．両者は半安定な $U_+/U_-$ の defect 零の部分表現と商なので
+半安定であり，各々の三つの矢印は同時には零でない．その間の Hom は高々一次元である．
+
+$p=\dim\End(U)$，$q=\dim\End(V)$ と置く．前の証明から
+\[
+ d:=\dim\Ext^1(V,U)=-c^2+8c-13
+       =\begin{cases}2&c=3,5,\\3&c=4\end{cases}
+\]
+である．拡大 class $e$ に対する写像
+\[
+ \End(U)\oplus\End(V)\longrightarrow\Ext^1(V,U),\qquad
+ (u,v)\longmapsto u_*e-v^*e
+\]
+の核は，$U$ を保つ $T$ の自己準同型から来る．
+持上げの不定性は $\Hom(V,U)=0$，$T$ の自己準同型はスカラーだけなので，
+核は対角スカラーの一次元空間である．従って $p+q\le d+1$ である．
+
+$c=3$ なら $U=U_-$ は安定なので $p=1,q\le2$，
+$c=5$ なら $V=T/U_+$ は安定なので $q=1,p\le2$ である．
+$c=4$ では $p+q\le4$ から各々は高々 $3$ である．完全列
+\[
+0\to\End(U)\to\Hom(U,T)\to\Hom(U,V),\qquad
+0\to\End(V)\to\Hom(T,V)\to\Hom(U,V)
+\]
+と最初の Hom 上界を合わせると表を得る．
+\end{proof}
+
+\subsection{片側の因子を動かす Petri 部分変形}
+
+$N_b:R\to A$ を第一関係の三つの行列とし，
+$\kappa_T=\sum_bN_b\otimes\beta_b$，$K=\ker\kappa_T$，
+$Q=\operatorname{coker}\kappa_T$ と置く．以下では
+$\rank\kappa_T=20$，従って $\dim K=\dim Q=8$ とする．
+
+\begin{lemma}\label{ptd:petri}
+写像
+\[
+ \dot\beta\longmapsto
+ \left[\sum_bN_b\otimes\dot\beta_b\right]_{K\to Q}
+\]
+は
+\begin{equation}\label{ptd:petri-map}
+ \Phi_R:\Ext^1_{\mathrm{Kr}_3}(T,T)\longrightarrow\Hom(K,Q)
+\end{equation}
+を誘導する．$T\in W$ ならばこれは五十次元空間からの単射である．
+\end{lemma}
+\begin{proof}
+Kronecker 表現の一次変位を基底変更で割ったものは，二項複体
+\[
+ \End(C)\oplus\End(F)\longrightarrow\Hom(B\otimes C,F),\quad
+ (g,h)\longmapsto h\beta-\beta(1_B\otimes g)
+\]
+の余核 $\Ext^1(T,T)$ である．基底変更では
+$\dot\kappa=(1_A\otimes h)\kappa-\kappa(1_R\otimes g)$ なので，
+$K\to Q$ の写像は零となる．従って式\eqref{ptd:petri-map}が定義される．
+その核は exact-rank incidence の接空間を基底変更で割ったものであり，
+Proposition~\ref{rec:schur-tangent} の末端 $\Ext^2_\Lambda(I_3,P_3)$ である．
+従って $W$ 上では単射である．また Schur 性と
+$\chi(T,T)=49+49-147=-49$ から $\dim\Ext^1(T,T)=50$ となる．
+\end{proof}
+
+\begin{lemma}[$W$ 上での第一関係の支持]\label{ptd:first-support}
+$T\in W$ ならば $R$ の $A$ 側の支持は $A$ 全体である．
+従って Proposition~\ref{cmp:kronecker} の支持の仮定は $W$ 上で自動的に満たされる．
+\end{lemma}
+\begin{proof}
+真部分空間 $A'\subset A$ に $R\subset A'\otimes B$ が含まれるとする．
+$\im\kappa\subset A'\otimes F$ と $\rank\kappa=20$ より $\dim A'=3$ である．
+従って $Q$ における $A'\otimes F$ の像は次元 $21-20=1$ となる．
+全ての Petri 変位もこの一次元空間へ入るので $\rank\Phi_R\le8$ であり，
+Lemma~\ref{ptd:petri} の五十次元空間上の単射性に反する．
+\end{proof}
+
+defect 一の $U=(c,c-1)\subset T$ と $V=T/U$ に対し
+\[
+ a=\dim\operatorname{coker}\kappa_U,\qquad
+ b=\dim\ker\kappa_V
+\]
+と置く．拡大 class $e\in\Ext^1(V,U)$ は connecting map
+\[
+ \mu(e):\ker\kappa_V\longrightarrow\operatorname{coker}\kappa_U
+\]
+を与える．$r=\rank\mu(e)$ とすると，核・余核の完全列から
+\begin{equation}\label{ptd:snake-dimensions}
+ \dim\ker\kappa_U=4+a,\quad
+ \dim\operatorname{coker}\kappa_V=4+b,\quad a+b-r=4
+\end{equation}
+である．$Q_U\subset Q$ を $A\otimes F'$ の像，$K_U=\ker\kappa_U$ とすれば
+\begin{equation}\label{ptd:subquotient-dimensions}
+ \dim Q_U=a-r=4-b,\qquad \dim(K/K_U)=b-r=4-a.
+\end{equation}
+
+\begin{lemma}\label{ptd:two-inequalities}
+$T\in W$ ならば
+\begin{align}
+ 7c-13-\dim\Hom(T,V)&\le8(4-b),\label{ptd:bound-u}\\
+ 43-7c-\dim\Hom(U,T)&\le8(4-a).\label{ptd:bound-v}
+\end{align}
+\end{lemma}
+\begin{proof}
+二つの部分変形空間を
+\[
+ \mathcal E_U=\im\bigl(\Ext^1(T,U)\to\Ext^1(T,T)\bigr),\qquad
+ \mathcal E_V=\im\bigl(\Ext^1(V,T)\to\Ext^1(T,T)\bigr)
+\]
+と置く．遺伝性により $\Ext^1(T,T)\to\Ext^1(T,V)$ と
+$\Ext^1(T,T)\to\Ext^1(U,T)$ はともに全射である．
+$\chi(T,V)=7c-63$，$\chi(U,T)=-7c-7$ より
+\begin{align*}
+ \dim\mathcal E_U&=50-\dim\Ext^1(T,V)=7c-13-\dim\Hom(T,V),\\
+ \dim\mathcal E_V&=50-\dim\Ext^1(U,T)=43-7c-\dim\Hom(U,T).
+\end{align*}
+
+$\mathcal E_U$ の元は，変位の像が $F'\subset F$ に入る代表を持つ．
+従って $\dot\kappa$ の像は $A\otimes F'$ に入り，
+$\Phi_R(\mathcal E_U)\subset\Hom(K,Q_U)$ である．
+後者の次元は式\eqref{ptd:subquotient-dimensions}より $8(4-b)$ なので，
+単射性から式\eqref{ptd:bound-u}を得る．
+
+$\mathcal E_V$ の元は，変位が $C'\subset C$ 上で零となる代表を持つ．
+従って $\dot\kappa$ は $R\otimes C'$ 上で零であり，
+$\Phi_R(\mathcal E_V)\subset\Hom(K/K_U,Q)$ である．
+後者の次元は $8(4-a)$ なので，同様に式\eqref{ptd:bound-v}を得る．
+\end{proof}
+
+\begin{theorem}[不安定な $W$ 点の数値的必要条件]\label{ptd:rank-reduction}
+$T\in W$ が不安定ならば，任意の正 defect の部分表現について
+\[
+ a=c-2,\qquad b=6-c,\qquad r=0.
+\]
+従って各制限行列の階数は次の表に限られる．
+\begin{center}
+\begin{tabular}{c|ccc|cc}
+$c$ & $a$ & $b$ & $r$ & $\rank\kappa_U$ & $\rank\kappa_V$\\\hline
+$3$ & $1$ & $3$ & $0$ & $7$ & $13$\\
+$4$ & $2$ & $2$ & $0$ & $10$ & $10$\\
+$5$ & $3$ & $1$ & $0$ & $13$ & $7$
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+式\eqref{ptd:snake-dimensions}から $a+b\ge4$，
+式\eqref{ptd:subquotient-dimensions}から $a,b\le4$ である．
+
+$c=3$ では Lemma~\ref{ptd:hom-bounds} より
+$\dim\mathcal E_V=21$，$\dim\mathcal E_U\ge6$ である．
+Lemma~\ref{ptd:two-inequalities} から $a\le1,b\le3$，従って
+$(a,b,r)=(1,3,0)$ となる．
+
+$c=4$ では両 Hom 次元が高々 $4$ なので
+$\dim\mathcal E_U,\dim\mathcal E_V\ge11$ である．
+従って $a,b\le2$ となり，$(a,b,r)=(2,2,0)$ を得る．
+
+$c=5$ では $\dim\mathcal E_U=21$，$\dim\mathcal E_V\ge6$ なので
+$b\le1,a\le3$，従って $(a,b,r)=(3,1,0)$ である．
+各矩形行列の次元から核または余核を引けば階数の表を得る．
+\end{proof}
+
+\subsection{残る extension と中央因子}
+
+\begin{corollary}\label{ptd:central-factor}
+$T\in W$ が不安定で，$M=U_+/U_-$，$m=c_+-c_-$ とすると
+\[
+ \dim\ker\kappa_M=\dim\operatorname{coker}\kappa_M=m.
+\]
+$m=1$ の場合，$M$ を非同時零スカラー $\ell_0,\ell_1,\ell_2$ で表せば
+$\rank\sum_b\ell_bN_b=3$ である．$m=2$ の場合には $\kappa_M$ は
+階数 $6$ の $8\times8$ 行列である．
+\end{corollary}
+\begin{proof}
+$0\to U_-\to U_+\to M\to0$ の connecting map は，
+$0\to U_-\to T\to T/U_-\to0$ の connecting map の制限である．
+後者は Theorem~\ref{ptd:rank-reduction} より零なので，
+$\ker\kappa_{U_+}\to\ker\kappa_M$ は全射である．
+同定理から最初の二つの核次元は $c_-+2,c_++2$ なので，差を取れば
+$\dim\ker\kappa_M=m$ となる．$M$ の次元ベクトルは $(m,m)$ なので余核次元も等しい．
+\end{proof}
+
+最後に $U_-=U_+$ と仮定する．Lemma~\ref{ptd:extremal} により両因子は安定であり，
+$\End(U)=\End(V)=\kk$，$\Hom(U,V)=0$ である．
+因子を固定した拡大の基底変更で自明な方向は $\kk e$ に限られる．
+実際，二段ブロックに沿う infinitesimal basis change の下左成分は
+$\Hom(U,V)$ なので零，対角成分はスカラーであり，上右成分は coboundary である．
+
+拡大 class 全体に定義される線型写像
+\[
+ \mu:\Ext^1(V,U)\longrightarrow
+       \Hom(\ker\kappa_V,\operatorname{coker}\kappa_U)
+\]
+に対し，Theorem~\ref{ptd:rank-reduction} は $\mu(e)=0$ を与える．
+この点で incidence を保つ固定因子の接方向は $\ker\mu$ なので，
+$W$ の相対接空間の消滅は
+\[
+ \ker\mu=\kk e,\qquad
+ \rank\mu=\dim\Ext^1(V,U)-1
+\]
+を要求する．$c=3,4,5$ でこの必要階数は $1,2,1$，
+標的の次元はそれぞれ $3,4,3$ であり，数値上は両立する．
+$\mu(e)=0$ から線型写像 $\mu$ 全体の消滅を結論することはできない．
+従って三型の因子に対する上の Brill--Noether 条件と connecting map の同時実現，
+および他の逆 Serre ブロックによる排除は，なお残る問題である．

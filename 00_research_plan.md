@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：現行研究方針
 
-2026-12-05 / v0.8
+2026-12-05 / v0.9
 
 ## 1. 目標と達成基準
 
@@ -99,18 +99,24 @@ R を4×4行列の net とみると、MU では共通可逆 symmetrizer が一�
 
 対称 net の認識はさらに有限線型代数へ進んだ。任意の concise net の apolar algebra の全 Betti 表は、三次生成の欠損 t と共通 symmetrizer の超過次元 s の二数で決まる。特に S29 上では二次生成だけで Schreyer の全 Betti 表が従う。ℓ2:W⊗Z→B⊗V の一般点でのrank14は密度により全二次生成locusでrank≤14へ延長し、rankℓ2=14かつrankκ=20の非空開集合上でcanonical completionを構成した（`apo:betti`, `apo:canonical-open`）。束の局所自由性・Tor netの定階数・AS性はこの結論に含まれない。
 
+束条件の認識は完了した。s=t=0の下でsyzygyの全点rank6は、12×12交代行列の次数6 Pfaffian P6≠0と、netがrank≤2 quadricを含まないことに同値である。この開集合の補集合はちょうど二つの既約因子であり、双方の独立例も厳密検算した（`apo:finite-bundle-gate`, `apo:bundle-boundary-components`）。これは入力空間の束の境界であり、AS moduliの成分数ではない。Pfaffian不変式と定階数行列・charge3 instantonの関係は既知文献と比較した。
+
+束の条件下ではČech二次extensionの比較写像をq*と同定し、Sym²V→D4の単射性と余核V*⊗Mを証明した。Faenzi列の唯一のcohomologyはTor積ηの余核であり、rankℓ2=11+rankη。さらにcokerηはH0(Sym²E*(2))*⊗detW^-1に等しい。従ってcanonical開集合と束の条件の交わりでは全列が完全となり、第二の積はTor netの交代contractionに一致する（`fex:comparison`, `fex:exactness`, `fex:eta-obstruction`）。束条件だけからη全射が従うかと、全点でのAS認識は未解決。
+
 **全 Betti 表、Schur性、θ半安定性、全巡回四次overlap、Frobenius二次双対まで満たす非AS例**を構成した。f=x0(x1²+x2²+x3²)+x1³+x1x2x3の三偏微分netから得られ、末端複体の階数は(1,48,36)、Ext²(I3,P3)は14次元である。巡回二次代数の二次双対は全次数Hilbert関数(4,22,36,22,4)、総次元88のFrobenius代数だが、Koszulではない（`apo:non-as-boundary`, `apo:frobenius-not-koszul`）。同じ第一関係の別のAS completionの不存在は未証明。この反例は、一様な有限判定そのものの不存在を意味せず、列挙した有限条件の不十分性を示す。
 
 ### H. 射影的な境界の制御
 
 全非零形式がrank2dの(2d+1)×(2d+1)交代netは、θ(c,f)=f−cに関して安定である。Pfaffian完全列とP2上のChern characterで証明した。θ半安定Kronecker moduli内のrankκ≤20を課した射影的MU fiberでは、**全SL2固定点はcanonical MU一点**であり、その点は孤立被約である。残余境界があれば必ず閉SL2軌道P1を含む（`cpp:alternating-stable`, `cpp:mu-fixed`, `cpp:mu-boundary`）。
 
+Borel固定のstable因子は重み付きJordan intervalの有限型へ還元できる。n≤4ではkerκ≤1（n=2,3は可逆）であり、射影的MU fiberに残る分割は7,6+1,5+2,5+1+1のみ。n=5,6で必要条件を通るinterval型は17,55組、n=7の全列挙は未実行（`bfb:remaining-partitions`）。
+
 この射影的fiberの有限性は未証明であり、W内の有限性とは異なる。canonicalな安定AS切断の存在、射影的MU fiberの有限性、全AS候補のθ半安定性を入力すれば、MUを含むZariski開集合で全AS completionの一意性を得る条件付き還元を証明した（`cpp:proper-propagation`）。準有限・非分岐・分離とMU一点での一意性だけでは不十分な具体例も記載した。不安定なSchur候補については [extensionノート](notes/completion_extensions.md) に、defect一の因子を固定したExt¹次元2,3,2と小行列rank条件への還元を保持する。
 
 ## 5. 次の課題と具体的な着手順
 
-1. **第一関係上の準有限な候補空間と全 AS 軌道。** `W/PGL7→Gr(4,12)` の像と fiber を記述する。射影的rankκ≤20空間のMU fiberについて、残るBorel固定点または閉P1軌道を分類し、境界不存在を検査する。同時にAS⇒θ半安定の証明を進める。不安定なSchur候補は、KのC-concise性の下でdefect一の三組とExt¹次元2,3,2へ還元できるが、因子の変動と追加Hom/End条件が残る。Wを通過した候補の逆Serre反復を調べ、N(R)の有効上界を求める。Frobenius二次双対だけではKoszul exactnessを保証しない。
-2. **canonical completionのAS範囲と古典幾何の認識。** S29上のBetti表とℓ2によるcanonical構成の非空開は確定した。次はsyzygy行列の全点rank6、Tor netの定階数6・滑らかさ、末端二階数(48,50)の関係を調べ、canonicalなAS性の必要十分条件へ進む。Faenziの一般点のexact sequence全体を束の条件だけへ拡張する部分は未完。canonical AS completionの存在と同じRの別候補の排除を分ける。非対称化可能な第一関係におけるW/PGL7の像がJordanian軌道以外にも現れるかを調べる。全対象が可換族と既知の非可換軌道で尽くされるかは未証明。Ga型別探索の障害は [Jordanianノート](notes/jordanian-completions.md) に保持する。
+1. **第一関係上の準有限な候補空間と全 AS 軌道。** `W/PGL7→Gr(4,12)` の像と fiber を記述する。射影的MU fiberのBorel固定点はstable因子分割7,6+1,5+2,5+1+1へ限定した。n=5,6の17/55 interval型でrank閾値12または14/17を調べ、n=7の全interval列挙を実行して境界不存在を検査する。同時にAS⇒θ半安定の証明を進める。不安定Schur候補の三型還元にconcise性は不要で、W上では(cokerκU,kerκV,rankμ(e))=(1,3,0),(2,2,0),(3,1,0)。まず両端の安定因子と中央dim(m,m),m≤2のBrill–Noether条件を解き、固定因子のμの必要階数1,2,1を検査する。Wを通過した候補の逆Serre反復を調べ、N(R)の有効上界を求める。Frobenius二次双対だけではKoszul exactnessを保証しない。
+2. **canonical completionのAS範囲と古典幾何の認識。** S29上のBetti表とℓ2によるcanonical構成の非空開は確定した。syzygyの全点rank6はP6≠0・rank≤2quadricなしで判定済み。canonical開集合との交わりではFaenzi列とTor contractionの同定も確定した。次はTor netの定階数6・滑らかさと幾何的threadの一致を示し、末端二階数(48,50)との関係からcanonicalなAS性の必要十分条件へ進む。束条件単独からのη全射性はH0(Sym²E(2))の消滅問題として残る。canonical AS completionの存在と同じRの別候補の排除を分ける。非対称化可能な第一関係におけるW/PGL7の像がJordanian軌道以外にも現れるかを調べる。全対象が可換族と既知の非可換軌道で尽くされるかは未証明。Ga型別探索の障害は [Jordanianノート](notes/jordanian-completions.md) に保持する。
 3. **full hull の残る有限係数。** 4-jet還元、純Cartan接錐、N²の長さ699は確定した。残るμ次数2,3,4の係数と座標同値類を計算する。同変なμ二次項のgauge商は一次元で、κ=77h12−3536h16≠0なら純Cartan環と同型でない抽象例を証明した（[quartic gauge ノート](notes/quartic-gauge.md)）。次は実際のMU相対Schouten族のκを求め、残る三次・四次係数を扱う。Cartan初期項・SL2同変性・Jacobiだけではfull hull全体を決定できない。
 4. **幾何的復元と比較。** 分類に寄与する範囲で Pym の qgr 模型・量子 tilting 模型・内在的 Serre 反標準環、中心・境界・点対象を比較する。E8 中心の有効な証明は保持する。
 5. **先行性と証明の監査。** 一般の復元・高次 preprojective・量子化の既知定理と、本数値型での incidence、局所環、net の具体的帰結を区別して引用追跡する。新規性の最終確認、人手の全体監査、形式証明器による確認は未了。
