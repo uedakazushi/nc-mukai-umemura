@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.85 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.86 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -167,3 +167,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 四直線と七重直線の6+1を転置した向きで、特異評価部分の零行は唯一でその点は正則根。可逆矢印の右特異始点から左特異終点への成分は単射で、像はその評価点の像。零行の点の半単純二重根は排除。主稿 `loc:jordanian-boundary-sevenfold-asymmetric-zero-root`。
 
 第一が四直線で第二が非零のJordanian AS境界を全排除。七重直線の6+1の残余で評価行列は可逆二次blockの対称性を強制するが、正則部分で零となる冪単生成元の両端方程式がそれに矛盾。主稿 `loc:jordanian-boundary-four-lines-nonzero-excluded`。
+
+第一三直線と第二七重直線では第一中心矢印は階数二。第一の共通冪単持上げは階数一でDの重根が長さ二Jordan型、または持上げが(3,1)で明示的な固有値関係を満たす。主稿 `loc:jordanian-boundary-three-lines-sevenfold-first`。

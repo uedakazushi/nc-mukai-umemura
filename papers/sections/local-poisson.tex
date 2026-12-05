@@ -4774,6 +4774,103 @@ $P_{RL}$ の第一行は $(w_1,w_2)$ である．
 方向 $M$ の非零性に反する．
 \end{proof}
 
+\begin{proposition}[三直線と七重直線における第一 net]
+\label{loc:jordanian-boundary-three-lines-sevenfold-first}
+第一判別式が相異なる三直線を持ち，第二判別式が共通交点に双対な七重直線である
+Jordanian AS 境界点を考える．第一 net を $(X,I_4,D)$ とし，
+$z\mapsto x$ の共通の冪単持上げを $R$ とする．
+ここで $x$ は第一の共通交点である．このとき $\rank X=2$ であり，
+次のいずれかが成り立つ．
+\begin{enumerate}
+ \item $R$ は階数一で，$R=ab$，$ba=bDa=0$，$X=[ab,D]$ である．
+ $D$ は重複根に長さ二の Jordan block を持つ．
+ \item $R$ の Jordan 型は $(3,1)$ であり，同時転置を許して
+ $R=J_3\oplus0$ とすると $D$ は次の形を持つ：
+ \[
+ D=\begin{pmatrix}
+ d&p&r&u_1\\0&d+c&q&u_2\\0&0&d+2c&0\\0&v_2&v_3&f
+ \end{pmatrix},\qquad
+ c\ne0,\quad u_2\ne0,\quad u_2v_2=-c(f-d-2c).
+ \]
+ $D$ の根は $d,d+2c,f-c$ で，重複根は $d+2c$ である．
+ この場合 $X$ も Jordan 型 $(3,1)$ である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} により
+安定化群の像は平行移動の二次元冪単群である．
+$y\mapsto x$ の始点・終点の持上げを $Q,P$ と書けば，
+\[
+ [R,D]=X,\quad [R,X]=0,\quad P-Q=X,\quad PD=DQ,qquad
+ [R,P]=[R,Q]=0 .
+\]
+また Proposition~\ref{loc:jordanian-boundary-line-rank-three-excluded} により
+$\rank X\le2$ である．$X$ は非零である．実際，$X=0$ なら $D$ の中心化代数が
+非スカラー自己準同型を与える．
+$H=Q+RD=P+DR$ と置くと $[H,D]=0$，$[R,H]=RX=XR$ である．
+任意の固有値 $\lambda$ について $Q+\lambda R$ はその固有空間を保つ冪零行列で，
+その空間上の作用は $H$ と同じである
+（$(P+\lambda R)(D-\lambda I)=(D-\lambda I)(Q+\lambda R)$ による）．
+従って $H$ は単根の空間で零で，重根の二次元一般固有空間上で冪零である．
+後者が一つの Jordan block なら，$D$ と可換な行列の対角スカラーが
+固有直線で零であることを使う．従って $\rank H\le1$ である．
+
+第一だけを固定する矢印トーラスで，$x$ の重みが $y,z$ の重みと異なるものがあれば，
+Theorem~\ref{rec:finite-completions} により第二の同型類も固定される．
+第二の双対矢印 $\beta_x$ が可逆なので，
+Proposition~\ref{loc:torus-invertible-distinguished-arrow} により矛盾する．
+
+まず $R^2=0$ とする．$[R^2,D]=0$ と $RX=XR$ から $RX=XR=0$ である．
+従って $H$ は $R,D,X$ と可換で，第一の Schur 性と $H$ の冪零性から $H=0$ である．
+$\rank R=2$ なら $\im R=\ker R$ は $D$ で保たれ，
+$X$ は商からこの空間への成分のみを持つ．
+もし部分と商に $D$ の共通固有値があれば，商から部分への $D$ と可換な非零写像を
+合成して $X,D$ とも可換な非スカラー自己準同型を得る．
+従って両側のスペクトルは互いに素であり，$D$ に不変な補空間が取れる．
+$\im R$ のみをスカラー倍する上記トーラスが得られ，矛盾する．
+よって $R=ab$ は階数一で，$R^2=RDR=0$ が二つの moment 条件を与える．
+
+もし $D$ が半単純なら，各固有空間での積 $c_\lambda=b_\lambda a_\lambda$ は
+三つの固有値について二つの moment 条件を満たすため，
+すべて零かすべて非零である．すべて零なら，$a$ の各固有成分の張る部分は
+$b$ に殺され，$D$ に不変な補空間を取ると $X$ は補空間からこの部分への成分だけを持つ．
+従ってトーラスが生じる．すべて非零なら重複固有空間で
+$\mathbb C a_\lambda$ と $\ker b_\lambda$ に分けることができ，
+後者が第一 net の直和因子となり Schur 性に反する．
+従って重複根は非半単純である．
+また $a$ が $D$ の固有ベクトルであれば，$X$ の像は $\mathbb C a$ に入り
+そこを殺す．単根の側なら不変補空間からトーラスが得られる．
+重複根の側ならその二次元 Jordan block の冪零部分を $N$ とし，
+他の固有空間で零とすると $Na=0$，$bN=0$ なので
+$N$ が第一の非スカラー自己準同型となる．
+双対に $b$ も左固有ベクトルではない．従って
+$a(bD)-(Da)b$ は階数二である．
+
+$R^2\ne0$ とする．$R$ が正則冪零なら，中心化代数は $\mathbb C[R]$ なので
+$X=c_2R^2+c_3R^3$ である（階数は二以下）．$[R,G]=R$ を満たす対角行列を取ると，
+$D-G(c_2R+c_3R^2)$ は $R$ と可換である．従って $D$ は一つの固有値しか持たず矛盾する．
+残る型は $(3,1)$ である．$R=J_3\oplus0$ とし，$J_3$ は上超対角に一を持つとする．
+$[R,[R,D]]=0$ から $D$ の $3\times3$ block の交換子は $cJ_3+d'J_3^2$ であり，
+その block は表示の上三角形となる．また外側の行と列は
+それぞれ $(0,v_2,v_3)$，$(u_1,u_2,0)^{\mathsf T}$ である．
+従って $RX=XR=cR^2$ である．$c=0$ なら $R^2$ が $D,X$ と可換となって
+Schur 性に反するので $c\ne0$ である．
+
+$[R,H]=cR^2\ne0$ より $H$ は階数一である．
+その $R$ との交換子が階数一なので，$RH=0$ または $HR=0$ である．
+実際，$H=h\ell$ と書いたとき，$Rh,h$ と $\ell,\ell R$ が
+いずれも独立なら交換子は階数二となり，
+どちらかが従属なら $R$ の冪零性により対応する積は零となる．
+同時転置して $HR=0$，$RH=cR^2$ とすれば，
+$H=h e_3^{\mathsf T}$，$h=(h_1,c,0,h_4)^{\mathsf T}$ である．
+$HD=DH$ から $Dh=(d+2c)h$ なので
+$u_2h_4=c^2$ および $c v_2+(f-d-2c)h_4=0$ を得る．
+従って $u_2v_2=-c(f-d-2c)$ である．
+$D$ の中央二次 block は $d+2c$ と $f-c$ を固有値に持つので，根は主張の通りである．
+また $X^2=(c^2-u_2v_2)R^2=c(f-c-d)R^2\ne0$ で，
+$X^3=0$ だから $X$ は Jordan 型 $(3,1)$ である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
