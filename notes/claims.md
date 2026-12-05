@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.79 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.80 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -155,3 +155,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 四直線と七重直線で非一次因子と一次因子商を固定した拡大に、末端有限性から次元不等式を得た。3+1⁴では商の縮約階数9かつEnd次元≥5、6+1では六次元因子の階数17または18。4+1³で因子階数11・商階数6なら商は分裂。主稿 `loc:jordanian-boundary-sevenfold-extension-low-ranks`。
 
 四直線と七重直線の3+1⁴では、三次元因子の縮約余核から一次因子のconnecting mapは階数一と判明。商は(E₀₁,E₀₂)の三次元加群とxの直和に限られ、三次元安定因子を部分に取った向きでaの支持三を排除。主稿 `loc:jordanian-boundary-sevenfold-three-factor-quotient`。
+
+四直線と七重直線で、右指数一の場合の可逆矢印の行変形と固定第一関係の有限性により3+1⁴と4+1³を全排除。6+1の安定因子は縮約階数18、5+1+1の安定因子は階数十五以上。主稿 `loc:jordanian-boundary-sevenfold-small-constituents-excluded`。
