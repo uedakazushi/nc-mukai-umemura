@@ -995,6 +995,24 @@ def check_both_linear_final_extension_obstruction():
     return len(cases)
 
 
+def check_quadratic_kernel_pairing():
+    """Check coefficient ranks for the two evaluation orbits of an alternating h."""
+    q = sp.symbols("q:3")
+    r = sp.symbols("r:3")
+    basis = [(2, 0, 0), (1, 1, 0), (1, 0, 1), (0, 2, 0), (0, 1, 1)]
+    h = q[0]*r[1] - q[1]*r[0]
+    coefficients = []
+    for a, b in ((1, 2), (2, 0), (0, 1)):
+        pairing = sp.Poly(h*(q[a]*r[b] - q[b]*r[a]), *q, *r)
+        coefficients.append(sp.Matrix(
+            5, 5, lambda i, j: pairing.coeff_monomial(basis[i] + basis[j])))
+    ranks = tuple(rank(matrix) for matrix in coefficients)
+    assert ranks == (4, 4, 3)
+    assert rank(sp.Matrix.vstack(*coefficients)) == 5
+    assert rank(sp.Matrix.hstack(*coefficients)) == 5
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1091,6 +1109,7 @@ def main(rational=False):
         'both_linear_mixed_outer_obstruction_rank_Q': check_both_linear_mixed_outer_obstruction(),
         'both_linear_middle_evaluation_residual_size_Q': check_both_linear_middle_evaluation_pivots(),
         'both_linear_final_extension_obstruction_cases_Q': check_both_linear_final_extension_obstruction(),
+        'quadratic_kernel_pairing_ranks_Q': check_quadratic_kernel_pairing(),
         'AS': False,
     }, indent=2))
 
