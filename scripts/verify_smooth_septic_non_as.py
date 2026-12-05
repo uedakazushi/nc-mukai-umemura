@@ -1083,6 +1083,28 @@ def check_dependent_quadratic_connection():
     return rank(value.jacobian([*p0, *p1, *q0, *q1]))
 
 
+def check_invertible_quadratic_middle():
+    """Check the image/kernel dimension identity on both commuting forms."""
+    zero = sp.zeros(2)
+    nilpotent = sp.Matrix([[0, 1], [0, 0]])
+    cases = (
+        (sp.eye(2), zero),
+        (sp.diag(1, 0), sp.diag(0, 1)),
+        (sp.diag(1, 0), 2*sp.diag(1, 0)),
+        (nilpotent, 2*nilpotent),
+        (zero, zero),
+    )
+    kernels = []
+    for d, c in cases:
+        assert d*c == c*d
+        kernel_dim = 2-rank(d.col_join(c))
+        image_rank = rank(d.row_join(c))
+        assert image_rank == 2-kernel_dim
+        assert (2+kernel_dim)-image_rank == 2*kernel_dim
+        kernels.append(kernel_dim)
+    return kernels
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1182,6 +1204,7 @@ def main(rational=False):
         'quadratic_kernel_pairing_ranks_Q': check_quadratic_kernel_pairing(),
         'mixed_quadratic_connection_target_dimension_Q': check_mixed_quadratic_connection(),
         'dependent_quadratic_deformation_obstruction_rank_Q': check_dependent_quadratic_connection(),
+        'invertible_quadratic_middle_hom_dimensions_Q': check_invertible_quadratic_middle(),
         'AS': False,
     }, indent=2))
 
