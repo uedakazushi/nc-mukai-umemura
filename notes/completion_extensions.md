@@ -965,3 +965,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.165. 一次外積で張り (4,5) の両二次核を排除
 
 `sep:both-zero-marked-rank-three-linear-bezout-four-five-quadratic-excluded`。二重商 W=(x+y)I₂+z e₂e₁ᵀ からの持ち上げと第一連結で u=0、w=v。左核の原始性から d≠0。標準化後は z 矢印の第一列だけの C,G を持ち、全縮約20・末端Petri36。
+
+### 11.166. 一次外積で張り (4,5) を全排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-five-excluded`。可換外側部分 F と一次因子 Q の間の Hom が零なら、縮約階数加法から得る可換性条件に可逆な線型結合を使って拡大を分裂できる。末端 Schur 性で Q は四次元側の一次因子と二重商を作る。外側の指定階数と向きで第一連結を射影すると、共通の一次部分による非スカラー自己準同型または指定階数超過が生じる。
