@@ -1856,6 +1856,97 @@ def check_bicubic_last_pairing_forms():
     return [len(excluded),sum(len(minors) for _,_,minors in charts)]
 
 
+def check_quadratic_bezout_five_extensions():
+    """Check the two connecting conditions and the quotient action."""
+    x,y,z = q = sp.symbols("x y z")
+    u,v,w = r = sp.symbols("u v w")
+    monomials = [(i,j,2-i-j) for i in range(3) for j in range(3-i) if i+j >= 1]
+    extension = sp.Matrix(5,2,sp.symbols("E:10"))
+    variables = list(extension)
+    zero = sp.zeros(5)
+    identity = sp.eye(2)
+    cases = (
+        (y*y-x*x, x*y, (1,0,-1), (identity,-identity,sp.diag(1,-1))),
+        (x*x, y*y, (0,0,1), (sp.zeros(2),sp.Matrix([[0,1],[0,0]]))),
+    )
+    checked = 0
+    for f,g,(a,b,c),matrices in cases:
+        swap = dict(zip(q,r))
+        h = sp.cancel((f*g.xreplace(swap)-g*f.xreplace(swap))/(x*v-y*u))
+        arrows = []
+        for i,j in ((1,2),(2,0),(0,1)):
+            polynomial = sp.Poly(h*(q[i]*r[j]-q[j]*r[i]),*q,*r)
+            arrows.append(sp.Matrix(5,5,lambda i,j:
+                polynomial.coeff_monomial(monomials[i]+monomials[j])))
+        X,Y,B = arrows
+        contraction = sp.BlockMatrix([[zero,Y,-X],[-Y,zero,B],[X,-B,zero]]).as_explicit()
+        kernel, = contraction.nullspace()
+        assert kernel[:5,:].is_zero_matrix
+        lift, parameters = contraction.gauss_jordan_solve(
+            sp.Matrix.vstack(-extension,sp.zeros(10,2)))
+        lift = lift.subs(dict.fromkeys(parameters,0))
+        project = sp.Matrix.vstack(*(row.T for row in B.T.nullspace()))
+        for M in matrices:
+            gauges = []
+            for v0 in B.nullspace():
+                for j in range(2):
+                    change = sp.zeros(5,2)
+                    change[:,j] = v0
+                    gauges.append(sp.Matrix(list(Y*change-X*change*M)))
+            gauge = sp.Matrix.hstack(*gauges)
+            sub = project*((a*X+b*Y)*lift[5:10,:]+c*Y*lift[10:15,:]
+                           +b*extension+c*extension*M)
+            quo = ((b*identity+c*M.T)*extension.T*kernel[5:10,:]
+                   +c*extension.T*kernel[10:15,:])
+            sub_map = sp.linear_eq_to_matrix(list(sub),variables)[0]
+            quo_map = sp.linear_eq_to_matrix(list(quo),variables)[0]
+            assert (rank(gauge),rank(sub_map),rank(quo_map)) == (6,4,2)
+            assert (sub_map*gauge).is_zero_matrix and (quo_map*gauge).is_zero_matrix
+            allowed = sp.Matrix.hstack(*quo_map.nullspace())
+            action = sp.kronecker_product(sp.eye(5),M.T)
+            if M == sp.diag(1,-1):
+                for eigenvalue in (-1,1):
+                    assert rank(gauge.row_join((action-eigenvalue*sp.eye(10))*allowed)) == 7
+            if M == sp.Matrix([[0,1],[0,0]]):
+                assert rank(gauge.row_join(action*allowed)) == 7
+            if M in (sp.diag(1,-1),sp.Matrix([[0,1],[0,0]])):
+                representative = sp.zeros(5,2)
+                representative[1,:] = sp.Matrix([[1,int(M == sp.diag(1,-1))]])
+                vector = sp.Matrix(list(representative))
+                assert (quo_map*vector).is_zero_matrix
+                assert rank(gauge.row_join(vector).row_join(action*vector)) == 8
+                beta = [
+                    upper.row_join(non_diagonal).col_join(sp.zeros(2,5).row_join(lower)).T
+                    for upper, non_diagonal, lower in zip(
+                        (B,X,Y), (sp.zeros(5,2),sp.zeros(5,2),representative),
+                        (sp.zeros(2),identity,M))
+                ]
+                skew = (
+                    sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]]),
+                    sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]]),
+                    sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]]),
+                )
+                first = [
+                    arrow.row_join(sp.zeros(3,1)).col_join(sp.Matrix([row]))
+                    for arrow, row in zip(skew,((0,0,0,1),(0,a,0,0),(0,b,c,0)))
+                ]
+                total = sum((sp.kronecker_product(t,arrow) for t,arrow in zip(first,beta)),
+                            sp.zeros(28))
+                assert rank(total) == 20
+                source = sp.Matrix.hstack(*total.nullspace())
+                target = sp.Matrix.vstack(*(v0.T for v0 in total.T.nullspace()))
+                petri = []
+                for t in first:
+                    for i in range(7):
+                        for j in range(7):
+                            matrix = sp.zeros(7)
+                            matrix[i,j] = 1
+                            petri.append((target*sp.kronecker_product(t,matrix)*source).reshape(64,1))
+                assert rank(sp.Matrix.hstack(*petri)) == 36
+            checked += 1
+    return checked
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1977,6 +2068,7 @@ def main(rational=False):
         'bicubic_linear_coefficient_minors_Q': check_bicubic_linear_coefficient(),
         'bicubic_mixed_linear_coefficient_checks_Q': check_bicubic_mixed_linear_coefficients(),
         'bicubic_last_pairing_forms_Q': check_bicubic_last_pairing_forms(),
+        'quadratic_bezout_five_extension_cases_Q': check_quadratic_bezout_five_extensions(),
         'AS': False,
     }, indent=2))
 
