@@ -139,6 +139,44 @@ def check_normal_forms():
     print(f"{count} exact normal-form block-rank comparisons passed")
 
 
+def check_first_endpoint_jets():
+    a = sp.Matrix([0, 1, 1, 1])
+    rows = [vector.T for vector in sp.Matrix.hstack(a, D * a).T.nullspace()]
+    b = rows[0] + 3 * rows[1]
+    assert sp.Matrix.vstack(*(b * D**j for j in range(4))).rank() == 4
+    block_data = []
+    for root, multiplicity in ((0, 2), (1, 1), (2, 1), (3, 0), (4, 0)):
+        for size in (1, 2, 3, 4):
+            identity = sp.eye(size)
+            jordan = root * identity
+            for i in range(size - 1):
+                jordan[i, i + 1] = 1
+            block = sp.kronecker_product(D, identity) - sp.kronecker_product(sp.eye(4), jordan)
+            inputs = sp.kronecker_product(a, identity)
+            allowed = (jordan - root * identity)**multiplicity
+            rhs = inputs * allowed
+            solution, parameters = block.gauss_jordan_solve(rhs)
+            solution = solution.subs(dict.fromkeys(parameters, 0))
+            kernel = sp.Matrix.hstack(*block.nullspace()) if block.nullspace() else sp.zeros(4 * size, 0)
+            killed = sp.kronecker_product(b, identity) * kernel
+            quotient = sp.Matrix.hstack(*killed.T.nullspace()).T if killed.rank() < size else sp.zeros(0, size)
+            columns = []
+            for row in rows:
+                output = quotient * sp.kronecker_product(row, identity) * solution
+                columns.append(output.reshape(output.rows * output.cols, 1))
+            block_data.append((root, max(size - multiplicity, 0), sp.Matrix.hstack(*columns)))
+
+    count = 0
+    for i, (root, order, matrix) in enumerate(block_data):
+        assert matrix.rank() == min(2, order)
+        for root2, order2, matrix2 in block_data[i:]:
+            required = max(order, order2) if root == root2 else order + order2
+            assert matrix.col_join(matrix2).rank() == min(2, required)
+            count += 1
+    print(f"{count} exact comparisons for the first-endpoint jet conditions")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
+    check_first_endpoint_jets()

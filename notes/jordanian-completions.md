@@ -341,4 +341,4 @@ python3 scripts/verify_ga_schur.py --scan
 
 第一三直線と第二七重直線では第一中心矢印は階数二。第一の共通冪単持上げは階数一でDの重根が長さ二Jordan型、または持上げが(3,1)で明示的な固有値関係を満たす。主稿 `loc:jordanian-boundary-three-lines-sevenfold-first`。
 
-階数一では伝達関数hの恒等零をSchur性とトーラスの議論で排除。第一netはD固定・スカラー・同時転置を許してhの分子の射影類ごとに高々一形。一般階数六の第二pencilでは正則・特異blockの補正を決定し、全補正零を排除。正の補正を持つ型の両端条件とJordan型(3,1)は未判定。主稿 `loc:jordanian-boundary-three-lines-transfer-block-contributions`。
+階数一では伝達関数hの恒等零をSchur性とトーラスの議論で排除。第一netはD固定・スカラー・同時転置を許してhの分子の射影類ごとに高々一形。一般階数六の第二pencilでは正則・特異blockの補正を決定し、全補正零を排除。階数六では正則部分の大きさmと特異補正σにm＋σ≥4、σ≤1が必要。指数(2,2)を排除し、安定(2,1),(1,2)は分子が第一の根で消える場合に限る。等号では補助写像の合成が零。両側巡回なら最大block長から根の重複度を引いた正部分の和が二以上。残る型の両端条件とJordan型(3,1)は未判定。主稿 `loc:jordanian-boundary-three-lines-regular-size`。

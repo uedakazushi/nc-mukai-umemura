@@ -5052,6 +5052,93 @@ $ bD^3 $ が $b,bD,bD^2$ の張る空間に属さないことと同値である�
 最後は全補正が零の場合の可逆矢印のスカラー倍と有限性の議論による．
 \end{proof}
 
+\begin{corollary}[三直線における正則部分と始点条件]
+\label{loc:jordanian-boundary-three-lines-regular-size}
+系~\ref{loc:jordanian-boundary-three-lines-transfer-block-contributions} の状況とする．
+第二 pencil の左右の最小指数を $e,f$，正則部分の大きさを $m$ とし，
+特異 block の補正の和を $\sigma$ とする．
+$\sigma\le1$ かつ $m+\sigma\ge4$ である．
+特に $(2,2)$ は排除され，第二 net が安定なら
+$(1,1)$，または $\sigma=1$ の $(2,1),(1,2)$ に限られる．
+後二者では $p$ は一次で，その根は第一 pencil の根である．
+
+$m+\sigma=4$ なら，第一 pencil の根以外にある正則根では $p$ は消えず，
+さらに $\bar U(B\oplus B)\bar V=0$ が必要である．
+ここでは $\bar U,\bar V$ を命題~\ref{loc:jordanian-boundary-three-lines-confluent-rank}
+の補正写像とする．
+
+$p(d_0)p(d_1)p(d_2)\ne0$ とする．正則根 $\lambda$ の最大 block 長を
+$k_\lambda$，第一 pencil での根の重複度を $r_\lambda$（根でなければ零）とすると，
+始点条件から
+\[
+ \sum_\lambda\max(k_\lambda-r_\lambda,0)\ge2
+\]
+が必要である．
+\end{corollary}
+\begin{proof}
+系~\ref{loc:jordanian-boundary-three-lines-transfer-normal-form} の標準形では，
+左右の巡回次元が四を下回り得るのは，$p$ が三点のいずれかで消える場合の
+片側だけである．従って $\sigma\le1$ である．
+$g=\sum\min(k,r_\lambda)$ と置く．和はすべての正則 block にわたって取る．
+各 block について $D\otimes I-I\otimes J$ の核次元は
+$\min(k,r_\lambda)$ である（同じ根での二つの巡回 Jordan 加群の間の Hom の次元）．
+従って $\rank L=24-g$ である．
+補正 $T_0$ の階数 $q$ に対して，前系から
+\[
+ q=m-g+\sigma-\#\{\text{第一の根以外で }p(\lambda)=0\text{ となる正則 block}\}.
+\]
+他方，$u=\rank\bar U,\ v=\rank\bar V$ とすると，
+$T_1=[B^{-1}\oplus B^{-1}]_{\ker\bar U\to\operatorname{coker}\bar V}$ の
+階数は少なくとも $14-u-v$ である．
+縮約階数二十での残余階数は $34-\rank L-u-v$ なので，
+$\rank(T_1+T_0)\ge\rank T_1-q$ から $q\ge4-g$ を得る．
+よって $m+\sigma\ge4$ となる．$e+f+m=6$ と安定時の指数の下界一を
+用いると指数の主張が従う．
+$m+\sigma=4$ では上記の不等式がすべて等号となるので，
+第一の根以外で補正を減らす正則 block はなく，$\rank T_1=14-u-v$ である．
+この最後の等号は $(B\oplus B)\im\bar V\subset\ker\bar U$ と同値である．
+
+最後の不等式を示す．$p(d_0)p(d_1)p(d_2)\ne0$ なら $a,b$ は全体で巡回である．
+$a,D,B,Y,Z$ を固定し，$b$ を $ba=bDa=0$ の二次元空間で動かす．
+$L,\bar U$ は一定であり，$\im\bar V$ も $b$ が巡回である開集合で一定である．
+実際，右特異 block ではその像が $b,bD,\ldots,bD^{e+1}$ の評価で与えられ，
+$e\le2$ と巡回性から全ての係数の評価空間を得る．左特異 block には核がない．
+正則 block $J$ では $\bar V$ の像は $(Jz,-z)$ の形で，
+$z$ は $\ker(J-\lambda I)^{r_\lambda}$ を動く．
+これは $D-uI$ の Smith 消去で $b$ の残る成分が根で単元になることから従う．
+
+従って $T_0$ は固定した二空間の間の $b$ に線型な写像である．
+巡回な $b$ では両特異 block の寄与が零なので，その線型延長でも特異部分は零である．
+正則 block 上で $S=\mathbb C[\tau]/(\tau^k)$，$\tau=u-\lambda$ と置く．
+巡回な $a$ のため，補助入力 $s+Jv$ で許されるものは
+$\tau^{r_\lambda}S$ である．入力を $\tau^{r_\lambda}z'$ と書くと
+補正の出力（命題~\ref{loc:jordanian-boundary-three-lines-confluent-rank} の
+$z$ 成分）は $\tau^{r_\lambda}h(J)z'$ で表される．
+実際，$(D-uI)^{-1}a\,\tau^{r_\lambda}$ はこの根で正則なので，
+剰余環に落として解を選べる．これは $b$ の線型延長にも使える．
+$\tau^{r_\lambda}h(u)$ は $p(u)$ の単元倍であり，
+出力を $\ker \tau^{r_\lambda}$ で割るので，
+この block で補正が零となる条件は
+$p(u)$ が $\tau^{\max(k-r_\lambda,0)}$ で割れることである．
+$p$ と $b$ の二次元空間は線型同型である．実際，$a$ が巡回なので
+伝達関数が零なら $bD^j a=0$ が全ての $j$ で成り立ち，$b=0$ になる．
+従って表示の和が二未満なら，$T_0$ に非零の核方向 $\dot b$ がある．
+この方向で第二 net を固定したまま縮約階数二十が保たれる．
+
+この方向が第一の基底変更であれば，$I,D$ は固定されるから
+$\dot X=[G,X]$ を満たす $D$ と可換な $G$ がある．
+三つの一般固有空間の異なる二成分 $i,j$ の間では $[\,\cdot\,,D]$ は可逆なので
+\[
+ a_i\dot b_j=G_i a_i b_j-a_i b_jG_j .
+\]
+各 $b_j$ は非零だから，$G_i a_i$ は $a_i$ に比例する．
+$a_i$ の巡回性から $G_i=g_i I$ となる．
+従って $\dot b_j=(g_i-g_j)b_j$ が相異なるすべての $i,j$ で成り立つ．
+三成分があるため全ての $g_i$ が等しく，$\dot b=0$ となる．
+従って非零の核方向は基底変更から来ず，
+Proposition~\ref{rec:initial-schur-tangent} に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
