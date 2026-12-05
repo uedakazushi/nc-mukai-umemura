@@ -1754,6 +1754,64 @@ $T\twoheadrightarrow V\to U_-\hookrightarrow T$ により
 非零の平方零自己準同型を与えるため Schur 性に反する．
 \end{proof}
 
+\begin{proposition}[重みの異なる可逆矢印と Schur 性]
+\label{loc:torus-invertible-distinguished-arrow}
+三矢印の Kronecker 表現 $T=(C,F;\beta)$ の同型類を固定する
+矢印空間上のトーラスを考える．矢印空間の重みが $(m,n,n)$，
+$m\ne n$ であり，重み $m$ の矢印が可逆なら，
+$\dim C=\dim F>1$ のとき $T$ は Schur でない．
+\end{proposition}
+\begin{proof}
+Schur と仮定する．トーラスを基底変更群へ持ち上げられる．
+実際，同型類を固定するトーラスと両頂点の基底変更群の積において
+$\beta$ を保つ部分群から矢印トーラスへの射は全射で，
+核は対角スカラー群である．従ってこの射の持上げは有限被覆後に
+トーラスを通じて取れる．
+可逆な矢印を恒等写像として $C$ と $F$ を同一視すると，
+両頂点の重みは一様に $m$ だけずれる．
+そのため他の二つの矢印は，共通の空間の上で
+ともに重みを $n-m$ だけ移す行列になる．
+必要ならトーラスのパラメーターを反転して $n-m>0$ とする．
+重みが複数なら，最低重みから最高重みへの任意の非零写像を
+他の重み空間で零とした自己準同型を取る．
+この写像は，残る二つの矢印とのどちらの順の合成も零なので，
+三矢印全てと可換であり，スカラーではない．
+重みが一つだけなら残る二つの矢印は零であり，
+次元が一より大きいのでやはり非スカラー自己準同型がある．
+いずれも Schur 性に反する．
+\end{proof}
+
+\begin{corollary}[階数三の共通交点と判別式零]
+\label{loc:jordanian-boundary-line-rank-three-singular}
+Jordanian AS 境界点で第一判別式が三本以上の異なる直線を含み，
+その共通交点の第一矢印が階数三なら，第二判別式は恒等的に零である．
+より一般に，第一判別式が三本以上の異なる直線を含み，
+第二判別式が共通交点の双対線の七乗なら，安定化群の単位成分は
+二次元の冪単群でなければならない．
+\end{corollary}
+\begin{proof}
+第一側の共通交点を $p$ とする．
+Proposition~\ref{loc:jordanian-boundary-line-rank-three} の証明で用いたように，
+第一側から見た安定化群の単位成分の像は $p$ を通る pencil に恒等的に作用し，
+$\mathbb G_a^2\rtimes\mathbb G_m$ に入る．
+この像に非自明なトーラスがあれば，第一矢印空間の重み分解は
+$p$ の直線と同一重みの二次元補空間からなる．
+第二側の矢印空間はその双対であり，$p$ の双対線は
+繰り返される重みの二次元空間の射影化である．
+第二判別式がその双対線の七乗なら，残る重みの矢印は可逆である．
+Proposition~\ref{loc:torus-invertible-distinguished-arrow} により末端 Schur 性に反する．
+従ってこの場合はトーラスがなく，次元下界から
+安定化群の単位成分は $\mathbb G_a^2$ 全体である．
+
+一方，共通交点の第一矢印が階数三なら，
+Proposition~\ref{loc:jordanian-boundary-line-rank-three} はトーラスの存在を与える．
+第二判別式が非零なら直線積である
+（Theorem~\ref{loc:jordanian-boundary-smooth-double} および
+Theorem~\ref{loc:jordanian-boundary-tangent-dominant} の排除による）．
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-dual} で
+その直線積は $p$ の双対線の七乗に限られるため，矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
