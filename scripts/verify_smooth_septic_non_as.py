@@ -583,6 +583,9 @@ def check_skew_three_one_connecting_rows():
         left_image = x*y.nullspace()[0]
         right_image = y*x.nullspace()[0]
         assert rank(left_image.row_join(right_image)) == 2
+        parameter = sp.Symbol("lambda")
+        assert (y - parameter*x)[:, 1:].det() == 1
+        assert rank(y.col_join(x)) == index+1
         results[index] = vectors.cols
     return results
 

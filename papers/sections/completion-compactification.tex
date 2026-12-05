@@ -3281,6 +3281,53 @@ $X_Uz=0,\ B_Uz=aX_Uw$ を満たす．標準形では
 $B_U(\ker X_U)$ と $X_U(\ker B_U)$ は異なる座標直線なので $a=0$ である．
 \end{proof}
 
+\begin{corollary}[指定点階数五における右最小指数四の排除]
+\label{sep:both-zero-rank-six-at-p-five-index-four}
+命題~\ref{sep:both-zero-rank-six-at-p-five-minimal} の最小指数は $2$ または $3$ である．
+\end{corollary}
+\begin{proof}
+$e=4$ とし，前命題の記号を用いる．$V=\beta/U$ における三矢印を
+$B_V,X_V,Y_V$ と書き，$0\ne k\in\ker B_V$ を取る．
+$V$ の安定性により $X_Vk,Y_Vk$ は線型独立である．
+$B_U$ は全射なので，線型分裂を選んで $\beta$ の $B$ の非対角成分を零にできる．
+この分裂で $k$ を $(0,k)$ に持ち上げる．他の二矢印の非対角成分を
+$E_X,E_Y:V_{\rm source}\to U_{\rm target}$ とする．
+
+一次因子は商で $a=0$ だから，連結写像の零条件は
+$(0,bYk,cYk)\in\im\kappa_{T,\beta}$ を含む．商 $V$ では
+$\kappa_{T,V}$ が単射なので
+\[
+ \kappa_{T,V}(z_0,z_1,z_2)=(0,bY_Vk,cY_Vk)
+\]
+を満たす組 $(z_0,z_1,z_2)$ は一意である．これを固定して持ち上げると，
+$U$ 上の第一，第二成分の方程式は
+\[
+ (E_Yz_1-E_Xz_2,\ E_Y(z_0+bk))\in
+ \im\bigl((X_U,B_U):U_{\rm source}\to U_{\rm target}^{\oplus2}\bigr)
+\]
+となる．第三成分は $B_U$ の全射性により常に解ける．
+従って左辺の余核類は，$B$ の非対角成分を零とした全拡大行列に
+定義される線型写像である．分裂の変更を $A:V_{\rm source}\to U_{\rm source}$，
+$D:V_{\rm target}\to U_{\rm target}$ と書くと $B_UA=DB_V$ であり，
+左辺の変化は商の方程式により $-(X_UA z_2,B_UA z_2)$ である．
+従ってこの写像は分裂の変更で不変であり，
+$\Ext^1(V,U)$ を経由する．Schur 性から $\Hom(V,U)=0$ であり，
+Euler 形式により $\dim\Ext^1(V,U)=24-10-12=2$ である．
+
+一方，左辺から余核への写像は全射である．実際，$h=z_0+bk$ と置く．
+$h\ne0$ かつ $z_2\ne0$ なら，$E_X,E_Y$ を独立に動かして両成分を任意にできる．
+$h\ne0,\ z_2=0$ の場合も $z_1,h$ が独立なら同様であり，
+$z_1=\lambda h$ なら左辺は $(\lambda w,w)$ 全体を掃く．
+その交わりと $\im(X_U,B_U)$ の次元は
+$\ker(X_U-\lambda B_U)$ の次元一に等しいため，余核への像は三次元である．
+$h=0$ で $z_1,z_2$ の少なくとも一方が非零なら左辺は $(w,0)$ 全体を掃き，
+同じ結論が $\dim\ker B_U=1$ から従う．
+最後に $h=z_1=z_2=0$ なら $z_0=-bk$ であり，
+商の第三成分は $-bX_Vk=cY_Vk$ を与える．独立性により $b=c=0$ となり，
+第一 net の非分裂性に反する．
+これで三次元の余核への全射が二次元の拡大空間を経由する矛盾を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

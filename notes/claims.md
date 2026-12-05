@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.23 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.24 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -118,6 +118,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 両判別式零・一般階数五の等号条件 | `sep:both-zero-rank-five-equality` | 指定点は階数3、交代因子の縮約は17、第二は不安定。核像の次元を(3,4)と取る向きで指定点の核の右最小指数2または3が最小不安定化部分を与え、第一の一次元因子は部分、交代因子は商。 |
 | 第一恒等零での一般階数五の全排除 | `sep:both-zero-rank-five-excluded`, `sep:both-zero-rank-six-at-p-five` | 右最小指数3では縮約核が大きすぎ、2では核が最小不安定化部分で尽きる。階数保存拡大が一つあれば全拡大が階数保存となり始点有限性に反する。第二は恒等零・一般階数6で、指定点は階数≤5。 |
 | 指定点が階数五の最小不安定化部分 | `sep:both-zero-rank-six-at-p-five-minimal` | 指定点の階数が五なら，同時転置後の最小不安定化部分は右最小 block（指数2・3・4）で，一般核の直線束の中心における矢印は零。指数4なら一次因子は商で，正規化した拡大列の係数 a は零。 |
+| 指定点階数五の指数4排除 | `sep:both-zero-rank-six-at-p-five-index-four` | 指数4を全排除。一次因子が商の場合，安定商で解いた連結写像を持ち上げると，二次元の拡大空間を経由する写像が三次元の余核に全射となり矛盾する。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
