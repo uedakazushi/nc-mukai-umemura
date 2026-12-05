@@ -3180,3 +3180,65 @@ $(2,3)$ 部分 net と $(3,4)$ 部分 net の locus はいずれも真の閉集�
 厳密半安定な第一 net は Theorem~\ref{sep:two-two-excluded} とその前の結果により
 滑らかな七次判別曲線上で両端検査を満たさないので，AS 対象は存在しない．
 \end{proof}
+
+\begin{proposition}[超平面縮約の退化と例外旗の fiber 次元]
+\label{sep:septic-hyperplane-degeneracy}
+Proposition~\ref{sep:rank-three-reconstruction} の第二 net の開条件の下で，
+安定な四次第一 net $N$ の縮約階数が二十であるとする．
+$\Sigma_N\subset\mathbb P(R^*)$ を
+$K\otimes\mathcal O\to C_0\otimes\mathcal O(1)$ の極大小行列式で定まる部分スキームとする．
+このとき固定 $\beta$ に対する $r\le19$ の旗の族は次元二以上であり，
+このような候補が存在する第二 net の locus の閉包は次元 $140$ 以下である．
+
+さらに $\dim\Sigma_N\ge2$ またはある点で超平面縮約の階数が五である場合，
+このような第二 net の像の閉包は次元 $139$ 以下である．
+残る場合，$\Sigma_N$ は次数 $28$，算術種数 $85$ の局所完全交叉曲線であり，
+$\mathbb P(K)$ 内の階数三テンソルのスキームは
+$\mathbb P(R^*)$ の $\Sigma_N$ に沿う blow-up に同型である．
+\end{proposition}
+\begin{proof}
+Theorem~\ref{sep:generic-septic-excluded} により $\Sigma_N$ は空でない．
+極大小行列式のイデアルの高さは高々二なので $\dim\Sigma_N\ge1$ である．
+超平面 $H$ を固定した核の非零元はすべて階数三で，
+その第一側支持は $H$ である．この核の射影化は $\Sigma_N$ 上で次元一以上である．
+従って $\Sigma_N$ 上の核テンソル全体の incidence は
+少なくとも $\dim\Sigma_N+1$ 次元となる．
+第一側支持はテンソルから一意なので，これを $\mathbb P(K)$ に写しても次元を失わない．
+さらに Proposition~\ref{sep:rank-three-reconstruction} の
+第二側支持への写像は fiber が高々一点なので，旗の族も同じ次元を持つ．
+これらの旗では $r\le19$ である．
+Proposition~\ref{sep:rank-three-double-embedding} により
+その旗付き locus の全次元は高々 $142$ なので，fiber 次元の定理から
+固定 $\beta$ 上に次元二以上の旗がある点の locus は高々 $140$ 次元である．
+$\dim\Sigma_N\ge2$ の場合は旗の族が次元三以上となり，上界は $139$ に下がる．
+
+超平面縮約がある点で階数五なら，その超平面に対応する核の射影化が
+二次元であり，そこで復元される旗はすべて $r=18$ を満たす．
+$r=18$ の旗では $\dim\operatorname{Hom}(H_D,\beta)=3$ である．
+Proposition~\ref{sep:rank-three-double-embedding} の全データにおいて，
+固定したそのような旗に対し，第一の射はスカラー倍の一次元空間，
+第二の射は第一の射と独立な三次元空間の開部分を動く．
+$H_D$ の基底変更を加えてスカラーの重複を除くと，
+全ての pencil 型を合わせた射影の fiber は少なくとも
+$1+3+34-1=37$ 次元である．従って $r=18$ の旗付き locus は高々 $141$ 次元であり，
+固定 $\beta$ 上に次元二以上の旗がある点の locus は高々 $139$ 次元である．
+いずれの次元評価も像の閉包に対しても成立する．
+
+残る場合，$\Sigma_N$ は次元一で，その上の縮約階数は全点で六である．
+可逆な六次小行列を消去すると残る一行二列の零スキームなので，
+余次元二の局所完全交叉となる．極大小行列式の Hilbert--Burch 解消は
+\[
+ 0\longrightarrow 7\mathcal O(-8)\longrightarrow
+ 8\mathcal O(-7)\longrightarrow\mathcal I_{\Sigma_N}\longrightarrow0 .
+\]
+よって Hilbert 多項式は $28t-84$ であり，次数と算術種数は主張の通りである．
+また $\mathbb P(K)$ の階数三の部分スキーム上では第一側支持の超平面が
+スキームとして一意に復元される（階数二以下の点がないため，可逆な三次小行列を
+消去して核直線を取ればよい）．従ってこの部分スキームは
+$\mathbb P(R^*)\times\mathbb P(K)$ 内の核テンソルの incidence と同型である．
+$\Sigma_N$ の近くで一行二列を $(f,g)$ と書くと，
+核の射影化は $f u+g v=0$ で定まる．
+$(f,g)$ は正則列なので，射影座標を入れ替えれば
+これは $(f,g)$ のイデアルに沿う blow-up の方程式である．
+$\Sigma_N$ の外ではどちらも恒等写像なので，この局所同型は大域的に貼り合わさる．
+\end{proof}
