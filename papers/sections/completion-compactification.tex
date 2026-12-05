@@ -8558,6 +8558,64 @@ $f\otimes(\mathbb C^m)^*+\mathbb C^n\otimes\mu$ に入り，
 末端 Schur 性に反するので指定点階数二は存在しない．
 \end{proof}
 
+\begin{theorem}[指定点階数三・零双対式で張りの和が八なら $(4,4)$]
+\label{sep:both-zero-marked-rank-three-saturated-spans}
+指定点階数三，双対式零で，左右の核の張りの次元 $u,w$ が $u+w=8$ を満たすとする．
+このとき $(u,w)=(4,4)$ である．転置を許して右核から得た部分を $U$，
+商を $W$ とすれば，指定評価の階数は $(1,2)$ であり，
+指定評価の連結は零である．
+外側二因子を固定した上で指定評価階数を保存する第二拡大の空間は一次元である．
+\end{theorem}
+\begin{proof}
+系~\ref{sep:both-zero-rank-four-kernel-span-reduction} の張りの議論から
+$U=(C_v,(F_\lambda^*)^\perp)$ は次元 $(n+1,n)$，
+$W$ は次元 $(m,m+1)$，$n=u-1,\ m=w-1,\ n+m=6$ である．
+一般右核・左核の全矢印像の次元がともに二であることから，
+定理~\ref{sep:both-zero-marked-rank-two-zero-pairing-flags} と同じく，
+$u,w\ge3$ であり，指定評価の階数は両者とも一以上である．
+両者が階数一なら，定理~\ref{sep:both-zero-marked-rank-two-excluded} の証明の
+準同型の次元評価がそのまま使え，$\Hom(W,U)\ne0$ となって Schur 性に反する．
+この評価は全体の指定点での連結階数に依らない．
+従って指定評価階数は転置を除き $(1,2)$ で，指定評価の連結は零である．
+
+$\Hom(W,U)=0$ は全体の Schur 性から従う．Euler 形式により
+$\dim\Ext^1(W,U)=nm-n-m=nm-6$ である．
+指定評価の連結を取る写像
+\[
+ \Ext^1(W,U)\longrightarrow \Hom(\ker W(p),\operatorname{coker}U(p))
+\]
+は全射である．実際，第二拡大を表す非対角矢印のうち，指定矢印を任意に選べば
+指定点で所望の連結を与え，分裂変更はその連結を変えない．
+従って指定評価階数を保つ第二拡大類の空間の次元は
+\[
+  nm-6-(m-2)(n-1)=n-2
+\]
+である．$n=2$ なら拡大は分裂するので排除される．
+
+$n=4,\ m=2$ と仮定する．このとき $\operatorname{rank}W(p)=2$ なので
+$W(p)$ は単射であり，$\kappa_{T,W}$ も単射である．
+実際 $W$ の一般評価は単射で，その一般左核の全矢印像の次元は，
+全体の一般左核からの引き戻しによって二である．
+一般評価の二組のピボットとその二つの左核像のピボットから，
+階数は少なくとも $2\cdot2+2=6$ であり，始点の次元六に等しい．
+
+このため $\rank\kappa_{T,\beta}=\rank\kappa_{T,U}+6$ であり，
+$\ker\kappa_{T,\beta}=\ker\kappa_{T,U}$ である．
+また $\ker\beta(p)=\ker U(p)$ であり，
+$\operatorname{coker}U(p)$ と $\operatorname{coker}\kappa_{T,U}$ は
+それぞれ全体の余核に単射で入る．
+第一の一次因子が部分の場合，第一連結は部分 $U$ の縮約核から来て，
+その値が $\operatorname{coker}U(p)$ に入るので，その階数は第二拡大に依らない．
+第一の一次因子が商の場合も，連結の始点は $\ker U(p)$ で，
+その値は部分の縮約余核に入るため，同じ結論となる．
+よって第一関係を固定したまま，二次元の指定評価保存拡大空間で
+全縮約階数を保って動ける．両端条件も候補の近傍で開である．
+$U$ は一般右核の張りと全矢印像の和から復元できる．
+両因子は Schur であるから，拡大空間の異なる射影点は非同型な第二 net を与える．
+従って固定第一関係の有限性に反する．
+残るのは $n=m=3$ であり，指定評価階数を保つ拡大は一次元である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
