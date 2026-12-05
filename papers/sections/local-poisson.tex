@@ -4871,6 +4871,85 @@ $D$ の中央二次 block は $d+2c$ と $f-c$ を固有値に持つので，根
 $X^3=0$ だから $X$ は Jordan 型 $(3,1)$ である．
 \end{proof}
 
+\begin{proposition}[重複根を持つ階数一の持上げに対する縮約補正]
+\label{loc:jordanian-boundary-three-lines-confluent-rank}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の階数一の場合に，
+第二 net を $(B,Y,Z)$ と書く．$B$ は可逆である．
+$L=I_4\otimes Y+D\otimes Z$ とし，
+\[
+ U(s,v)=a\otimes s+Da\otimes v,\qquad
+ V(w)=((bD\otimes I)w,-(b\otimes I)w)
+\]
+と置く．縮約の階数は Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank}
+と同じ式で与えられる．その定数補正
+$T_0=[VL^{-}U]_{\ker\bar U\to\operatorname{coker}\bar V}$ の正則 block ごとの寄与は
+次のように計算できる．座標を選び第二 pencil の正則根を有限とする．
+正則 Jordan block の根と長さを $\lambda,k$ とし，
+$\mathcal O=\mathbb C[[u-\lambda]]$ 上の行列を
+\[
+ F=D-uI,\qquad G=\begin{pmatrix}F&-a\\ b&0\end{pmatrix}
+\]
+とする．$r=\operatorname{ord}_\lambda\det F$ と置く．
+$\alpha,\beta$ をそれぞれ $[F\ a]$，$\binom{F}{b}$ の
+最大小行列式の最小位数とし，$m,n$ を $G$ の最後の二つの
+Smith 指数とする（零因子の指数は $\infty$）．この block の寄与は
+\[
+ k-\min(k,r)+\min(k,\alpha)+\min(k,\beta)
+       -\min(k,m)-\min(k,n)
+\]
+である．とくに $m+n=\operatorname{ord}_\lambda(\det F\cdot h)$，
+ただし $h(u)=b(D-uI)^{-1}a$ とする．
+
+$h\equiv0$ なら，特異 block の寄与はすべて零である．
+正則 block で非零の寄与があるのは，第一の重複根で
+$r=2$，$\alpha=\beta=1$，かつ $k=1$ の場合に限り，その寄与は一である．
+従ってこの場合の AS 候補は，第二 pencil が第一の重複根に
+長さ一の正則 block を持ち，かつ $\alpha=\beta=1$ でなければならない．
+\end{proposition}
+\begin{proof}
+縮約は $L+U(B\oplus B)V$ であるから，同じ補助行列の消去を使える．
+pencil の Kronecker 分解に関して $\bar U,\bar V$ および $T_0$ は直和に分かれる．
+正則 block を $uI-J$ とし，$w=a\otimes v+w'$ を代入すると，
+\[
+ (D\otimes I-I\otimes J)w'=a\otimes p,\quad
+ p=s+Jv,\qquad V(w)=(Jz,-z),\quad z=(b\otimes I)w'.
+\]
+最後の式に $ba=bDa=0$ を使った．$p$ は任意に動き，
+$\bar V$ による商は $z$ を $b(\ker F)$ で割ることに対応する．
+従って求める階数は $\mathcal O/(u-\lambda)^k$ 上での
+$\rank G-\rank[F\ a]-\rank\binom{F}{b}+\rank F$ である．
+ここで階数は複素ベクトル空間として測る．この等式は $F$ の
+pivot を消去し，次に入力の余核への像と核の出力への像を消去すれば従う．
+$D$ は巡回なので $F$ は少なくとも三つの単元 pivot を持つ．
+Smith 標準形を剰余環に落とすと上の表示を得る．
+また $\det G=\det F\cdot h$ は分数体上の消去から従う．
+
+$h\equiv0$ なら，無限遠での展開により $bD^j a=0$ がすべての $j\ge0$ で成り立つ．
+右特異 block の方程式は $w_j+u w_{j+1}$ の形である．
+右辺が $s+uv$ のとき末尾を零にして後ろから解くと，
+各成分は $u$ の多項式となる．$u=D$ として $a$ に作用させれば
+元の方程式の解を得て，その $V$ 像はすべての moment の消滅により零になる．
+左特異 block は転置した同じ議論による
+（$a,b$ が交換し，入力・出力の二成分の順序と符号を変えると誘導写像は双対になる）．
+
+正則 block では $F$ の三つの単元 pivot を消去し，
+$G$ の残りを $\left(\begin{smallmatrix}\tau^r&-A\\ C&H\end{smallmatrix}\right)$
+とする．ここで $\tau=u-\lambda$ であり，$\alpha=\min(r,\operatorname{ord}A)$，
+$\beta=\min(r,\operatorname{ord}C)$ である．$h=0$ なら $\tau^r H=-AC$ である．
+$A$ が $\tau^r$ で割れれば第二列が第一列の倍数となり，
+$\binom F b$ と $G$ の階数が等しく，$[F\ a]$ と $F$ の階数も等しい．
+$C$ が割れる場合も双対である．残りは $\alpha,\beta<r$ で
+$\alpha+\beta\ge r$ となる場合である．$r\le2$ なので
+$r=2$，$\alpha=\beta=1$ だけが可能である．このとき $H$ は単元で
+$(m,n)=(0,\infty)$ となり，寄与は $k=1$ で一，$k\ge2$ で零である．
+
+全補正が零なら $B$ の任意の非零スカラー倍で縮約階数が変わらない．
+Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank} と同じく，
+末端条件の開性と固定第一関係の有限性により，第二 net の同型類が
+この矢印トーラスで固定される．$\beta_x=B$ の可逆性から
+Proposition~\ref{loc:torus-invertible-distinguished-arrow} に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

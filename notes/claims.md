@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.86 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.87 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -169,3 +169,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 第一が四直線で第二が非零のJordanian AS境界を全排除。七重直線の6+1の残余で評価行列は可逆二次blockの対称性を強制するが、正則部分で零となる冪単生成元の両端方程式がそれに矛盾。主稿 `loc:jordanian-boundary-four-lines-nonzero-excluded`。
 
 第一三直線と第二七重直線では第一中心矢印は階数二。第一の共通冪単持上げは階数一でDの重根が長さ二Jordan型、または持上げが(3,1)で明示的な固有値関係を満たす。主稿 `loc:jordanian-boundary-three-lines-sevenfold-first`。
+
+階数一の場合、正則blockごとの縮約補正を局所Smith指数で計算できる。伝達関数hが恒等的に零なら、特異blockは寄与せず、第一重根にある長さ一の正則blockと左右の付加行列の指数α＝β＝1が必要。h≠0の場合の型の排除と、残るblockでの両端条件は未判定。主稿 `loc:jordanian-boundary-three-lines-confluent-rank`。
