@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.16}
+\newcommand{\PaperVersion}{0.17}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -82,12 +82,10 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 第二 net の基底空間とスキームとして同型になる．また，安定な二次元第一因子の縮約階数が
 十以下なら等方三様体の特異点を構成する．三次元因子の縮約階数も十五以上と評価し，
 滑らかな古典側では階数二十以下の半安定な四対四第一 net はすべて安定と示す．
-射影的な半安定 MU completion 空間は被約一点であり，
-MU を含む古典側の開集合へ半安定 completion の一意性を伝播する．
-不安定候補の小さい端因子も調べ，MU の三対二因子空間を二重 twisted cubic，
-四対三因子空間を MU 三様体として認識する．後者の認識と自然な Hom 障害は
-古典側の開集合へ伝播し，四対三／三対四型の不安定 Schur 拡大を排除する．
-第一判別曲線が滑らかなら，対称性を仮定せず三対二因子空間をその四次曲線と同定する．
+射影的な半安定 MU completion 空間は被約一点である．
+MU の三対二因子空間を二重 twisted cubic，四対三因子空間を MU 三様体として認識し，
+古典開で四対三／三対四型の不安定 Schur 拡大を排除する．
+滑らかな第一判別曲線では，三対二因子空間をその四次曲線と同定する．
 canonical 構成の開集合では，束条件の二境界を末端 Ext の非消滅で排除し，
 canonical AS 性に対する束条件の必要性を示す．
 有限 incidence，全巡回四次条件，Frobenius 二次双対だけでは AS 性を保証しない反例も示す．
@@ -95,8 +93,8 @@ canonical AS 性に対する束条件の必要性を示す．
 量子化と局所変形の構造を，この分類の入力として併せて記述する．
 既知の Jordanian 量子化の非零点は Hochschild 次元 $(1,1,0,4)$ を持つ剛的な
 非可換 Fano minifold である．MU 点の被約形式 hull は滑らかな9次元の可換枝と
-2次元の冪零錐の原点での接合となる．さらに MU の実際の Zariski 近傍の
-全幾何学的点を，古典族と Jordanian 軌道によって覆う．full hull は非被約で，nilradical の
+2次元の冪零錐の原点での接合となる．古典族全体と Jordanian 軌道は
+候補空間の Zariski 開集合をなし，残部は閉部分の有限個の一般点へ帰着する．full hull は非被約で，nilradical の
 指数は3，その平方の長さは699であり，相対方程式は可換方向の4-jetへ還元できる．
 Euler 補正した切断環の二十面体 $E_8$ 中心も求める．
 全第一関係の AS 像と軌道の網羅，AS 条件の有効な一様有限認識，
@@ -187,6 +185,12 @@ $\PGL_2$ 不変 ideal と古典族の \textup{\'etale} 性を用い，
 MU の実際の Zariski 近傍を既知の二族で覆う．
 Corollary~\ref{loc:reverse-zariski-image} はこれを逆向きの閉像へ移し，
 その全点の AS 性と幾何学的対象の一意性を認識する．
+Proposition~\ref{loc:nonmu-classical-open} は KPS の自己同型群分類，
+LPT の Poisson 分類，BFT の polyvector 計算を同じ変形比較へ適用し，
+非 MU の古典点にも古典 AS 対象だけを含む実際の開近傍を与える．
+従って既知の古典族と Jordanian 軌道の和は開集合となる．
+残部の幾何学的一般点における AS 排除は未証明だが，
+これが成り立てば有限個の Serre 段で全残部を排除できる．
 この逆向きの方法は第二 net の半安定性を前提とせず，全 AS 候補に適用できる．
 同じ分類問題を七対七と四対四の両方向から扱える．さらに第\ref{mug:section}節では，
 この有限性と MU の $\SL_2$ 作用から，固定 MU 第一関係の全 AS completion の一意性を証明する．
@@ -222,6 +226,11 @@ conormal 零恒等式と三次の定階数二行列空間から核 pencil を認
 非退化 conic の affine 空間への射が射影三様体上で一定になることと，
 核束の第二 Chern character を比較する．これにより $3+1$ 型も排除され，
 Corollary~\ref{rev:smooth-first-stable} でこの範囲の全第一 net 候補の安定性を得る．
+一方，第二判別式が滑らかな七次曲線となる範囲では，
+Proposition~\ref{sep:small-partitions-excluded} が分割 $1+1+1+1$ と
+Schur な $2+1+1$ 型を排除する．二次因子の最小階数八の標準形と
+両巡回性を用い，一次因子との階数保存拡大が両方向で消えることを全点で証明する．
+この範囲の $2+2$，$3+1$，安定な四次因子は未分類である．
 
 Theorem~\ref{rev:fiberwise-mukai-recognition} と
 Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三項束複体の
@@ -389,7 +398,9 @@ $\mathcal I_8$ の MU を含む実際の Zariski 開集合の全幾何学的点�
 既知の古典族または Jordanian 軌道に属する．被約二成分の次元は $77,70$，
 交差は MU 軌道の $68$ 次元の開部分である．逆向きの閉像では滑らかな因子が
 $102$ 方向となり，被約二成分は $111,104$ 次元，接空間は $114$ 次元となる．
-これらは局所の分類であり，この開集合の外の AS 成分を排除するものではない．
+非 MU の古典点でも，被約候補空間は滑らかな77次元で，古典 AS だけを含む
+実際の開近傍を持つ．従って全古典族と Jordanian 軌道の和は開である．
+この開集合の閉残余の一般点の AS 性は未決定である．
 \item 第一関係の $4\times4$ 行列 net は，可換 MU 点で対称化可能であり，
 判別式は二重二次曲線になる．非零 Jordanian 点では対称化不可能で，
 判別式は一点で交点数4を持つ二つの滑らかな二次曲線になる．
@@ -453,11 +464,17 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 
 \subsection{大域分類と有限認識}
 最優先課題は $\mathcal I_8^{\mathrm{3RI}}$ の全軌道と全成分を求めることである．
-MU の Zariski 近傍は Theorem~\ref{loc:zariski-known-cover} で分類したので，
-残る中心課題はその外側の対象である．とくに全 AS 第一 net の自動半安定性を用い，
-逆向きの射影的 rank locus における追加成分と厳密半安定境界を調べる．
-滑らかな定階数六の第二 net 全体に存在する幾何的 completion のほかに，
-同じ第二 net に別の AS completion があり得るかも残る．
+滑らかな定階数六の第二 net では，幾何的 completion の全 AS 一意性と
+始点 Ext による有限必要十分判定を得た．さらに
+Corollary~\ref{loc:known-locus-open} により，全古典族と Jordanian 軌道の和
+$\mathcal K$ は $\mathcal I_8$ の開集合である．
+始点・末端の gate を課した $Y$ の閉残余 $\mathcal R=Y\setminus\mathcal K$ の
+各既約成分の幾何学的一般点を調べることが，次の具体的な目標となる．
+全一般点の非 AS 性が証明できれば，
+Proposition~\ref{loc:residual-generic-reduction} により一つの有限段で全残余を排除できる．
+ただし残余成分の同定とその一般点の AS 判定は未完了である．
+特異な定階数六境界，滑らかな七次判別曲線上で残る $2+2$，$3+1$，
+安定な四次因子，および他の判別曲線型を区別して扱う．
 第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
 $3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
 第\ref{rec:section}節により，第一関係を固定すれば AS completion は有限個で，

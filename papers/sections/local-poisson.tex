@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\section{MU 点の形式変形空間と Zariski 近傍の分類}
+\section{古典点の変形空間と既知族の開性}
 \label{loc:section}
 
 本節では $B=B_0=\End_X(T)^{\mathrm{op}}$ とする．
@@ -622,6 +622,243 @@ Lemma~\ref{loc:algebraic-two-components} と同じ excellent 局所環の議論�
 また，MU のこの近傍と交わらない AS 成分や，その外側の追加対象は排除していない．
 \end{remark}
 
+
+\subsection{全古典領域の開性と閉残余への帰着}
+
+\begin{proposition}[非 MU 古典点の被約近傍]\label{loc:nonmu-classical-open}
+$X$ を MU と同型でない滑らかな prime $V_{22}$ とし，
+$u_X\in\mathcal I_8$ をその canonical Faenzi 型 thread の点とする．
+$a=h^0(X,T_X)$ と置くと，
+\[
+ \widehat{\mathcal O}_{(\mathcal I_8)_{\mathrm{red}},u_X}
+       \simeq\kk[[z_1,\ldots,z_{77}]].
+\]
+さらに $u_X$ の $\mathcal I_8$ における Zariski 開近傍で，
+すべての幾何学的点が滑らかな可換 $V_{22}$ の canonical completion
+となるものが存在する．特にその全点は AS である．
+ここで全スキーム $\mathcal I_8$ の被約性は主張しない．
+\end{proposition}
+\begin{proof}
+まず既存の変形比較の適用範囲を確認する．
+Proposition~\ref{loc:quantization-comparison} の証明は，
+完全強例外列による tilting 同値，global formality，および
+$H^1(\mathcal O_X)=H^2(\mathcal O_X)=0$ を用いている．
+これらは任意の滑らかな prime $V_{22}$ に対して成立する．
+完全強例外列については Theorem~\ref{rev:constant-beta-existence} の
+Kuznetsov の全域的入力を用いる．従って
+\[
+ \operatorname{Def}_{\mathrm{alg}}(\Lambda_X)
+       \simeq\operatorname{Def}_{\mathrm{Pois}}(X,0)
+\]
+はこの $X$ にも適用できる．MU の自己同型群の reductive 性は，
+この比較の仮定ではない．
+
+$H^2(T_X)=0$ と反標準埋込みの normal sequence によって，
+Lemma~\ref{loc:commutative-slice} と同じ方法で，
+$X$ の滑らかな代数的変形基底 $(S,0)$ を
+\[
+ T_0S\simeq H^1(X,T_X),\qquad \dim S=6+a
+\]
+となるように選べる．ここでは変形から指定された低次同型を保って
+持ち上げられるという同補題の性質も成立する．
+その証明に必要なのは，反標準 Hilbert scheme の滑らかさと，
+軌道に横断する代数的切片に対する
+$\operatorname{PGL}_{14}\times S\to\operatorname{Hilb}$ の smoothness である．
+stabilizer に不変な切片を選ぶ必要はない．
+
+Kuznetsov--Prokhorov--Shramov\cite[Theorem 1.1.2]{KPS18} より $a\le1$ である．
+半連続性により $S$ を縮めて，全 fiber で $h^0(T)\le1$ とできる．
+従ってこの族に MU fiber はない．
+Belmans--Fatighenti--Tanturri\cite[Theorem A, Appendix A, MM1.10]{BFT21} より，
+全 $V_{22}$ において
+\[
+ h^0(\wedge^2T)=3,\quad H^{>0}(\wedge^2T)=0,
+ \quad h^0(-K)=14,\quad H^{>0}(-K)=0.
+\]
+従って相対 Poisson スキーム
+\[
+ P=\{\pi\in\operatorname{Tot}(f_*\wedge^2T_{\mathcal X/S})
+                    \mid[\pi,\pi]=0\}
+\]
+を構成でき，Lemma~\ref{loc:relative-poisson-hull} の持上げの証明により
+$\widehat{\mathcal O}_{P,(0,0)}$ は Poisson 変形 functor の hull である．
+Loray--Pereira--Touzet\cite[Theorem 9.1]{LPT13} は，指数1・Picard 数1で
+非 MU の滑らかな Fano 三様体に非零 Poisson 構造がないことを述べる．
+ゆえに $P$ の閉点は零切断の点だけであり，Nullstellensatz によって
+\[
+             P_{\mathrm{red}}=S\times\{0\}
+\]
+となる．excellent 局所環では reduction と completion が可換なので，
+代数変形 hull の被約環は $\kk[[t_1,\ldots,t_{6+a}]]$ である．
+
+隣接矢印の基底変更の実効群は
+$G=\operatorname{PGL}(A)\times\operatorname{PGL}(B)
+       \times\operatorname{PGL}(C)$，$\dim G=71$ である．
+HKR により $\operatorname{HH}^1(\Lambda_X)=H^0(T_X)$ なので，
+$u_X$ の軌道は次元 $71-a$ を持つ．
+Corollary~\ref{loc:incidence-scheme} と同じ，ambient Grassmann 多様体での
+軌道横断切片と作用写像の議論を使うと，
+$\widehat{\mathcal O}_{\mathcal I_8,u_X}$ は上の hull と
+$71-a$ 個の形式変数の積になる．
+従って reduction 後の完成局所環は表示した $77$ 変数の正則環であり，
+$\mathcal I_{8,\mathrm{red}}$ は $u_X$ で滑らかである．
+この段階でも stabilizer に不変な切片や，形式冪級数環の一般的な
+cancellation は用いない．
+
+最後に，この形式結論から実際の開被覆へ移る．
+上の族を必要なら \textup{\'etale} 基底変更することで，
+$X$ 上の rank2 と rank3 の Mukai 束を族へ延長できる．
+理由は，それぞれの例外性から $\operatorname{Ext}^2=0$ で変形が非障害的，
+$\operatorname{Ext}^1=0$ で相対的に剛的であり，相対 Quot の平滑性と
+基底の \textup{\'etale} 局所切断を使えるためである．
+acyclic 性，双対の大域生成性，切断次元は開条件なので近傍を縮めて保たれる．
+Mukai 束の一意性により，各 fiber はその canonical 束である．
+tautological quotient と必要な Hom の基底を局所的に選ぶと，
+canonical completion の代数族 $S'\to\mathcal I_8$ を得る．
+$S'\to S$ は \textup{\'etale} なので接空間の次元は $6+a$ であり，
+その Kodaira--Spencer 写像は，tilting による変形比較と HKR の自然性により，
+代数の変形接空間の $H^1(T_X)$ 成分への同型である．
+
+$G$ の単位元で stabilizer の Lie algebra に横断する滑らかな
+$71-a$ 次元の部分多様体 $W$ を選ぶと，作用と上の族は
+\[
+             W\times S'\longrightarrow\mathcal I_8
+\]
+を定める．源は被約なのでこの射は $\mathcal I_{8,\mathrm{red}}$ を通る．
+軌道方向と $H^1(T_X)$ 方向を合わせた接写像は階数
+$(71-a)+(6+a)=77$ を持つ．両辺はその点で滑らかな77次元なので，
+この射は同点の近傍で \textup{\'etale} となる．
+その開像は $u_X$ を含み，全 fiber は canonical な古典 AS 対象である．
+同じ台を持つ $\mathcal I_8$ の開集合を取れば結論を得る．
+全幾何学的点についての被覆は，有限型の \textup{\'etale} 写像の
+像の開性と，その像に属する幾何学的点の持上げから従う．
+\end{proof}
+
+\begin{corollary}[既知族全体の開性]\label{loc:known-locus-open}
+$\mathcal K$ を，$\mathcal I_8$ における滑らかな可換 $V_{22}$ の
+canonical completion と非零 Jordanian completion の全幾何学的点の集合とする．
+これは $G$ 不変な Zariski 開部分集合であり，$\mathcal K\subset\mathrm{AS}$ である．
+従って未知の AS 点は閉部分集合 $\mathcal I_8\setminus\mathcal K$ に入る．
+\end{corollary}
+\begin{proof}
+非 MU 古典点には前命題を適用する．MU 点と非零 Jordanian 点には
+Theorem~\ref{loc:zariski-known-cover} とその $G$ 移動を適用する．
+実際，その MU 開近傍は Jordanian 開軌道の非空部分と交わるので，
+$G$ 移動が Jordanian 軌道全体を覆う．
+従って $\mathcal K$ の各点に，$\mathcal K$ に含まれる
+$\mathcal I_8$ の開近傍が存在する．
+\end{proof}
+
+\begin{remark}[全分類へ残る二つの別問題]
+この開性は，未知点が存在しないことを意味しない．
+既知古典成分と Jordanian 成分の境界に AS 点が残る可能性と，
+$\mathcal K$ を避ける追加成分に AS 点が存在する可能性は，別々に残る．
+有限型空間の connectedness だけでは，成分が $\mathcal K$ の外で接続する場合を
+排除できない．また射影的逆向き rank locus の proper 性は，
+追加成分の像が閉じていることを与えるだけで，その像の空性は与えない．
+
+例えば全 AS 集合 $\mathcal A$ が連結であり，さらに
+$\mathcal A\cap\overline{\mathcal K}=\mathcal K$ という
+\emph{既知成分の境界排除}が証明できれば，
+$\mathcal K$ は $\mathcal A$ の非空な開かつ閉部分となり，
+$\mathcal A=\mathcal K$ が従う．これら二つの追加条件は現時点では未証明である．
+単なる MU への特殊化の期待を，どちらの代用にも用いない．
+\end{remark}
+
+\begin{proposition}[Jordanian 境界の有限な自己同型制限]
+\label{loc:jordanian-boundary-symmetry}
+$\mathcal D=\overline{G u_1}\subset\mathcal I_8$ を非零 Jordanian 軌道の
+被約閉包とする．$u\in\mathcal D\setminus G u_1$ が AS 点なら
+\[
+                    \dim\operatorname{HH}^1(\Lambda_u)\ge2.
+\]
+また始点・末端の Schur 条件をともに満たす点では，stabilizer の自然射
+\[
+                    \operatorname{Stab}_G(u)\longrightarrow\operatorname{PGL}(B)
+\]
+は単射である．特に $\det N$ が滑らかな四次曲線，または
+$\det\beta$ が滑らかな七次曲線を定める AS 点は，
+Jordanian 軌道閉包の境界に入らない．
+\end{proposition}
+\begin{proof}
+冪等元を固定する正規化導分を用いると，
+$\operatorname{Lie}(\operatorname{Stab}_G(u))
+ =\operatorname{HH}^1(\Lambda_u)$ である．
+実際，導分は隣接矢印上の三つの線形写像で決まり，$R,S$ を保つ条件が
+stabilizer の微分方程式になる．頂点の対角内的導分は隣接矢印の三つの
+スカラー作用をちょうど与えるので，$\operatorname{PGL}$ を用いることで除かれる．
+従って $\dim Gu=71-\dim\operatorname{HH}^1(\Lambda_u)$ である．
+$\dim\mathcal D=70$ で，その境界は $G$ 不変な真の閉部分だから次元は高々69である．
+これが最初の不等式を与える．
+
+次に $B$ の射影的作用が自明な stabilizer の元を考える．
+$B$ 上の作用を恒等写像に正規化すると，$R\subset A\otimes B$ の保存は
+第一 Kronecker 表現の自己同型を与える．その Schur 性から $A$ 上の作用は
+スカラーであり，$\operatorname{PGL}(A)$ では自明である．
+同様に $S\subset B\otimes C$ の保存と第二表現の Schur 性から
+$C$ 上の作用も射影的に自明となる．従って射の核は自明である．
+
+$\operatorname{PGL}(B)$ の像は $\det N$ および $\det\beta$ の零点集合を保つ．
+滑らかな平面四次・七次曲線は種数がそれぞれ3・15なので，その自己同型群の
+Lie algebra は零である．曲線を点ごとに固定する射影変換も恒等変換だけなので，
+いずれかの曲線が滑らかなら stabilizer の Lie algebra は零である．
+従って $\operatorname{HH}^1(\Lambda_u)=0$ となり，最初の不等式と両立しない．
+\end{proof}
+
+\begin{remark}
+従って Jordanian 境界の AS 分類に限れば，次の具体的な追加補題で十分である：
+「本型の AS 対象で $\dim\operatorname{HH}^1\ge2$ のものは MU だけである」．
+この高対称性分類は未証明であり，ここでは主張しない．
+上の命題はその課題を有限の導分方程式と平面上の正次元群作用へ絞るものである．
+\end{remark}
+
+\begin{proposition}[閉残余の一般点への条件付き還元]
+\label{loc:residual-generic-reduction}
+$Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
+$\mathcal K\subset Y$ を Corollary~\ref{loc:known-locus-open} の既知開部分とする．
+逆 Serre 検査の減少開集合を
+$Y_n=Y\cap U_n$ と書く．閉残余
+\[
+                  \mathcal R=Y\setminus\mathcal K
+\]
+の被約構造の既約成分を $\mathcal R_1,\ldots,\mathcal R_m$，
+それぞれの幾何学的一般点を $\overline\eta_i$ とする．
+次の条件は同値である．
+\begin{enumerate}
+ \item 本型の全幾何学的 AS 点は $\mathcal K$ に属する．
+ \item すべての $\overline\eta_i$ が AS ではない．
+ \item 各 $i$ に対して，ある有限段 $n_i$ で
+       $\mathcal R_i\cap Y_{n_i}=\varnothing$ となる．
+ \item ある有限段 $n$ で，開部分集合として $Y_n=\mathcal K$ となる．
+\end{enumerate}
+特に条件2が証明できれば，$n=\max_i n_i$ で全残余を一度に排除できる．
+$\mathcal R=\varnothing$ の場合には任意の正整数 $n$ を取ればよい．
+\end{proposition}
+\begin{proof}
+$Y$ は有限型なので $\mathcal R$ の既約成分は有限個である．
+全 AS 対象は始点と末端の gate を満たすので $Y$ に入り，
+その幾何学的点の集合は $\bigcap_{n\ge1}|Y_n|$ である．
+また既知族の AS 性から $\mathcal K\subset Y_n$ がすべての $n$ で成り立つ．
+
+条件1は条件2を与える．条件2を仮定すると，
+各 $\overline\eta_i$ はある一つの有限段の逆 Serre 検査に失敗する．
+消滅条件と体拡大との両立性により，通常の一般点 $\eta_i$ も
+$Y_{n_i}$ に属さない．ところが $\mathcal R_i\cap Y_{n_i}$ は既約空間 $\mathcal R_i$ の
+開部分であり，非空ならその一般点を含む．従ってこれは空となり，条件3を得る．
+減少性により $n=\max_i n_i$ はすべての $\mathcal R_i$ を排除する．
+$Y=\mathcal K\cup\mathcal R$ と $\mathcal K\subset Y_n$ から条件4が従う．
+条件4と $\mathrm{AS}\subset Y_n$ から条件1が従う．
+\end{proof}
+
+\begin{remark}[この還元の実際の未解決点]
+ここで調べる一般点は，$\mathcal I_8$ や全逆向き射影 rank locus の一般点ではなく，
+\emph{両端の有限 gate を課し，既知の開部分を除いた閉残余}の各成分の一般点である．
+既知成分の境界もこの残余に含まれるので，成分の網羅と境界排除を取り落とさない．
+この命題は，その各一般点が非 AS であることや，対応する $n_i$ の有効上界を
+まだ与えていない．従って新たな一様有限判定の無条件の証明ではない．
+有限個の閉点での標本計算や，単なる connectedness・proper 性を
+条件2の代用にしてはならない．
+\end{remark}
 
 \begin{remark}\label{loc:higher-equations}
 相対 Poisson 模型ではすべての方程式が $\pi$ に関して二次なので，

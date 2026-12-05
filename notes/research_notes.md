@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.16
+2026-12-05 / v0.17
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -35,6 +35,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 点別完全性による幾何的第一関係の認識 | `rev:fiberwise-mukai-recognition`–`rev:geometric-open-gate` | h=hT2、中央fiber完全性、幾何的第一関係が同値。端束のdet/acyclic/生成性を証明してBKMの一意性を使い、RHomで元Nを回収。16-minorのproper像の補集合が開gate。AS⇒gateは次の剛性認識で証明。 |
 | K3剛性による全域一意性・有限AS判定・族 | `rev:rigid-geometric-recognition`, `rev:constant-beta-all-as-unique`, `rev:classical-finite-as-gate`, `rev:constant-beta-family-isomorphism` | 全smooth定階数6βでExt²Λ(I0,P0)=0 ⇔ F_N剛性 ⇔ 全点中央完全性 ⇔ 幾何N ⇔ AS。K3上の剛cohomology、端Mukai vector、有限不良点の別切断での排除を複数AIで独立点検。始点商Q_in×T≅Tを任意base change込みで証明。全射影rank locusの非AS成分は別。 |
 | MUのZariski局所分類と逆向き像 | `loc:a1-invariant-ideal`–`loc:reverse-zariski-image` | 古典77次元族のétale被覆とPGL2不変境界排除でI8のMU開近傍全幾何学的点を既知二族で覆う。逆像R[[102]]、被約成分111/104・交差102・接114。本文証明とAI独立点検。全域分類ではない。 |
+| 既知全領域の開性と閉残余 | `loc:nonmu-classical-open`, `loc:known-locus-open`, `loc:residual-generic-reduction` | 非MU古典点のI8_redはsmooth77次元、実際の古典AS開近傍を持つ。K=全古典族∪Jordanian軌道は開。Y=W_in∩Wの閉残余の全幾何genericが非ASなら、一つの有限Serre段で全排除できるという条件付き同値。一般点判定と全成分同定は未完了。 |
+| Jordanian境界の自己同型制限 | `loc:jordanian-boundary-symmetry` | 境界ASでdim HH¹≥2。両端Schurからstabilizer→PGL(B)単射。smooth第一quartic・第二septicはこの境界外。高対称ASをMUへ限定する証明は未完成。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
@@ -57,6 +59,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 滑らかな判別曲線と最小端因子 | `net:smooth-theta-recognition`, `net:right-kernel-curve`, `ptd:smooth-quartic-endpoint` | 一般4×4 netのdetが滑らかならD3(N)≅Cを非被約基底上の相互復元で証明。対称性は仮定しない。BeauvilleのL、L²=ω、左右の次数6埋込みを比較。非対称の厳密例はκrank7・接次元1。 |
 | 第二netの階数と半安定性 | `cpp:corank-one-semistable`, `cpp:unstable-rank-drop` | 可逆成分ありなら半安定。任意の奇数次元で全点corank1なら交代性なしで安定。七次元不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。Jordanianの可逆成分をQ上で確認。 |
 | 定階数六の外の判別七次曲線 | [completion_extensions.md](completion_extensions.md) §11 | 既知Jordanianのdetは直線と三conicの積。滑らかなdet βを持つ別の固定βでは二次元の非AS polystable族があり、指定点のκrank20・Petri rank17・End次元3を厳密検算。射影rank条件だけからの排除の障害であり、新しいAS対象ではない。 |
+| smooth septicの小さい半安定分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded` | 安定二次因子のκrank≥8、等号の両巡回標準形から一次因子との階数保存拡大が両方向で零。1⁴とSchurな2+1+1を全排除。Γ Ext¹=kerμと反復拡大でp=qも扱う。2+2、3+1、安定N4は未解決。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
@@ -152,6 +155,14 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 I8の全schemeの完成R[[68]]から、第二quotientのGL7 frame49方向を加え、第一netの自由なPGL4軌道15方向を除くと、逆向き閉像はR[[102]]となる。被約成分111/104、交差102、接114である。GL7のscalarもβを変えるため49を48へ替えない。独立にGL3×GL7×GL7の107方向から自明中心2とMU stabilizer3を除くと軌道102となる。`verify_reverse_mu_fiber.py` はβ側Petri50・結合50・消去後33・軌道102・横断重みV8⊕V2をQ上で確認する。
 
 この被覆は幾何学的対象の分類であり、被約族の和を非被約I8そのものと同一視しない。全域の追加AS成分、full hullの残る係数は別の問題である。
+
+### 全古典領域の開性と、閉残余の一般点
+
+非MUの任意のsmooth V22ではa=h0(T)≤1であり、a≤1の代数的変形基底Sを選べる。LPTの分類から相対Poisson schemeの被約部分は零切断だけとなる。変形比較により被約hullは6+a次元の正則環であり、軌道71−a方向を加えるとI8_redは77次元で滑らかである。例外Mukai束をétale局所で延長したcanonical族と軌道の横断方向を合わせ、接同型から実際のétale開像を得る。不変sliceは不要なので、Autの単位成分がGaの場合も含む。証明は `loc:nonmu-classical-open`。
+
+従って全古典族とJordanian軌道の和KはI8のG不変開集合である。両端gateの交叉Yに対し、閉残余R=Y\Kの有限個の既約成分を調べる。各幾何学的一般点が非ASなら、それぞれ一つの有限開条件U_nを満たさない。既約空間の非空開集合は一般点を含むので、その成分全体が同じU_nで排除される。有限個のnの最大値でY∩U_n=Kとなる（`loc:residual-generic-reduction`）。これは全一般点の非AS性を仮定した正確な還元であり、現時点の一様有限判定ではない。既知成分の境界もRの成分に含まれる。全I8の成分や有限個の閉点標本だけを調べることとは異なる。
+
+Jordanian軌道の閉包Dは70次元で境界は高々69次元なので、境界AS点で71−dim HH¹≤69、従ってdim HH¹≥2となる。両端Schurならstabilizer→PGL(B)は単射であり、滑らかな第一四次曲線・第二七次曲線の自己同型Lie代数は零なので、そのような点はDの境界に入らない（`loc:jordanian-boundary-symmetry`）。「HH¹次元≥2のASはMUだけ」という補題は未証明だが、Jordanian境界を閉じる十分な目標である。全残余の分類には、別の成分・古典境界も必要である。
 
 ### 第一 net への射影に現れる余分な成分
 
@@ -345,6 +356,6 @@ Pym の Painlevé VI と同変束の提案は既知の研究提案である。�
 
 ## 9. 保存と次の再開
 
-現在の主稿・コード・証明書・文献だけで研究を再開できる。最優先はI8全域のAS条件と全軌道の分類である。MUのZariski近傍は既知二族で分類し、全smooth定階数6βではK3剛性から全AS一意性・有限判定・始点商のscheme同型を得た。次は定階数6の外の第二netと、特異な古典側の境界に集中する。conormalだけでは足りない厳密例、固定二平面κ核の次元≤2、4×3定階数二空間の補助分類は [apolar幾何ノート](apolar_geometry.md) §10に保持する。full hullの残る冪零係数、切断環・Serre偏極の比較は全分類への寄与に応じて進める。原稿、論理点検、計算、組版、保存の状態は [再現手順](../docs/reproduction.md) を参照する。
+現在の主稿・コード・証明書・文献だけで研究を再開できる。最優先はI8全域のAS条件と全軌道の分類である。全smooth定階数6βではK3剛性から全AS一意性・有限判定・始点商のscheme同型を得た。全古典族とJordanian軌道は開なので、次は両端gateを課した閉残余の各成分の一般点に集中する。smooth septicで残る2+2・3+1・安定N4、Jordanian境界のHH¹≥2、特異な古典境界が具体的な入口である。conormalだけでは足りない厳密例、固定二平面κ核の次元≤2、4×3定階数二空間の補助分類は [apolar幾何ノート](apolar_geometry.md) §10に保持する。full hullの残る冪零係数、切断環・Serre偏極の比較は全分類への寄与に応じて進める。原稿、論理点検、計算、組版、保存の状態は [再現手順](../docs/reproduction.md) を参照する。
 
 幾何的threadへの認識は [apolar_geometry.md](apolar_geometry.md) に整理した。束条件からTor定階数6、滑らかさを加えると全点CM twisted cubic対応・基本完全列・full very strong例外列・元のq,βとの積の一致を得て、canonical AS性まで認識する。全ASの網羅と同じ第一関係上の別completion排除は未解決。

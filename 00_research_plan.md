@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数：現行研究方針
 
-2026-12-05 / v0.16
+2026-12-05 / v0.17
 
 ## 1. 最優先目標と完全分類の達成基準
 
@@ -31,79 +31,54 @@
 
 | 到達点 | 証明の所在と限界 |
 | --- | --- |
-| 全対象の有限 thread への復元 | `cls:global-bijection`。四頂点3RI代数との同型類上の全単射。BP/ELO/HIO の既知理論の適用。 |
-| 全候補を記述する I8 | `cla:incidence`。関係の次元 (4,14)、三次 overlap の次元8。有限 thread は Koszul だが無限 AS 条件は別。 |
-| 小さい末端検査 W | `rec:terminal-gate`。二行列の階数 (48,50) が Schur 性・固定第一関係での剛性を与える。AS⊂U1⊂W。 |
-| 候補の有限性と一様な候補数上界 | `rec:finite-completions`, `rec:uniform-candidate-count`。Q=W/PGL7 は第一 Grassmann 上で準有限・非分岐。各 fiber の候補数は一様有界。判定段数の一様上界とは異なる。 |
-| 固定第二関係の有限候補 | `rec:initial-schur-tangent`, `rec:finite-first-relations`。始点ブロック(1,16,32,64)の階数(15,17)で第一netもSchur・相対剛的。PGL4商は第二Grassmann上で準有限・非分岐。対称性・滑らかさは不要。第一netは自動的にθ半安定（`rec:first-net-semistable`）。 |
-| 逆向き射影空間と量子化直線 | `rev:projective-mu`, `rev:quantization-line`。MU/Jordanianの第二netの射影的fiberはSpec C、量子化直線への全scheme引戻しはA1。全AS第一関係は各一同型類。 |
-| MUの実際のZariski近傍 | `loc:zariski-known-cover`, `loc:reverse-zariski-image`。I8の開近傍は全幾何学的点が古典またはJordanianでAS。逆向き閉像の完成はR[[102]]、被約成分111/104・交差102・接114。近傍外は未分類。 |
-| 滑らかな古典側の第一netの安定性 | `rev:smooth-two-factor-bound`, `rev:three-factor-smooth-bound`, `rev:smooth-first-stable`。二次元因子rankκ≥12、三次元因子≥15により全厳密半安定分割を排除。半安定(4,4)・rankκ≤20なら安定。特異Xでは2+2と3+1が残る。 |
-| 滑らかな古典側の全AS一意性と有限判定 | `rev:rigid-geometric-recognition`–`rev:classical-finite-as-gate`。始点Ext²(I0,P0)=0 ⇔ 三項束複体の剛性 ⇔ 全点中央完全性 ⇔ 幾何的第一関係 ⇔ AS。全smooth定階数6 βで一意。半安定候補では単一Petri rank17で判定。 |
-| 古典側の始点候補商 | `rev:constant-beta-family-isomorphism`。全smooth定階数6 βの基底T上でQ_in×T≅T。非被約基底へのbase changeも含む。全射影rank locusの余分な非AS成分を排除するものではない。 |
-| 一様有限判定の正確な条件 | `rec:constructibility-equivalence`。全幾何学的点の AS locus が構成可能 ⇔ 開 ⇔ ある有限段階 Q_N と一致。成立自体と有効上界は未証明。 |
-| MU/Jordanian の固定第一関係 | `mug:global-uniqueness`, `juc:uniqueness`。同変性を仮定せず各一同型類。両 fiber では W=AS。 |
-| 古典側の構成 | `geo:canonical-AS`, `rev:constant-beta-existence`。第一関係側の束条件＋滑らかさに加え、全点rank6で等方三様体が滑らかな任意の第二netに幾何的AS completionを構成。全smooth古典的第二netで全AS一意性も証明した。第一関係を固定した一般の別completionはなお別問題。 |
-| canonical 束境界の全排除 | `apo:pfaffian-non-as`, `apo:d2-non-as`, `apo:canonical-bundle-necessary`。s=t=0・canonical exact-rank locusではD6の全点で末端Ext²≥3、D2の全点で≥1。canonical AS⇒束条件。同じ第一関係の別completionを排除しない。 |
-| 射影的 MU fiber と伝播 | `bfb:projective-mu`, `cpp:classical-open-uniqueness`。半安定 MU fiber は Spec C。MU を含む古典側開集合では半安定 completion は canonical。第二 net の全 AS 半安定性は未解決。 |
-| 不安定候補の端因子 | MUのD3は既知Jacobian二重twisted cubic、D4は点評価によりMU三様体そのもの（`ep:four-point-recognition`）。認識は古典開へ伝播し、(4,3)/(3,4)型のSchur拡大を排除（`ep:four-classical-open`）。 |
-| 滑らかな第一判別曲線 | `ptd:smooth-quartic-endpoint`。対称性を仮定せずD3(N)をdet Nの四次曲線とscheme同定。対称化は非有効線束Lのtheta条件L²=ωと同値（既知Beauville理論）。ASがtheta条件を強制するかは未解決。 |
-| 第二netによる不安定候補の制限 | `cpp:corank-one-semistable`, `cpp:unstable-rank-drop`。可逆成分ありなら半安定、全点rank6なら安定。従って不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。 |
-| 有限条件の限界 | `cmp:non-as-component` の92次元非AS成分、`apo:frobenius-not-koszul` の88次元 Frobenius・非Koszul例。これらは特定の候補・条件を排除し、同じ第一関係の全completionを排除する定理ではない。 |
-| MU の局所構造と既知量子化 | 被約 hull は9次元可換枝と2次元冪零錐。full hull の nilradical 指数3、平方長699、4-jet 還元。非零 Jordanian は HH=(1,1,0,4) で剛的。degree22 minifold・E8中心の有効な証明と証明書も保持。 |
+| 全対象の有限表示 | `cls:global-bijection`, `cla:incidence`。全ASを四頂点3RI代数とincidence I8へ移す。有限threadのKoszul性と全逆Serre反復は別条件。 |
+| 両端の有限候補 | `rec:terminal-gate`, `rec:initial-schur-tangent`。末端階数(48,50)、始点階数(15,17)からSchur性・固定関係での剛性。両方向の商は準有限・非分岐。全AS第一netは自動的に半安定。 |
+| 滑らかな古典側の完全な認識 | `rev:rigid-geometric-recognition`–`rev:classical-finite-as-gate`。全smooth定階数6の第二netで、始点Ext²(I0,P0)=0 ⇔ 三項複体の剛性 ⇔ 全点中央完全性 ⇔ 幾何的第一関係 ⇔ AS。全AS completionは一意。 |
+| 古典側の族・第一netの安定性 | `rev:constant-beta-family-isomorphism`, `rev:smooth-first-stable`。始点商Q_in×T≅Tは任意base change込み。半安定rankκ≤20候補は全て安定なので、AS判定は単一Petri rank17となる。全射影rank locusの非AS成分は別。 |
+| 既知族全体の開性 | `loc:nonmu-classical-open`, `loc:known-locus-open`。非MU古典点でI8_redは滑らか77次元で、全点が古典ASとなる実開近傍を持つ。全古典族とJordanian軌道の和KはI8の開集合。全I8の被約性は主張しない。 |
+| 完全分類の閉残余への帰着 | `loc:residual-generic-reduction`。Y=W_in∩W、R=Y\K。全既知族での網羅は、Rの有限個の成分の幾何的一般点が全て非ASであることと同値。成立すれば一つの有限逆Serre段で全排除できる。一般点の判定・成分の同定は未完了。 |
+| 非定階数六の小さい分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded`。det βがsmooth septicなら安定二次因子のκrank≥8。等号では両巡回標準形を持ち、一次因子との階数保存拡大は両方向で零。1⁴とSchurな2+1+1を全排除。2+2、3+1、安定N4は残る。 |
+| Jordanian境界の制限 | `loc:jordanian-boundary-symmetry`。境界AS点はdim HH¹≥2。両端Schurならstabilizer→PGL(B)が単射なので、滑らかな第一四次・第二七次判別曲線の点はこの境界に入らない。高対称ASの全分類は未証明。 |
+| MU/Jordanianの固定関係分類 | `mug:global-uniqueness`, `juc:uniqueness`, `rev:quantization-line`。同変性なしで両第一fiberは一意、逆向き量子化直線は全schemeとしてA1。MUの実Zariski近傍と逆向き閉像も認識。 |
+| 特異な古典境界と障害例 | `cnb:singular-conormal-rank`, `cnb:degenerate-hessian`。conormal次元1・局所hypersurface性を証明したが、Hessian rank3の例がある。特異点を通るsmooth Cartier K3は存在せず、滑らかな場合の証明をそのまま延長できない。 |
+| 有効な補助結果 | canonical束境界D6/D2の全排除、D3/D4のscheme認識、滑らかな第一quarticと端因子、MUのfull hull・4-jet・nilradical、Jordanian剛性・degree22 minifold・E8中心を保持する。詳細な証明索引は研究ノート§2。 |
+| 全域の有限認識 | `rec:constructibility-equivalence`。全AS locusの構成可能性・開性・一様有限判定は同値だが、全域での成立と有効段数は未証明。候補数の一様上界と判定段数を区別する。 |
 
-上表の「証明の所在」は本文に証明があることを示す。今回の論理点検・計算の実行・形式証明器による確認・先行性の最終確認は [再現手順](docs/reproduction.md) で別々に記す。形式証明器、人手による全体監査、先行性の最終確認は未了。
+本文にある証明、今回のAI論理点検、実行した厳密計算は [再現手順](docs/reproduction.md) で区別する。形式証明器、人手による全体監査、先行性の最終確認は未了。完全分類はまだ完成していない。
 
-## 4. 最短経路の再評価
+## 4. 完全分類への現在の最短経路
 
-### A. 一様判定段数の探索を分類の前提にしない
+### A. 既知開集合を除き、閉残余の一般点を調べる
 
-最も直接的な目標は、準有限な候補商 Q の中で AS locus の像を、有限個の代数族と排除条件によって決めることである。有限表示の代数族で AS locus 全体を覆えれば、Chevalley と `rec:constructibility-equivalence` により一様な有限判定段数の存在は後から従う。先に際限なく逆 Serre 反復の段数を増やす必要はない。
+研究の主対象は **Y=W_in∩W の閉部分 R=Y\K** とする。Kは滑らかな古典族と非零Jordanian軌道の和であり、開性を証明した。Rには既知成分の境界と、Kを避ける追加成分の両方が含まれる。この有限型閉部分の各既約成分について、幾何学的一般点を調べる。
 
-候補数が一様有界でも段数は一様とは限らない。第一関係を一点固定した計算や、連続した二段での検査結果の一致を、全次数の停止証明として使わない。MU に接続しない成分を排除する仕事を優先する。
+各一般点が非ASなら、それぞれある有限の逆Serre検査で失敗する。その検査は開条件なので、一般点を含まない既約成分上では全点で失敗する。有限個の失敗段の最大値でR全体を排除でき、網羅性と一様有限判定を同時に得る。これは条件付きの還元であり、Rの成分や一般点の非AS性を既に求めたという意味ではない。
 
-### B. 自動半安定な第一 net を用いる逆向き射影空間を優先する
+このため先に逆Serre反復を際限なく増やすことや、全逆向き射影rank locusの余分な非AS成分を全分類することは優先しない。第一netの半安定性が全ASで自動的なので、逆向き射影空間を受け皿に使いながら、両端gateを保持して残余を層別化する。connectednessやproper性だけから既知族の網羅を推論しない。
 
-**最優先の経路は、第二 net β を固定し、始点gateを保った候補商の像を、半安定な (4,4) 第一 net の射影的 rankκ≤20 空間の中で分類することである。** 始点gateから第一netはSchurとなり、四次元のEuler不等式だけで半安定性が従う。この射影空間は全AS候補を受け止めるので、第二netのAS⇒半安定を分類の必須前提に置く必要はなくなった。
+### B. 第二netの幾何に応じて残余を分ける
 
-MUの第二netに対する射影的fiber全体はSpec Cであり、proper性からMU開近傍Ωで相対射が閉埋め込みとなる。量子化族のトーラス作用により、Jordanianの第二netも同じ一点性を持ち、全量子化直線への引戻しは直線そのものとなる。
+滑らかな定階数6の第二netは解決した入力である。K3切断上の剛性から全点完全性が従い、全ASは幾何的第一関係になる。この範囲の追加安定候補の点別列挙を続ける必要はない。
 
-MUの形式二枝を実際のZariski近傍へ移す問題も解決した。古典77次元族のétale被覆と、PGL2不変なA1横断切片の境界排除により、I8のMU開近傍は全幾何学的点が古典またはJordanianである。逆向き閉像Zの全点もASで、完成はR[[102]]、被約成分111/104、交差102、接114となる。Ωの全βに候補が存在するのではなく、存在locusがこの閉像の支持に一致する。
+**特異な定階数6**では、厳密半安定型2+2と3+1、安定N4が残る。2+2の拡大写像μは4→16、3+1は三次元因子rank≤14を要求する。conormal次元1・固定二平面支持核の次元≤2を入力とし、Picard格子・因子性と剛性を比較する。Hessian非退化を仮定しない。K3上のPicard数1と、全点をsmooth K3で検査する二段階は特異境界では使えない。
 
-**滑らかな定階数6の第二netは、全AS一意性と有限判定まで解決した。** 三項複体F_N=[K_N⊗O→R⊗Q→A⊗U*]は、始点のExt²(I0,P0)=0から剛的となる。反標準K3への制限は剛性を保ち、各cohomology sheafも剛的である。Picard数1のK3上では局所自由性とMukai vectorから両端rank2・中央零を強制し、残る有限不良点はそこを通る別のsmooth K3切断で排除する。従って全点でh=hT=2となり、幾何的認識定理を適用できる。
+**可逆成分を持つβ**では、滑らかな判別七次曲線の部分から始める。β=(I,X,X²+uℓ)という巡回標準形と拡大消滅でSchurな2+1+1型を排除した。次は2+2、3+1、安定N4の始点剛性を調べる。一般のsmooth septicは次数14のacyclic直線束で表示できる。実際に射影fiberには二次元の非AS polystable族があり、指定点はκrank20・Petri rank17でもEnd次元3である。rank条件だけから判別曲線の特異性を求める方法は使えない。
 
-この範囲では **AS ⇔ 始点Ext²(I0,P0)=0 ⇔ 幾何的第一関係** であり、非分岐な始点商も幾何的切断によって基底Tと同型になる。一般のrankκ20候補がすべて幾何的という主張は不要で、剛性を満たさない候補を有限条件で排除できる。半安定候補は既に全て安定なので、判定は32→64のPetri行列のrank17一つとなる。
+**det β≡0で階数が落ちるβ**も独立の残余として保持する。可逆成分ありなら半安定、全点rank6なら安定なので、不安定な第二netはこの範囲だけである。端因子D3/D4、中央m≤2、connecting map μと末端Petriを併用する。第二netのAS⇒半安定は有力な補助命題だが、分類の必須前提には置かない。
 
-このため最短経路は、解決したsmooth古典側の点別行列分類から、**特異な等方三様体を持つ定階数6の境界と、定階数6でない第二netの全AS像**へ移る。conormal条件単独では4×3核空間の次元和≤4は従わず、安定Hankel netによる厳密な障害例を得た。実際のκ核では固定二平面支持の次元を2以下に抑えられるが、全域認識を閉じた入力はK3上の剛性である。この障害と補題はapolar幾何ノートに保持する。
+### C. 既知成分の境界と必要条件を混同しない
 
-定階数6の外では、β=(I,D,D²+uvᵗ)に滑らかな判別七次曲線を持たせ、固定βの射影fiberに二次元の非AS polystable点族を構成した。指定の一点ではκrank20・Petri rank17でもEnd(N)は三次元である。従って射影rank locusやPetri階数だけからdet βの特異性を結論することはできず、始点gateを保持することが短縮の要点となる。既知Jordanianの七次判別式は直線と三つのconicの積であり、軌道の識別に使えるが、全非古典ASでの必要性は未証明。入力と再現はextensionノート§11に置く。
+Jordanian境界のAS点はHH¹次元≥2なので、有限の導分方程式とPGL3の正次元部分群を使う。「この型の高対称ASはMUだけ」を証明できればJordanian境界の分類は閉じるが、この補題自体は未証明である。
 
-特異なX_βでは、従来の2+2型の4→16拡大写像μと3+1型のrank≤14因子が引き続き問題となる。K3のPicard数1を無条件に仮定せず、conormal次元1・局所hypersurface性は証明したが、Hessian rank3の反例もある。特異点の高次型・因子性・切断のPicard格子を先に確定する。MU近傍外の一般βの追加AS成分は独立した残存部分である。
+第一netの対称化、標準Betti型s=t=0、canonical性、束条件、Xの滑らかさは別の条件である。canonical exact-rank locusのD6/D2排除は同じ第一netの別completionを排除しない。det Nがsmooth quarticなら(C,L)、deg L=2、H*(L)=0で表され、対称化はL²=ω_Cに相当するが、ASがtheta条件を強制するかは残る。既知Jordanianの七次判別式は直線と三conicの積であり、全非古典ASにこの形を課す根拠はまだない。
 
-第二netの不安定候補を除外する従来の方法も補助経路として保持する。可逆成分があれば半安定、全点rank6なら交代性なしで安定なので、不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。MUのD4を点評価の三様体として認識し古典開へ伝播した結果、純粋な(4,3)/(3,4)端因子の拡大は非零HomによりSchurでない。残る(3,2)部分因子・(2,3)商はD3の曲線表示、中央m≤2、connecting map μとともに扱う。詳細の正本は[extensionノート](notes/completion_extensions.md)。
+## 5. 着手順と達成の判定
 
-### C. 対称 net の十分条件を、仮定を分けて必要条件へ近づける
-
-対称化可能性、標準 Betti 型 s=t=0、canonical 構成が定義されること、束条件、等方三様体の滑らかさ、同じ第一関係での他 completion の不存在は別の命題である。現在の束条件・滑らかさからの構成を、これら全部の必要性へ読み替えない。
-
-s=t=0かつcanonical exact-rank locusでは、束条件の二境界D6・D2の全点を排除した。D6は末端Ext²≥3、D2は≥1である。両方とも支配的六変数族の関数体上のPetri核を構成し、既約性と小行列式の閉条件で全点へ延長する。従ってこの範囲では **canonical AS⇒束条件** が必要となった。
-
-ここで次に調べるべきものは、同じ境界の標本追加ではなく、等方三様体の滑らかさの必要性、s,tの不良、別completionの有無である。束条件＋滑らかさ⇒canonical ASは既に証明済みなので、特異な等方三様体のときに幾何的比較のどの部分が残るかを確定し、必要性の残る一段を狙う。
-
-### D. 非対称側と追加成分を見落とさない
-
-MU/Jordanian の二つの第一関係軌道の分類は完了している。次は Q→Gr(4,12) の像、特に対称化不可能で Jordanian 軌道にも入らない第一関係を調べる。可換族と既知の剛的非可換軌道が全対象を尽くすことは予想的な候補であり、全分類定理ではない。滑らかなdet Nの範囲では、一般の第一netを(C,L)、deg L=2・H*(L)=0で表し、対称化可能性をL²=ω_Cという具体的な条件へ移した。ただし非thetaの場合にもD3(N)≅Cは非空である。端因子の存在だけではLをthetaへ制限できない。
-
-第二netがconstant rank6なら既知理論で交代化でき、dual-socle quarticを得る。しかしその四次曲線とdet NはScorza対応を介する別対象である。等方三様体が滑らかなら幾何的AS completionの存在はScorzaの一般性を使わず全域で得られた。始点の剛性条件を満たすNは全域で幾何的第一関係と認識できるが、rankκ20だけの任意のNを幾何的とする主張や、Scorza theta pairの全域表示は別問題である。Jordanianのβ(1,1,1)は可逆であり、全ASにconstant rank6を課すことはできない。
-
-## 5. 着手順と停止基準
-
-1. **定階数六の外のAS像と追加成分。** 始点・末端gateを保った逆向き候補商を使い、可逆成分を持つ第二net、至る所特異だが階数落ち込みを持つ第二netを分けて調べる。滑らかな判別七次曲線では次数14のacyclic直線束の表示と始点のSchur性・剛性を結ぶことから着手する。二次元の非AS族は既にあるので、射影fiber全体の空性を狙わない。MUのZariski被覆とJordanian軌道は入力とし、そこに接続しない成分の存在・排除を明示する。有限標本や局所二成分性から大域の網羅を推定しない。
-2. **特異な定階数六境界。** X_βの特異点・Picard群・Weil因子群を調べ、K3切断上の剛性議論の延長条件を特定する。二次元因子rank10からの特異点構成、2+2のμ:Ext¹→Hom（4→16）、3+1因子、安定N4の固定二平面核上界を使う。全候補へのAS排除が目標であり、canonical completionだけの失敗を全排除へ読み替えない。
-3. **残る最小端因子とtheta条件。** 古典開で残る(3,2)部分表現・(2,3)商を、D3(N)の曲線表示、μ(e)=0、Hom消滅、中央m≤2、第二netのrank-drop、他の逆Serreブロックで検査する。det Nが滑らかな範囲ではAS⇒L²=ωを狙う。第二netの半安定性は有力な補助命題であり、逆向き分類の前提ではない。
-4. **canonical必要性と全被覆。** 束境界の排除を入力として、s,tの不良、非canonical completionを検査する。全AS像の族と排除が揃った範囲で `rec:algebraic-cover-criterion` を適用する。smooth古典側では有限AS判定と族の同型が完成しており、同じ検査の反復を優先しない。
-5. **分類に必要な局所モジュライ構造。** full hullの実際の2,3,4次係数、qgrとtiltingの比較、Serre環と中心の同定は有効な未解決問題だが、全対象の被覆・排除より優先しない。保存済みの証明・計算・着想は削除しない。
-6. **先行性と証明の監査。** PymのMU量子化、Faenziの同変例外列、BP/ELO/HIO/Grant–Iyama、BKMとIshii–Ueharaの一般定理は既知の入力。新しい認識・排除・有限AS判定の仮定と証明を独立点検し、一次資料との比較を更新する。主稿の証明、AI点検、厳密計算、人手の査読、形式証明器を区別する。
+1. **閉残余の層別化と一般点。** Yの両端gateを保ち、βのrank・判別曲線・第一netの安定因子型でRを分ける。まずsmooth septicの2+2、3+1、安定N4で剛性障害を求める。全Rの既約分解・一般点の表示は未実行であり、部分stratumの排除を全分類としない。
+2. **Jordanian境界の高対称候補。** HH¹≥2とstabilizer⊂PGL(B)を入口に、有限の導分方程式を解く。滑らかな第一quartic・第二septicの候補は境界外なので、特異・非被約判別曲線を優先する。
+3. **特異な古典境界。** Xの特異型・Picard群・Weil因子群を確定し、2+2のμ、3+1の低階数因子、安定N4の束複体を検査する。canonicalだけでなく全AS候補の排除または構成が達成基準。
+4. **網羅性と有限認識。** 各閉残余成分の一般点で失敗するSerre段を得た場合は、成分全体へ伝播して `loc:residual-generic-reduction` を使う。新しい一般AS点が出た場合はその族・同型判定を構成し、既知開集合の更新を検討する。
+5. **証明・先行性の監査。** 新しいK3認識、古典開性、巡回拡大消滅、境界制限を一次資料と独立点検にかける。full hullの残る係数、qgrとtilting、Serre環と中心の比較は保持しつつ、全被覆・排除より優先しない。
 
 ## 6. 研究一般の原則と保存許可
 

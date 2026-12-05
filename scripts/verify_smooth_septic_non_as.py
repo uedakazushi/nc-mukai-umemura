@@ -4,6 +4,8 @@
 Default smoothness verification is exact over F_101; projective properness
 then proves smoothness in characteristic zero.  --rational-smoothness runs
 the same three affine Jacobian ideal calculations directly over Q (~33 s).
+The connecting-map formulas are also checked over Q in the three cases
+used by the cyclic-vector proof of the small-partition exclusion theorem.
 """
 import argparse
 import json
@@ -26,6 +28,71 @@ def data():
     point, other = [0, -1, 1], [2, -3, 1]
     n4 = [sp.diag(n2[b], point[b], other[b]) for b in range(3)]
     return beta, n2, point, other, n4
+
+
+def check_septic_cross_extensions():
+    """Check signs and representatives of all cases; not a sampling proof."""
+    t = sp.symbols('t')
+    a = sp.symbols('a0:3')
+    b = sp.symbols('b0:3')
+    p = sp.symbols('p0:3')
+    h0, h1 = sp.symbols('h0 h1')
+    polynomial = b[0]+(b[1]-a[0])*t+(b[2]-a[1])*t*t-a[2]*t**3
+    gauge = {a[i]: -h0*p[i] for i in range(3)}
+    gauge.update({b[i]: -h1*p[i] for i in range(3)})
+    assert sp.expand(polynomial.subs(gauge)-(h0*t-h1)*sum(
+        p[i]*t**i for i in range(3))) == 0
+
+    x = sp.zeros(7)
+    for i in range(6):
+        x[i, i+1] = 1
+    u = sp.eye(7)[:, 6]
+    ell = sp.eye(7)[0, :]
+    assert rank(sp.Matrix.hstack(*[x**i*u for i in range(7)])) == 7
+    assert rank(sp.Matrix.vstack(*[ell*x**i for i in range(7)])) == 7
+    beta = [sp.eye(7), x, x*x+u*ell]
+    standard = [sp.Matrix([[1, 0], [0, 0]]),
+                sp.Matrix([[0, 1], [1, 0]]),
+                sp.Matrix([[0, 0], [0, 1]])]
+    kappa = sum((sp.kronecker_product(n, m) for n, m in zip(standard, beta)),
+                sp.zeros(14))
+    assert rank(kappa) == 8
+    kernel = sp.Matrix.hstack(*kappa.nullspace())
+    cokernel = sp.Matrix.hstack(*kappa.T.nullspace()).T
+    quotient = sp.eye(7)[:6, :]
+    assert quotient*u == sp.zeros(6, 1)
+    poly_at_x = b[0]*sp.eye(7)+(b[1]-a[0])*x+(b[2]-a[1])*x*x-a[2]*x**3
+    report = []
+    for point, expected_pair in [([1, 0, 1], [True, True]),
+                                  ([0, 0, 1], [True, False]),
+                                  ([0, 1, 0], [False, True])]:
+        matrix = sum((point[i]*beta[i] for i in range(3)), sp.zeros(7))
+        assert rank(matrix) == 6
+        k = matrix.nullspace()[0]
+        q = matrix.T.nullspace()[0].T
+        assert [point[2] != 0, (ell*k)[0] != 0] == expected_pair
+        raw = sum(((b[i]*sp.eye(7)-a[i]*x)*beta[i]*k for i in range(3)),
+                  sp.zeros(7, 1))
+        formula = poly_at_x*k-a[2]*x*u*(ell*k)[0]
+        assert (quotient*(raw-formula)).applyfunc(sp.expand) == sp.zeros(6, 1)
+
+        forward, reverse = [], []
+        for arrow in range(3):
+            for entry in range(2):
+                delta = sp.zeros(2, 1)
+                delta[entry, 0] = 1
+                forward.append(cokernel*sp.kronecker_product(delta, beta[arrow])*k)
+                reverse.append((q*sp.kronecker_product(delta.T, beta[arrow])*kernel).T)
+        assert rank(sp.Matrix.hstack(*forward)) == 2
+        assert rank(sp.Matrix.hstack(*reverse)) == 2
+        report.append({'point': point, 'p2_nonzero': expected_pair[0],
+                       'ell_k_nonzero': expected_pair[1],
+                       'forward_connecting_rank': 2, 'reverse_connecting_rank': 2})
+    return {'field': 'Q', 'polynomial_coboundary_identity': True,
+            'cyclic_vector_dimensions': [7, 7], 'kappa_two_rank': 8,
+            'cases': report,
+            'scope': 'formula and representative checks of all three cases; '
+                     'the all-point theorem is proved by cyclicity, not sampling'}
 
 
 def main(rational=False):
@@ -92,6 +159,7 @@ def main(rational=False):
         'initial_Ext1_dimension': end_dimension-1,
         'initial_epsilon2_rank': petri_rank,
         'initial_Ext2_dimension': 32-(16-end_dimension)-petri_rank,
+        'cross_extension_checks': check_septic_cross_extensions(),
         'AS': False,
     }, indent=2))
 

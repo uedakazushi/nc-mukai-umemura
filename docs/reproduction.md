@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.16
+2026-12-05 / v0.17
 
 ## 1. 現行証明と今回の検証範囲
 
@@ -16,11 +16,15 @@ K3による全域認識は、反標準切断とSerre双対、hyperExtのE2^{1,0}
 
 相対Mukai族からの切断、非分岐対角による降下、全点を覆う開埋込みからQ_in×T≅Tとなる族の認識も独立点検した。Stacks Tags05W1,024Tを一次資料で確認。全smooth定階数6の第二netでのAS一意性と、始点Ext²=0の有限必要十分性を得るが、全射影rank locusの非AS成分を同定してはいない。
 
+非MU古典点の認識では、全smooth V22へのtilting・global formality比較、非reductiveな自己同型群の場合の通常の横断切片、被約Poisson schemeの零切断、例外Mukai束のétale局所延長、HKRの自然性と77次元の実際のétale開像を複数AIで独立点検した。親担当もKPS Theorem1.1.2、LPT Theorem9.1、BFT Theorem A・Appendix AのMM1.10を一次本文で確認した。これにより既知全領域Kの開性を得た。Jordanian境界のHH¹≥2、両端Schurによるstabilizer→PGL(B)単射、閉残余の幾何genericへの条件付き還元も論理点検した。残余成分の全列挙や各genericの非AS判定は未実行である。
+
 補助ノートでは、固定二平面に支持されるκ核の次元≤2と4×3定階数二空間の分類を論理点検した。`verify_four_factor_conormal_barrier.py` を構成担当と別担当がQ上で実行し、安定Hankel4のdetの滑らかさ（三Jacobian chart）、全conormal恒等式、rank2 minor、実際のκ核関係を不可能にするdet−109を確認した。この例はconormal条件だけの不十分性を示し、実際のAS候補の反例とは扱わない。
 
 特異境界では、conormal tensorのrank1/2排除と3×3可逆行列空間の次元上界からJacobian rank8・局所hypersurface性を論理点検した。`verify_singular_beta_hessian.py` はAの四maximal minors、六点のrank、九式のJacobian、接空間、唯一のconormal、Hessian rank3とdet0を構成担当と別担当がQ上で再実行した。全域rank6はmaximal minorsによる六点への帰着と合わせる。零方向の縮約cubic=0は計算的観察として出力するが、高次型・孤立性の結論には使用しない。
 
 `verify_smooth_septic_non_as.py` では、滑らかな判別七次曲線の三Jacobian chartを構成担当と親担当がQ上で確認し、F_101上の軽量モードも別途確認した。κの因子階数8,6,6・全階数20、End次元3、始点Petri rank17・Ext¹/Ext²の各次元2をQ上で検算した。指定点の検算と、曲線上の異なる二点を動かす二次元の非AS族の証明を区別する。`verify_regular_jordanian.py` も親担当が再実行し、既知正規形の七次判別式がzq(q+15z²)(q+120z²)の27/8倍である恒等式を追加確認した。いずれも他の候補のAS性や全域の網羅を判定しない。
+
+smooth septicの2+1+1全Schur排除については、可逆β0の選択、二次因子のrank8標準形、u/ℓの両巡回性、connecting mapの三つの全点場合分け、Γ加群のHom完全忠実性とExt¹=kerμ、各Jordan–Hölder段のrank加法、p=qを含む反復拡大の分裂を三つのAI担当が独立点検した。小さいQ上の検算を上のseptic scriptに統合し、親担当も最終統合版のdefaultを実行した。多項式coboundary恒等式、巡回次元7/7、三場合の両向きμrank2を確認。全点定理の証明を標本計算で代用していない。Q上の三Jacobian計算部分は変更せず、既に確認した結果を保持する。
 
 定階数6のβに対する安定(2,2)因子のrankκ≥10は、全三strataの次元36/47/48、独立な線型条件27/28、symplectic factorizationのfiber、Schur合同軌道49を複数AIで独立点検した。標本計算に依存しない証明であり、この下界自体に標本の大量計算や重複コードは不要である。この一般下界は特異Xを含む範囲で保持する。滑らかな場合は上記の強い下界で全厳密半安定分割を排除し、2+2のμ（4→16）と3+1のrank≤14は特異境界の残存条件として区別した。
 
@@ -125,7 +129,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_three_factor_pencils.py` | smooth βの三次元因子排除に使う三つの定階数二pencilとconormalの全線型解、mixedのdet=a³、Hankel形、交代三次空間、Veronese conic minorのQQ上の恒等式。全域排除・相対conic・Chern類の議論は本文による。 |
 | `verify_four_factor_conormal_barrier.py` | 安定Hankel4 netの三Jacobian chart ideal=(1)、三次元rank2空間のconormal恒等式、rank2 minor、実際のκ核を否定する六関係のdet−109をQ上で確認。一般βのAS性は検査しない。 |
 | `verify_singular_beta_hessian.py` | 定階数6の特異例の四maximal minors・六例外点・Jacobian rank8・四次元接空間・Hessian rank3をQ上で確認。高次型や孤立性は判定しない。 |
-| `verify_smooth_septic_non_as.py` | 滑らかな判別七次曲線を三chartのJacobian ideal=(1)で確認。defaultはF_101＋射影的proper性、`--rational-smoothness` はQ上で直接確認。κrank8+6+6=20、End次元3、ε1/ε2階数13/17をQ上で確認。固定βの別の安定NのAS性は未判定。 |
+| `verify_smooth_septic_non_as.py` | 滑らかな判別七次曲線を三chartのJacobian ideal=(1)で確認。defaultはF_101＋射影的proper性、`--rational-smoothness` はQ上で直接確認。κrank8+6+6=20、End次元3、ε1/ε2階数13/17をQ上で確認。巡回型のcoboundary恒等式と三場合の両向きμrank2もQ上で確認。全2+1+1排除は本文の全点証明による。残る2+2・3+1・安定N4のAS性は未判定。 |
 | `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
 | `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、保存済みの(0,0) MU/Jordanian二例はQ直接消去で確認済み。 |
@@ -178,7 +182,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.16をLuaLaTeX・latexmkで組版し、183頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、特異点のconormal命題とHessian退化例、K3剛性認識の証明、有限AS判定、全schemeの認識を現行PDFの8代表頁（1, 69, 71, 125, 126, 127, 128, 129頁）で表示確認した。401ラベル、52文献項目中48引用、89個のMarkdown相対リンクを検査し、参照切れはない。全183頁を拡大して再点検したという意味ではない。
+**組版確認の状態：** 2026-12-05に現行v0.17をLuaLaTeX・latexmkで組版し、190頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、smooth septicの巡回標準形・拡大消滅・小分割排除、非MU古典点の開近傍、既知領域の開性、Jordanian境界、閉残余の一般点への還元を現行PDFの8代表頁（1, 139, 140, 141, 166, 167, 168, 169頁）で表示確認した。K3認識と特異境界の証明も同日の組版・代表頁確認を終えている。413ラベル、52文献項目中48引用、88個のMarkdown相対リンクを検査し、参照切れはない。全190頁を拡大して再点検したという意味ではない。
 
 実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 

@@ -2085,3 +2085,192 @@ $3+1$ の和も $21>20$ となる．
 この安定性だけでは追加の安定候補は排除されない．AS 性による点別完全性と
 幾何的認識は，Theorem~\ref{rev:rigid-geometric-recognition} で別に証明した．
 特異な古典側と定階数六でない第二 net の分類は残る．
+
+\subsection{滑らかな七次判別曲線上の小さい半安定分割}
+
+本節では $\beta=(\beta_0,\beta_1,\beta_2)$ を七対七の net とし，
+\[
+ C_\beta=\{[p_0:p_1:p_2]\mid\det\beta(p)=0\}\subset\mathbb P^2
+\]
+が滑らかな七次曲線であると仮定する．特に行列式は既約であり，
+$\beta(p)$ は $C_\beta$ 上で階数六，その外で階数七である．
+また $\beta$ は $\theta(c,f)=f-c$ に関して安定である．
+実際，同次元の真の共通圧縮があれば行列式が積に分解し，
+target 次元が source 次元より小さい圧縮があれば行列式が恒等的に零になる．
+
+\begin{lemma}[二次因子の最小階数と巡回的な標準形]
+\label{sep:rank-eight-normal-form}
+安定な次元 $(2,2)$ の第一 net $T$ について
+$\operatorname{rank}\kappa_{T,\beta}\ge8$ である．
+等号が成り立つ場合，source，target，矢印の基底を選んで
+\begin{equation}\label{sep:cyclic-normal-form}
+T_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ T_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ T_2=\begin{pmatrix}0&0\\0&1\end{pmatrix},
+ \qquad
+ \beta=(I,X,X^2+u\ell)
+\end{equation}
+とできる．ここで $u\in V\setminus0$, $\ell\in V^*\setminus0$，
+$\dim V=7$ であり，$u$ は $X$ に対して巡回的，$\ell$ は双対的に巡回的である：
+\begin{equation}\label{sep:cyclic-vectors}
+\langle u,Xu,\ldots,X^6u\rangle=V,
+ \qquad \bigcap_{j=0}^6\ker(\ell X^j)=0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Lemma~\ref{rev:stable-two-normal-form} により $T$ を表示の標準形に移す．
+二次元基底の合同変換は $\kappa$ の左上ブロックを
+$a^2\beta_0+2ab\beta_1+b^2\beta_2$ に変える．
+$C_\beta$ はこの Veronese conic を成分に持たないから，
+$(a,b)$ を選んで左上ブロックを可逆にできる．
+矢印の基底を対応して取り直し，共通左基底変更により
+$\beta_0=I$, $\beta_1=X$, $\beta_2=Y$ とする．
+Schur 補行列から
+\[
+ \operatorname{rank}\kappa_{T,\beta}
+ =\operatorname{rank}\begin{pmatrix}I&X\\X&Y\end{pmatrix}
+ =7+\operatorname{rank}(Y-X^2).
+\]
+$Y=X^2$ なら $I,X,Y$ は同時に上三角化でき，行列式は七つの一次式の積になる．
+従って階数は八以上で，等号なら $Y-X^2=u\ell$ と書ける．
+部分空間 $\mathbb C[X]u$ は $I,X,X^2+u\ell$ の共通不変部分空間である．
+$\beta$ の安定性からこれは $V$ 全体である．
+同様に $\bigcap_j\ker(\ell X^j)$ は共通不変部分空間であり，零でなければ
+安定性に反する．従って \eqref{sep:cyclic-vectors} が成立する．
+\end{proof}
+
+$p\in C_\beta$ に対応する $(1,1)$ の安定表現を $S_p$ と書く．
+$\kappa_{S_p,\beta}=\beta(p)$ の核・余核は一次元である．
+次の補題は単に $T$ と $S_p$ の Hom が零という主張より強い．
+
+\begin{lemma}[二次因子と一次因子の階数保存拡大の消滅]
+\label{sep:cross-extension-vanishing}
+式 \eqref{sep:cyclic-normal-form},\eqref{sep:cyclic-vectors} の下で，拡大が定める connecting map
+\[
+ \mu:\operatorname{Ext}^1_{\mathrm{Kr}_3}(S_p,T)
+       \longrightarrow
+ \operatorname{Hom}(\ker\beta(p),\operatorname{coker}\kappa_{T,\beta})
+\]
+は単射である．逆向きの
+$\operatorname{Ext}^1_{\mathrm{Kr}_3}(T,S_p)$ に対する connecting map も単射である．
+従って，どちらの向きでも非自明な拡大は $\kappa$ の階数を増加させる．
+\end{lemma}
+\begin{proof}
+$L(t)=p_0+p_1t+p_2t^2$，$0\ne k\in\ker\beta(p)$ と置く．
+拡大の三つの off-diagonal 列を $(a_b,b_b)^{\mathsf T}$ と書き，
+\[
+ P(t)=b_0+(b_1-a_0)t+(b_2-a_1)t^2-a_2t^3,
+ \qquad P_3=-a_2
+\]
+とする．この六係数から $P$ への線型射の核は
+$T_b s$ $(s\in\mathbb C^2)$ という coboundary の二次元空間である．
+残る coboundary $-h p_b$ は
+$(h_0t-h_1)L(t)$ に対応する．従って
+\begin{equation}\label{sep:extension-quotient}
+\operatorname{Ext}^1_{\mathrm{Kr}_3}(S_p,T)
+ \simeq \mathbb C[t]_{\le3}/L(t)\mathbb C[t]_{\le1}
+\end{equation}
+であり，この空間は二次元である．
+
+$\kappa_T$ の余核は，$(v,w)\mapsto[w-Xv]$ によって $V/\mathbb Cu$ と同定できる．
+従って connecting map は
+\begin{equation}\label{sep:connecting-polynomial}
+\mu(P)(k)=[P(X)k+P_3Xu\,\ell(k)]\in V/\mathbb Cu
+\end{equation}
+である．ここで $L(X)k=-p_2u\ell(k)$ を用いる．
+
+まず $p_2\ne0$ とし，
+$Q(t)=P(t)-(P_3/p_2)tL(t)$ と置く．これは次数二以下で，
+\eqref{sep:connecting-polynomial} は $[Q(X)k]$ となる．また \eqref{sep:extension-quotient} において $P$ が零であることは
+$Q$ が $L$ の定数倍であることと同値である．
+$\ell(k)\ne0$ なら $u\in\mathbb C[X]k$ なので $k$ も巡回的である．
+$Q(X)k\in\mathbb Cu$ なら，$L(X)k=-p_2u\ell(k)$ を使って
+次数二以下の多項式 $Q+cL$ が $k$ を零にする．
+巡回的な $k$ の最小多項式の次数は七なので $Q+cL=0$ となる．
+$\ell(k)=0$ なら $L(X)k=0$ であり，$\mathbb C[X]k$ の次元は二以下である．
+巡回的な $u$ はこの真の不変部分空間には入らないため，
+$Q(X)k\in\mathbb Cu$ は $Q(X)k=0$ を意味する．
+$k$ の最小多項式が一次なら $k$ は固有ベクトルであり，
+$\ell(k)=0$ は $\ell X^jk=0$ をすべての $j$ について与え，\eqref{sep:cyclic-vectors} に反する．
+従って最小多項式は二次の $L$ に比例し，この場合も $Q\in\mathbb CL$ となる．
+
+残る $p_2=0$ の場合は $p_1\ne0$ であり，
+$L(t)=p_1(t-\lambda)$，$Xk=\lambda k$ である．
+双対巡回性から $\ell(k)\ne0$ である．
+さらに $u,Xu,k$ は独立である．そうでなければ，
+$k\in\langle u,Xu\rangle$ と $(X-\lambda)k=0$ から
+次数二以下の非零多項式が巡回ベクトル $u$ を零にしてしまう．
+従って \eqref{sep:connecting-polynomial} が零になるには $P(\lambda)=0$, $P_3=0$ が必要であり，
+これは $P\in L\mathbb C[t]_{\le1}$ と同値である．
+以上で単射性を得る．転置を取ると \eqref{sep:cyclic-normal-form} は
+$(I,X^{\mathsf T},(X^{\mathsf T})^2+\ell^{\mathsf T}u^{\mathsf T})$ となり，
+二つの巡回性が交換される．$T_b$ は対称なので，同じ証明が逆向きを与える．
+\end{proof}
+
+\begin{proposition}[滑らかな七次判別曲線における小さい分割の排除]
+\label{sep:small-partitions-excluded}
+$N$ を次元 $(4,4)$ の $\theta$-半安定表現で，
+$\operatorname{rank}\kappa_{N,\beta}\le20$ を満たすものとする．
+Jordan--H\"older 分割は $1+1+1+1$ ではない．
+分割が $2+1+1$ なら $N$ は非自明な直和に分裂し，Schur ではない．
+従って始点 gate を満たす候補で厳密半安定なものには
+$2+2$ と $3+1$ だけが残る．
+\end{proposition}
+\begin{proof}
+各一次因子の $\kappa$ 階数は六以上なので，分割 $1+1+1+1$ なら
+上三角 block の階数から $\operatorname{rank}\kappa_N\ge24$ となる．
+分割 $2+1+1$ では，Lemma~\ref{sep:rank-eight-normal-form} より
+因子の階数の和は少なくとも $8+6+6=20$ である．
+従って全階数が二十以下ならすべて等号であり，因子は
+$T,S_p,S_q$ $(p,q\in C_\beta)$，$\operatorname{rank}\kappa_T=8$ となる．
+任意の Jordan--H\"older filtration の各段でも $\kappa$ の階数は加法的である．
+
+この加法性と拡大の消滅を合わせるため，第二積 $\beta$ が定める
+三頂点部分代数を $\Gamma$ とする．半安定な net $P:R_P\to A_P\otimes B$ に
+\[
+ M_P=\operatorname{coker}(R_P\otimes e_2\Gamma
+                          \longrightarrow A_P\otimes e_1\Gamma)
+\]
+を対応させる．この加群の三頂点の値は
+$A_P,(A_P\otimes B)/R_P,\operatorname{coker}\kappa_P$ である．
+$P$ は共通核を持たないので関係の包含は単射である．
+頂点一からの生成性から
+\begin{equation}\label{sep:module-fully-faithful}
+\operatorname{Hom}_\Gamma(M_P,M_{P'})
+   =\operatorname{Hom}_{\mathrm{Kr}_3}(P,P')
+\end{equation}
+となる．また $\kappa$ の階数が加法的な短完全列は $M$ の短完全列に移る．
+これは核・余核の六項完全列で connecting map が零になることに他ならない．
+
+射影解消
+\[
+ 0\to\ker\kappa_P\otimes e_3\Gamma\to R_P\otimes e_2\Gamma
+ \to A_P\otimes e_1\Gamma\to M_P\to0
+\]
+を用いると，$\operatorname{Ext}^1_\Gamma(M_P,M_{P'})$ は
+Kronecker 拡大の connecting map の核に一致する．
+具体的には，この解消への $\operatorname{Hom}_\Gamma(-,M_{P'})$ の最初の二項は
+$\operatorname{Hom}(A_P,A_{P'})\to
+\operatorname{Hom}(R_P,(A_{P'}\otimes B)/R_{P'})$ である．
+その余核は，通常の Kronecker 拡大複体から
+$\operatorname{Hom}(R_P,R_{P'})$ の coboundary を先に除いたものなので
+$\operatorname{Ext}^1_{\mathrm{Kr}_3}(P,P')$ に等しい．
+次の微分は $\operatorname{Hom}(\ker\kappa_P,\operatorname{coker}\kappa_{P'})$ への
+connecting map そのものである．
+従って Lemma~\ref{sep:cross-extension-vanishing} から
+\[
+ \operatorname{Ext}^1_\Gamma(M_T,M_{S_p})
+ =\operatorname{Ext}^1_\Gamma(M_{S_p},M_T)=0
+ \qquad(p\in C_\beta)
+\]
+を得る．長完全列により，同じ消滅は $M_{S_p},M_{S_q}$ の任意の反復拡大に対しても
+両方向で成り立つ．$M_N$ の filtration で $M_T$ が現れる段をこの消滅で split し，
+残る段にも適用すると $M_T$ は $M_N$ の直和因子になる．
+式 \eqref{sep:module-fully-faithful} によってその包含と射影は Kronecker 表現の射へ持ち上がるため，
+$T$ は $N$ の直和因子でもある．ゆえに $N$ は Schur ではない．
+この議論は $p\ne q$ を使わず，$p=q$ の場合の一次因子の自己拡大も含む．
+始点 gate が第一 net の Schur 性を強制することから最後の主張が従う．
+\end{proof}
+
+この命題は，残る $2+2$，$3+1$ および安定な $(4,4)$ の候補を排除しない．
+滑らかな七次判別曲線を持つ AS 対象の不存在は未証明である．

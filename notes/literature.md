@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.16
+2026-12-05 / v0.17
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -274,7 +274,11 @@ King, *Moduli of representations of finite dimensional algebras*, Quart. J. Math
 
 Yekutieli の Poisson deformation は基礎可換多様体の変形も含む。H1(T)=0 を課して固定層上の star product に限定する Corollary 11.3 を本件へ適用しない。比較は Artin 係数環上の同型類 functor であり、自己同型群を含む strict な群oidの同値を無条件には述べない。
 
-LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑らかな Picard数1 Fano 三様体が MU に限ることを実際に述べる。BFT21 Theorem A / Appendix A, MM1.10 から MU の bivector 高次コホモロジー消滅と h0=3 を得る。本稿はこれらに代数的 Hilbert slice、指定された低次同型を保つ lifting、excellent completion を加え、MU の被約 hull を求める。既知の Poisson 分類そのものを新規結果とはせず、この具体的な hull 表示の先行性は未確認とする。
+LPT13 Theorem 9.1 の指数1の場合は、非零 Poisson 構造を持つ滑らかな Picard数1 Fano 三様体が MU に限ることを実際に述べる。BFT21 Theorem A / Appendix A, MM1.10 は全V22でbivector cohomologyの族での不変性を与え、h0=3・高次零である。h0(−K)=14、h1(T)=6+h0(T)も同じ表と標準消滅から分かる。2026-12-05に親担当と独立担当がこの適用範囲を一次本文で確認した。
+
+本稿はこれらに代数的Hilbert slice、指定された低次同型を保つlifting、excellent completionを加えてMUの被約hullを求める。さらに `loc:nonmu-classical-open` は、KPS18 Theorem1.1.2の非MUでh0(T)≤1という結果を使い、非MUの相対Poisson schemeの被約部分を零切断と認識する。例外Mukai束のétale局所延長による実際の族から、古典AS点だけを持つ77次元の開近傍を得る。非reductiveなAutの場合も不変sliceを仮定しない。既知Poisson分類・自己同型群分類を新規結果とはせず、この具体的なAS候補空間の認識の先行性は未確認とする。
+
+`loc:jordanian-boundary-symmetry` のHH¹下界は軌道次元と境界次元の比較、`loc:residual-generic-reduction` はNoetherian空間の有限個の既約成分と開条件の一般点への安定性という一般論の帰結である。後者は全残余の一般点が非ASと判定された場合の有限判定であり、その仮定を既知文献から導いたものではない。
 
 ### 古典的 net の一般性・非退化性・滑らかさ
 
