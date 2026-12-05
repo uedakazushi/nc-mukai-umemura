@@ -2384,6 +2384,38 @@ def check_rank_three_five_row_invertible_corner():
     return 2
 
 
+def check_rank_three_five_row_rank_thirteen_outer():
+    """Check the residual maps for the two complementary quadratic syzygies."""
+    U = sp.Matrix([[1, 0], [0, 1], [0, 0]])
+    V = sp.Matrix([[0, 0], [1, 0], [0, 1]])
+    H = sp.Matrix([[0, 1], [2, 0]])
+    B = sp.diag(U*H*V.T-V*H*U.T, sp.zeros(2))
+    X = sp.BlockMatrix([[sp.zeros(3), V*H], [-H*V.T, sp.zeros(2)]]).as_explicit()
+    Y = sp.BlockMatrix([[sp.zeros(3), -U*H], [H*U.T, sp.zeros(2)]]).as_explicit()
+
+    def contraction(B, X, Y):
+        zero = sp.zeros(B.rows, B.cols)
+        return sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+
+    core = contraction(B, X, Y)
+    e4, e5 = sp.eye(5)[:, 3], sp.eye(5)[:, 4]
+    row = (sp.zeros(1, 5), -e5.T, e4.T)
+    column = tuple(arrow.T for arrow in row)
+    right = contraction(*row)*sp.Matrix.hstack(*core.nullspace())
+    left = sp.Matrix.vstack(*(v.T for v in core.T.nullspace()))*contraction(*column)
+    assert right.rank() == left.rank() == 2
+    assert right.T.nullspace() == [sp.eye(3)[:, 1]]
+    assert left.nullspace() == [sp.eye(3)[:, 2]]
+    bottom = (sp.zeros(2), sp.Matrix([[0, 1], [0, 0]]), sp.Matrix([[0, 0], [1, 0]]))
+    arrows = [
+        sp.BlockMatrix([[A, c.row_join(sp.zeros(5, 1))],
+                        [r.col_join(sp.zeros(1, 5)), W]]).as_explicit()
+        for A, r, c, W in zip((B, X, Y), row, column, bottom)
+    ]
+    assert contraction(*arrows).rank() == 18
+    return 18
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2517,6 +2549,7 @@ def main(rational=False):
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
         'rank_three_cubic_system_projection_Q': check_rank_three_cubic_system_projection(),
         'rank_three_five_row_invertible_corner_Q': check_rank_three_five_row_invertible_corner(),
+        'rank_three_five_row_rank_thirteen_outer_Q': check_rank_three_five_row_rank_thirteen_outer(),
         'AS': False,
     }, indent=2))
 
