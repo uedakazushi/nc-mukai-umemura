@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.40 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.41 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -42,6 +42,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | Jordanian L²Q の不安定第二netの小因子 | `loc:jordanian-tangent-no-three` | 第一netの向きを揃えると最小destabilizer (3,2)は縮約階数不足で排除。最大商(2,3)のBorel固定三形を分類し、第一netの型とパラメータでさらに制限。 |
 | Jordanian L²Q の安定(3,4)と(4,4)不安定化指標 | `loc:jordanian-tangent-four-three-forms`, `loc:jordanian-tangent-four-four-pairs` | 安定Borel固定(3,4)は極大小行列式の共通因子次数により五形。c_-=c_+=4の場合はHom(V,U)=0と縮約階数10から二組だけ残る。命題 `loc:jordanian-tangent-four-four-excluded` で拡大族の非剛性または末端微分の階数≤26により二組とも排除。 |
 | Jordanian L²Q の最大商による排除 | `loc:jordanian-tangent-maximal-quotient-petri` | 最大商のPetri階数は一般値で2または3。(5,5)と肥点型商を排除。(4,5)の残る二形では最大部分のEndは二次元、連結写像は恒等的に零。 `loc:jordanian-tangent-excluded` で最大商から最小部分へのHomにより残る二形を排除し、第一L²Q型を全排除。 |
+| Jordanian 境界の三本以上の直線因子 | `loc:jordanian-boundary-many-lines` | 両判別式が非零直線積で、一方が三本以上の異なる直線を持てば、反対側は第一でM⁴またはM³M′、第二でM⁷またはM⁶M′。Mは多数側の共通交点の双対線。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
