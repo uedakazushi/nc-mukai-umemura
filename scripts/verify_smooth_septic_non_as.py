@@ -1010,7 +1010,24 @@ def check_quadratic_kernel_pairing():
     assert ranks == (4, 4, 3)
     assert rank(sp.Matrix.vstack(*coefficients)) == 5
     assert rank(sp.Matrix.hstack(*coefficients)) == 5
-    return ranks
+    zero = sp.zeros(5)
+
+    a, b, c = coefficients
+    contraction = sp.BlockMatrix(
+        [[zero, -c, b], [c, zero, -a], [-b, a, zero]]).as_explicit()
+    kernel = sp.eye(15)[:, 2] + sp.eye(15)[:, 9]
+    assert rank(contraction) == 14
+    assert (contraction*kernel).is_zero_matrix
+
+    s0, s1, s2 = sp.zeros(1, 5), -sp.eye(5)[2, :], sp.eye(5)[1, :]
+    zero_row = sp.zeros(1, 5)
+    extra = sp.BlockMatrix([[zero_row, -s2, s1], [s2, zero_row, -s0],
+                            [-s1, s0, zero_row]]).as_explicit()
+    assert extra*kernel == sp.Matrix([0, 0, 1])
+    column_coefficients = sp.Matrix.vstack(*coefficients)
+    extra_coefficients = sp.Matrix.vstack(s0.T, s1.T, s2.T)
+    assert rank(column_coefficients.row_join(extra_coefficients)) == 6
+    return (*ranks, rank(contraction), rank(contraction.col_join(extra)))
 
 
 def main(rational=False):
