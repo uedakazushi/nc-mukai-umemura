@@ -205,8 +205,51 @@ def check_rank_one_evaluation():
     print(f"{count} exact evaluation matrices checked ({low_rank} of rank at most one)")
 
 
+def check_three_dimensional_factor():
+    count = 0
+    factor_b = sp.Matrix([[0, 0, 1], [0, 1, 0], [-1, 0, 0]])
+    factor_y = sp.Matrix([[1, 0, 0], [0, 0, 1], [0, 0, 0]])
+    factor_z = sp.Matrix([[0, 1, 0], [0, 0, 0], [0, 0, 1]])
+    quotient_y, quotient_z = sp.zeros(3), sp.zeros(3)
+    quotient_y[0, 1] = 1
+    quotient_z[0, 2] = 1
+    identity = sp.eye(4)
+    rows = (
+        (sp.Matrix([0, 1, 1, 1]), sp.Matrix([[1, 3, -5, 2]])),
+        (sp.Matrix([0, 1, 1, 1]), sp.Matrix([[1, 1, -1, 0]])),
+        (sp.Matrix([1, 0, 1, 1]), sp.Matrix([[1, 0, -2, 1]])),
+    )
+    for a, b in rows:
+        assert (b * a).is_zero_matrix and (b * D * a).is_zero_matrix
+        for d, col, row in ((D, a, b), (D.T, b.T, a.T)):
+            x = col * row * d - d * col * row
+            contraction = (
+                sp.kronecker_product(factor_b, x)
+                + sp.kronecker_product(factor_y, identity)
+                + sp.kronecker_product(factor_z, d)
+            )
+            assert contraction.rank() == 11
+            assert (
+                sp.kronecker_product(sp.eye(3), x)
+                + sp.kronecker_product(quotient_y, identity)
+                + sp.kronecker_product(quotient_z, d)
+            ).rank() == 7
+            left = contraction.T.nullspace()[0].T
+            kernel = sp.Matrix.hstack(*x.nullspace())
+            maps = sp.Matrix.vstack(*(
+                left * sp.kronecker_product(sp.eye(3)[:, i], arrow) * kernel
+                for i in range(3)
+                for arrow in (identity, d)
+            ))
+            assert maps.rank() == 1
+            assert (maps * kernel.gauss_jordan_solve(col)[0]).is_zero_matrix
+            count += 1
+    print(f"{count} exact tests of the three-dimensional factor and connecting map")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
     check_first_endpoint_jets()
     check_rank_one_evaluation()
+    check_three_dimensional_factor()

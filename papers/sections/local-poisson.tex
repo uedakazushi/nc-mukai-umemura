@@ -5337,6 +5337,158 @@ $\rho T^{-1}=c\sigma$ ($c\ne0$) が必要である．
 代入すると $c=-c$ となり，矛盾する．
 \end{proof}
 
+\begin{proposition}[三直線・七重直線における安定組成因子の縮約階数]
+\label{loc:jordanian-boundary-three-lines-stable-factors}
+定理~\ref{loc:jordanian-boundary-three-lines-rank-one-stable-excluded} の状況で，
+第二 net の安定組成因子の両頂点の次元を $n$ とする．
+$n=2$ は現れない．$n=1$ の因子は $x$ で，縮約階数は二である．
+$n=3$ の因子の縮約階数は十一であり，
+$n=4,5,6$ の因子の縮約階数はそれぞれ十二，十五，十八以上である．
+従って分割は
+\[
+ 6+1,\qquad 5+1+1,\qquad 4+1+1+1,\qquad 3+1+1+1+1
+\]
+に限られる．$6+1$ では六次元因子の縮約階数は十八で，
+拡大の縮約における核から余核への連結写像は零である．
+さらにこの六次元因子の pencil の一般階数が五なら，
+左右最小指数は $(1,1)$，または特異補正が一となる $(1,2),(2,1)$ に限られる．
+\end{proposition}
+\begin{proof}
+第二 net は厳密半安定である．因子にも可逆矢印があり，
+その判別式は定数倍の $x^n$ である．
+連結な冪単群は因子の有限個の同型類を固定するので，
+各 Schur 因子に二つの交換する冪単持上げがある．
+安定性により最小指数はすべて正であり，
+pencil の一般階数を $r$ とすると $r\ge2(n-r)$ である．
+従って $n=2$ は除かれ，$n=1$ の主張は $\rank X=2$ による．
+
+$L$ の階数を $p_L$，正則部分の大きさを $m$ とし，
+各正則 block の長さ $k$ とその根での第一 pencil の重複度 $r_\lambda$ に対して
+$g=\sum\min(k,r_\lambda)$ と置く．特異補正を $\sigma$，全補正の階数を $q$ とする．
+系~\ref{loc:jordanian-boundary-three-lines-transfer-block-contributions} の
+block 計算は因子にも適用できる．$p_L=4r-g$，$q\le m-g+\sigma$ である．
+階数補正式で補助空間の次元を $2n$ とすれば，
+可逆項の下界から因子の縮約階数は
+\[
+ \rank\kappa\ \ge\ p_L-q\ \ge\ 4r-m-\sigma
+\]
+となる．特に左右指数が一以下なら $\sigma=0$ である．
+$r=n-1$ の場合には，命題~\ref{loc:jordanian-boundary-sevenfold-minimal-indices} の
+指数の議論が一般の次元でも働き，指数 $e\ge2$ なら $2e+2\le n$ である．
+ここで現れる指数は二以下なので $\sigma\le1$ である．
+
+$r=n-1$ で $\rank\kappa=4r-m-\sigma$ なら全ての下界に等号が成立する．
+転置を許して $b$ は巡回とし，右，正則，左の block を $R,W,L_{\rm sing}$ とする．
+命題~\ref{loc:jordanian-boundary-three-lines-rank-six-tight} の等号の議論は
+補助空間の次元を $2n$ とした場合も成り立つ．
+すなわち $\im T_0\subset\im T_1$ かつ $\bar U(B\oplus B)\bar V=0$ である．
+左右の最小指数を $e,f$ とすると，
+同命題の多項式の消去は $e+1<\deg\mu_b=4$ および
+$f<\deg\mu_a$ から $B_{L_{\rm sing}R}=0$ を与える．
+また全正則 block が最大補正を実現するため，
+正則部から左特異終点への $H=B_{L_{\rm sing}W}$ に対して
+$\ell(u)H(J-uI)=0\bmod\mu_a(u)$ が成り立つ．
+二つの冪単方程式の左特異対角成分により $H$ は全射である．
+従って $f=1$ なら多項式の次数二が $\deg\mu_a\ge3$ より小さく，
+$H=0$ となって矛盾する．また $m<f+1$ の場合も全射性に反する．
+従ってどちらの場合にもこの下界の等号は成立しない．
+
+$n=3$ では $r=2$，左右指数一，正則部分なしである．
+命題~\ref{loc:jordanian-boundary-sevenfold-stable-constituents} の
+三次元因子の冪単方程式から，右特異始点から左特異終点への
+二次行列 $B_{L_{\rm sing}R}$ は可逆な交代行列である．
+従って $\bar U(B\oplus B)\bar V$ は非零定数倍の $(v-u)^2$ の係数行列で表される．
+両側の最小多項式の次数は少なくとも三なので，剰余を取っても
+この二次式の係数は変わらず，階数は三である．
+$q=0$ の場合の補正式 $\rank\kappa=p_L+\rank(\bar U(B\oplus B)\bar V)$ から
+$\rank\kappa=8+3=11$ を得る．
+
+$n=4,5$ では $r=n-1$，左右指数一，$m=n-3$ なので
+上の等号の排除から $\rank\kappa\ge4(n-1)-(n-3)+1$ となる．
+$n=6,r=5$ では $e+f+m=5$ である．$m+\sigma\le3$ であり，
+$m+\sigma=3$ となるのは指数 $(1,1)$，または特異補正一の混合指数だけである．
+前者では $f=1$，後者では転置後に $f=2,\ m=2<f+1$ なので，
+いずれも階数十七の等号は排除される．
+$m+\sigma<3$ なら階数は十八以上であり，
+$m+\sigma=2$ での階数十八も $m\le2$ と上の等号条件で排除される
+（左指数一では次数，左指数二では $m<f+1$ による）．
+よって縮約階数十八なら表示の指数だけが残る．
+
+$n=6,r=4$ では左右それぞれ二つの最小指数はすべて一で，$m=q=0$ である．
+もし $\rank\kappa\le17$ なら $p_L=16$ と補正式から
+$\rank(\bar U(B\oplus B)\bar V)\le1$ となる．
+定理~\ref{loc:jordanian-boundary-three-lines-rank-one-stable-excluded} の
+左指数一の場合と同じく，この合成は次数が各変数で二以下で，
+$v-u$ で割り切れる．両側の最小多項式の次数は三以上だから，
+階数が高々一なら全ての block 成分が零である．
+従って右特異始点四次元を $B$ が右特異終点二次元に送ることとなり矛盾する．
+
+組成列に沿う block 三角性から因子の縮約階数の和は二十以下なので，
+$3+3+1$ と $4+3$ は排除される．$1^7$ も，同型な部分と商の間の射を使う
+命題~\ref{loc:jordanian-boundary-sevenfold-stable-constituents} の Schur 性の議論で除かれる．
+これで四分割を得る．$6+1$ では二因子の階数和が十八と二で全階数に達するから，
+連結写像が零である（命題~\ref{loc:jordanian-boundary-sevenfold-extension-dimension} の
+階数加法式）．
+\end{proof}
+
+\begin{corollary}[三次元因子を持つ場合の一次因子商]
+\label{loc:jordanian-boundary-three-lines-three-factor-quotient}
+前命題の分割 $3+1+1+1+1$ では，同時転置を許して
+$0\to A\to T\to M\to0$ とすると，
+$M=N\oplus x$ である．$N$ の可逆矢印を恒等とすれば，
+残りの二矢印は三次元空間で $E_{01},E_{02}$ と書ける．
+また第一 net の表示における $a$ は巡回である．
+\end{corollary}
+\begin{proof}
+一次因子が $T$ の部分と商の両方にあれば Schur 性に反するので，
+命題~\ref{loc:jordanian-boundary-sevenfold-extension-dimension} と同じ向きで拡大を取れる．
+この命題の次元比較は $D$ の半単純性を使わない．
+$\rank\kappa_A=11$ であり，
+Corollary~\ref{loc:jordanian-boundary-sevenfold-extension-low-ranks} と同じ不等式から
+$\rank\kappa_M=9$，$\dim\End M\ge5$ を得る．
+従って全縮約の連結写像は零である．
+
+$X^2=-(bD^2a)ab$，$X^3=0$ である．三次元因子の矢印の標準形と
+左核の消去は命題~\ref{loc:jordanian-boundary-sevenfold-three-factor-quotient} と同じであり，
+左核は行ベクトル $(0,-wD,w)$ の形で
+$w[D,X]=0$ が必要十分である．
+ここで $[D,X]$ は $a,Da,D^2a$ と $b,bD,bD^2$ の三項からなり，
+後者は一次独立なので，この条件は
+$wa=wDa=wD^2a=0$ と同値である．
+$K=\ker X=\ker b\cap\ker(bD)$ とする．
+一次因子から $A$ への拡大の連結写像の像は
+$w,wD,wD^2$ の $K$ への制限が張る空間である．
+いずれも $a\in K$ を殺すので，次元は高々一である．
+
+$a$ が巡回なら $w,wD,wD^2$ は一次独立である．実際，
+基底 $a,Da,D^2a,D^3a$ への評価は $wD^3a\ne0$ を反対角とする三角条件を与える．
+従ってこれらが全て $K$ を殺すことはない．
+$a$ が巡回でなければ，その巡回部分空間 $U$ は三次元であり，
+$w$ はその消滅空間を張るため左固有ベクトルである．
+このとき $b$ は巡回だから，$\langle b,bD\rangle$ に左固有ベクトルは存在せず，
+$w|_K\ne0$ である．従って連結写像の像は一次元で，その共通核は $\mathbb C a$ である．
+
+ここから命題~\ref{loc:jordanian-boundary-sevenfold-three-factor-quotient} の
+socle の次元比較を適用できる．実際，その比較に使うのは
+縮約階数 $11,9$，$\Ext^1(x,A)$ の次元三，および連結写像の像の次元一だけである．
+従って $M=N\oplus x$ の表示と $\dim\End M=7$ が得られる．
+
+$a$ が巡回でないと仮定し，上の $U$ を取ると，
+$w,wD,wD^2$ は $U$ を殺す．$b,bD$ は $U$ 上でも独立である．
+実際，従属なら $b|_U=0$ または左固有となり，$ba=0$ と $a$ の $U$ での巡回性から
+いずれも $b|_U=0$ が従う．これは $h\ne0$ に反する．
+従って $\ker(X|_U)$ は一次元で $\im X\subset U$ は二次元である．
+$N$ の縮約核において三成分を $U$ に制限すると，
+二成分は $\ker(X|_U)$ にあり，残る式の可解性は
+$U/\im X$ に値を持つ高々一条件なので，この部分の次元は少なくとも二である．
+任意の拡大の連結写像はこの部分を殺し，さらに直和因子 $x$ で
+$\mathbb Ca$ を殺す．$\ker\kappa_M$ は七次元なので，
+拡大空間から連結写像への線型写像の階数は高々四である．
+$\Ext^1(M,A)$ は十二次元だから，縮約階数を保つ拡大は八次元以上動く．
+同型類の軌道次元は $\dim\End M=7$ 以下なので，末端の有限性に反する．
+従って $a$ は巡回である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
