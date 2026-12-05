@@ -1217,6 +1217,54 @@ def check_three_five_quotient_first_row():
     return len(cases)
 
 
+def check_four_span_quadratic_nets():
+    """Verify all linear syzygy nets and the two rank-eight quotient charts."""
+    x, y, z, ell, m = sp.symbols("x y z ell m")
+    linear = (x, y, z)
+    cases = (
+        ((x*y, x*z, y*y, y*z),
+         [[-z,y,0,0], [-y,0,x,0], [-z,0,0,x], [0,0,-z,y]], 11),
+        ((x*x, x*y, x*z, y*y),
+         [[-y,x,0,0], [-z,0,x,0], [0,-z,y,0], [0,-y,0,x]], 11),
+        ((x*x-y*y, x*y, x*z, y*z),
+         [[0,-z,y,0], [0,-z,0,x], [z,0,-x,y]], 9),
+        ((x*x-y*z, x*y, x*z, y*y),
+         [[0,-z,y,0], [0,-y,0,x], [y,-x,0,z]], 9),
+    )
+    contractions = []
+    for forms, rows, expected_rank in cases:
+        net = sp.Matrix(rows)
+        assert (net*sp.Matrix(forms)).applyfunc(sp.expand).is_zero_matrix
+        a, b, c = (net.diff(t) for t in linear)
+        assert rank(sp.Matrix.hstack(a,b,c)) == net.rows
+        products = [sp.Poly(t*f, *linear) for f in forms for t in linear]
+        cubics = [(i,j,3-i-j) for i in range(4) for j in range(4-i)]
+        multiplication = sp.Matrix([[p.coeff_monomial(mon) for p in products]
+                                    for mon in cubics])
+        assert rank(multiplication) == 12-net.rows
+        zero = sp.zeros(*net.shape)
+        contraction = sp.BlockMatrix(
+            [[zero,-c,b], [c,zero,-a], [-b,a,zero]]).as_explicit()
+        assert rank(contraction) == expected_rank
+        contractions.append(contraction)
+    dual_rows = ([0,0,0,-1, 2,0,-1,0, 0,1,0,0],
+                 [0,0,0,-1, 1,0,0,0, 0,0,0,0])
+    for contraction, dual_row in zip(contractions, dual_rows):
+        assert (sp.Matrix([dual_row])*contraction).is_zero_matrix
+
+    quotients = (
+        (sp.Matrix([[-y,0,x,0], [0,0,-z,y], [-z,2*y,0,-x]]), 2*y),
+        (sp.Matrix([[-y,x,0,0], [0,-y,0,x], [-ell*z,-m*z,ell*x+m*y,0]]),
+         -(ell*x+m*y)),
+    )
+    for (quotient, factor), (forms, _, _) in zip(quotients, cases):
+        cofactors = sp.Matrix([
+            (-1)**i*quotient[:, [j for j in range(4) if j != i]].det()
+            for i in range(4)])
+        assert (cofactors-factor*sp.Matrix(forms)).applyfunc(sp.expand).is_zero_matrix
+    return [case[-1] for case in cases]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1319,6 +1367,7 @@ def main(rational=False):
         'invertible_quadratic_middle_hom_dimensions_Q': check_invertible_quadratic_middle(),
         'quadratic_hyperplane_contraction_ranks_Q': check_quadratic_hyperplane_quotients(),
         'three_five_quotient_first_row_charts_Q': check_three_five_quotient_first_row(),
+        'four_span_quadratic_syzygy_contraction_ranks_Q': check_four_span_quadratic_nets(),
         'AS': False,
     }, indent=2))
 
