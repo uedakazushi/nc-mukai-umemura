@@ -377,6 +377,33 @@ def check_skew_factor_pivots():
     return rank(reduced)
 
 
+def check_skew_three_one_extension():
+    """Check the Schur complement for a polynomial extension of the skew factor."""
+    size = 7
+    identity = sp.eye(size)
+    zero = sp.zeros(size)
+    b = sp.diag(0, 0, 1, 2, 3, 4, 5) + identity[:, 0]*identity[4, :]
+    y = sp.diag(*range(size)) + identity[:, 1]*identity[2, :]
+    a, beta, c = sp.symbols("a beta c")
+    whole = sp.BlockMatrix([
+        [zero, y, -identity, zero],
+        [-y, zero, b, a*identity+beta*y],
+        [identity, -b, zero, c*y],
+        [zero, zero, zero, b],
+    ]).as_explicit()
+    pivot = list(range(size)) + list(range(2*size, 3*size))
+    remain = list(range(size, 2*size)) + list(range(3*size, 4*size))
+    residual = whole.extract(remain, remain) - (
+        whole.extract(remain, pivot) * whole.extract(pivot, pivot).inv()
+        * whole.extract(pivot, remain)
+    )
+    expected = sp.BlockMatrix([
+        [b*y-y*b, a*identity+beta*y+c*y**2], [zero, b]
+    ]).as_explicit()
+    assert residual == expected
+    return True
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -447,6 +474,7 @@ def main(rational=False):
         'positive_two_three_flag_tangent_ranks_Q': check_positive_two_three_flag_tangents(),
         'positive_three_four_flag_tangent_ranks_Q': check_positive_three_four_flag_tangents(),
         'skew_factor_singular_pivot_residual_rank_Q': check_skew_factor_pivots(),
+        'skew_three_one_polynomial_extension_checked': check_skew_three_one_extension(),
         'AS': False,
     }, indent=2))
 
