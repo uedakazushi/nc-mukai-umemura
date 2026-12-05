@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.88 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.89 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -186,6 +186,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指定点評価階数二の非零双対式では一次核は現れない | `sep:both-zero-marked-rank-two-linear-kernel-excluded` | 三次交代部分と四次元正則商の拡大。一次因子が商なら非剛性，部分なら残る二形で末端 Petri 階数32。 |
 | 指定点評価階数二・一次外積の外側は三正則行列束 | `sep:both-zero-rank-two-linear-bezout-outer-pencils` | 原始核の両因子は外側二束の最小多項式。第一拡大二次式の三束での評価階数和は高々一。 |
 | 指定点評価階数二・一次外積の全縮約を階数一条件へ還元 | `sep:both-zero-rank-two-linear-bezout-exact-residual` | 交代ブロックを消去して，外側の非対角成分を含む四列の残余行列を明示。 |
+| 両判別式恒等零で指定点評価階数二なら双対式は零 | `sep:both-zero-marked-rank-two-pairing-zero` | 左右の正則束は固有値を共有せず，中間束は消滅。階数一条件を生成条件または固定第一関係での非剛性により排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
