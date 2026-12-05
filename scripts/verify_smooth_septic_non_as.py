@@ -542,6 +542,28 @@ def check_singular_skew_factor_border_ranks():
     return checks
 
 
+def check_skew_three_one_right_block():
+    """Check contraction ranks on the right minimal blocks of lengths two and three."""
+    t0 = sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]])
+    t1 = sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]])
+    zero = sp.zeros(1, 3)
+    nonzero = sp.Matrix([[1, 0, 0]])
+    ranks = {}
+    for index in (2, 3):
+        first = sp.eye(index).row_join(sp.zeros(index, 1))
+        second = sp.zeros(index, 1).row_join(sp.eye(index))
+        with_rank_two = sp.kronecker_product(t0.col_join(zero), first) + sp.kronecker_product(
+            t1.col_join(zero), second
+        )
+        with_rank_three = sp.kronecker_product(t0.col_join(nonzero), first) + sp.kronecker_product(
+            t1.col_join(zero), second
+        )
+        pair = [rank(with_rank_two), rank(with_rank_three)]
+        assert pair == [2*index+1, 3*index+1]
+        ranks[index] = pair
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -618,6 +640,7 @@ def main(rational=False):
         'skew_three_one_graded_block_ranks_Q': check_skew_three_one_graded_blocks(),
         'skew_three_one_terminal_weight_counts': check_skew_three_one_terminal_weights(),
         'singular_skew_factor_borders_Q': check_singular_skew_factor_border_ranks(),
+        'skew_three_one_right_block_ranks_Q': check_skew_three_one_right_block(),
         'AS': False,
     }, indent=2))
 

@@ -3073,6 +3073,75 @@ $\dim Z_{\rm sub}\ge1$ である．同様に $t=3$ なら $\dim Z_{\rm quo}\ge1$
 $2\cdot5+s+t$ 以上である．一次因子の階数を加えて二十以下なので結論を得る．
 \end{proof}
 
+
+\begin{proposition}[両判別式が恒等零で第二の一般階数が五の等号条件]
+\label{sep:both-zero-rank-five-equality}
+両端条件を満たし，両判別式が恒等的に零で，第二 net の一般階数が五であるとする．
+第一の一次元因子の評価点を $p$ とする．このとき第二 net は不安定であり，
+$\rank\beta(p)=3$，$\rank\kappa_{T,\beta}=17$ である．
+同時転置を許して，一般評価の左右核の像の和の次元を $(s,t)=(3,4)$ とする．
+この向きでは次が成り立つ．
+\begin{enumerate}
+\item $\ker\beta(p)$ 上の補二方向の pencil の唯一の右最小指数は $e=2$ または $3$ であり，
+その右特異 block が第二 net の最小不安定化部分 $(e+1,e)$ を与える．
+\item 第一 net において一次元因子は部分，三次交代因子は商である．
+$p$ を消す矢印の二次元部分に第一 net を制限した pencil の一般階数は三である．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$p$ と異なる一般評価 $q$ を選び，$\beta(q)=\operatorname{diag}(I_5,0_2)$ とする．
+補方向を $p$ ともう一方向に取り，前命題の $U,V$ の記号を使う．
+$U$ のもう一つの係数の階数は二以下なので
+$\rank U(p)\ge s-2$ である．双対に $\rank V(p)\ge t-2$ を得る．
+右下が零であることから
+\[
+ \rank\beta(p)\ge \rank U(p)+\rank V(p)\ge s+t-4 .
+\]
+一方，交代因子の縮約階数は $10+s+t$ 以上で，全縮約階数は二十である．
+従って $2(s+t)-4+10\le20$，すなわち $s+t\le7$ となる．
+命題~\ref{sep:rank-five-one-dimensional-characters} により $s+t=7$ であり，
+半安定な場合は排除される．さらに全ての階数不等式は等号である．
+そこで同時転置により $(s,t)=(3,4)$ とすれば
+$\rank U(p)=1$，$\rank V(p)=2$ となる．
+
+$D=\ker\beta(p)$ は四次元である．
+$D$ に制限した補二方向の pencil は一般の $q$ で
+$\ker\beta(q)\cap D=\ker U(p)$ を核に持ち，ここで後者は $\ker\beta(q)$ 上で取る．
+従ってこの制限 pencil は一般階数三で，唯一の右最小 block を持つ．
+その指数を $e$ とすると，右最小 block の始点と終点は
+三矢印に対しても次元 $(e+1,e)$ の部分表現をなす（$p$ の矢印は $D$ 上で零）．
+命題~\ref{ptd:three-types} と $\dim D=4$ から $e=2,3$ である．
+この右最小 block は，他の矢印が零の二矢印表現として
+slope に関して安定である．実際，任意の真部分表現は defect 非正である．
+これは右最小 block の一般係数での核直線がその始点全体を張るため，
+真の始点部分に制限した pencil が一般に単射となることから従う．
+全始点の像も終点を張るので，この部分は最小不安定化部分である．
+
+この部分を $U_-$ とすると，
+定理~\ref{ptd:rank-reduction} により
+$\rank\kappa_{N,U_-}=3(e+1)-2=3e+1$ である．
+もし三次交代因子が部分，一次因子が商なら，
+縮約の一次因子に対応する $e$ 本の行は零である．
+実際，第一 net の block 三角表示でその行には一次因子自身の矢印だけがあり，
+対応する $\beta(p)$ は $U_-$ 上で零である．
+このとき縮約階数は $3e$ 以下であり，矛盾する．
+従って一次因子が部分となる向きに限る．
+
+この向きで，$p$ を消す二方向では第一 net の一次因子に対応する列が零である．
+それを除いた $4\times3$ pencil の一般階数を $h$ とする．
+この pencil を右最小 block $L_e$ と縮約した行列は，
+その転置 pencil による次数 $e-1$ 以下の多項式ベクトルへの乗法の転置である．
+従って階数は
+\[
+ eh+\sum_j\min(e,f_j)\ \le\ eh+h
+\]
+である．ここで $f_j$ は第一 pencil の左最小指数である．
+実際，左核の多項式基底の次数が $f_j$ なので，次数 $e-1$ 以下の核の次元は
+$\sum_j\max(e-f_j,0)$ であり，$\sum_j f_j\le h$ である．
+もし $h\le2$ なら $2e+2<3e+1$ （$e\ge2$）となって矛盾する．
+従って $h=3$ である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
