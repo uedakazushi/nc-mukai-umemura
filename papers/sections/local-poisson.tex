@@ -3196,6 +3196,64 @@ $(m,b,d,r)$ の個数である．右列は全ての重みで不等式を満た�
 よってすべての候補が排除される．
 \end{proof}
 
+\begin{proposition}[四直線と七重直線の場合の第一 net の制限]
+\label{loc:jordanian-boundary-four-lines-sevenfold}
+第一判別式が相異なる四直線の積で，第二判別式がその共通交点に双対な直線の七乗である
+Jordanian AS 境界点を考える．第一 net を $(X,I_4,D)$ と書き，
+$D=\operatorname{diag}(d_1,d_2,d_3,d_4)$ の固有値は相異なるように取る．
+このときある列 $a$ と行 $b$ に対して
+\[
+ X=[ab,D],\qquad ba=bDa=0
+\]
+であり，$a_i b_i\ne0$ となる添字は少なくとも三つある．
+また各添字は $a$ または $b$ の支持に含まれ，$\rank X=2$ である．
+\end{proposition}
+\begin{proof}
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} により，
+安定化群の像は二種類の平行移動からなる $\mathbb G_a^2$ である．
+共通交点を $x$ とし，可逆な $y$ で第一の両頂点を同一視して
+$N_y=I_4$ とする．$z$ は pencil の残る方向に取る．判別式の四つの根が相異なるので，
+$D=N_z$ は相異なる四固有値を持つ．
+$z\mapsto x$ の持上げは両頂点で同じ冪零行列 $R$，
+$y\mapsto x$ の持上げを始点 $Q$，終点 $P$ とする．
+これらは各頂点で交換し，
+\[
+ [R,D]=X,quad [R,X]=0,\quad P-Q=X,\quad PD=DQ .
+\]
+持上げは traceless なものを選び，冪単群の作用なので冪零である．
+
+$H=Q+RD=P+DR$ は $D$ と可換である．また
+\[
+ (P+d_iR)(D-d_i I_4)=(D-d_i I_4)(Q+d_i R)
+\]
+なので $Q+d_iR$ は $d_i$ の固有直線を保つ．これは交換する冪零行列の和だから
+その固有直線を殺す．そこでの作用は $H$ と同じであり，従って $H=0$ である．
+よって $Q=-RD$，$P=-DR$ であり，各頂点での $R$ との交換関係は $RX=XR=0$
+を与える．特に $R^2$ は $D,X$ と可換で，第一の Schur 性と冪零性から $R^2=0$ となる．
+さらに $RDR=0$ である．
+
+第一を固定する矢印トーラスで $x$ と残る二方向の重みが異なるものがあれば矛盾する．
+実際，第一関係の安定化群の連結部分は
+Theorem~\ref{rec:finite-completions} の有限 fiber に作用するので第二の同型類を固定する．
+ここで第一を固定するために必要な第一頂点の基底変換も合わせて作用させる．
+第二の双対矢印 $\beta_x$ は可逆であり，
+Proposition~\ref{loc:torus-invertible-distinguished-arrow} が末端 Schur 性との矛盾を与える．
+
+$X\ne0$ であるから $R\ne0$ である．
+$\rank R=2$ なら $\im R=\ker R$ であり，$RDR=0$ からこの空間は $D$ で保たれる．
+また $RX=XR=0$ なので $X$ は商から $\im R$ への成分のみを持つ．
+$D$ に不変な補空間を取って $\im R$ のみをスカラー倍すれば，
+第一を固定する上記のトーラスが得られる．従って $\rank R=1$ であり $R=ab$ と書ける．
+$R^2=RDR=0$ は $ba=bDa=0$ と同値である．
+もし支持が交わらなければ，$X$ は $b$ の支持から $a$ の支持への成分のみを持ち，
+$D$ の固有基底で $a$ の支持をスカラー倍すると同じ矛盾が生じる．
+二つの等式 $\sum_i a_i b_i=\sum_i d_i a_i b_i=0$ と $d_i$ の相異性から，
+共通支持が空でなければ少なくとも三つの添字を含む．
+また両方の支持から外れる座標があれば直和因子となり Schur 性に反する．
+共通支持の条件から $a,Da$ と $b,bD$ はそれぞれ一次独立である．
+従って $X=a(bD)-(Da)b$ は階数二である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
