@@ -2833,3 +2833,89 @@ $\beta$ を階数六の標準射影に移すと，部分 net の階数低下は
 核直線の $C_0/D$ への合成の零スキームと一致する．
 両 net を転置すれば余核の双対に同じ結論を適用できる．
 \end{proof}
+
+\begin{proposition}[滑らかな七次判別曲線における $(2,3)$ 部分 net の例外 locus]
+\label{sep:two-three-exceptional-locus}
+基底を固定した七次の第二 net の空間のうち，判別曲線が滑らかである開集合を
+$\mathcal U$ とする．次元 $(2,3)$ の部分表現を持つ点の閉 locus
+$\mathcal E\subset\mathcal U$ は非空既約で余次元二である．
+その一般点の部分表現はスキームとして一意であり，
+異なる部分表現を二つ以上持つ点の閉包は $\mathcal U$ で余次元四以上である．
+
+従って $\mathcal U$ の稠密開集合上では，任意の安定四次第一 net の
+縮約の核と余核双対には階数二以下の非零テンソルが存在しない．
+この稠密開集合は，核側と余核側に対応する
+$\mathcal E$ とその転置像の和集合の補集合として取れる．
+\end{proposition}
+\begin{proof}
+$D\subset C_0$ を二次元，$L\subset F_0$ を三次元とし，
+三矢印が $D$ を $L$ に送る incidence を考える．
+$\operatorname{Gr}(2,C_0)\times\operatorname{Gr}(3,F_0)$ の次元は $10+12=22$ であり，
+その上で矢印に課す条件は独立な二十四本である．
+従って incidence は階数 $147-24=123$ のベクトル束の全空間であり，
+$\mathcal U$ に制限したもの $J$ は空でなければ既約で次元 $145$ となる．
+これは空でない．実際，先の滑らかな七次判別曲線の例
+$\beta=(I,X,X^2+u\ell)$ で $X=\operatorname{diag}(0,1,\ldots,6)$，
+$u=(1,\ldots,1)^{\mathsf t}$ を用いれば，$X$ の任意の二本の座標固有直線の和 $D$ が
+$L=D+\mathbb C u$ に写る（滑らかさの厳密検算は拡大ノートの七次曲線の例を参照）．
+$J\to\mathcal U$ は Grassmannian による射影なので固有であり，
+その像 $\mathcal E$ は閉かつ既約である．
+
+異なる部分表現 $(D,L),(D',L')$ を同時に持つ incidence の次元を数える．
+$i=\dim(D\cap D')$，$j=\dim(L\cap L')$ と置く．
+$\beta$ は安定なので $L=\sum_b\beta_b(D)$ であり，$i=2$ なら二組は一致する．
+$i=1$ のときは $D\cap D'$ の像の和の次元が二以上なので $j\ge2$ となる．
+固定した $i,j$ で二組の部分空間のパラメーター数は
+\[
+ 10+(2-i)(5+i)+12+(3-j)(4+j)
+\]
+である．これは各 Grassmannian で，交わりの部分空間，商での像，
+および商の像の持ち上げを順に選んで得る．一矢印への独立な条件数は
+\[
+ i(7-j)+2(2-i)(7-3)=16-i(1+j)
+\]
+である．従って $i=0$ の場合の総次元は最大 $143$，
+$i=1$ の場合は $j=2,3$ に対してそれぞれ $142,139$ である．
+異なる二組を持つ矢印の locus の閉包は次元 $143$ 以下となる．
+
+さらに $J$ の中でも，同じ $\beta$ に異なる二組目がある点の locus は，
+二組を添えた incidence の像なので閉包の次元は高々 $143$ である．
+従って一般の $J$ の点では部分表現は集合として一意で，
+$\mathcal E$ の次元は $145$ となる．標数零における一般有限写像は一般点で分離的であり，
+集合として一意なので $J\to\mathcal E_{\mathrm{red}}$ は双有理である．
+従って稠密開部分の上ではスキームとして一意になる．最後の主張は
+Proposition~\ref{sep:stable-four-low-rank} を用い，余核双対には転置して適用する．
+\end{proof}
+
+\begin{remark}[二つの安定因子による第二 net の拡大]
+\label{sep:two-three-extension-space}
+$\beta\in\mathcal E$ の部分 net $H=(D,L)$ と商 $G$ はそれぞれ
+次元 $(2,3)$ と $(5,4)$ で，ともに安定である（各次元に対応する傾きで測る）．
+$H$ の直線の像の和は二次元以上で，全矢印の像は $L$ を張る．
+$G$ の source 次元 $c$，target 次元 $f$ の部分表現を引き戻すと，
+$1\le c<5$ なら $f+3>c+2$ なので $f\ge c$，従って $5f-4c>0$ である．
+また $c=5$ なら像は全 target を張る．
+$G$ の非零の商の傾きは高々 $4/5$，$H$ の source を持つ非零部分表現の傾きは
+少なくとも $3/2$ なので $\operatorname{Hom}(G,H)=0$ である．
+Euler 形式が $\langle (5,4),(2,3)\rangle=-23$ であるから，
+$\operatorname{Ext}^1(G,H)$ は二十三次元である．
+この拡大の変形と末端剛性の関係は未判定である．
+\end{remark}
+
+\begin{remark}[長さ三の部分スキームによる特徴付け]
+\label{sep:two-three-geometric-converse}
+$\beta\in\mathcal U$ について，判別曲線の核直線写像を
+$\varphi:C_\beta\to\mathbb P(C_0)$ とする．
+二次元部分空間 $D\subset C_0$ が次元 $(2,3)$ の部分 net の source であることと，
+長さ三の非共線な部分スキーム $Z\subset C_\beta$ が
+$\varphi(Z)\subset\mathbb P(D)$ をスキームとして満たすことは同値である．
+一方向は Proposition~\ref{sep:stable-four-low-rank} の部分 net に対する証明に従う．
+逆に $Z$ が与えられたとき，$D$ 上の一次形式 $a$ を
+$Z$ のすべての核直線上で非零に選ぶ．
+$W=\ker(B\otimes D\to F_0)$ とすると，$Z$ に沿う
+矢印の係数直線と核直線のテンソル積は $W\otimes\mathcal O_Z$ に入る．
+$1\otimes a$ で射影すれば $Z$ の係数直線を回復するため，
+$Z$ は $W$ の $B$ への像の射影化にスキームとして含まれる．
+$Z$ は非共線なのでこの像は $B$ 全体，従って $\dim W\ge3$ である．
+安定性から $B\otimes D$ の矢印像の次元は三以上であるから，ちょうど三になる．
+\end{remark}
