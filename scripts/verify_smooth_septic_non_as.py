@@ -1162,6 +1162,43 @@ def check_quadratic_hyperplane_quotients():
     return ranks
 
 
+def check_three_five_quotient_first_row():
+    """Check the first row on the quotient contraction kernel in the three charts."""
+    x, y, z, k, t, a, b, c = sp.symbols("x y z k t a b c")
+    cases = (
+        (sp.Matrix([[-z,0,x,0,0], [0,-z,0,y,0],
+                    [0,0,-z,0,x], [0,0,0,-z,y]]),
+         ((1,t,0), (0,1,0), (0,0,1)),
+         [[0,0,-1,0, 0,0,0,0, 1,0,0,0], [0,0,0,-t, 0,0,0,-1, 0,1,0,0]],
+         [[1,0,0,0,0], [0,1,0,0,0]], -c*sp.eye(2)),
+        (sp.Matrix([[-y,x,0,0,0], [0,-y,0,x,0],
+                    [k*z,-z,-k*x+2*y,0,-x], [0,k*z,k*y,-z,-2*k*x+y]]),
+         ((1,k,t), (0,1,0), (0,0,1)),
+         [[k,-1,0,0, 1,0,0,0, 0,0,0,0], [-k*t,t,k,-1, 0,0,1,0, -k,1,0,0]],
+         [[1,k,0,k*k,0], [0,0,1,0,k]], sp.diag(-a,2*a)),
+        (sp.Matrix([[-y,x,0,0,0], [0,-y,0,x,0],
+                    [-z,0,x,0,0], [0,z,y,0,-2*x]]),
+         ((0,1,t), (1,0,0), (0,0,1)),
+         [[-1,0,0,0, 0,1,0,0, 0,0,0,0], [t,0,1,0, 0,0,0,1, 1,0,0,0]],
+         [[0,0,0,1,0], [0,0,0,0,1]], sp.diag(a,-2*a)),
+    )
+    for dual, directions, kernel_rows, cokernel_rows, expected in cases:
+        arrow_p, arrow_x, arrow_y = (
+            dual.T.subs(dict(zip((x,y,z), direction)), simultaneous=True)
+            for direction in directions)
+        kernel = sp.Matrix(kernel_rows).T
+        cokernel = sp.Matrix(cokernel_rows)
+        zero = sp.zeros(5, 4)
+        contraction = sp.BlockMatrix(
+            [[zero,arrow_y,-arrow_x], [-arrow_y,zero,arrow_p],
+             [arrow_x,-arrow_p,zero]]).as_explicit()
+        assert (contraction*kernel).applyfunc(sp.expand).is_zero_matrix
+        assert (cokernel*arrow_p).applyfunc(sp.expand).is_zero_matrix
+        row = (a*arrow_x+b*arrow_y)*kernel[4:8,:] + c*arrow_y*kernel[8:12,:]
+        assert (cokernel*row-expected).applyfunc(sp.expand).is_zero_matrix
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1263,6 +1300,7 @@ def main(rational=False):
         'dependent_quadratic_deformation_obstruction_rank_Q': check_dependent_quadratic_connection(),
         'invertible_quadratic_middle_hom_dimensions_Q': check_invertible_quadratic_middle(),
         'quadratic_hyperplane_contraction_ranks_Q': check_quadratic_hyperplane_quotients(),
+        'three_five_quotient_first_row_charts_Q': check_three_five_quotient_first_row(),
         'AS': False,
     }, indent=2))
 

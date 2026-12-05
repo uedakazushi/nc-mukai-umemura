@@ -5943,6 +5943,68 @@ $(y-kx)^2$，$x^2$ の非零定数倍と原始核生成元の積である．
 最後は系~\ref{sep:both-zero-rank-four-quadratic-saturated-spans} による．
 \end{proof}
 
+\begin{proposition}[張り $(3,5)$ では第一の一次因子は部分で商評価は階数三]
+\label{sep:both-zero-rank-four-quadratic-three-five-orientation}
+命題~\ref{sep:both-zero-rank-four-quadratic-three-five-quotient} の状況では，
+第一の一次因子は部分であり，$\rank W(p)=3$ である．
+このとき商の縮約核から商の指定余核への第一連結写像を零にするには，
+前命題の階数二型では $c=0$，階数一型では $a=0$ が必要である．
+ここで $(a,b,c)$ は第一拡大行の係数であり，
+係数基底 $(p,x_*,y_*)$ は以下のように取る．
+\[
+\begin{array}{c|c|c|c}
+ W^{\mathsf T}\text{ の型}&p&x_*&y_*\\ \hline
+ \text{階数二}&(1,t,0),\ t\ne0&(0,1,0)&(0,0,1)\\
+ \text{階数一，有限チャート}&(1,k,t)&(0,1,0)&(0,0,1)\\
+ \text{階数一，残るチャート}&(0,1,t)&(1,0,0)&(0,0,1)
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+$W$ を固定し，$\rank U(p)=1$ の範囲で $U$ を動かす．
+$p$ を含む係数基底で，指定評価の階数一の $2\times3$ 行列は四次元，
+残りの二矢印は十二次元なので，この空間は十六次元である．
+一般評価が全射，極大小行列式が原始かつ独立な二次式であるという条件は開であり，
+もとの $U$ を含む．交代縮約の全射性および $\Hom(W,U)=0$ も開条件である．
+従って元の点の近傍で，$\Ext^1(W,U)$ は二次元を保ち，
+補題~\ref{sep:schur-net-evaluation-ext-bound} の全射により，
+評価連結
+\[
+ j:\ker W(p)\longrightarrow\operatorname{coker}U(p)
+\]
+を一定にできる（一次元余核を局所自明化して値を固定する）．
+これは余核と拡大空間を局所的に自明化し，全射の線型方程式を解けばよい．
+従って元の候補を通る族を得る．
+全体の指定評価と交代縮約の階数はそれぞれ $1+\rank W(p)+\rank j=4$ と十六に保たれる．
+
+第一の一次因子が商なら，第一連結写像の始点 $\ker\beta(p)$ は $\ker j$ に全射し，
+その終点の縮約余核は商の縮約余核と同型である．
+従って第一連結条件は $W$ と $\ker j$ だけで決まり，この族で保たれる．
+第一の一次因子が部分で $\rank W(p)=2$ なら $\rank j=1$ なので，
+$\operatorname{coker}\beta(p)\simeq\operatorname{coker}W(p)$ である．
+また $U$ の縮約が全射なので，縮約核は $\ker\kappa_{T,W}$ に全射する．
+従って第一連結条件は $W$ だけで決まり，この族で保たれる．
+どちらの場合も両端条件を元の候補の開近傍で保てる．
+一般右核から $U$ を復元できるため，同型な第二 net は同型な部分 $U$ を持つ．
+しかし十六次元の部分 net の族に対して，頂点基底変更軌道は
+共通スカラーを除くと高々十二次元である．
+これは固定第一関係の有限性に反する．
+
+残るのは第一の一次因子が部分で $\rank W(p)=3$ の場合である．
+命題~\ref{sep:both-zero-rank-four-quadratic-three-five-quotient} により，表は階数三の点を全て覆う．
+$W$ の各係数を $B,X,Y$ とし，$K=\kappa_{T,W}$ とする．
+商への第一連結条件は，$\ker K$ の元 $(v_0,v_1,v_2)$ に対して
+$(aX+bY)v_1+cYv_2$ が $\im B$ に入ることである．
+実際，$\ker\kappa_{T,\beta}\to\ker K$ は全射で，
+$\operatorname{coker}\beta(p)\to\operatorname{coker}B$ に射影すればこの式を得る．
+表の基底で商の標準形を代入すると，階数二型のこの写像は適切な核・余核基底で $-c I_2$，
+階数一型の二チャートではそれぞれ $a\,\operatorname{diag}(-1,2)$ と
+$a\,\operatorname{diag}(1,-2)$ である．
+有限チャートの基底は $k=0$ でも有効なように選べる
+（行・列を消去した有理数上の記号検算は再現スクリプト参照）．
+これで必要条件を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
