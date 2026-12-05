@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.62 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.63 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -119,3 +119,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。この表示から階数20の全5493配分を列挙し、全てで重み別末端Petri単射性が破れるため、この分岐を排除した。主稿 `loc:jordanian-boundary-three-lines-two-lines-excluded`。
 
 四直線と七重直線の組では、第一の中心矢印は階数二で X=[ab,D]、ba=bDa=0。階数一の冪単持上げ ab の共通支持は三以上。固定第一関係の有限性と末端Schur性により、第一だけにトーラスが見える場合も排除した。残る支持での両端条件は未判定。主稿 `loc:jordanian-boundary-four-lines-sevenfold`。
+
+四直線と七重直線で共通支持が三なら、第四固有値は固定した第二netと三座標のデータから定まる七行行列束の階数低下点であり、高々七候補。三座標の縮約階数と第二pencilの一般階数の和が20を超えれば、そのpencilの正則根に限る。主稿 `loc:jordanian-boundary-sevenfold-three-support`。
