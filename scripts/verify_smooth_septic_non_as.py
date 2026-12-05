@@ -843,6 +843,18 @@ def check_index_three_quotient_graph_equations():
     return residual.cols
 
 
+def check_index_three_two_row_obstructions():
+    """Check the two coordinates of the extension obstruction."""
+    index = 3
+    u = sp.Matrix(sp.symbols("u:3"))
+    lam, mu, a = sp.symbols("lambda mu a")
+    quotient = sp.eye(index)[:-1, :].row_join(-sp.eye(index)[1:, :])
+    assert quotient*sp.zeros(3, 1).col_join(a*sp.eye(3)[:, 2]) == sp.Matrix([0, -a])
+    assert quotient*(mu*u).col_join(lam*u) == sp.Matrix([
+        mu*u[0]-lam*u[1], mu*u[1]-lam*u[2]])
+    return quotient.rows
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -931,6 +943,7 @@ def main(rational=False):
         'rank_three_scalar_invariant_Q': check_rank_three_scalar_invariant(),
         'index_two_rank_three_initial_petri_ranks_Q': check_index_two_rank_three_initial_petri(),
         'index_three_quotient_graph_domain_dimension_Q': check_index_three_quotient_graph_equations(),
+        'index_three_two_row_obstruction_dimension_Q': check_index_three_two_row_obstructions(),
         'AS': False,
     }, indent=2))
 
