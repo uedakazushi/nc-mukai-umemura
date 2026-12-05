@@ -6599,6 +6599,177 @@ $n=4$ では $r=3,m=1$ なので縮約階数は十一以上である．
 これで四分割を得る．
 \end{proof}
 
+\begin{proposition}[三次元因子の排除と安定商の向き]
+\label{loc:jordanian-boundary-three-lines-j31-quotient-orientation}
+系~\ref{loc:jordanian-boundary-three-lines-j31-constituent-sizes} の状況で
+分割 $3+1+1+1+1$ は存在しない．
+第一 net を命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の
+向きと標準形に取ると，残るいずれの分割でも非一次安定因子 $A$ は
+第二 net の部分にならず，一意な安定商となる．
+\end{proposition}
+\begin{proof}
+半安定圏で一次因子 $x$ が部分と商の両方にあれば Schur 性に反する．
+非一次安定因子は重複度一なので，第二 net は $A$ を部分または商として持つ．
+以下でいう有限性は，固定第一関係に対する
+Theorem~\ref{rec:finite-completions} の末端軌道の有限性と開性を指す．
+
+まず三次元の場合，
+命題~\ref{loc:jordanian-boundary-sevenfold-three-factor-quotient} の
+因子の標準形により，縮約を
+\[
+ \kappa_A=
+ \begin{pmatrix}
+ I&D&\lambda X\\0&X&I\\-X&0&D
+ \end{pmatrix},\qquad \lambda\ne0
+\]
+と書ける．$\lambda$ を動かすと $A$ の可逆矢印の行列式は変わり，
+右特異始点から左特異終点への成分 $K$ は固定される．
+pencil の自己同型で右・左特異 block のスカラーを $s,t$ とすれば，
+行列式と $K$ はともに $t/s$ 倍となる．$K$ は可逆な交代行列だから，
+$\lambda$ の異なる近傍の因子は互いに非同型である．
+
+右核では第三成分が $-Xv_2$ となり，
+第二成分 $v_2$ は $[D,X]v_2=0$ を満たす．
+$[D,X]$ の第二行により $v_2$ の第四座標は零となるので $X^2v_2=0$ である．
+従って $\lambda$ による変位は $\ker\kappa_A$ を殺す．
+左核で第一成分を行 $u$ とすると，第一・第二列から
+$u,uD\in\operatorname{row}X$ である．
+$\operatorname{row}X=\langle e_2^{\mathsf T}+e_3^{\mathsf T},e_4^{\mathsf T}\rangle$
+なので $u$ は $e_4^{\mathsf T}$ の倍数で，$uX=0$ である．
+従って変位の像は $\im\kappa_A$ に入る．
+近傍で縮約階数は十のままなので核と像はともに一定である．
+他の因子と拡大成分を固定すると，
+$A$ が部分であっても商であっても連結写像の階数は変わらず，
+全縮約階数二十を保つ．末端条件も開で保たれ，
+$A$ は組成因子として復元されるので，有限性に反する．
+
+残りでは第一 net を上記の向きに固定して，$A$ が部分にあると仮定する．
+$A$ の pencil の右特異始点，終点を $E_R,F_R$，左特異終点を $F_L$ と書き，
+$K=B_{LR}:E_R\to F_L$ とする．
+右指数一の block では左核の右特異終点成分を $u$ とすれば，
+上と同じく $u,uD\in\operatorname{row}X$ から $uX=0$ が従う．
+右指数二の block では左核の二行を $u_1,u_2$ として
+\[
+ u_1,\quad u_2+u_1D,\quad u_2D\ \in\operatorname{row}X
+\]
+である．$u_1=(0,a,a,b)$ と置くと，
+$u_2+u_1D\in\operatorname{row}X$ と $u_2D\in\operatorname{row}X$ から
+$u_2$ の第一・第二成分は零となり，$u_2X=0$ となる．
+従っていずれも右特異終点の少なくとも一行について，
+その $B$ の行の任意の変位の像は $\im\kappa_A$ に含まれる．
+特にその行のスカラー倍は $\im\kappa_A$ を近傍で保ち，
+全拡大の縮約階数と末端条件を保つ．
+
+$A$ の pencil の一般階数が $n-1$ なら左右の特異 block は一つずつで，
+右の指数は二以下である．
+行のスカラー倍は $K$ を固定して $\det B$ を動かすので，
+三次元の場合と同じ $t/s$ の議論から $K=0$ が必要である．
+このとき二つの冪単方程式の $(R,R),(L,L)$ 成分から
+$B_{WR}$ は単射，$B_{LW}$ は全射である．
+$n=4$ では正則部が一次元なので右特異始点二次元の単射が不可能である．
+$n=5$ では指数 $(1,1)$，正則部二次元であり，
+任意の右特異終点行の変位を実現する無限小基底変更が必要である．
+Theorem~\ref{loc:jordanian-boundary-sevenfold-five-constituent-excluded}
+の五次元の場合の無限小方程式はこの必要条件と $K=0$ だけを使い，
+非零変位が不可能であることを示す．
+$n=6$ で一般階数五なら，指数の少なくとも一方が二のとき
+正則部の大きさは二以下であり，単射または全射が不可能である．
+指数 $(1,1)$ のときも，同定理の六次元の場合と
+Proposition~\ref{loc:jordanian-boundary-sevenfold-six-asymmetric} の
+正則部での無限小方程式が適用でき，矛盾する．
+
+最後に $n=6$ で一般階数四なら，正則部はなく，
+左右に指数一の特異 block が二つずつある．
+$\rank K\ge3$ である．実際，$\rank K\le2$ なら $\ker K$ は二次元以上で，
+$B(\ker K)\subset F_R$ かつ $\dim F_R=2$ なので，
+$\ker K,F_R$ は傾き零の真部分表現となって安定性に反する．
+$K$ を特異 block 内の二つの座標方向で $2\times2$ の四成分行列に分けると，
+それらの線型包に可逆な二次行列がある．
+そうでなければ階数一以下の行列の線型空間は共通核または共通像を持つので
+（独立な像と核を持つ二つの階数一行列の和は可逆である），
+$\rank K\le2$ となるからである．
+pencil の自己同型の右・左特異の重複度空間での行列をそれぞれ $G_R,G_L$ とすれば，
+$K$ の四成分はすべて左から $G_L$，右から $G_R^{-1}$ を掛けて変換される．
+従って $K$ の値を固定する同型では，
+可逆な線型結合の行列式から $\det G_L/\det G_R=1$ である．
+可逆矢印の行列式の変化率もこの比に等しい．
+しかし右特異終点の一行のスカラー倍は $K$ を固定して $\det B$ を動かすので，
+再び有限性に反する．
+
+従って残る非一次因子は部分として現れない．一次因子が部分にあるので，
+Schur 性から一次因子は商になれず，非一次因子が安定商となる．
+その重複度が一であることからこの商は一意である．
+\end{proof}
+
+\begin{corollary}[安定商の縮約階数下界]
+\label{loc:jordanian-boundary-three-lines-j31-quotient-ranks}
+前命題の安定商を $A$ とする．$\dim A=4,5,6$ なら
+$\rank\kappa_A$ はそれぞれ十二，十五，十八以上である．
+従って $6+1$ の場合は $\rank\kappa_A=18$ であり，
+拡大の核から余核への連結写像は零である．
+\end{corollary}
+\begin{proof}
+左右に指数一の特異 block が一つずつある場合の等号を先に扱う．
+正則部の大きさを $m$，一般階数を $r$ とすると，
+系~\ref{loc:jordanian-boundary-three-lines-j31-constituent-sizes} より
+$\rank\kappa_A\ge4r-m$ である．等号なら
+命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} と同じ比較により，
+正則部は根零の長さ一・二の block と根 $\pm1$ の長さ一の block のみからなり，
+右特異始点と根 $-1$ の正則始点，および根零の固有空間は $B$ により $\im L_+$ に入る．
+評価余核での跡の議論
+（系~\ref{loc:jordanian-boundary-three-lines-j31-nonsemisimple-root}）から，
+根零に長さ二の block が必要である．従って $m\le3$ ならその block は一つである．
+この場合，命題~\ref{loc:jordanian-boundary-three-lines-j31-zero-root-quotient} の
+評価余核の議論は $W_0/\ker J_0$ が一次元であることだけで適用でき，
+$B_{LR}=0$ を得る．従って $S=B_{WR}$ は単射，$H=B_{LW}$ は全射である．
+
+$n=4$ では一般階数三，$m=1$ なので等号は不可能である．
+$n=5$ では一般階数四，$m=2$ であり，等号なら正則部は根零の長さ二の block 一つである．
+等号ではその固有直線を $B$ が $\im L_+\cap\im L_-$ に送る
+（$\ker Y\cap Z^{-1}\im Y$ に対する包含）ので，$H$ はこの直線を殺す．
+正則始点と左特異終点はともに二次元であるから，全射性に反する．
+
+$n=6$ で一般階数五なら，指数の和が三以上の場合は $m\le2$ より階数十八以上である．
+指数 $(1,1)$ で階数十七を仮定すると $m=3$ で上の等号の場合になる．
+正則根がすべて零なら，系~\ref{loc:jordanian-boundary-three-lines-j31-negative-root}
+の全根零の場合の議論が適用できる．そこでの $6$ は正則部の次元に二を加えた数なので，
+この場合は $5$ となり，同じく $\tau s_1=5\tau s_1$ と $\tau s_1\ne0$ が矛盾する．
+他方，零以外の一次 block があるときは，正則部は根零の長さ二と根 $\pm1$ の長さ一である．
+正則作用は根零の二次元空間上で高々一次元なので，零作用方向がある．
+Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の方程式により，
+零作用方向の正則矢印の階数は高々二であり，ここではその方向は根に限られる．
+同方程式で $\gamma=p_Mg_M$ とすれば $\gamma=0$ の場合は $J'^3=0$ となるため，
+正則根が二つある場合は $\gamma\ne0$ である．
+零作用方向が根 $\lambda\in\{1,-1\}$ の場合，
+$J'$ の零固有空間は一次元で，$2p_MJ'=-\gamma h_2$ と $2J'g_M=\gamma s_2$
+によりその上で $h_2$ と $s_2$ 成分が零となる．
+補方向の正則方程式のこの対角成分を取ると，
+第一列・第一行に $J'$ が掛かるので両補正項が零となり，
+左辺の跡一に反する．従って零作用方向は $Y$ である．
+根 $+1$ の場合は $S$ の当該成分が零で，$2Jg_Y=\gamma s_2$ から
+$g_Y$ も当該成分が零になり，$Y$ の正則方程式に反する．
+根 $-1$ の場合は系~\ref{loc:jordanian-boundary-three-lines-j31-negative-root} と同じ
+包含により $(s_2)_-=0$，$H|_{W_-}=(b,b)^{\mathsf T}$，$\ell H=h\tau$ ($h\ne0$) である．
+定理~\ref{loc:jordanian-boundary-three-lines-j31-stable-six-excluded} の
+$C_Y=0$ の場合の跡の計算は，正則次元を三に換えると
+$r_Z t=4+U_Z$ を与える．同じ計算で $U_Z=-1$，$r_Zt=1$ だから矛盾する．
+
+最後に $n=6$ で一般階数四なら，左右各二つの指数一，正則部なしである．
+$\rank\kappa_A\le17$ と仮定すると $\delta_++\delta_-+j\le1$ である．
+$\delta_\pm=0$ なら $B\ker Y\subset F$ となり，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-roots} の
+$Z:\ker Y\to F$ での交換子の議論に反する．
+$\delta_-=1$ なら $\delta_+=j=0$ で，
+$U=\ker(\pi Z)=E$ の像が $\im L_+$ に入るから評価余核の跡に反する．
+残りの $\delta_+=1$，$\delta_-=j=0$ では，
+$\pi B(E)=\pi B\ker Y$ が一次元であり，
+系~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-zero-root} の
+$j=0$ の交換子の議論が適用でき，矛盾する．
+
+$6+1$ の全縮約階数は二十で一次因子の階数は二なので，
+六次元因子は階数十八で，連結写像が零となる．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

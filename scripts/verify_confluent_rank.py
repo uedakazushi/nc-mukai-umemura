@@ -540,7 +540,20 @@ def check_zero_root_and_j31_constituent():
         + sp.kronecker_product(factor_z, d)
     )
     assert (d * x - x * d).rank() == 2 and contraction.rank() == 10
-    print("Exact zero-root multiplicity trace and three-dimensional constituent rank checked")
+    derivative = contraction.diff(scale)
+    assert all((derivative * vector).is_zero_matrix for vector in contraction.nullspace())
+    assert all((row.T * derivative).is_zero_matrix for row in contraction.T.nullspace())
+
+    a, b, c, q = sp.symbols("a b c q")
+    row_one = sp.Matrix([[0, a, a, b]])
+    row_two = sp.Matrix([[0, c, c, q]]) - row_one * d
+    row_two_d = row_two * d
+    restrictions = (row_two_d[0], row_two_d[1] - row_two_d[2])
+    permissible = sp.solve(restrictions, c, dict=True)
+    assert permissible and all(
+        (row_two.subs(solution) * x).is_zero_matrix for solution in permissible
+    )
+    print("Exact zero-root trace, three-dimensional factor deformation and right-index-two row checked")
 
 
 if __name__ == "__main__":
