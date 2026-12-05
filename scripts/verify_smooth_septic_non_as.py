@@ -642,6 +642,16 @@ def check_index_two_operator_graph():
     projected = (c*y_arrow-q*(a*x_arrow+b*y_arrow))*kernel
     assert (projected-(a*q**2-b*q+c*sp.eye(5))*inclusion*kernel).is_zero_matrix
     assert projected.subs({a: 1, b: 3, c: 2}).is_zero_matrix
+    parameter = sp.Symbol("s")
+    polynomial = q**2-3*q+2*sp.eye(5)
+    for deformed_p in (parameter*p, p+parameter*polynomial):
+        deformed_b = -deformed_p*inclusion
+        assert (deformed_b*kernel).is_zero_matrix
+        deformed_rows = sp.BlockMatrix([[zero, y_arrow, -x_arrow],
+                                       [-y_arrow, zero, deformed_b]]).as_explicit()
+        deformed_third = x_arrow.row_join(-deformed_b).row_join(zero)
+        assert (deformed_p.row_join(q)*deformed_rows-deformed_third).is_zero_matrix
+        assert rank(deformed_rows) == 10
     return kernel.cols
 
 
