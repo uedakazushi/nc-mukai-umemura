@@ -2575,6 +2575,97 @@ $M$ の階数十七には連結写像の階数一が必要だから $d=-2$ と�
 上で見た末端剛性に反する．
 \end{proof}
 
+\begin{proposition}[階数三の直線型の四次・五次因子の排除]
+\label{loc:jordanian-boundary-line-four-five-factors-excluded}
+Proposition~\ref{loc:jordanian-boundary-line-repeated-three-excluded} の状況で，
+$4+3$，$4+1+1+1$，$5+1+1$ はいずれも排除される．
+従って第二 net の安定因子のサイズは $3+1+1+1+1$ に限られる．
+\end{proposition}
+\begin{proof}
+四次因子が存在するとする．
+Proposition~\ref{loc:jordanian-boundary-line-semistable-partitions} の階数不等式と
+安定性により，pencil の一般階数は三，左右に一個ずつ正の最小指数がある．
+正則部分が零なら，左・右指数は $(1,2)$ または $(2,1)$ である．
+転置後の矢印変換は pencil の最小指数を変えないので $(1,2)$ とする．
+左 block を $L=(1,u)^{\mathsf T}$，右 block を
+$R=\bigl(\begin{smallmatrix}1&u&0\\0&1&u\end{smallmatrix}\bigr)$ とする．
+$R$ の source は安定性により少なくとも四次元の target を生成するので，
+$X$ は $R$ から $L$ へ階数二で写り，両重みは連続する．
+$X$ のこの成分を $B$ とし，冪単持上げの成分を
+$Q=(q_0,q_1,q_2)^{\mathsf T}$，
+$P=\bigl(\begin{smallmatrix}q_0&q_1\\q_1&q_2\end{smallmatrix}\bigr)$ とする
+（pencil の可換条件による）．
+$PX-XQ=Y$ の対角成分は $PB=Y_R$，$-BQ=Y_L$ であり，
+さらに $P Y_L=Y_R Q$ だから $Y_R Q=0$ となる．
+従って $q_1=q_2=0$ で $P$ の階数は高々一だが，
+$PB=Y_R$ の右辺は階数二であり矛盾する．
+
+四次因子で正則部分が一次元なら，左右最小指数はともに一である．
+左・右・正則の block を $L,R,S$ とし，$L,R$ の重みを $p,q$ とする．
+低い重みで切った真部分表現は安定性により負の defect を持つため，
+$p<q$ で $S$ の重みは $[p,q]$ にある．
+$S$ が重み $p$ なら $X$ が零の balanced 部分表現になるので，
+その重みは $p$ より大きい．
+$R$ の source は少なくとも三次元の target を生成するので，
+$X|_{C_R}$ の階数は二である．$q-1$ の重みに $L$ がなければ，
+$S$ 一次元でこの階数を達成できない．従って $q=p+1$，$S$ の重みは $q$ であり，
+$B=X_{L,R}$ は可逆である．
+$PX-XQ=Y$ の $C_R\to F_S$ 成分から $P_{S,L} B=0$，
+従って $P_{S,L}=0$ である．ここで $R$ と $S$ は同じ重みなので
+$Q$ はその間を移さない．$S$ 上の対角成分も零になり $Y_S=0$ である．
+$L,R$ の二成分の方程式は三次因子の場合と同じで，
+$X_{L,R}$ は $\ker Y_R$ の直線を $\im Y_L$ に写す．
+$S$ の source からの $X$ も $P_{R,L}$ の核，すなわち $\im Y_L$ に入る
+（$PX-XQ=Y$ の $C_S\to F_R$ 成分）．
+従って $\ker Y_R\oplus C_S$ という二次元空間上で $Y=0$，$\rank X\le1$ である．
+その中の $X$ の核直線は三矢印で高々一次元の像しか持たず，
+安定性に反する．従って四次因子は存在しない．
+
+次に $5+1+1$ と仮定し，五次安定因子を $W$ とする．
+両一次因子は $x$ で，全縮約階数は加法的である．
+Schur 性から，ある組成列の両端に $x$ を置くことはできないので，
+$W$ は組成列の端にある．従って転置を許せば
+$0\to W\to T\to M\to0$ と書け，$M$ は $x$ の自己拡大である．
+$W$ は組成因子として重複しないので，この部分は同型から復元できる．
+Proposition~\ref{loc:jordanian-boundary-line-semistable-partitions} により
+$W$ の pencil は左右の指数一の block $L,R$ と二次元正則部 $S$ を持ち，
+その根は指定四点にある．以下で各点の対角階数は三以上であることを示す．
+そのためには $S$ が同じ有限根の二つの一次正則 block に分裂する場合を排除すればよい．
+
+$L,R$ の重みを $p,q$ とする．四次因子の場合と同様に
+$p<q$ で正則重みは $(p,q]$ にある．
+$q=p+1$ なら $X_{L,R}$ は可逆で，$R$ と正則部が同じ重みなので
+$P_{S,L}X_{L,R}=0$ から $Y_S=0$ となり，根が有限であることに反する．
+従って $q>p+1$ であり，$X|_{C_R}$ が階数二であるため
+正則部は全て重み $q-1$ にあり，$X_{S,R}$ は可逆である．
+正則部からの $X$ が零なら安定性に反するので $q=p+2$ である．
+$Y_S=I_2$ に正規化し，同じ有限根の分裂の場合 $Z_S$ はスカラーとなる．
+$D=P_{S,L}$，$G=Q_{R,S}$，$h=P_{R,S}$，
+$A=X_{L,S}$，$B=X_{S,R}$ と置く．
+pencil の可換条件から $D Z_L=Z_S D Y_L$，
+$Z_R G=h Z_S$，$Y_R G=h$ であり，$D,G$ はともに階数一以下である．
+一方，対角の Ga 方程式は $DA-BG=I_2$，$hB=Y_R$ である．
+従って $h\ne0$，$hBG=h$ となり，
+階数一以下の $BG$ は固有値一を持つ．
+$I_2+BG$ は可逆であり，$D$ の階数上界に反する．
+
+最後に $X_M=I_2$ に正規化すると，$Y_M,Z_M$ は同じ組成旗で狭義三角なので，
+二つの任意の積が零である．
+従って $\ker\kappa_M$ の元は
+$e_3\otimes v-e_2\otimes(Z_M+3Y_M)v$ と書ける．
+連結写像の値は $e_2,e_3$ の水準の $F_W$ の像に入る．
+$e_3$ 水準の余核像の次元は $5-\rank(Z_W+3Y_W)\le2$ で，
+それを割った $e_2$ 水準の像の次元も $5-\rank(Z_W+2Y_W)\le2$ である．
+後者への値は $(Z_M+3Y_M)v$ を経由し，その階数は高々一である．
+従って連結写像は，$M$ が分裂なら階数四以下，非分裂なら六以下である．
+$\dim\Ext^1(M,W)=10$ なので，階数保存拡大の射影次元は
+分裂の場合五以上，非分裂の場合三以上である．
+$\dim\End(M)$ はそれぞれ四，二で，$\End(W)$ はスカラーなので，
+どちらの場合も射影同型軌道の次元を超える．
+Proposition~\ref{loc:jordanian-boundary-line-repeated-three-excluded} と同様に
+これは末端軌道の開性と矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
