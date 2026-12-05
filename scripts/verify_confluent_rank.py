@@ -1,6 +1,6 @@
 """Compare local Smith and direct contraction ranks over the rationals."""
 
-from itertools import combinations
+from itertools import combinations, product
 from random import Random
 
 import sympy as sp
@@ -176,7 +176,37 @@ def check_first_endpoint_jets():
     print(f"{count} exact comparisons for the first-endpoint jet conditions")
 
 
+def check_rank_one_evaluation():
+    v = sp.Symbol("v")
+    count = 0
+    low_rank = 0
+    for roots in ((0, 0, 1), (0, 0, 2), (0, 1, 2)):
+        minimal_polynomial = sp.prod(u - root for root in roots)
+        for left_index in (1, 2):
+            left = sp.Matrix([[u**i for i in range(left_index + 1)]])
+            right = sp.Matrix([1, v])
+            for entries in product((0, 1), repeat=2 * (left_index + 1)):
+                matrix = sp.Matrix(left_index + 1, 2, entries)
+                pairing = sp.rem((v - u) * (left * matrix * right)[0], minimal_polynomial, u)
+                polynomial = sp.Poly(pairing, u, v)
+                coefficients = sp.Matrix(
+                    3, 3, lambda i, j: polynomial.coeff_monomial(u**i * v**j)
+                )
+                if coefficients.rank() <= 1:
+                    low_rank += 1
+                    if left_index == 1:
+                        assert matrix.is_zero_matrix
+                    else:
+                        assert any(
+                            (left.subs(u, root) * matrix).is_zero_matrix
+                            for root in set(roots)
+                        )
+                count += 1
+    print(f"{count} exact evaluation matrices checked ({low_rank} of rank at most one)")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
     check_first_endpoint_jets()
+    check_rank_one_evaluation()

@@ -5139,6 +5139,204 @@ $a_i$ の巡回性から $G_i=g_i I$ となる．
 Proposition~\ref{rec:initial-schur-tangent} に反する．
 \end{proof}
 
+\begin{proposition}[三直線・七重直線における混合最小指数の正則部]
+\label{loc:jordanian-boundary-three-lines-rank-six-tight}
+系~\ref{loc:jordanian-boundary-three-lines-regular-size} の状況で，
+第二 pencil の左右最小指数がともに正とする．
+同時転置を許すと指数は $(e,f)=(1,2)$ に限られる．
+第一の伝達関数の分子 $p$ は単根 $d_j$ ($j=1$ または $2$) で消え，
+その成分で $a_j=0$，$b_j\ne0$ である．
+第二 pencil の正則部は，第一の重複根 $d_0$ における長さ二の Jordan block と，
+残る単根 $d_{3-j}$ における長さ一の block の直和である．
+\end{proposition}
+\begin{proof}
+右特異，正則，左特異の順に Kronecker 分解を取り，
+$B_{LR}, B_{LW}$ をそれぞれ右特異始点，正則始点から左特異終点への $B$ の成分とする．
+$b$ が巡回である向きを選べる．混合指数の場合は，特異補正が一であることから，
+この向きで右指数が一，左指数が二で，$a$ の巡回次元は三である．
+両指数が一の場合は $a$ の巡回次元は少なくとも三である．
+いずれの場合も $m+\sigma=4$ なので，前系の階数評価は等号である．
+$T_1$ の階数が $T_1+T_0$ と $T_0$ の階数の和に等しいため，
+$\im T_0\subset\im T_1$ である．従って $\im T_0$ の
+$\bar V$ による商写像での逆像全体が $(B^{-1}\oplus B^{-1})\ker\bar U$ に入る．
+
+$\mu_a,\mu_b$ をそれぞれ $a,b$ の $D$ に関する最小多項式とする．
+右特異 block の核生成列 $w(v)$，左特異 block の余核生成行 $\ell(u)$ は
+次数がそれぞれ $e,f$ で，各係数はそれぞれの始点，終点の双対の基底をなす．
+等号条件 $\bar U(B\oplus B)\bar V=0$ から
+\[
+ (v-u)\ell(u)B_{LR}w(v)=0
+ \quad \text{in }\mathbb C[u,v]/(\mu_a(u),\mu_b(v))
+\]
+が従う．実際，右特異 block について $L$ の核は $w(D)z$ の形であり，
+$\bar V$ の二成分は $bD$ と $-b$ の評価である．左特異 block では，
+$\bar U$ の余核への射影は $\ell(D)$ で表され，出力は $a$ の巡回部分空間にある．
+$bD^i$ の評価は $\mathbb C[v]/(\mu_b(v))$ の双対全体を動くため，式を得る．
+$v$ 次数は $e+1\le3<\deg\mu_b$ なので，この式は
+$\mathbb C[u]/(\mu_a(u))$ 上の多項式として成り立つ．
+$v-u$ は $v$ についてモニックだから消去できる．残る式は
+$u$ 次数が $f<\deg\mu_a$ なので係数がすべて零となり，$B_{LR}=0$ を得る．
+
+正則 block を $uI-J$ とする．$b$ が巡回なので，
+$\bar V$ は $(Jz,-z)$ で $z\in\ker(J-\lambda I)^{r_\lambda}$ の空間を与える．
+等号では正則 block の補正が長さからこの核次元を引いた値に等しい．
+また補正の出力は $(Jz,-z)$ の形である．
+従ってすべての $z$ に対する $(Jz,-z)$ が $\im T_0$ の逆像に含まれ，
+$(B\oplus B)$ で送った先は $\ker\bar U$ に入る．
+これを左特異 block に射影し，$\ell(D)$ で余核を取ると
+\[
+ \ell(u)H(J-uI)=0 \pmod{\mu_a(u)},\qquad H=B_{LW},
+\]
+を得る．ここからは $J$ を正則部全体の行列とする．
+
+冪単持上げ $P,Q$ は Kronecker 旗 $R\subset R\oplus W$ を保つ
+（右核を張る空間と左核の消滅空間による）．
+左特異 block 上では Schur 性と冪零性により誘導作用が零である．
+$B_{LR}=0$ を使うと，各 $M=Y,Z$ に対する $PB-BQ=M$ の $(L,L)$ 成分は
+$M_{LL}=-H Q_{WL}$ となる．二矢印の像は左特異終点全体を張るので
+$H$ は全射である．
+
+$f=1$ なら $\ell(u)H(J-uI)$ の次数は高々二で
+$\deg\mu_a\ge3$ だから恒等的に零となる．分数体上で $J-uI$ を消去すれば
+$\ell(u)H=0$ であり，全射性に反する．
+$f=2$ なら $m=3$ で $H$ は同型である．
+$\ell(u)H(J-uI)=\mu_a(u)K$ と書くと $K$ は定数行である．
+右からの $u=J$ への代入により $K\mu_a(J)=0$ を得る．
+また係数を比較すると $\ell(u)H$ の三つの係数は
+$K,KJ,KJ^2$ の張る空間に入る．これら三係数は基底をなすから，
+$\mu_a(J)=0$ で $J$ は巡回であり，最小多項式は $\mu_a$ に等しい．
+$p(d_0)=0$ なら $\mu_a$ は相異なる三根を持つが，
+指数二の場合の正則根は高々二つである
+（Corollary~\ref{loc:jordanian-boundary-sevenfold-regular-roots}）．
+従って $p$ は単根 $d_j$ で消える．この向きでは $a_j=0$ であり，
+$\mu_a(u)=(u-d_0)^2(u-d_{3-j})$ となる．巡回性から結論の Jordan 型を得る．
+\end{proof}
+
+\begin{corollary}[三直線・七重直線における正の最小指数の排除]
+\label{loc:jordanian-boundary-three-lines-positive-indices-excluded}
+系~\ref{loc:jordanian-boundary-three-lines-transfer-block-contributions} の状況で，
+第二 pencil の左右最小指数がともに正となることはない．
+従って階数一の持上げを持つこの境界で，第二 net が安定なら第二 pencil の一般階数は五である．
+\end{corollary}
+\begin{proof}
+前命題の残る形を仮定する．その証明の記号を使い，
+$H=B_{LW}$ で左特異終点を正則部分と同一視する．
+正則部分では $(Y_W,Z_W)=(-J,I)$ とし，$d_0=0$ に平行移動する．
+$Y_L,Z_L$ を左特異 block の二矢印とする．
+$\ell(u)(Y_L+uZ_L)=0$ と前命題の $\ell(u)(J-uI)=\mu_a(u)K$ から
+\[
+ \ell(u)(Y_L+JZ_L)=\mu_a(u)K Z_L .
+\]
+左辺は次数二以下，右辺は零または次数三である．
+$\ell(u)$ の係数は基底なので $Y_L=-JZ_L$ が従う．
+また $Y_L,Z_L$ の像は合わせて左特異終点全体を張る．
+
+二つの冪単持上げを $(P^Y,Q^Y),(P^Z,Q^Z)$ と書く．
+各 $M=Y,Z$ について前命題の $(L,L)$ 方程式から $Q^M_{WL}=-M_L$ である．
+正則部分の共通作用 $C_M=P^M_{WW}=Q^M_{WW}$ は $J$ と可換な冪零行列である．
+$J$ は零の長さ二の Jordan block と非零の長さ一の block なので，
+$C_M$ は零一般固有空間の冪零部 $N$ を他方で零としたものの倍数であり，
+$NJ=0$ である．また $NZ_L\ne0$ である．もし零なら
+$NY_L=-NJZ_L=0$ となり，二矢印の像が全体を張ることに反する．
+$[Q^Y,Q^Z]=0$ の $(W,L)$ 成分は，左特異部分上の誘導作用が零であるため
+\[
+ -C_Y Z_L+C_Z Y_L=0 .
+\]
+$Y_L=-JZ_L$ と $C_Z J=0$ から $C_Y=0$ となる．
+
+$P^Y_{WL}Z_L=Q^Y_{WL}=JZ_L$，
+$P^Y_{WL}Y_L=-JQ^Y_{WL}=JY_L$ は二つの intertwining 方程式である．
+従って $P^Y_{WL}=J$ である．$S=B_{WR}$ とおくと，
+$P^Y B-BQ^Y=Y$ の $(W,W)$ 成分は
+$J-SQ^Y_{RW}=-J$ となり，$SQ^Y_{RW}=2J$ を得る．
+$\rank J=2$，右特異始点の次元は二なので $\im S=\im J$ である．
+一方，同じ方程式の $(R,R)$ 成分は $P^Y_{RW}S=Y_R$ である
+（$B_{LR}=0$ と右特異の誘導作用が零であることを使う）．
+従って $Y_RQ^Y_{RW}=2P^Y_{RW}J$ だが，
+$P^Y Y=Y Q^Y$ の $(R,W)$ 成分では
+$Y_RQ^Y_{RW}=-P^Y_{RW}J$ となる．
+標数零なので $P^Y_{RW}J=0$ である．
+$\im S=\im J$ から $Y_R=P^Y_{RW}S=0$ となり，
+右指数一の特異 block の非零矢印 $Y_R$ に矛盾する．
+
+安定第二 net では指数零は許されず，一般階数は五または六なので，
+最後の主張が従う．
+\end{proof}
+
+\begin{theorem}[三直線・七重直線における階数一の場合の安定第二 net の排除]
+\label{loc:jordanian-boundary-three-lines-rank-one-stable-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の階数一の場合に，
+第二 net は安定ではない．
+\end{theorem}
+\begin{proof}
+前系により，安定なら第二 pencil の一般階数は五である．
+左右に二つずつの正の最小指数があり，その和と正則部分の大きさ $m$ の和は五である．
+$m=1$ なら全指数が一，$m=0$ なら一つだけ二である．
+系~\ref{loc:jordanian-boundary-three-lines-transfer-block-contributions} の
+block ごとの計算を使うと，補正の階数 $q$ は高々一である．
+$q=0$ は可逆矢印のスカラー倍の議論により排除される．
+従って $q=1$ であり，$m=1$ のとき正則根は第一の三根の外にある．
+$m=0$ なら指数二の側が非巡回である．転置を許して $b$ を巡回とし，
+この場合の右指数を $(1,1)$，左指数を $(1,2)$ とする．
+$m=1$ の場合も $b$ を巡回とできる．
+いずれも $\rank L=20$ である．
+$\rank T_1=14-\rank\bar U-\rank\bar V+\rank(\bar U(B\oplus B)\bar V)$ と
+$\rank(T_1+T_0)=14-\rank\bar U-\rank\bar V$ から
+\[
+ \rank(\bar U(B\oplus B)\bar V)\le1
+\]
+を得る．
+
+右と左の特異 block をそれぞれ $j,l$ で添字づける．
+命題~\ref{loc:jordanian-boundary-three-lines-rank-six-tight} の評価の説明と同じく，
+この合成の特異部分への制限は，環
+$\mathbb C[u,v]/(\mu_a(u),\mu_b(v))$ において
+\[
+ F_{lj}(u,v)=(v-u)\ell_l(u) B_{L_l R_j}w_j(v)
+\]
+で表される．明示的には，係数による行の空間は各 $l$ の
+$\mathbb C[u]/\mu_a$，列の空間は各 $j$ の $\mathbb C[v]/\mu_b$ の双対である．
+合成の階数が高々一なので，このテンソルが非零なら
+すべての $F_{lj}$ は剰余類で共通の右因子を持つ形 $A_l(u)C_j(v)$ である．
+$F_{lj}$ の $v$ 次数は高々二で $\deg\mu_b=4$ だから，
+$C_j$ は次数二以下に取れる．$A_l$ は次数が $\deg\mu_a$ 未満の代表を取る．
+
+左指数一の block では $u$ 次数も高々二で $\deg\mu_a\ge3$ だから，
+等式 $F_{lj}=A_l C_j$ は多項式として成り立つ．
+非零な分離積は $v-u$ で割り切れないので $F_{lj}=0$，
+従って $B_{L_lR_j}=0$ である．合成の特異部分が零の場合も同じ次数の議論で従う．
+$m=1$ なら左指数はともに一なので，右特異始点四次元の像が
+右特異終点と正則終点の和三次元に入り，$B$ の可逆性に反する．
+
+$m=0$ では左指数二の block を $L_2$ とする．
+$B_{L_2R}$ が零なら同様に可逆性に反する．
+また $F_{2j}$ は剰余環で全て零にはならない．
+実際，$v$ 次数から $v-u$ は $\mathbb C[u]/\mu_a$ 上の多項式として消去でき，
+残る $u$ 次数は二以下だから $B_{L_2R}=0$ となる．
+そこで非零な $F_{2j}=A_2 C_j$ を一つ選ぶ．
+$v=u$ と置くと $\mu_a(u)$ は $A_2(u)C_j(u)$ を割る．
+$\deg\mu_a=3$，$\deg C_j\le2$ なので，
+$\mu_a$ のある根 $\lambda$ では $C_j$ の消滅次数が $\mu_a$ より小さく，
+従って $A_2(\lambda)=0$ である．全ての右 block に対して
+$F_{2j}(\lambda,v)=0$ となり，次数からこれは多項式としての零である．
+$v-\lambda$ を消去すると $\ell_2(\lambda)B_{L_2 R}=0$ を得る．
+
+最後に Theorem~\ref{loc:jordanian-boundary-sevenfold-stable-excluded} の
+一般階数五・正則部なしの場合の末端の行列方程式を適用する．
+その議論で必要なのは左指数一の block への $B_{L_1 R}=0$ と
+上で得た $\ell_2(\lambda)B_{L_2 R}=0$ だけであり，評価点の重複度は使わない．
+具体的に $T=B_{L_1,L_2}$，$\rho=\ell_2(\lambda)Z_{L_2}$，
+$\sigma=(-\lambda,1)$ とすると，左特異二 block 間の冪単方程式の
+$(L_1,L_1)$ 成分が $T$ の可逆性を与え，
+$(L_2,L_2)$ 成分を $\ell_2(\lambda)$ で評価することで
+\[
+ (\sigma z)\rho=-(\rho T^{-1}z)\sigma T \qquad (z\in\mathbb C^2)
+\]
+を得る．$\rho$ と $\sigma$ は非零なので，
+$\rho T^{-1}=c\sigma$ ($c\ne0$) が必要である．
+代入すると $c=-c$ となり，矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
