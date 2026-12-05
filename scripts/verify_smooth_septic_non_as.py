@@ -1413,6 +1413,29 @@ def check_three_four_final_deformation():
     return len(list(q))
 
 
+def check_linear_side_deformation():
+    """Check the first-row factorization and compensation at a linear kernel."""
+    d, r = sp.symbols("d r")
+    b = sp.Matrix([[0,0,0],[0,0,1]])
+    x = sp.eye(3)[:2,:]
+    y = sp.Matrix([[0,0,r],[d,0,0]])
+    zero = sp.zeros(2,3)
+    contraction = sp.BlockMatrix([[zero,y,-x],[-y,zero,b],[x,-b,zero]]).as_explicit()
+    xi, second = sp.eye(2)[0,:], sp.eye(2)[1,:]
+    h = sp.Matrix.hstack(sp.zeros(1,2),r*second,d*r*xi)
+    row = sp.Matrix.hstack(sp.zeros(1,6),xi*y)
+    assert h*contraction == row
+
+    p = sp.Matrix(2,4,sp.symbols("p:8"))
+    q = sp.Matrix(2,4,sp.symbols("q:8"))
+    v0 = sp.Matrix(sp.symbols("v0_:4"))
+    v2 = sp.Matrix(sp.symbols("v2_:4"))
+    moved = q + d*second.T*xi*p
+    residual = xi*moved*v2+r*second*moved*v0-d*r*xi*p*v0
+    assert (residual-xi*q*v2-r*second*q*v0).applyfunc(sp.expand).is_zero_matrix
+    return len(v0)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1522,6 +1545,7 @@ def main(rational=False):
         'three_span_fixed_first_row_conditions_Q': check_three_span_fixed_first_row(),
         'three_four_middle_extension_target_dimension_Q': check_three_four_middle_extension(),
         'three_four_final_deformation_coefficients_Q': check_three_four_final_deformation(),
+        'linear_side_deformation_coefficient_dimension_Q': check_linear_side_deformation(),
         'AS': False,
     }, indent=2))
 

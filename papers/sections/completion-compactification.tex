@@ -6663,6 +6663,93 @@ $U$ は全体の一般右核が張る空間と矢印像から復元できるの�
 固定第一関係の有限性に反し，最後の分岐も排除された．
 \end{proof}
 
+\begin{theorem}[指定点階数四では片側にも一次核はない]
+\label{sep:both-zero-rank-four-linear-side-excluded}
+定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で指定点階数が四なら，
+第二 net の原始左右核生成元の次数はいずれも二以上である．
+従って定理~\ref{sep:both-zero-rank-four-both-quadratic-excluded} と合わせて，
+少なくとも一方の次数は三以上で，少なくとも一方の生成元は指定点で消える．
+\end{theorem}
+\begin{proof}
+転置を許して右核が一次式であるとする．
+系~\ref{sep:both-zero-rank-six-rank-four-linear-kernel} により
+その張る空間から得る部分 $U$ は次元 $(3,2)$，商 $V$ は次元 $(4,5)$ であり，
+$U$ の縮約は全射，$V$ の縮約階数は十である．
+また $V$ は一般評価で単射，$\Ext^1(V,U)$ は二次元である．
+
+ここでは $V$ を固定し，$U$ を $(3,2)$ net の空間で動かす．
+$\rank U(p)$ を一または二に固定した空間の局所次元はそれぞれ十六，十八である．
+一般評価が全射，縮約が全射，$\Hom(V,U)=0$，
+一般右核が始点の全体を張るという条件は元の点の近傍で開である．
+最後の開条件は，符号付き極大小行列式の列の成分が一次独立であることから従い，
+この列に共通因子がある場合にも成り立つ．
+この変形で一般右核の次数を一次に固定する必要はない．
+評価連結 $j:\ker V(p)\to\operatorname{coker}U(p)$ は，
+補題~\ref{sep:schur-net-evaluation-ext-bound} の全射により局所的に固定できる．
+
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-evaluation} と同じく，
+$U(p)$ が全射の場合，第一の一次因子が商の場合，または $j\ne0$ の場合には，
+第一連結条件を $V$ と $j$ のみで判定できる．
+実際，第一の一次因子が商なら縮約余核と商の縮約余核は同型で，
+指定核は $\ker j$ に全射する．第一の一次因子が部分なら縮約核が商の縮約核に全射し，
+指定余核は $U(p)$ が全射または $j\ne0$ のとき商のそれと同型となる．
+これらの場合は固定第一関係に対する階数条件を保って $U$ を動かせ，
+両端条件も元の点の開近傍で保たれる．
+一般右核から $U$ を復元でき，頂点基底変更軌道は高々十二次元なので，
+いずれも固定第一関係の有限性に反する．
+従って第一の一次因子は部分，$\rank U(p)=1$，$j=0$ であり，
+$\rank V(p)=3$ となる．
+
+系~\ref{sep:both-zero-rank-six-linear-kernel-evaluation} の標準形では，
+このとき第一拡大行は $(1,0,0)$ に比例する．
+同系の $X,Y$ を交換し，
+補題~\ref{sep:quadratic-three-span-fixed-first-row} の頂点基底に合わせると，
+$(p,x_*,y_*)$ における $U^{\mathsf T}$ と第一拡大行は
+\[
+ B^{\mathsf T}_U=\begin{pmatrix}0&0\\0&0\\0&1\end{pmatrix},\qquad
+ X^{\mathsf T}_U=\binom{I_2}{0},\qquad
+ Y^{\mathsf T}_U=\begin{pmatrix}0&0\\0&0\\r&0\end{pmatrix},
+ \quad r\ne0,\qquad [a:b:c]=[0:0:1]
+\]
+となる．
+実際，旧 $Y^{\mathsf T}$ の二列を新しい最初の二終点基底に取ると，
+旧 $X^{\mathsf T}$ の第一列は第三方向，第二列は零となる．
+第一拡大行の変換は，$p$ を殺す $(1,1)$ net に対する二次式の零集合が
+内在的であること（定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded}）から従う．
+
+$V$ を固定し，評価連結が零なので第二拡大を $(0,P,Q)$ で表す．
+$U_d$ を $Y_U^{\mathsf T}$ の $(1,2)$ 成分だけ $d$ に変えた部分とする．
+$U_0=U$ であり，$U_d$ の縮約は元の近傍で全射である．
+$\xi=e_1^*$ とすると第一拡大行 $r_{U_d}(u)=Y_{U_d}u_2$ に対し
+\[
+ \xi r_{U_d}=h\kappa_{T,U_d},\qquad
+ h_0=0,\quad h_1=re_2^*,\quad h_2=dr\,e_1^*
+\]
+である．これは表示行列に代入して確認でき，$d=0$ でも有効である．
+従って $U_d$ 上の第一連結は零である．
+$V$ 上での第一連結は $V$ を固定しているので零のままであり，
+$v=(v_0,v_1,v_2)\in\ker\kappa_{T,V}$ を持ち上げたときに残る部分の値は
+\[
+ \xi Qv_2+re_2^*Qv_0-dr\,\xi Pv_0
+\]
+である．これは持ち上げの縮約の非対角値
+$(Qv_1-Pv_2,-Qv_0,Pv_0)$ を消去した式である．
+そこで $P$ を固定し，$Q$ の第二行に $d\,\xi P$ を加えると，
+すべての $v$ で残余が元の $d=0$ の値と一致する．
+この族で指定評価と全縮約の階数は四と十六のままであり，
+第一関係と連結条件も保たれるため，両端条件を元の点の開近傍で保てる．
+
+定理~\ref{sep:both-zero-rank-four-both-quadratic-excluded} の最後の基底変更計算と同じく，
+$U_d$ の同型不変量は $dr$ を含む．
+従って $d$ が変われば $U_d$ は互いに非同型であり，
+一般右核から $U_d$ が復元されるので第二 net も互いに非同型である．
+これは固定第一関係の有限性に反する．
+
+最後に各次数は二以上で，同時に二であることは既に排除した．
+両生成元が指定点で非零なら命題~\ref{sep:both-zero-rank-four-pencil-base-orders} により
+次数和は四以下となり矛盾する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
