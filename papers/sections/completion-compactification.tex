@@ -2436,7 +2436,90 @@ $A_T\otimes(F_0/L)$ へ射影したものである．これは $R_T\otimes D$ �
 結合行列の十七次小行列式イデアルに等しい．転置は拡大方向を交換する．
 \end{proof}
 
-残る $3+1$ 型では可逆な矢印の線型結合を持つ安定 $T$ の階数十四の
-locus と，両方向の商 net の退化閉部分スキームを調べる必要がある．
-末端検査，$2+2$ と安定な $(4,4)$ の判定，および滑らかな七次判別曲線を持つ
-AS 対象の不存在は未証明である．
+\begin{theorem}[滑らかな七次判別曲線における $3+1$ 型の排除]
+\label{sep:three-one-terminal-excluded}
+滑らかな七次判別曲線を持つ第二 net に対し，半安定な第一 net の
+Jordan--H\"older 分割が $3+1$ なら，始点検査と末端検査を同時に満たさない．
+\end{theorem}
+\begin{proof}
+Proposition~\ref{sep:three-one-initial} により $\operatorname{rank}\kappa_T=14$，
+$p\in C_\beta$ で，拡大類は非零である．まず $0\to T\to N\to S_p\to0$ の向きを
+扱う．系~\ref{sep:three-one-quotient-net} に従って第二 net を
+$0\to H\to\beta\to G\to0$ と書く．ここで $H$ は $(D,L)$ 上の
+次元 $(1,2)$ の部分表現，$G=\bar\beta$ は $(6,5)$ の商表現である．
+両者は Schur である．$G$ は同系で安定性を証明し，$H$ の場合は
+一次元 source の像が target を張るので，自己準同型はスカラーとなる．
+
+$P=T,N$ のどちらについても $\kappa_{P,H}$ は単射である．
+実際，$D$ の生成元を取ると $H$ の二つの係数行は独立で，その共通の核は
+矢印係数空間の直線 $\mathbb Cp$ である．従って $\kappa_{P,H}$ の核は
+$\operatorname{Hom}(S_p,P)$ と同定される（$P$ の矢印の共通核は零である）．
+$T$ に対してこの Hom は安定性から零で，$N$ に対しては
+$\operatorname{Hom}(S_p,T)=0$ と非分裂性から零である．
+ただし $\kappa_{S_p,H}=0$ なので，余核間の誘導写像には一次元の核 $J$ がある．
+実際，核・余核の完全列から $\ker\kappa_{S_p,H}$ が
+$\operatorname{coker}\kappa_{T,H}$ の直線 $J$ に同型に写り，
+$\operatorname{coker}\kappa_{N,H}$ の中の像 $W_H$ は二次元である．
+
+始点条件下では系~\ref{sep:three-one-quotient-net} により
+$\operatorname{rank}\kappa_{T,G}=10$ である．また
+$\operatorname{rank}G(p)=5$ である．実際，$\beta(p)$ の像は超平面で，
+$L$ がその中に含まれると，$\det\beta$ の全偏微分が $p$ で消える．
+これは階数六における行列式の微分が，非零定数倍を除いて
+核ベクトルと余核 covector による pairing で与えられるためである．
+よって $\operatorname{im}\beta(p)+L=F_0$ となる．
+
+第二 net の拡大類 $e\in\operatorname{Ext}^1(G,H)$ に対する connecting map を
+\[
+ d_P(e):\ker\kappa_{P,G}\longrightarrow\operatorname{coker}\kappa_{P,H}
+\]
+と書く．この写像は $P$ について自然であり，$e$ に関して線型である．
+$\operatorname{rank}\kappa_{T,\beta}=14$ は $\operatorname{rank}d_T(e)=1$ を意味する．
+$J$ の生成元は，一次因子を持ち上げたときに生じる
+$A_T\otimes L$ のベクトルの余核類である．元の第一 net の拡大では
+$\kappa_{N,\beta}$ の階数が $14+6$ に等しいので，同じベクトルが
+$\operatorname{coker}\kappa_{T,\beta}$ に写すと零となる．
+従って $J=\operatorname{im}d_T(e)$ である．自然性により元の $e$ では
+$d_N(e)$ は八次元部分空間 $K_T=\ker\kappa_{T,G}$ 上で零である．
+$\operatorname{rank}\kappa_{N,G}\ge10+5=15$ であり，
+\[
+ 20=4+\operatorname{rank}\kappa_{N,G}+\operatorname{rank}d_N(e)
+\]
+なので，可能な階数の組は $(15,1)$ または $(16,0)$ である．
+
+$N,H,G$ を固定して第二 net の拡大類を動かす．
+任意の拡大類 $e'$ について $d_N(e')(K_T)\subset W_H$ となる．
+$\operatorname{rank}\kappa_{N,G}=16$ なら $\ker\kappa_{N,G}=K_T$ であり，
+階数二十を保つ条件 $d_N(e')=0$ は高々十六本の線型方程式である．
+$\operatorname{rank}\kappa_{N,G}=15$ なら $\ker\kappa_{N,G}$ は
+$K_T$ に余分な基底ベクトル一つを加えた空間であり，元の $e$ では
+最後の列だけが非零である．その列の非零成分を pivot に取ると，
+階数一を保つ接条件は，$K_T$ の八列の一階変位が元の最後の列の張る直線に入ることである．
+各列は $W_H$ にあるため，条件は各列につき高々二本，合わせて十六本以下となる．
+最後の列自身の変位には条件がない．
+
+Kronecker の Euler 形式より $\langle(6,5),(1,2)\rangle=-20$ なので，
+$\dim\operatorname{Ext}^1(G,H)\ge20$ である．元の $e$ は非零
+（$\beta$ の安定性より分裂しない）で，両因子の基底の同一視の変更は
+射影化で除かれる．従って階数二十を保つ射影拡大類の接空間は少なくとも
+$19-16=3$ 次元である．これらは $N$ を固定した第二 net の階数二十の変形を与える．
+
+中間項を自明化できる接ベクトルは，固定した $\beta$ の中の
+部分表現 $(D,L)$ の一階変形を与える．固定した $\beta$ で
+$\sum_b\beta_b(D)$ が二次元である開部分を取ると，$(D,L)$ の変形は $p$ の
+$C_\beta$ 上の変形に同値である．双対数環上でも，三つの像の唯一の関係から
+$p$ が得られ，逆に階数六の $\beta(p)$ の核が $D$ を，
+$\sum_b\beta_b(D)$ が $L$ を回復する．よってこの部分表現の接空間は一次元である．
+射影拡大類のうち中間項が自明な変形は，高々この一次元空間の像である．
+実際，部分表現を与えれば部分と商の同一視の違いは自己同型であり，
+自己同型はスカラーなので射影拡大類に影響しない．この議論は双対数環上でも成立する．
+従って少なくとも二次元の第二 net の変形が基底変更を除いて残り，
+Proposition~\ref{rec:schur-tangent} の末端剛性に反する．
+
+逆向きの第一 net の拡大は $N$ と $\beta$ の同時転置で上の向きに移る．
+固定 $N$ の階数二十の変形と第二 net の左右の基底変更による商は
+同時転置で同型になるため，同じ矛盾を得る．
+\end{proof}
+
+滑らかな七次判別曲線の場合，両端の検査で残るのは $2+2$ と
+安定な $(4,4)$ であり，これらの AS 性は未判定である．

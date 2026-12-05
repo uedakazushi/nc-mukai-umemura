@@ -1,11 +1,11 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-05 / 数学 v0.19・構成 v1
+2026-12-05 / 数学 v0.20・構成 v1
 
 最優先はFaenzi/genus12型AS-regular Z代数の完全分類。MU/Jordanianだけに限定しない。正本main、公開研究草稿・未投稿、全分類は未完。
 
 ## 再開
-[研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) のみ必読。[課題別入口](notes/task_map.md) から必要箇所へ進む。滑らかな定階数6の第二netでは全AS一意性・始点Ext²=0の有限判定が確立。全古典族とJordanian軌道の和Kの開性から、残る核心は両端条件を課した閉残余Y\\Kの一般点の分類。滑らかな七次判別曲線の3+1型では、始点条件から三次因子の縮約階数14、可逆な矢印の線型結合、(6,5)商netによる曲線上の被約孤立退化点が必要。
+[研究方針](00_research_plan.md) と [AGENTS.md](AGENTS.md) のみ必読。[課題別入口](notes/task_map.md) から必要箇所へ進む。滑らかな定階数6の第二netでは全AS一意性・始点Ext²=0の有限判定が確立。全古典族とJordanian軌道の和Kの開性から、残る核心は両端条件を課した閉残余Y\\Kの一般点の分類。滑らかな七次判別曲線では3+1型も両端条件で全排除し、2+2型と安定な四次因子が残る。
 
 ## 資料
 - [主原稿](papers/nc-mukai-umemura.tex)（日本語LuaLaTeX、本文・証明の正本）
