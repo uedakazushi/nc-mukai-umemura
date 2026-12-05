@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.26 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.27 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -67,6 +67,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | smooth septicの安定N4における低階数条件 | `sep:stable-four-low-rank` | κrank20なら矢印の非自明な線型結合はrank≥2。κの核と余核双対に階数一テンソルはない。階数二テンソルでは両支持が(2,3)部分netを与え、第二net側の階数低下は判別七次曲線上の長さ三の非共線スキーム。 |
 | smooth septicの(2,3)部分netの例外locus | `sep:two-three-exceptional-locus`–`sep:two-three-geometric-converse` | 基底付きβの空間で余次元二・閉・既約、一般点では部分netがスキームとして一意。二組以上を持つ点の閉包は余次元四以上。長さ三の非共線スキームが核直線写像で支持直線に入ることと同値。一般βでは任意の安定N4で核・余核双対のrank≤2がない。 |
 | smooth septicの安定N4の階数三核による復元 | `sep:rank-three-reconstruction`, `sep:rank-three-generic-flag` | βに(2,3)・(3,4)部分netがなければ、核の階数三テンソルは次元≥3の(3,5)支持旗族を与え、支持から第一側(3,4)部分netを復元する。一般旗ではκrank20かつ拡大写像単射のため、候補の全支持が例外旗に入る。 |
+| smooth septicの復元部分netの階数三値と階数低下点 | `sep:rank-three-hom-bound`, `sep:rank-three-extension-at-drop` | κの核・余核は(3,5)部分netからβへのKronecker Hom・Ext¹。非零射はすべて単射でHom次元≤3、ゆえにr∈{18,19,20}。部分netの階数低下点があればr=20で、階数保存拡大は各点pでe♯(p⊗d)∈Cp。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

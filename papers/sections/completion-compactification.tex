@@ -3014,3 +3014,73 @@ $\phi$ の階数九を確認できる．再現コードは拡大ノートを参�
 Proposition~\ref{sep:rank-three-generic-flag} の開条件を外れる．
 これらの支持は次元三以上の族をなし，固定した $\beta$ 内での例外旗の次元または
 例外旗からの拡大の判定が残る．
+
+\begin{proposition}[復元した第一部分 net の縮約階数の三値化]
+\label{sep:rank-three-hom-bound}
+Proposition~\ref{sep:rank-three-reconstruction} と同じ第二 net の開条件を課す．
+$(3,5)$ 部分 net を $H_D=(D,L)$ とする．このとき
+\[
+ \ker\kappa_{U_D,\beta}\simeq\operatorname{Hom}_{\mathrm{Kr}_3}(H_D,\beta),
+ \qquad
+ \operatorname{coker}\kappa_{U_D,\beta}\simeq\operatorname{Ext}^1_{\mathrm{Kr}_3}(H_D,\beta).
+\]
+縮約階数 $r$ は $18,19,20$ のいずれかである．また $H_D(p):D\to L$ が
+階数を落とす点が一つでもあれば $r=20$ である．
+\end{proposition}
+\begin{proof}
+Kronecker の拡大複体は
+\[
+ \operatorname{Hom}(D,C_0)\oplus\operatorname{Hom}(L,F_0)
+ \longrightarrow \operatorname{Hom}(B\otimes D,F_0)
+\]
+である．$B\otimes D\to L$ が全射なので，第二項における
+$\operatorname{Hom}(L,F_0)$ の像を除くと $\operatorname{Hom}(W_D,F_0)$ を得る．
+残る微分は $f:D\to C_0$ を
+$(w_b)_b\mapsto\sum_b\beta_b f(w_b)$ に送り，これは $\kappa_{U_D,\beta}$ に等しい．
+これで核・余核の同定が従う．
+
+$H_D$ は傾き $5/3$ で安定である．実際，source 直線の矢印像は二次元以上，
+二次元 source の矢印像は，$(2,3)$ 部分 net がないため四次元以上である．
+全 source の矢印像は $L$ を張る．$H_D$ から $\beta$ への非零射の像を
+$(c,f)$ 型とする．$c=0$ のときは全矢印の像が $L$ を張ることに反する．
+$c=1$ なら安定な $H_D$ の商として $f/c<5/3$，
+安定な $\beta$ の部分として $f>c$ なので矛盾する．
+$c=2$ なら同じ傾き不等式から $f=3$ となり，仮定に反する．
+$c=3$ なら $f=4$ も除外されているので $f=5$ となる．
+従って非零射はすべて成分ごとに単射である．
+
+特に $\operatorname{Hom}(H_D,\beta)$ は $\operatorname{Hom}(L,F_0)$ の中の，
+全非零元が階数五の線型部分空間と同定できる．
+$7\times5$ 行列の階数四以下の locus は余次元三なので，
+射影次元定理からこの空間の次元は高々三である．
+包含を含むため次元は少なくとも一であり，$r=21-\dim\operatorname{Hom}(H_D,\beta)$
+から三値の結論を得る．
+最後に $0\ne d\in\ker H_D(p)$ を取ると，任意の射 $(f,g)$ について
+$f(d)\in\ker\beta(p)$ である．滑らかさから後者は直線であり，
+$f(d)=0$ となる非零射は先の単射性により存在しない．
+従って射空間は一次元である．
+\end{proof}
+
+\begin{corollary}[部分 net の階数低下点が課す拡大条件]
+\label{sep:rank-three-extension-at-drop}
+Proposition~\ref{sep:rank-three-hom-bound} の仮定で $H_D$ に階数低下点があるとする．
+$U_D$ を持つ階数二十の第一 net の拡大を，追加列
+$e_b\in W_D^*$ により $e^\sharp:W_D\to B$ と表示する．
+各 $p\in C_\beta$，$0\ne d\in D\cap\ker\beta(p)$ について
+\[
+ e^\sharp(p\otimes d)\in\mathbb Cp
+\]
+が必要である．この条件は拡大類の代表元に依存しない．
+\end{corollary}
+\begin{proof}
+階数低下点があると $r=20$ なので，追加列の写像 $\phi_e$ は零である．
+従って任意の $v\in C_0$ に対して $\sum_b e_b\otimes\beta_b(v)$ は
+$\kappa_{U_D,\beta}$ の像に入る．これを $w=p\otimes d\in W_D$ で評価すると，
+像の元は $\beta(p)f_v(d)$ と書けるから
+$\operatorname{im}\beta(e^\sharp(w))\subset\operatorname{im}\beta(p)$ である．
+$\operatorname{im}\beta(p)$ を殺す非零 covector を $\ell_p$ と取る．
+転置 net の安定性より $q\mapsto \ell_p\beta(q)$ は階数二以上であり，
+$p$ を殺すためその核は $\mathbb Cp$ である．これで条件が得られる．
+追加列の coboundary は $h\in D^*$ による成分射影であり，
+$w$ 上で $h(d)p$ を加えるだけである．
+\end{proof}
