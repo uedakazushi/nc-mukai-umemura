@@ -332,3 +332,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線の5+1+1を全排除。残る6+1で指数(1,1)の場合、可逆矢印のS=B_WRとH=B_LWに対し、ker Hはim Sに含まれる重根の固有直線で、im Sは正則作用素で不変。主稿 `loc:jordanian-boundary-sevenfold-five-constituent-excluded`。
 
 四直線と七重直線の6+1で、六次元安定因子の一般pencil階数四を評価行列の階数二と多項式因数分解で排除。一般階数五の左右指数は(1,1)、または右指数二かつbの支持三に限る。主稿 `loc:jordanian-boundary-sevenfold-six-pencil`。
+
+四直線と七重直線の6+1で指数(1,1),(2,2)を排除。六次元因子を部分に取った向きで指数(2,1)、支持(a,b)=(4,3)に限り、転置側の評価行列とその特異部分は階数一、特異部分は零行を持つ。主稿 `loc:jordanian-boundary-sevenfold-six-asymmetric`。
