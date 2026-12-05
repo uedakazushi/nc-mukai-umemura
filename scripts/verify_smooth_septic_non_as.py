@@ -1668,6 +1668,39 @@ def check_two_four_pairing_contraction():
     return [len(cols) for _,cols in supports]
 
 
+def check_bicubic_double_base_contraction():
+    """Verify coefficient ranks on the rank-two bilinear charts."""
+    q = sp.Matrix(sp.symbols("q:3"))
+    r = sp.Matrix(sp.symbols("r:3"))
+    t = sp.Symbol("t")
+    cubics = [(i,j,3-i-j) for i in range(4) for j in range(4-i)]
+    wedge = q[0]*r[1]-q[1]*r[0]
+
+    def contraction(bilinear):
+        matrices = []
+        for i,j in ((1,2), (2,0), (0,1)):
+            polynomial = sp.Poly(wedge*bilinear*(q[i]*r[j]-q[j]*r[i]), *q,*r)
+            matrices.append(sp.Matrix(10,10,lambda u,v:
+                polynomial.coeff_monomial(cubics[u]+cubics[v])))
+        a,b,c = matrices
+        zero = sp.zeros(10)
+        return sp.BlockMatrix([[zero,-c,b],[c,zero,-a],[-b,a,zero]]).as_explicit()
+
+    matrix = contraction(q[0]*r[1]+t*q[1]*r[0])
+    indices = [2,3,5,6,7,8,9,13,16,17,18,19,22,23,25,26,27,28,29]
+    minor = matrix.extract(indices,indices).det(method="domain-ge")
+    assert sp.expand(minor+3*t**6*(t-3)*(t-1)**5*(3*t-1)) == 0
+    exceptional = [rank(matrix.subs(t,k)) for k in (1,3,sp.Rational(1,3))]
+    assert exceptional == [18,18,18]
+    remaining = [
+        rank(contraction(q[0]*r[2]+q[1]*r[0])),
+        rank(contraction(q[0]*r[2]+q[1]*r[1])),
+        rank(contraction(q[0]*r[0]+q[0]*r[1]-q[1]*r[0])),
+    ]
+    assert remaining == [20,21,19]
+    return exceptional + remaining
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1784,6 +1817,7 @@ def main(rational=False):
         'cubic_mixed_split_obstruction_coefficients_Q': check_cubic_mixed_split_obstruction(),
         'degree_six_pairing_form_dimensions_Q': check_degree_six_pairing_forms(),
         'two_four_pairing_contraction_block_columns_Q': check_two_four_pairing_contraction(),
+        'bicubic_double_base_contraction_ranks_Q': check_bicubic_double_base_contraction(),
         'AS': False,
     }, indent=2))
 
