@@ -2002,6 +2002,51 @@ def check_quadratic_bezout_cubic_kernels():
     return len(charts)
 
 
+def check_rank_two_linear_kernel_terminal():
+    """Verify the first connecting row and both remaining terminal ranks."""
+    B = sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]])
+    X = sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]])
+    Y = sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]])
+    zero = sp.zeros(3)
+    contraction = sp.BlockMatrix([[zero,Y,-X],[-Y,zero,B],[X,-B,zero]]).as_explicit()
+    u,v,a,b,c,m = sp.symbols("u v a b c m")
+    extension = sp.Matrix([u,0,v])
+    lift = contraction.inv()*sp.Matrix.vstack(-extension,sp.zeros(6,1))
+    residual = (a*X+b*Y)*lift[3:6,:]+c*Y*lift[6:9,:]+(b+c*m)*extension
+    assert sp.expand(residual[0]-u*(b/2+c*m)) == 0
+
+    jordan = sp.Matrix([[0,1],[0,0]])
+    cases = (
+        ((1,0,-1),sp.diag(1,1,-1,-1),[1,0,1,0],[0,1,0,1]),
+        ((0,0,1),sp.diag(jordan,jordan),[1,0,0,0],[0,0,1,0]),
+    )
+    for (a,b,c),M,u,v in cases:
+        E = sp.Matrix([u,[0]*4,v])
+        second = [
+            left.row_join(off).col_join(sp.zeros(4,3).row_join(right))
+            for left,off,right in zip((B,X,Y),(sp.zeros(3,4),sp.zeros(3,4),E),
+                                      (sp.zeros(4),sp.eye(4),M))
+        ]
+        first = [
+            arrow.row_join(sp.zeros(3,1)).col_join(sp.Matrix([row]))
+            for arrow,row in zip((B,X,Y),((0,0,0,1),(0,a,0,0),(0,b,c,0)))
+        ]
+        total = sum((sp.kronecker_product(t,arrow) for t,arrow in zip(first,second)),
+                    sp.zeros(28))
+        assert rank(total) == 20
+        source = sp.Matrix.hstack(*total.nullspace())
+        target = sp.Matrix.vstack(*(w.T for w in total.T.nullspace()))
+        petri = []
+        for t in first:
+            for i in range(7):
+                for j in range(7):
+                    matrix = sp.zeros(7)
+                    matrix[i,j] = 1
+                    petri.append((target*sp.kronecker_product(t,matrix)*source).reshape(64,1))
+        assert rank(sp.Matrix.hstack(*petri)) == 32
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2125,6 +2170,7 @@ def main(rational=False):
         'bicubic_last_pairing_forms_Q': check_bicubic_last_pairing_forms(),
         'quadratic_bezout_five_extension_cases_Q': check_quadratic_bezout_five_extensions(),
         'quadratic_bezout_cubic_kernel_cases_Q': check_quadratic_bezout_cubic_kernels(),
+        'rank_two_linear_kernel_terminal_cases_Q': check_rank_two_linear_kernel_terminal(),
         'AS': False,
     }, indent=2))
 
