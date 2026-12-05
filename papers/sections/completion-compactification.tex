@@ -3084,3 +3084,99 @@ $p$ を殺すためその核は $\mathbb Cp$ である．これで条件が得�
 追加列の coboundary は $h\in D^*$ による成分射影であり，
 $w$ 上で $h(d)p$ を加えるだけである．
 \end{proof}
+
+\begin{proposition}[二重埋め込みを持つ $(3,5)$ 旗の次元上界]
+\label{sep:rank-three-double-embedding}
+Proposition~\ref{sep:rank-three-reconstruction} の開条件の下で，
+$\operatorname{rank}\kappa_{U_D,\beta}\le19$ となる $(3,5)$ 旗付き第二 net の
+locus は次元 $142$ 以下である．旗を忘れた像の閉包は次元 $141$ 以下，
+従って基底付き第二 net の空間で余次元六以上である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{sep:rank-three-hom-bound} により，
+この階数条件は $H_D$ から $\beta$ への独立な二つの射の存在を意味する．
+ここでは二つの射を含めたデータを数える．
+二つの source 側の成分を pencil $P$，target 側の成分を pencil $Q$ とする．
+それぞれ次元 $(3,7)$，$(5,7)$ の二矢印 Kronecker 表現である．
+すべての非零の線型結合が射として成分ごとに単射なので，
+両 pencil は係数の射影直線上で全点単射である．
+
+このような次元 $(a,b)$ の pencil の余核は，
+$\mathcal O(-1)^a\hookrightarrow\mathcal O^b$ の余核束として大域生成される．
+Grothendieck の分裂定理により $\bigoplus_i\mathcal O(k_i)$ と書くと
+$k_i\ge0$，項数は $b-a$，$\sum_i k_i=a$ である．
+大域切断を取ると $\mathbb C^b$ と余核束の大域切断空間は同型なので，
+pencil は大域評価写像の核から復元される．同様に pencil の射は
+余核束の射と同値であり，型 $k=(k_i)$ から型 $l=(l_j)$ への射空間の次元は
+\[
+ h(k,l)=\sum_{i,j}\max(l_j-k_i+1,0)
+\]
+である．従って $P$ の型は $(3,0,0,0),(2,1,0,0),(1,1,1,0)$，
+$Q$ の型は $(5,0),(4,1),(3,2)$ のいずれかである．
+
+一つの矢印について $H_D$ と $\beta$ の成分が二つの埋め込みと可換である条件は，
+pencil の射 $P\to Q$ なので，次元は $h(k,l)$ である．
+pencil の軌道の次元はそれぞれ $58-h(k,k)$，$74-h(l,l)$ で，
+三矢印を加えた全データの次元は
+$132-h(k,k)-h(l,l)+3h(k,l)$ となる．
+上の型を行と列に順に並べた次元表は
+\[
+ \begin{pmatrix}
+ 174&173&172\\
+ 175&174&176\\
+ 174&176&178
+ \end{pmatrix}
+\]
+である．
+
+データから $\beta$ だけを残す射影の fiber では，
+$H_D$ の基底変更 $\operatorname{GL}_3\times\operatorname{GL}_5$ と
+二つの射の基底変更 $\operatorname{GL}_2$ を行える．
+後者は係数の射影直線の座標変更であり，pencil の型は保存される．
+$H_D$ は安定で，二つの射は独立なので，この作用の安定化群は
+$H_D$ のスカラーと二つの射の逆スカラーからなる一次元群である．
+従って射影の fiber は少なくとも $34+4-1=37$ 次元である．
+第一の射の像を旗として残す場合，$\operatorname{GL}_2$ を
+第一の射の直線を保つ三次元の部分群に制限でき，fiber は少なくとも三十六次元である．
+全データは最大百七十八次元なので，主張の二つの上界を得る．
+\end{proof}
+
+\begin{theorem}[一般の滑らかな七次判別曲線を持つ第二 net の排除]
+\label{sep:generic-septic-excluded}
+Proposition~\ref{sep:rank-three-reconstruction} の開条件の下で
+安定な四次第一 net $N$ の縮約階数が二十なら，
+$\beta$ は Proposition~\ref{sep:rank-three-double-embedding} の
+旗を忘れた像に属する．
+従って滑らかな七次判別曲線を持つ第二 net の空間の稠密開部分には
+AS 対象が存在しない．
+\end{theorem}
+\begin{proof}
+$K=\ker\kappa_{N,\beta}$ とし，$\mathbb P(R^*)$ 上で
+超平面の式による縮約を考える．これは束写像
+\[
+ K\otimes\mathcal O\longrightarrow C_0\otimes\mathcal O(1)
+\]
+を定める．各点における核は，対応する超平面 $H\subset R$ に対する
+$K\cap(H\otimes C_0)$ である．source 次元八，target 次元七なので核は非零であり，
+階数二以下の非零テンソルは存在しないから，核の任意の非零元が
+第一側支持 $H$ を持つ階数三テンソルである．
+
+もしこの束写像が全点で全射なら，核は行列式から $\mathcal O(-7)$ である．
+ところが
+\[
+ 1=c(\mathcal O(-7))c(7\mathcal O(1))
+   =(1-7h)(1+h)^7
+ \quad\text{in }\mathbb Z[h]/(h^4)
+\]
+となり，$h^2$ の係数が $-28$ なので矛盾する．
+従ってある超平面 $H$ では核の次元が二以上である．
+そこで階数三テンソルを一つ選ぶと，復元された $U_D$ は $N|_H$ と同型であり，
+$\ker\kappa_{U_D,\beta}=K\cap(H\otimes C_0)$ である．
+ゆえに $\operatorname{rank}\kappa_{U_D,\beta}\le19$ となる．
+
+$(2,3)$ 部分 net と $(3,4)$ 部分 net の locus はいずれも真の閉集合であり，
+それらを除いた範囲では二重埋め込みを持つ第二 net の像も真の閉包を持つ．
+この三つを除いた稠密開部分では安定な第一 net は縮約階数二十を満たさない．
+厳密半安定な第一 net は Theorem~\ref{sep:two-two-excluded} とその前の結果により
+滑らかな七次判別曲線上で両端検査を満たさないので，AS 対象は存在しない．
+\end{proof}
