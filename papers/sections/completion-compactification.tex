@@ -5751,6 +5751,92 @@ $\ker B$ は $A$ 不変な直線なので一条件に過ぎず，始点有限性
 よって $f|_{\ker B}\ne0$ であり，階数一条件から $\bar g=0$ が従う．
 \end{proof}
 
+\begin{lemma}[Schur net の部分と商に対する評価拡大の下界]
+\label{sep:schur-net-evaluation-ext-bound}
+$\beta$ を Schur net，$U$ を非零部分，$W$ を非零商とし，
+$U$ が商写像 $\beta\to W$ の核に含まれるとする．
+非零の係数 $p$ に対して自然な全射
+\[
+ \Ext^1(W,U)\longrightarrow
+ \Hom(\ker W(p),\operatorname{coker}U(p))
+\]
+があり，従って
+$-\chi(W,U)\ge\dim\ker W(p)\cdot\dim\operatorname{coker}U(p)$ である．
+\end{lemma}
+\begin{proof}
+拡大の非対角係数列を $E$ とすると，写像は $E(p)$ の制限と商によって与えられる．
+分裂変更の値は $U(p)S-TW(p)$ であり，指定核から指定余核への写像は零である．
+逆に任意の指定核から指定余核への線型写像は，全始点から全終点への写像に持ち上げられる．
+$p$ を含む係数基底を取り，その写像を $E(p)$，残る二成分を零とすれば全射性を得る．
+ここで二頂点間の三矢印に関係式がないため，任意の非対角係数列が拡大を定める．
+一方，非零準同型 $W\to U$ があれば $\beta\to W\to U\to\beta$ は
+非零の平方零自己準同型であり，Schur 性に反する．
+従って $\Hom(W,U)=0$ なので Euler 形式から不等式が従う．
+\end{proof}
+
+\begin{theorem}[指定点階数四で両二次核が三次元ずつを張る場合の排除]
+\label{sep:both-zero-rank-four-quadratic-three-three-excluded}
+系~\ref{sep:both-zero-rank-four-quadratic-pairing-zero} の状況で
+$u=w=3$ となる候補は存在しない．
+従って両二次核が張る次元対は転置を除き $(3,4),(3,5),(4,4)$ に限られる．
+\end{theorem}
+\begin{proof}
+$u=w=3$ なら系~\ref{sep:both-zero-rank-four-quadratic-three-three-outer} から
+部分 $U$，商 $W$ はそれぞれ $(3,2),(2,3)$ であり，
+$U\subset\ker(\beta\to W)$ である．Euler 形式は $\chi(W,U)=0$ である．
+命題~\ref{sep:both-zero-rank-four-quadratic-mixed-excluded} により両側の指定評価は階数一なので，
+$\dim\ker W(p)=\dim\operatorname{coker}U(p)=1$ である．
+これは前補題に反する．
+残る次元対のリストは $u,w\ge3$，$u+w\le8$ から従う．
+同じ補題は，系~\ref{sep:both-zero-rank-six-both-linear-mixed-outer-ranks} の直後に用いれば，
+両一次核の最後の配置も直ちに排除する．
+\end{proof}
+
+\begin{corollary}[両二次核が張る空間の次元和が八の場合]
+\label{sep:both-zero-rank-four-quadratic-saturated-spans}
+前定理の状況で $u+w=8$ なら，第二 net は
+\[
+ 0\longrightarrow U\longrightarrow\beta\longrightarrow W\longrightarrow0,\qquad
+ \dim U=(u,u-1),\quad \dim W=(w-1,w)
+\]
+と書け，$U,W$ はいずれも Schur である．
+交代縮約の階数はそれぞれ $2u,2w$ で，縮約の連結写像は零である．
+$(u,w)=(3,5)$ の向きでは $\rank U(p)=1$ であり，
+$W(p)$ の階数と評価連結写像の階数は $(3,0)$ または $(2,1)$ である．
+\end{corollary}
+\begin{proof}
+系~\ref{sep:both-zero-rank-four-kernel-span-reduction} により
+$L_v=(F_\lambda^*)^\perp$ であり，$U=(C_v,L_v)$ の一般評価は全射である．
+商 $W$ の一般評価は単射で，その一般左核は $\beta$ の一般左核から得られる．
+$U$ の一般右核はその始点の全体を張り，
+同様に $W$ の一般左核はその双対終点の全体を張る．
+命題~\ref{sep:both-zero-minimal-kernel-span} の自己準同型の議論は，
+核の次数を使わず，これらの張りと一般全射性（または一般単射性）から Schur 性を与える．
+
+$U$ の一般評価が全射で階数 $u-1$ であることから，その交代縮約で二組の pivot を除き，
+一般右核から来る独立な二つの矢印像をさらに数えると
+$\rank\kappa_{T,U}\ge 2(u-1)+2$ となる．
+これは命題~\ref{sep:both-zero-rank-six-five-dimensional-reduction} の消去で
+一般左核の部分を省いた計算である．
+転置により $\rank\kappa_{T,W}\ge2(w-1)+2$ である．
+両者の和が十六以上で，全体の階数は十六なので，それぞれ等号で縮約連結も零である．
+
+$(u,w)=(3,5)$ なら $U$ の交代縮約は全射であり，
+$\chi(W,U)=-2$ と $\Hom(W,U)=0$ から $\dim\Ext^1(W,U)=2$ である．
+もし $U(p)$ も全射なら，指定評価と交代縮約の階数は第二拡大に依らない．
+また，第一の一次因子が商なら，$\ker\beta(p)\to\ker W(p)$ が全射であり，
+縮約余核は商のそれと同型なので，第一連結条件は $W$ だけで決まる．
+第一の一次因子が部分なら，縮約核は商の縮約核に全射し，
+指定余核は商の指定余核と同型なので，同じ結論となる．
+従って固定第一関係に対する縮約階数を保って第二拡大を動かし，
+両端条件も元の候補の開近傍で保てる．
+$U$ は一般右核が張る空間とその像の和から復元され，両因子は Schur なので，
+非零拡大の射影直線上の異なる点は非同型である．
+これは固定第一関係の有限性に反する．
+ゆえに $U(p)$ は全射でなく，命題~\ref{sep:both-zero-minimal-kernel-span} から階数一である．
+余核が一次元なので評価連結階数は高々一で，指定評価の全階数四から最後の二組を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
