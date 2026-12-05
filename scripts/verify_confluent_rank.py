@@ -556,6 +556,46 @@ def check_zero_root_and_j31_constituent():
     print("Exact zero-root trace, three-dimensional factor deformation and right-index-two row checked")
 
 
+def check_extension_rows_and_small_primary():
+    x = sp.zeros(4)
+    x[0, 1] = x[0, 2] = x[1, 3] = 1
+    d = sp.diag(1, -1, 0, 0)
+    d[2, 3] = 1
+    rng = Random(102)
+    count = 0
+    for size in (2, 3, 4):
+        for rank in range(size + 1):
+            y = sp.diag(*([1] * rank + [0] * (size - rank)))
+            z = sp.Matrix(size, size, lambda i, j: rng.randint(-2, 2)) + 5 * sp.eye(size)
+            assert y.row_join(z).rank() == size
+            kernel_y = sp.eye(size)[:, rank:]
+            h0 = y.row_join(z * kernel_y).rank() - rank
+            gauge_z = kernel_y.T * z
+            assert y.col_join(gauge_z).rank() - gauge_z.rank() == 2 * rank + h0 - size
+            kappa = (
+                sp.kronecker_product(x, sp.eye(size))
+                + sp.kronecker_product(sp.eye(4), y)
+                + sp.kronecker_product(d, z)
+            )
+            kernel = kappa.nullspace()
+            for row in y.rowspace() + (y - z).T.nullspace():
+                assert all((row.T if row.cols == 1 else row) * vector[3 * size:, :] == sp.zeros(1, 1)
+                           for vector in kernel)
+            count += 1
+
+    for entries in product((0, 1), repeat=6):
+        a, b, c, f, g, h = entries
+        y = sp.Matrix([[0, a, b], [0, 0, c], [0, 0, 0]])
+        z = sp.Matrix([[0, f, g], [0, 0, h], [0, 0, 0]])
+        contraction = (
+            sp.kronecker_product(x, sp.eye(3))
+            + sp.kronecker_product(sp.eye(4), y)
+            + sp.kronecker_product(d, z)
+        )
+        assert (contraction.rank() == 6) == (y == z**2)
+    print(f"{count} exact extension-row tests and 64 small primary contractions checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -570,3 +610,4 @@ if __name__ == "__main__":
     check_negative_root_trace_equations()
     check_rank_five_singular_blocks()
     check_zero_root_and_j31_constituent()
+    check_extension_rows_and_small_primary()

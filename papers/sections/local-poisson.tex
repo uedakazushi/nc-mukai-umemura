@@ -6770,6 +6770,141 @@ $6+1$ の全縮約階数は二十で一次因子の階数は二なので，
 六次元因子は階数十八で，連結写像が零となる．
 \end{proof}
 
+\begin{proposition}[分割 $6+1$ における階数保存拡大]
+\label{loc:jordanian-boundary-three-lines-j31-six-extension}
+前命題の状況で分割 $6+1$ とする．
+六次元安定商 $A$ の pencil の一般階数は五，左右最小指数は $(1,1)$ で，
+正則部は根零の長さ一の block 三つ，または根零の長さ二と長さ一の block の直和である．
+さらに $K_0=\ker Y\cap Z^{-1}(\im Y)$ とすると，
+Kronecker 基底では $B(K_0)\subset\im L_-$ が必要である．
+\end{proposition}
+\begin{proof}
+$0\to x\to T\to A\to0$ と書く．命題~\ref{loc:jordanian-boundary-three-lines-j31-quotient-ranks}
+により $\rank\kappa_A=18$ であり，
+階数保存の拡大類は連結写像
+\[
+ \Gamma:\Ext^1(A,x)\longrightarrow\Hom(\ker\kappa_A,\operatorname{coker}X)
+\]
+の核に属する．候補は非分裂なので $\dim\ker\Gamma\ge1$ である．
+両端は Schur であり，$x$ の部分は一意に復元される．
+従って非零拡大の中間項が同型となるのは拡大類がスカラー倍の場合に限られる．
+末端条件は開であるから，固定第一関係に対する有限性により
+$\dim\ker\Gamma=1$ である．
+
+可逆矢印を $A$ 上で恒等に取り，拡大成分を
+$x$ 矢印で零，$Y,Z$ で行ベクトル $(y,z)$ とする．
+同じ拡大類を与える変化は $(tY,tZ)$ である．
+$\operatorname{coker}X$ は第一の第三・第四座標で表され，
+$v=(v_1,v_2,v_3,v_4)\in\ker\kappa_A$ における連結写像は
+\[
+ \Gamma(y,z)(v)=(y v_3+z v_4,\ y v_4)
+\]
+である．可逆矢印の二 pivot により
+$v_3=-L_+v_1-v_2$，$v_4=-L_-v_2$ であり，
+$(v_1,v_2)$ は系~\ref{loc:jordanian-boundary-three-lines-j31-contraction} の
+縮約後の行列
+\[
+ S_A=\begin{pmatrix} YL_+ & Y+ZL_-\\0&YL_- \end{pmatrix}
+\]
+の核を動く．従って二つの行 $(yL_+,y+zL_-)$，$(0,yL_-)$ が
+$\operatorname{row} S_A$ に入ることが $\Gamma(y,z)=0$ と同値である．
+特に
+\[
+ y=0,\qquad z\in\operatorname{row}Y+\ker_{\mathrm{left}}L_-
+\]
+は階数を保つ．ここで $\ker_{\mathrm{left}}$ は左核を表す．
+
+$r_0=\rank Y$ とし，$h_0$ を根零での正則一次 block の個数とする．
+$y=0,z\in\operatorname{row}Y$ が拡大空間に張る部分の次元は
+\[
+ 2r_0+h_0-6
+\]
+である．実際，この中で自明な拡大を与えるのは
+$tY=0,\ tZ\in\operatorname{row}Y$ の行 $t$ による．
+安定性により共通左核が零であるから，
+$t\mapsto tZ$ は $tY=0$ の空間上で単射である．
+また $tZ\in\operatorname{row}Y$ は $t$ が $Z(\ker Y)$ を殺すことに等しく，
+$\ker Y\to\operatorname{coker}Y$ の $Z$ による写像の階数は $h_0$ である
+（命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} の block 計算）．
+従って自明な方向の次元は $6-r_0-h_0$ である．
+$\dim\ker\Gamma=1$ から $2r_0+h_0\le7$ が必要である．
+
+$A$ の一般階数は安定性から四または五である．
+一般階数四なら四つの最小指数は一で正則部がなく，$r_0=4$ となり矛盾する．
+一般階数五で左右指数の和が四なら正則部は一次元に過ぎず，$r_0\ge4$ である．
+指数の和が三なら正則部は二次元で，$r_0\le3$ には
+根零での一次 block が二つ必要となるが，$(r_0,h_0)=(3,2)$ は不等式に反する．
+従って指数は $(1,1)$，正則部は三次元である．
+$r_0\le3$ なので根零に少なくとも二 block があり，
+二つとも一次で残る一次 block が零以外なら再び $(3,2)$ となる．
+従って表示の二形だけが残り，どちらでも $2r_0+h_0=7$ である．
+
+この等号により，$\ker\Gamma$ はすでに $y=0,z\in\operatorname{row}Y$ の類で張られる．
+従って $z\in\ker_{\mathrm{left}} L_-$ も
+$\operatorname{row}Y+(\ker_{\mathrm{left}}Y)Z$ に入らなければならない．
+右辺は $K_0$ の消滅空間である．可逆矢印を $B$ とした基底に戻すと，
+これは $\ker_{\mathrm{left}} L_-$ が $B(K_0)$ を殺すこと，
+すなわち $B(K_0)\subset\im L_-$ に等しい．
+\end{proof}
+
+\begin{corollary}[分割 $6+1$ における中間項の pencil]
+\label{loc:jordanian-boundary-three-lines-j31-six-middle-pencil}
+前命題の状況で，第二 net $T$ の pencil の一般階数は六で，
+右最小指数は零，左最小指数は一である．正則部は $A$ の正則部に
+根零の長さ二の block 一つを加えたものである．
+\end{corollary}
+\begin{proof}
+前命題により非零の階数保存拡大は $y=0,z=tY$ と表せる．
+$B_A=I$ の同一視を使いつつ，pencil の独立な Kronecker 基底で
+拡大行を記述する（可逆矢印の拡大成分を零にしたときの
+自明な変化は，この基底でも $(t'Y,t'Z)$ と書ける）．
+左指数一の block では $z$ の成分は
+$t'Y=0$ を満たす左特異終点の行からの $t'Z$ で消すことができる．
+正則部分では $Z=I$，$Y^2=0$ なので $t'=tY$ を用いて同じことができる．
+従って $z$ は右指数一の block のみに残る．この block を
+$Y_R=(1,0),Z_R=(0,1)$ とすれば $z$ は $(1,0)$ の非零倍である．
+実際，零なら拡大は分裂する．一次因子のスカラーでこの倍数を一に取る．
+
+すると $Y+uZ$ のこの右特異始点と，新しい一次因子の終点を含む部分は
+\[
+ \begin{pmatrix}u&0\\1&u\end{pmatrix}
+\]
+となる．これは根零の長さ二の正則 block である．
+新しい一次因子の始点は共通核を与え，右指数零に対応する．
+左特異部と元の正則部はそのままである．
+\end{proof}
+
+\begin{corollary}[小次元の一次因子部分の縮約階数]
+\label{loc:jordanian-boundary-three-lines-j31-small-primary-rank}
+$0\to M\to T\to A\to0$ とし，$M$ のすべての組成因子は $x$ とする．
+$M$ の可逆矢印を恒等に取り，残る矢印を $Y_M,Z_M$ とする．
+分割 $5+1+1$ では $\rank\kappa_A$ は十五または十六で，
+$\rank\kappa_M$ は $Y_M=0$ なら四，それ以外なら五である．
+分割 $4+1+1+1$ では $\rank\kappa_A$ は十二以上十四以下で，
+$\rank\kappa_M=6$ は $Y_M=Z_M^2$ と同値である．
+$\rank\kappa_A=14$ ならこの等号が必要であり，
+$\rank\kappa_A=12,\ \rank\kappa_M=6$ なら $Z_M$ の Jordan 型 $(3)$ は排除される．
+\end{corollary}
+\begin{proof}
+$M$ の二矢印は同時に狭義上三角である．
+系~\ref{loc:jordanian-boundary-three-lines-j31-contraction} の消去を
+$M$ の次元に適用する．二次元の場合には二矢印の積は全て零なので，
+縮約階数は $4+\rank Y_M$ である．三次元の場合には縮約階数が六であるための
+非対角条件は $(I+Z_M)Y_M=Z_M^2$ であり，
+$Z_M^3=0$ により $Y_M=Z_M^2$ となる．
+この条件から対角の $Y_M(Y_M\pm Z_M)$ も零である．
+安定商の階数の範囲は系~\ref{loc:jordanian-boundary-three-lines-j31-quotient-ranks}
+と，両因子の階数の和が二十以下であることから従う．
+
+最後のケースでは $\dim\Ext^1(A,M)=12$ である．
+命題~\ref{loc:jordanian-boundary-sevenfold-extension-dimension} の次元比較は
+$A$ が商の場合にも連結写像の始域と終域を交換して適用でき，
+$\dim\End M\ge12-(12+12-20)(16+6-20)=4$ を要求する．
+ここで $M$ は一意な安定商の核なので，中間項から復元される．
+しかし $Y_M=Z_M^2$ で $Z_M$ が正則冪零なら
+$\dim\End M=\dim\operatorname{Cent}(Z_M)=3$ であり矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
