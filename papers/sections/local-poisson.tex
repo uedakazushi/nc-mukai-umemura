@@ -6156,6 +6156,63 @@ block の存在と，命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-ex
 根と長さの制限を合わせると，残る組合せは表示の二種類だけである．
 \end{proof}
 
+\begin{corollary}[安定・一般階数六に残る正則根の組]
+\label{loc:jordanian-boundary-three-lines-j31-negative-root}
+系~\ref{loc:jordanian-boundary-three-lines-j31-regular-residual} の状況で，
+正則部は根零の長さ二および長さ一の block と，根 $-1$ の長さ一の block の直和に限られる．
+\end{corollary}
+\begin{proof}
+前系の記号 $S=(s_1,s_2)$，$H=(h_1,h_2)^{\mathsf T}$，$T=B_{WW}$ を用いる．
+$M=\alpha Y+\beta Z$ の方程式は
+\[
+ p_MS=(\alpha,\beta),\quad Hg_M=-(\alpha,\beta)^{\mathsf T},\quad C_MS=HC_M=0,
+ \qquad M_W=[C_M,T]+(-Jg_M,g_M)H-S\binom{-p_M J}{p_M}.
+\]
+根零の長さ二の block で $Jt=e$ とし，
+$t$ の係数を取り，他の block では零となる汎函数を $\tau$ とする．
+$e\in\ker Y\cap Z^{-1}(\im Y)$ なので，命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded}
+から $Be\in\im L_+\cap\im L_-$ であり，従って $He=0$ である．
+
+正則根がすべて零と仮定する．このとき $J=e\tau$，$J^2=HJ=0$ である．
+評価余核は左特異部の余核のみなので，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-zero-root-quotient} の $H_0\ne0$ と
+$\pi B|_{\ker J}=0$ から $\ell H=h\tau$ ($h\ne0$) である．
+ここで $\ell=(-1,1)$ は左特異部の $L_+$ の像を殺す行である．
+従って $\tau C_M=0$，また $\ell H g_Y=1$ なので $\tau g_Y\ne0$ である．
+正則方程式の跡および左から $J$ を掛けた式の跡は
+\[
+ p_M J s_1=6\beta,\qquad p_M J s_2=0
+\]
+を与える．$M=Z$ から $p_Z e\ne0$，$\tau s_1\ne0$，$\tau s_2=0$ である．
+$M=Y$ の正則方程式を $s_1$ に適用し左から $\tau$ を掛けると，
+$C_Ys_1=0$，$\tau C_Y=0$，$p_YJs_1=0$，$\tau s_2=0$ により
+$(\tau g_Y)h_2s_1=0$ となる．従って $h_2s_1=0$ である．
+同様に $M=Z$ で $\tau s_1=6\tau s_1$ を得るが，$\tau s_1\ne0$ に反する．
+
+次に根 $1$ に長さ一の block があると仮定する．正則部は $W_0$（三次元）と
+$W_+$（一次元）に分かれる．$B(E)\subset\im L_+$ から $S$ の $W_+$ 成分は零である．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-zero-root-quotient} により
+$Y+Z$ 方向の持上げは $\operatorname{coker}L_+$ 上で零である．
+左特異終点から $W_+$ への成分は $(g_{Y+Z})_{W_+}(-1,1)$ であり，
+左特異部の $L_+$ の像を殺すため，商での零性から $(g_{Y+Z})_{W_+}=0$ となる．
+よって $HJg_{Y+Z}=0$ である（根零では $He=0$ を使う）．
+この方向の正則方程式の跡は $3=-2+p_{Y+Z}Js_1$ であり，
+$S$ は $W_0$ に入るから $\tau s_1\ne0$ である．
+
+$C_M$ は $W_+$ で零で，$W_0$ では二次元の $\im S$ を殺すため階数は高々一である．
+非零なら冪零性から像も $\im S$ に含まれる．さらに $J_0$ と可換で，
+一次元の $\im J_0$ への誘導作用は冪零なので零となり，像は $\ker J_0$ に入る．
+$\tau s_1\ne0$ により $\im S\cap\ker J_0$ は一次元だから，
+正則作用の線型包は高々一次元であり，作用が消える方向がある．
+Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の
+零作用方向の議論は前系と同じく適用でき，その方向は代数的重複度三以上の根となる．
+よって $C_Y=0$ である．同じ方程式で $\gamma=p_Yg_Y$ と置くと
+$\gamma\ne0$ かつ $2Jg_Y=\gamma s_2$ である（$\gamma=0$ なら $J^3=0$）．
+従って $(g_Y)_{W_+}=0$ である．$Y$ の正則方程式の $W_+$ 対角成分は
+$C_Y=0$，$(g_Y)_{W_+}=0$，$S_{W_+}=0$ により零となるが，
+左辺は $-I_{W_+}$ であり矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

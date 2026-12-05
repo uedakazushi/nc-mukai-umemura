@@ -417,6 +417,32 @@ def check_quotient_commutator():
     print(f"{count} exact quotient commutator systems checked")
 
 
+def check_regular_root_trace_equations():
+    # Basis: the eigenvector and generalized eigenvector at zero, then two simple blocks.
+    zero_jordan = sp.zeros(4)
+    zero_jordan[0, 1] = 1
+    s = sp.Matrix(4, 2, sp.symbols("s:8"))
+    h = sp.zeros(2, 1).row_join(sp.Matrix(2, 3, sp.symbols("h:6")))
+    p = sp.Matrix(1, 4, sp.symbols("p:4"))
+    g = sp.Matrix(4, 1, sp.symbols("g:4"))
+    change = sp.Matrix(4, 4, sp.symbols("T:16"))
+    raw = sp.Matrix(4, 4, sp.symbols("C:16"))
+    relations = sp.solve(list(raw * zero_jordan - zero_jordan * raw), list(raw), dict=True)
+    action = raw.subs(relations[0])
+    right = action * change - change * action + (-zero_jordan * g).row_join(g) * h
+    right -= s * (-p * zero_jordan).col_join(p)
+    assert sp.expand(sp.trace(right) - (h * g)[1] - (p * zero_jordan * s)[0] + (p * s)[1]) == 0
+    assert sp.expand(sp.trace(zero_jordan * right) + (p * zero_jordan * s)[1]) == 0
+
+    plus_jordan = zero_jordan + sp.diag(0, 0, 0, 1)
+    plus_s = s[:3, :].col_join(sp.zeros(1, 2))
+    plus_g = g[:3, :].col_join(sp.zeros(1, 1))
+    right = (-plus_jordan * plus_g).row_join(plus_g) * h
+    right -= plus_s * (-p * plus_jordan).col_join(p)
+    assert sp.expand(sp.trace(right) - (h * plus_g)[1] - (p * plus_jordan * plus_s)[0] + (p * plus_s)[1]) == 0
+    print("Three symbolic regular-root trace identities checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -427,3 +453,4 @@ if __name__ == "__main__":
     check_j31_contraction()
     check_two_two_equations()
     check_quotient_commutator()
+    check_regular_root_trace_equations()
