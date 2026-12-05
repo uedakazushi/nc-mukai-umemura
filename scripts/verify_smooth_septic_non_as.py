@@ -2429,6 +2429,80 @@ def check_rank_three_five_row_rank_thirteen_outer():
     return 18
 
 
+def check_rank_three_triangular_terminal():
+    """Compute the four extension spaces and the last terminal Petri rank."""
+    U = sp.Matrix([[1, 0], [0, 1], [0, 0]])
+    V = sp.Matrix([[0, 0], [1, 0], [0, 1]])
+    H = sp.Matrix([[0, 1], [2, 0]])
+    B = sp.diag(U*H*V.T-V*H*U.T, sp.zeros(2))
+    X = sp.BlockMatrix([[sp.zeros(3), V*H], [-H*V.T, sp.zeros(2)]]).as_explicit()
+    Y = sp.BlockMatrix([[sp.zeros(3), -U*H], [H*U.T, sp.zeros(2)]]).as_explicit()
+
+    def contraction(B, X, Y):
+        zero = sp.zeros(B.rows, B.cols)
+        return sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+
+    def unit(row, column):
+        entry = sp.zeros(5, 2)
+        entry[row, column] = 1
+        return entry
+
+    zero = sp.zeros(5, 2)
+    e = sp.symbols('e:10')
+    E = sp.Matrix(5, 2, e)
+    projection = sp.Matrix.vstack(*(v.T for v in B.T.nullspace()))
+    for sub in (True, False):
+        for nilpotent in (False, True):
+            M = sp.Matrix([[0, int(nilpotent)], [0, 0]])
+            if sub:
+                inputs = sp.zeros(2).col_join(sp.eye(2)).col_join(M)
+                lift = sp.Matrix(15, 2, sp.symbols('t:30'))
+                equations = list(contraction(B, X, Y)*lift+contraction(zero, zero, E)*inputs)
+                equations.extend(list(projection*(Y*lift[10:15, :]+E*M)))
+                gauge = [Y*S-X*S*M for S in (unit(i, j) for i in (3, 4) for j in range(2))]
+                representatives = [unit(2, 0), unit(2, 1)]
+            else:
+                inputs = sp.Matrix.hstack(*contraction(B.T, X.T, Y.T).nullspace())
+                lift = sp.Matrix(6, 2, sp.symbols('t:12'))
+                equations = list(contraction(sp.zeros(2), M.T, sp.eye(2))*lift
+                                 + contraction(zero.T, E.T, zero.T)*inputs)
+                equations.extend(list(M.T*lift[2:4, :]+E.T*inputs[5:10, :]))
+                gauge = [X*S-Y*S*M for S in (unit(i, j) for i in (3, 4) for j in range(2))]
+                representatives = [unit(4, 1)] if nilpotent else [unit(4, 0), unit(4, 1)]
+            constraints = sp.linear_eq_to_matrix(equations, list(e)+list(lift))[0]
+            allowed = sp.Matrix.hstack(*(v[:10, 0] for v in constraints.nullspace()))
+            quotient_basis = sp.Matrix.hstack(*(sp.Matrix(list(v)) for v in gauge+representatives))
+            assert quotient_basis.rank() == 4+len(representatives)
+            assert allowed.rank() == quotient_basis.row_join(allowed).rank() == quotient_basis.rank()
+
+    skew = (
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    )
+    first = [
+        arrow.row_join(sp.zeros(3, 1)).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, 0, 1, 0)))
+    ]
+    second = [
+        arrow.row_join(extension).col_join(sp.zeros(2, 5).row_join(quotient))
+        for arrow, extension, quotient in zip(
+            (B, X, Y), (zero, zero, unit(2, 0)), (sp.zeros(2), sp.eye(2), M))
+    ]
+    total = sum((sp.kronecker_product(a, b) for a, b in zip(first, second)), sp.zeros(28))
+    assert total.rank() == 20
+    source = sp.Matrix.hstack(*total.nullspace())
+    target = sp.Matrix.vstack(*(v.T for v in total.T.nullspace()))
+    petri = []
+    for arrow in first:
+        for i in range(7):
+            for j in range(7):
+                variation = sp.eye(7)[:, i]*sp.eye(7)[j, :]
+                petri.append((target*sp.kronecker_product(arrow, variation)*source).reshape(64, 1))
+    assert sp.Matrix.hstack(*petri).rank() == 37
+    return 37
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2563,6 +2637,7 @@ def main(rational=False):
         'rank_three_cubic_system_projection_Q': check_rank_three_cubic_system_projection(),
         'rank_three_five_row_invertible_corner_Q': check_rank_three_five_row_invertible_corner(),
         'rank_three_five_row_rank_thirteen_outer_Q': check_rank_three_five_row_rank_thirteen_outer(),
+        'rank_three_triangular_terminal_petri_Q': check_rank_three_triangular_terminal(),
         'AS': False,
     }, indent=2))
 
