@@ -3712,6 +3712,53 @@ $Q_{RW}s_2$ の第二成分は $\phi s_2=1$ なので，第二座標で矛盾す
 その方向は正則部分上で特異でなければならない．
 \end{proof}
 
+\begin{corollary}[正則部分で作用が消える方向は重根]
+\label{loc:jordanian-boundary-sevenfold-vanishing-double-root}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-nonzero-regular-action} の状況で，
+非零の冪単生成元が正則部分上で零なら，対応する pencil 方向は正則部分の重根である．
+特に正則根の代数的重複度が $(2,1,1)$ なら，
+正則部分への冪単 Lie 代数の像は一次元であり，その核は唯一の二重根の方向である．
+\end{corollary}
+\begin{proof}
+考える生成元が可逆矢印に加える pencil 矢印を $Y$ とし，
+正則部分上可逆な $Z$ を別に選ぶ．右特異，正則，左特異の三 block に関して，
+$Y$ の対角を $(1,0),-J,(1,0)^{\mathsf T}$，
+$Z$ の対角を $(0,1),I_4,(0,1)^{\mathsf T}$ とする．
+前系と同様に $S=B_{WR}$ は単射，$H=B_{LW}$ は全射，$B_{LR}=0$ である．
+$Y$ に対応する持上げを $P,Q$ とし，$P_{WW}=Q_{WW}=0$ と仮定する．
+$P_{RW}=\phi$ と書くと $Q_{RW}$ の第一行は $-\phi J$ である．
+実際，$PY=YQ$ の正則から右特異への成分でこの式が得られる．
+さらに $PB-BQ=Y$ の $(R,R)$ と $(W,W)$ の block は
+\[
+ \phi S=(1,0),\qquad -J=P_{WL}H-SQ_{RW}.
+\]
+後者を $\ker H$ に制限すると $J(\ker H)\subset\im S$ であり，
+さらに左から $\phi$ を掛けると $\phi Jv=-\phi Jv$ ($v\in\ker H$) を得る．
+よって $J(\ker H)\subset\im S\cap\ker\phi$ であり，
+右辺は一次元だから，二次元の $\ker H$ は $\ker J$ と非自明に交わる．
+
+いま $Y$ が正則部分の単根の方向なら，$\ker J$ は一次元で
+$\ker J\subset\ker H$ である．転置で同じ議論を適用すると，
+$J$ の左核は $S$ の像を殺すことも従う．
+$0\ne v\in\ker J$ と $0\ne\ell\in\ker J^{\mathsf T}$ を取り，$\ell$ は行とみなす．
+零固有値が単純なので $\ell v\ne0$ である．
+$Z$ に対応する持上げを $\widetilde P,\widetilde Q$ とする．
+その正則部分への作用は共通の行列 $C$ で，$J$ と可換な冪零行列であるため
+$Cv=0$，$\ell C=0$ となる．
+$\widetilde P B-B\widetilde Q=Z$ の $(W,W)$ 成分は
+\[
+ [C,B_{WW}]+\widetilde P_{WL}H-S\widetilde Q_{RW}=I_4 .
+\]
+左から $\ell$，右から $v$ を掛けると左辺は零で右辺は $\ell v\ne0$ となり矛盾する．
+また正則部分上で可逆な方向は前系により除かれるので，残るのは重根の方向である．
+
+重複度が $(2,1,1)$ なら，作用は各一次元固有空間では零であり，
+二次元の一般固有空間にのみ現れる．その上で非零の冪零行列が一つあれば，
+その中心化代数は単位行列とその冪零行列で張られる．
+従ってこれと交換する冪零行列の空間は一次元である．
+前系の非零性と合わせて作用像は一次元で，その核は上の結論から唯一の二重根である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
