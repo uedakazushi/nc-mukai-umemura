@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.64 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.65 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -123,3 +123,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 四直線と七重直線で共通支持が三なら、第四固有値は固定した第二netと三座標のデータから定まる七行行列束の階数低下点であり、高々七候補。三座標の縮約階数と第二pencilの一般階数の和が20を超えれば、そのpencilの正則根に限る。主稿 `loc:jordanian-boundary-sevenfold-three-support`。
 
 第一が三直線以上、第二が双対な七重直線の場合、第二pencilの一般階数六では左右最小指数が二以下で、正則部分は少なくとも二次元。安定なら一般階数は五または六で、六では左右とも一または二。主稿 `loc:jordanian-boundary-sevenfold-minimal-indices`。
+
+七重直線の第二pencilの一般階数六で左右いずれかの最小指数が二なら、正則根は高々二つ。混合指数(1,2),(2,1)では正則部分の重根が必要。主稿 `loc:jordanian-boundary-sevenfold-regular-roots`。

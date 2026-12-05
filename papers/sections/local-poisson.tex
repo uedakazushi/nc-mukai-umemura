@@ -3360,6 +3360,32 @@ $Q(t)v$ の次数は高々一なので，右最小指数 $e\ge2$ により $Q(t)
 判別式から $r\le6$ であり，六の場合は上の上界により主張の四組に限られる．
 \end{proof}
 
+\begin{corollary}[最小指数二の場合の正則根]
+\label{loc:jordanian-boundary-sevenfold-regular-roots}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-minimal-indices} の状況で，
+第二 pencil の一般階数が六で，左右の最小指数の少なくとも一方が二とする．
+このとき正則部分の相異なる根は高々二つである．
+特に指数が $(1,2)$ または $(2,1)$ なら，三次元の正則部分は重根を持つ．
+指数が $(0,2)$ または $(2,0)$ なら，四次元の正則部分は高々二つの根に集中する．
+\end{corollary}
+\begin{proof}
+転置を許して右指数を二とし，前命題の $E,F,K,W,Q_i$ を用いる．
+前命題の証明により $\dim E=3$，$\dim F=2$，$F\subset K$，
+$W\cap K=0$ である．従って $\dim W/E\le2$ である．
+
+任意の正則根 $\lambda\in\mathbb P^1$ での右核を $V_\lambda$ とする．
+$Q_i$ は $V_\lambda$ と $E$ を保つ．
+$V_\lambda/(V_\lambda\cap E)$ は非零であり，
+その上に誘導される二つの作用は交換する冪零行列である．
+従って商に共通核の非零元を取り，$v_\lambda\in V_\lambda$ へ持ち上げると，
+$Q_i v_\lambda\in E$ なので $v_\lambda\in W$ となる．
+Kronecker 標準形において，$V_\lambda$ の $V/E$ への像は
+正則部分の $\lambda$ に属する block の始点空間に含まれる．
+これは無限遠の根についても同様である．
+異なる根に属する block は直和なので，$v_\lambda$ の $W/E$ での像は
+根ごとに一次独立である．よって根の個数は $\dim W/E$ 以下である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
