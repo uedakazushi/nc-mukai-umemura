@@ -4439,6 +4439,86 @@ $\rank\bar U=\rank\bar V=6$ であるから，
 すると四次元の右特異始点の像が二次元の右特異終点に含まれて矛盾する．
 \end{proof}
 
+\begin{theorem}[五次元安定因子の排除と六次元因子の交叉条件]
+\label{loc:jordanian-boundary-sevenfold-five-constituent-excluded}
+Theorem~\ref{loc:jordanian-boundary-sevenfold-small-constituents-excluded}
+の状況で，分割 $5+1+1$ は存在しない．
+残る分割 $6+1$ で，六次元因子 $A$ の pencil の一般階数が五，最小指数が $(1,1)$
+の場合を考える．右特異，正則，左特異 block を $R,W,L$ とし，可逆矢印を $B$ とする．
+$S=B_{WR}$，$H=B_{LW}$ と置けば $S$ は単射，$H$ は全射で，
+\[
+                  \ker H\subset\im S .
+\]
+さらに $R$ の上で $S^{-1}(\ker H)$ を殺す pencil 方向は，正則部分の重根である．
+その根に対応する固有直線は $\ker H$ であり，$\im S$ は正則作用素で不変である．
+\end{theorem}
+\begin{proof}
+両方の場合で $A$ を第二 net の部分に取り，指数は $(1,1)$ である．
+前定理の可逆矢印の行変形により $B_{LR}=0$ である．
+冪単方程式の $(R,R)$，$(L,L)$ 成分を二つの生成元で使えば，
+$S$ は単射，$H$ は全射である．
+正則部分の pencil を $Y_W=-J$，$Z_W=I$，
+右特異部分の二矢印を $(1,0),(0,1)$，左特異部分をその転置に取る．
+
+前定理の証明で見たように，$B$ の右特異終点の行だけを任意に変形すると，
+縮約の像は近傍で一定である．拡大の他成分を固定しても全体の縮約階数は一定で，
+末端条件は開である．固定第一関係に対する有限性により，
+近傍の中間項の同型類は一定でなければならない．
+従って安定組成因子 $A$ の同型類も一定であり，
+特に $B_{RR}$ の二成分の任意の一次変位は
+$Y,Z$ を固定する基底変更の接空間に入る必要がある．
+
+その基底変更の終点・始点での無限小行列を $P,Q$ とする．
+Kronecker 旗 $R\subset R\oplus W$ を保つから，
+対角成分は $R,L$ 上のスカラー $s,t$ と $J$ と可換な正則行列 $C$ である．
+$P_{RW}=f$，$Q_{WL}=g$，$T=B_{WW}$ と置くと，
+$PY=YQ$ および $PZ=ZQ$ から
+$Q_{RW}=\binom{-fJ}{f}$，$P_{WL}=(-Jg,g)$ を得る．
+$PB-BQ$ の $(W,R)$，$(L,W)$，$(L,L)$，$(W,W)$ 成分は零だから，
+\[
+ CS=sS,\quad HC=tH,\quad Hg=0,\quad
+ [C,T]+(-Jg,g)H=S\binom{-fJ}{f}.
+\]
+一方，$(R,R)$ 成分で可能な変位は $fS$ である．
+五次元因子では $W$ は二次元で $S,H$ ともに可逆なので，
+$C=sI$，$g=0$ となり，最後の式から $f=0$ となる．
+従って非零の変位が実現できず矛盾する．
+
+六次元の場合は $W$ が三次元である．$HS\ne0$ なので上の等式から $s=t$ を得る．
+$C-sI$ は $\im S$ を殺し，像は $\ker H$ に入る．
+$0\ne u\in\ker H$ を選ぶと $g=\gamma u$ と書ける．
+$\ker H$ が $\im S$ に含まれなければ，
+$\psi u=0$ かつ $\psi S=(0,1)$ となる共変ベクトル $\psi$ を取る．
+$\ker H\subset\im S$ の場合は，同じく $\psi u=0$ とし，
+$\psi S=(\alpha,\beta)\ne0$ となるように取る．
+前者でも $(\alpha,\beta)=(0,1)$ と置き，
+$L_0=\beta I-\alpha J$ とする．
+
+$L_0$ が可逆だと仮定する．$C$ は $J$ と可換なので $L_0^{-1}\im S$ 上でも
+スカラー $s$ である．従ってこの部分で $[C,T]$ の値は $\mathbb C u$ に入り，
+$\psi$ で殺される．正則 block の方程式を $L_0^{-1}S$ に適用して
+左から $\psi$ を掛けると
+\[
+                  f S=-\gamma\,\psi(Ju)\,h_1L_0^{-1}S
+\]
+となる．ただし $h_1$ は $H$ の第一行である．
+右辺は固定した高々一次元の空間に入るため，
+二次元の $B_{RR}$ の変位をすべて実現できず矛盾する．
+従って $L_0$ は特異であり，前者の選び方は排除される．
+後者では $(\alpha,\beta)$ が $S^{-1}(\ker H)$ を殺す右 pencil 方向であり，
+$L_0$ の特異性が従う．
+さらに $u=S v$ と置き，$fS$ を $fu\ne0$ となるように指定する．
+これを実現する基底変更では，正則方程式を $u$ に適用すると，
+$Hu=0$ により $(C-sI)Tu=S(-fJu,fu)^{\mathsf T}\ne0$ である．
+従って $C-sI$ は非零で，像は $\mathbb C u$，核は $\im S$ である．
+$J$ と可換なので $Ju=\lambda u$，かつ $\im S$ は $J$ で不変である．
+上の等式から $(-\lambda,1)^{\mathsf T}$ は $v$ に比例し，
+$\psi S=(\alpha,\beta)$ はこれを殺すので $\beta-\alpha\lambda=0$ となる．
+また $C-sI=u\eta$ と書くと $\eta J=\lambda\eta$ であるが，
+$\eta u=0$ である．単純固有値での左右固有空間の pairing は非退化なので，
+$\lambda$ は重根である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
