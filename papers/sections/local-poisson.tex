@@ -3951,6 +3951,89 @@ $A:K\to W/K$ を $T$ の制限と射影の合成とし，
 $C_z^\flat A=2I_K$ と $A C_z^\flat=-2I_{W/K}$ を要求し，矛盾する．
 \end{proof}
 
+\begin{proposition}[四直線と七重直線における安定な一般階数六の制限]
+\label{loc:jordanian-boundary-sevenfold-rank-six-tight}
+Proposition~\ref{loc:jordanian-boundary-four-lines-sevenfold} の状況で，
+第二 pencil の一般階数が六であるとする．
+その正則部分の大きさは三以上であり，Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank} の支持条件の下では四の場合も存在しない．
+特に第二 net が安定なら，同時転置を許して
+右・左最小指数は $(1,2)$，$b$ の支持は四，$a$ の支持は三である．
+この場合，正則部分の相異なる根はちょうど二つで，
+両方とも $a$ の支持に属する評価点である．
+\end{proposition}
+\begin{proof}
+階数補正を前と同じ記号で書く．右・左最小指数は二以下であり，
+両支持は三以上，少なくとも一方は四である．
+従って Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank}
+の支持条件から外れうるのは一方の指数二の block だけである．
+その右特異 block の計算では，$V$ による残余は
+$(1,0)\otimes(1,0,0)$ の張る直線に入る．従って四点の評価による
+補正が使えない場合でも寄与は高々一である．左特異 block も転置で同様である．
+正則 block の計算は支持条件に依存しない．
+正則部分の大きさを $m$，四点上の正則 Jordan block の個数を $g$ とすると，
+$q\le m-g+1$ である．一方，
+Corollary~\ref{loc:jordanian-boundary-sevenfold-regular-size} と同じ階数下界により
+$q\ge p-20=4-g$ なので $m\ge3$ である．
+
+$m=4$ なら指数の和が二なので支持条件を外れる block があり得るのは
+指数の組が $(0,2)$ または $(2,0)$ の場合だけである．
+まず支持条件を満たす $m=4$ の場合，または $m=3$ の場合を考える．
+前者では特異寄与が零であり，後者では高々一である．
+いずれの場合も下界 $4-g$ と上界が一致し，
+各正則 block は最大の補正階数を実現し，$q=4-g$ である．
+補正行列の可逆項を $T_1$，全残余を $T_1+T_0$ とすると
+$\rank(T_1+T_0)+q=14-\rank\bar U-\rank\bar V$ である．
+従って $T_1$ の下界と上界に等号が成立して，
+\[
+ \im\bar V\subset (B^{-1}\oplus B^{-1})\ker\bar U,
+ \qquad \im T_0\subset\im T_1 .
+\]
+後者は $T_1=(T_1+T_0)-T_0$ の階数が両項の階数の和に等しいことによる．
+従って $\im T_0$ の商写像による逆像全体も
+$(B^{-1}\oplus B^{-1})\ker\bar U$ に含まれる．
+
+同時転置して $b$ の支持を四とする．正則 block を $uI-J$ と書く．
+根が四点外なら，最大補正階数により $h(J)$ は可逆で，
+Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction} の計算から，
+すべての $w$ に対する $(Jw,-w)$ は上の逆像に属する．
+根が評価点 $d_j$ なら，補正の最大階数は $k-1$ であり，
+$\bar V$ が $\ker(J-d_jI)$ から来る不足した一次元を補うので，
+やはりすべての $(Jw,-w)$ が逆像に属する．ここで $b_j\ne0$ を用いた．
+従って各 $a_i\ne0$ に対して
+\[
+                  B(J-d_iI)w\in\im(Y+d_iZ)
+\]
+が成り立つ．正則 block の根と異なる点では $J-d_iI$ が可逆である．
+左特異 block の終点に射影すると，正則 block からの $B$ の像は
+その根を除く $a$ の支持の評価像に同時に入る．
+左指数を $f$ とすると，$f+1$ 点での左核は
+Vandermonde の独立性により終点の双対全体を張る．
+
+同様に $\bar U(B\oplus B)\bar V=0$ から，
+右特異 block の始点の $B$ による像はすべての $a_i\ne0$ での評価像に入る．
+実際，右指数 $e$ の一般核は相異なる $e+1$ 点で右特異始点を張り，
+$b$ の支持は四で $e\le2$ なので，各 $i$ を除いて必要な点が取れる．
+$a$ の支持は $f+1$ 以上だから，$B_{LR}=0$ である．
+冪単持上げは Kronecker 旗 $R\subset R\oplus W$ を保存し，
+左特異 block $L$ 上では Schur 性により零である．
+従って $PB-BQ=M$ の $(L,L)$ 成分は
+$M_{LL}=-B_{LW}Q_{WL}$ である．$f>0$ なら $M_{LL}$ は階数 $f$ なので
+$\rank B_{LW}\ge f$ が必要である．$f=0$ の場合も $B_{LW}=0$ なら
+$B_{LR}=0$ と $L$ の始点が零であることから $B$ は可逆でない．
+
+支持条件を満たす $m=4$ なら，一根を除いても $f+1$ 評価点が残り，
+先の包含は全正則 block からの $B$ の左特異成分を殺すので矛盾する．
+安定な場合は両指数が正なので $m=4$ なら $(1,1)$ であり，支持条件は自動的である．
+従って安定なら $m=3$ で，特異寄与が一でなければならないため，
+$b$ の支持を四とする向きでは $a$ の支持が三，指数が $(1,2)$ となる．
+$f=2$ なので，左特異成分は $a$ の支持外の根の block で零であり，
+その支持内の任意の一根の block 全体からの像も，
+残る二評価点での像の交叉である高々一次元空間に入る．
+$\rank B_{LW}\ge2$ が必要なので，$a$ の支持内に相異なる二根が必要である．
+Corollary~\ref{loc:jordanian-boundary-sevenfold-regular-roots} による上界も二なので
+主張が従う．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
