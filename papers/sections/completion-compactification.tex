@@ -7408,6 +7408,87 @@ $t=1,3,1/3$ の三例では階数十八である
 両方とも一でなければならない．同命題から行列束の主張を得る．
 \end{proof}
 
+\begin{theorem}[指定点階数四の両三次核では双対式は非零]
+\label{sep:rank-four-bicubic-pairing-nonzero}
+指定点階数四の候補では $h\ne0$ であり，左右原始核は指定点でともに一位消える．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:two-four-rank-four-excluded} により次数対は $(3,3)$ である．
+$h=0$ と仮定する．系~\ref{sep:both-zero-rank-four-kernel-span-reduction}
+の上界 $u+w\le8$ と原始三次核の最小張りの次元四から $u=w=4$ を得る．
+系~\ref{sep:both-zero-rank-four-quadratic-saturated-spans} の証明を適用すると，
+右核から復元される部分 $U$ と商 $W$ は次元 $(4,3),(3,4)$ の Schur net で，
+交代縮約は各々階数八，縮約連結は零である．
+$U,W^{\mathsf T}$ の極大小行列式は各々対応する原始三次核の成分に定数倍で一致する．
+商の一次元縮約核の生成元 $v$ のテンソル階数は二以上である．
+実際，階数一なら基底変換で $v=(v_0,0,0)$ とでき，
+二本の矢印が $v_0$ を殺すため，$W$ の一列に一次式が括れ，全極大小行列式がその式で割れる．
+$\Hom(W,U)=0$ は全体の Schur 性から従い，Euler 形式により $\dim\Ext^1(W,U)=3$ である．
+
+命題~\ref{sep:both-zero-rank-four-quadratic-four-four-evaluation} の
+次元と変形の議論により，転置を許して評価階数は $(1,3),(1,2),(2,2)$ に限られ，
+初めの二つでは階数一側が部分で，第一の一次因子も部分である．
+$(1,3)$ では命題~\ref{sep:two-three-four-four-cubic-evaluation} の三次核側の計算が適用できる．
+第一連結の指定余核への射影は三次元超平面上で非零なので，評価連結零に反する．
+$(1,2)$ では $v=(v_0,v_1,v_2)$ の $v_0$ が零なら
+$v_1,v_2\in\ker W(p)$ が比例してテンソル階数一となるから，$v_0\ne0$ である．
+定理~\ref{sep:two-three-four-four-mixed-excluded} の証明は
+部分の三次核標準形と商の $v_0\ne0$ を用いるので，この場合も排除する．
+
+$(2,2)$ では転置を許して第一の一次因子を部分とする．評価連結は零である．
+定理~\ref{sep:two-three-rank-four-excluded} と同様に，評価連結零の拡大の代表を
+$(0,P,Q)$ とする．指定余核と縮約余核の双対生成元をそれぞれ
+$\xi,\phi=(\phi_0,\phi_1,\phi_2)$ とし，$\rho\kappa_{T,U}=\xi r_U$ と取る．
+ここで $r_U(u)=(aX_U+bY_U)u_1+cY_Uu_2$ は第一拡大行である．
+縮約連結と，その消滅下での第一連結の残余はそれぞれ
+\[
+ \begin{aligned}
+ G(P,Q)&=\phi_0(Qv_1-Pv_2)-\phi_1Qv_0+\phi_2Pv_0,\\
+ F(P,Q)&=a\xi Pv_1+\rho_0Pv_2-\rho_2Pv_0
+        +(b\xi-\rho_0)Qv_1+c\xi Qv_2+\rho_1Qv_0 .
+ \end{aligned}
+\]
+$G$ が非零なら，評価連結と縮約連結が零の拡大類は一次元である．
+$F$ は $G=0$ 上で拡大類へ降り，非分裂な候補で零なので，
+同定理の議論により全代表空間で $F=kG$ となる．
+
+テンソル階数が三なら $v_0,v_1,v_2$ は独立であり，$\phi\ne0$ から $G\ne0$ である．
+$Pv_1,Qv_2$ の係数を比較して $a=c=0$ を得る．
+$Pv_2,Pv_0,Qv_0$ の係数から $\rho_i=-k\phi_i$ であり，
+$Qv_1$ の係数から $b=0$ となる．これは第一拡大が非分裂であることに反する．
+テンソル階数が二なら $v$ の成分間の関係は一次元であり，
+その関係は指定方向と異なる．実際 $v_0=0$ なら
+残り二成分が一次元の $\ker W(p)$ に入ってしまう．
+従って指定方向を保つ基底を選んで $v_1=0$ とでき，$v_0,v_2$ は独立である．
+再び $G\ne0$ であり，$F=kG$ の係数比較から $c=0$ と $\rho=-k\phi$ を得る．
+従って $\xi r_U=0$，すなわち $\xi(aX_U+bY_U)=0$ である．
+$\xi B_U=0$ と $(a,b)\ne(0,0)$ を合わせると，$\xi$ による一行は
+零行か，共通一次因子を持つ．前者は一般全射性，後者は原始三次核に反する．
+
+以上で $h=0$ を排除した．命題~\ref{sep:rank-four-bicubic-pairing-simple-base}
+により左右の消滅位数は $(1,1)$ である．
+\end{proof}
+
+\begin{lemma}[単純基点を持つ双対式の係数形]
+指定点を $p=(0:0:1)$ とし，$q=(x,y,z)$，$r=(u,v,w)$，$\Delta=xv-yu$ と置く．
+残る双対式は
+\[
+ h=\alpha zw\Delta+zQ(x,y;u,v)-wQ(u,v;x,y)
+      +w\Delta L(x,y)+\Delta B(x,y;u,v)
+\]
+と一意に書ける．ここで $Q$ は二重次数 $(1,2)$，$L$ は一次式，
+$B$ は双一次式である．係数空間は十三次元である．
+\end{lemma}
+\begin{proof}
+$h(p,r)=h(q,p)=0$ から $z,w$ の次数は各々高々一である．
+$h(q,q)=0$ を $z$ の次数で比較する．二次係数は交代双一次式である．
+一次係数について，$z$ の係数を $Q$ とすれば $w$ の係数と
+$Q(u,v;x,y)$ の和は二変数の対角上で零なので $\Delta$ で割れる．
+定数係数にも同じ可除性が成り立つ．
+対角のイデアルが $\Delta$ で生成されることから，この表示は十分でもあり，
+係数を $z,w$ で比較すれば一意性と次元 $1+6+2+4=13$ を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
