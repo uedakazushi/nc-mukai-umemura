@@ -3759,6 +3759,80 @@ $\widetilde P B-B\widetilde Q=Z$ の $(W,W)$ 成分は
 前系の非零性と合わせて作用像は一次元で，その核は上の結論から唯一の二重根である．
 \end{proof}
 
+\begin{corollary}[重複度 $(2,1,1)$ の半単純二重根の排除]
+\label{loc:jordanian-boundary-sevenfold-semisimple-double-excluded}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-vanishing-double-root} の状況で
+正則根の重複度が $(2,1,1)$ なら，二重根は長さ二の Jordan block を持ち，
+第一側の四点の外にある．
+\end{corollary}
+\begin{proof}
+前系と同じく，作用の消える二重根の方向を $Y$ とし，
+正則部分で $Y=-J$，$Z=I_4$ とする．$J$ の二次元一般零固有空間を $E$ とする．
+$Z$ に対応する正則部分の冪単持上げ $C$ は，$E$ 上で階数一，ほかの固有空間で零である．
+
+$Y,Z$ に対応する持上げをそれぞれ $(P,Q),(\widetilde P,\widetilde Q)$ とし，
+$P_{RW}=f$，$Q_{WL}=g$，$\widetilde P_{RW}=f'$，$\widetilde Q_{WL}=g'$ と書く．
+$S=B_{WR}=(s_1,s_2)$，$H=B_{LW}=(h_1,h_2)^{\mathsf T}$，
+$T=B_{WW}$ とする．pencil との交換条件から
+\[
+ P_{WL}=(-Jg,g),\quad Q_{RW}=\binom{-fJ}{f},\quad
+ \widetilde P_{WL}=(-Jg',g'),\quad \widetilde Q_{RW}=\binom{-f'J}{f'} .
+\]
+可逆矢印との方程式の $(R,R)$，$(L,L)$ 成分は
+\[
+ fS=(1,0),\quad f'S=(0,1),\quad
+ Hg=(-1,0)^{\mathsf T},\quad Hg'=(0,-1)^{\mathsf T}
+\]
+であり，正則部分では
+\[
+ -J=(-Jg,g)H-S\binom{-fJ}{f},\qquad
+ I_4=[C,T]+(-Jg',g')H-S\binom{-f'J}{f'} .
+\]
+持上げ同士はそれぞれ交換するので，$(R,W)$，$(W,L)$，$(R,L)$ 成分から
+$fC=0$，$Cg=0$，$fg'=f'g$ を得る．
+
+第一の正則方程式に左から $f$，右から $g$ を掛けると $3fJg=0$ となる．
+$\gamma=fg$ と置き，左から $f$ のみ，または右から $g$ のみを掛ければ
+\[
+ 2fJ=-\gamma h_2,\qquad 2Jg=\gamma s_2
+\]
+である．$C|_E$ は非零な冪零行列で，$J|_E$ はそれと可換な冪零行列だから
+$C|_E$ のスカラー倍である．従って $fJ|_E=0$，$(Jg)_E=0$ である．
+もし $\gamma\ne0$ なら $h_2|_E=0$，$(s_2)_E=0$ となる．
+第一の正則方程式の $E$ から $E$ への成分は $J|_E=0$ を強制する．
+すると第二の正則方程式の同じ成分は
+$I_E=[C|_E,T_{EE}]$ となり，跡を取ると矛盾する．
+
+従って $\gamma=0$，$Jg=0$，$fJ=0$ である．
+$f,g$ は他の固有空間には成分を持たず，ともに非零で $fg=0$ であるから，
+$J|_E=\eta g f|_E$ と書ける．
+$f s_2=0$ により $(s_2)_E=\delta g$ と書ける．
+第一の正則方程式を $E$ へ射影すると
+$h_2=(\delta-\eta)f$ である．$\ell=\delta-\eta$ と置けば
+$h_2g'=-1$ と $fg'=f'g$ から $\ell\ne0$，
+$fg'=f'g=-1/\ell$ となる．
+
+第二の正則方程式を $g$ に適用し $E$ へ射影すると，
+$Cg=0$ と $Hg=(-1,0)^{\mathsf T}$ により
+\[
+ g=C|_E T_{EE}g+\eta g(fg')-\delta g(f'g)
+   =C|_E T_{EE}g+g
+\]
+を得る．従って $T_{EE}g\in\ker(C|_E)=\mathbb C g$ である．
+これと $fC=0$ から $f[C,T]|_E=0$ となる．
+第二の正則方程式に左から $f$ を掛け $E$ に制限すると
+\[
+ f|_E=\bigl(-1+\eta f'g\bigr)f|_E .
+\]
+ゆえに $\eta=-2\ell$ であり，$\eta$ は非零である．
+特に $J|_E$ は零ではなく，二重根は長さ二の Jordan block を持つ．
+もし二重根が $a_i\ne0$ の評価点なら，Corollary~\ref{loc:jordanian-boundary-sevenfold-evaluation-blocks}
+の包含により $\im S\subset\im J$ となる．
+しかし $fJ=0$ と $fS=(1,0)$ に反する．
+転置により $b_i\ne0$ の評価点も同様に排除され，
+支持の和集合が四座標全体なので二重根は四点の外にある．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

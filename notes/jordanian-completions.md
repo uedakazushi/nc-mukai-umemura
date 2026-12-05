@@ -310,3 +310,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線で指数(1,1)の場合、正則部分で可逆なpencil方向の冪単持上げは正則部分上で非零。正則部分が相異なる四単根の場合を排除し、作用像が一次元ならその核を正則根の方向に制限。主稿 `loc:jordanian-boundary-sevenfold-nonzero-regular-action`。
 
 四直線と七重直線で指数(1,1)の場合、正則部分への冪単作用が消える方向は単根でも可逆方向でもなく重根。重複度(2,1,1)では作用像は一次元で、その核は唯一の二重根方向。主稿 `loc:jordanian-boundary-sevenfold-vanishing-double-root`。
+
+四直線と七重直線で指数(1,1)、正則根の重複度(2,1,1)の場合、二重根は長さ二のJordan blockで第一側の四点の外にある。半単純二重根と評価点上の二重根を冪単block方程式で排除。主稿 `loc:jordanian-boundary-sevenfold-semisimple-double-excluded`。
