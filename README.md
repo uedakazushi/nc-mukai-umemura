@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-05 / 数学 v0.83・構成 v1
+2026-12-05 / 数学 v0.84・構成 v1
 
 最優先はFaenzi/genus12型AS-regular Z代数の完全分類。MU/Jordanianだけに限定しない。正本main、公開研究草稿・未投稿、全分類は未完。
 
@@ -18,4 +18,4 @@
 ## 組版・検算
 repo直下で必要に応じ `python3 -m pip install -r requirements.txt`、`python3 scripts/verify_structure.py`、`latexmk papers/nc-mukai-umemura.tex`。LuaTeX-jaを含むTeX Live/MacTeX、LuaLaTeX、BibTeX、latexmkを用いる。PDF・SyncTeXはbuild/。VS Codeの設定済みレシピを使用。GitHub Actionsは用いない。
 
-三直線と M⁶M′ の組も全排除。四直線と七重直線は共通支持三・四へ還元。階数六では最小指数≤2。四直線と七重直線は6+1の指数(2,1)のみ。
+三直線と M⁶M′ の組も全排除。四直線と七重直線は共通支持三・四へ還元。階数六では最小指数≤2。四直線と七重直線の6+1で零行の点が正則根。

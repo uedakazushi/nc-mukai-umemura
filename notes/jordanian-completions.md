@@ -334,3 +334,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線の6+1で、六次元安定因子の一般pencil階数四を評価行列の階数二と多項式因数分解で排除。一般階数五の左右指数は(1,1)、または右指数二かつbの支持三に限る。主稿 `loc:jordanian-boundary-sevenfold-six-pencil`。
 
 四直線と七重直線の6+1で指数(1,1),(2,2)を排除。六次元因子を部分に取った向きで指数(2,1)、支持(a,b)=(4,3)に限り、転置側の評価行列とその特異部分は階数一、特異部分は零行を持つ。主稿 `loc:jordanian-boundary-sevenfold-six-asymmetric`。
+
+四直線と七重直線の6+1を転置した向きで、特異評価部分の零行は唯一でその点は正則根。可逆矢印の右特異始点から左特異終点への成分は単射で、像はその評価点の像。零行の点の半単純二重根は排除。主稿 `loc:jordanian-boundary-sevenfold-asymmetric-zero-root`。
