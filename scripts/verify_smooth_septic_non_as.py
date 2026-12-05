@@ -2153,6 +2153,58 @@ def check_linear_core_rank_one_quotient():
     return len(cases)
 
 
+def check_moving_image_terminal_petri():
+    """Check the generic Petri rank for the moving-image linear Bezout net."""
+    from sympy.polys.matrices import DomainMatrix
+
+    parameter = sp.Symbol('tau')
+    skew = (
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    )
+    e1, e2, e3 = (sp.eye(3)[:, index] for index in range(3))
+    zero = sp.zeros(3)
+    zero_column = sp.zeros(3, 1)
+    first = [
+        arrow.row_join(zero_column).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, 1, parameter, 0)))
+    ]
+    second = []
+    directions = zip(
+        skew,
+        (e1*e3.T, sp.eye(3), e1*e2.T),
+        (-e2*e3.T, zero, e3*e3.T),
+        (zero_column, zero_column, e3),
+        (zero_column, zero_column, parameter*e2),
+    )
+    for index, (middle, lower, extension, column, corner) in enumerate(directions):
+        second.append(sp.BlockMatrix([
+            [sp.Matrix([[int(index == 1)]]), sp.zeros(1, 3), sp.zeros(1, 3)],
+            [column, middle, zero],
+            [corner, extension, lower],
+        ]).as_explicit())
+    contraction = sum(
+        (sp.kronecker_product(arrow, evaluation) for arrow, evaluation in zip(first, second)),
+        sp.zeros(28),
+    )
+    source = sp.Matrix.hstack(*contraction.nullspace())
+    target = sp.Matrix.vstack(*(vector.T for vector in contraction.T.nullspace()))
+    assert source.shape == (28, 8) and target.shape == (8, 28)
+    columns = []
+    for arrow in first:
+        for row in range(7):
+            for column in range(7):
+                variation = sp.zeros(7)
+                variation[row, column] = 1
+                columns.append(
+                    (target*sp.kronecker_product(arrow, variation)*source).reshape(64, 1)
+                )
+    petri = DomainMatrix.from_Matrix(sp.Matrix.hstack(*columns)).to_field()
+    assert petri.rank() == 37
+    return 37
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2280,6 +2332,7 @@ def main(rational=False):
         'linear_bezout_exact_residual_cases_Q': check_linear_bezout_exact_residual(),
         'square_quotient_connecting_conditions_Q': check_square_quotient_connecting_conditions(),
         'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
+        'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
         'AS': False,
     }, indent=2))
 

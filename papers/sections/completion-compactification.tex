@@ -10009,6 +10009,40 @@ $( -t^{\mathsf T}C_1(t),\ell t^{\mathsf T},0)$ の共通因子を除いたもの
 これは両核二次に反する．以上から $m=0$ で $\gamma\ne0$ の場合のみが残る．
 \end{proof}
 
+\begin{theorem}[張りの和九・動く外側像を持つ一次外積を排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-moving-image-excluded}
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-moving-image} の分岐には
+AS 候補が存在しない．
+\end{theorem}
+\begin{proof}
+前系の単根の場合だけを扱う．同証明の記号で $m=0$，
+第一拡大行の多項式を $s+\tau s^2$ に正規化する．
+指定評価と第二縮約の条件は $d=-b$，$k=a$ を与える．
+$K$ への持ち上げは $(0,(e,b,-a)^{\mathsf T},g e_1)$ であり，
+$N$ へのものは $(h e_1,0,(i,j,0)^{\mathsf T})$ に取れる．
+第一拡大行への値は，$K$ 成分が $(0,-\tau g,g)^{\mathsf T}$，
+$N$ 成分が $(i+\tau j,j,0)^{\mathsf T}$ である．
+指定評価のピボットを消去すると，消滅条件は $j=\tau g$ となる．
+
+$y$ 矢印の非対角を零のまま保つ分裂変更を考える．
+$K$ 側での始点の変更 $(s_1,s_2,s_3)^{\mathsf T}$ は
+$(a,b,e)$ に $(s_3,-s_2,-s_1)$ を加え，$N$ 側の変更は $h,i$ を任意に変える．
+従って $a,b,e,h,i$ はすべて零に取れる．
+左原始核が二次であるため $g\ne0$ であり，一次因子の基底で $g=1$ に正規化できる．
+こうして $C_1,G_1$ の唯一の非零候補矢印は $x$ 方向の $e_3,\tau e_2$ である．
+
+第一の矢印は，三次交代因子に一次因子を加えた四次元表示で，
+$(z,y,x)$ の順の拡大行を $(0,0,0,1),(0,0,0,0),(0,1,\tau,0)$ と取る．
+全縮約は階数二十であり，これは第二縮約の階数十七と指定評価の階数三，
+および第一連結の消滅から従う．
+この表示で第二の全矢印変位を全縮約の核から余核への写像に送ると，
+その階数は $\mathbb Q(\tau)$ 上で三十七である（再現スクリプトの厳密計算参照）．
+全縮約の階数は全ての $\tau$ において二十なので，核と余核はベクトル束をなし，
+階数の半連続性により各 $\tau$ で変位写像の階数は三十七以下である．
+第二の全矢印変位は第二関係の Grassmann 接空間を掃くため，
+末端条件~\eqref{rec:terminal-gate} が要求する五十には達しない．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
