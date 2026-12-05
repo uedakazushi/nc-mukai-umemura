@@ -573,6 +573,43 @@ def check_rank_three_line_four_four_pencils():
         assert sp.Matrix.hstack(*petri_columns).rank() == expected
 
 
+
+def check_rank_three_line_four_four_residual_petri():
+    x, y, z, a, b, c, d, root = sp.symbols('x y z a b c d root')
+    shift = sp.zeros(4)
+    for i in range(3):
+        shift[i+1, i] = 1
+    first = [shift, sp.diag(0, 1, 2, 3), sp.eye(4)]
+    first_family = sp.Matrix([[x, 0, 0], [z, a*x, b*x],
+                              [y, c*x, (-6*a+3*b+2*c)*x], [0, z, y]])
+
+    def field(matrix):
+        return sp.polys.matrices.DomainMatrix.from_Matrix(matrix).to_field()
+
+    def petri_rank(quotient):
+        kappa = field(sum(
+            (sp.kronecker_product(arrow, quotient.diff(variable))
+             for arrow, variable in zip(first, (x, y, z))), sp.zeros(16, 12)))
+        assert kappa.rank() == 10
+        kernel = kappa.nullspace().to_Matrix().T
+        cokernel = kappa.transpose().nullspace().to_Matrix()
+        columns = [
+            (cokernel * sp.kronecker_product(arrow, sp.eye(4)[:, i]*sp.eye(3)[j, :])
+             * kernel).reshape(12, 1)
+            for arrow in first for i in range(4) for j in range(3)
+        ]
+        return field(sp.Matrix.hstack(*columns)).rank()
+
+    assert petri_rank(first_family) == 5
+    for parameter, expected in zip((root, 0, 1, 2, 3, None), (5, 5, 4, 4, 4, 5)):
+        regular = z if parameter is None else y-parameter*z
+        second_family = sp.Matrix([[x, 0, 0], [0, a*x, b*x],
+                                   [regular, c*x, d*x], [0, z, y]])
+        if parameter != 3:
+            second_family = second_family.subs(b, 2*a)
+        assert petri_rank(second_family) == expected
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -582,6 +619,7 @@ def main(repo_root):
     check_rank_five_regular_root()
     check_rank_three_line_small_quotients()
     check_rank_three_line_four_four_pencils()
+    check_rank_three_line_four_four_residual_petri()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -696,6 +734,7 @@ def main(repo_root):
         'rank_five_regular_root_marked_cases_excluded':4*3*31,
         'rank_three_line_small_quotients_petri_checked':True,
         'rank_three_line_four_four_pencils_checked':True,
+        'rank_three_line_four_four_residual_petri_excluded':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

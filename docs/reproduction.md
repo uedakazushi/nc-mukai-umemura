@@ -1,10 +1,12 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.50
+2026-12-05 / v0.51
 
 ## 1. 現行証明と今回の検証範囲
 
 以下は現行結果の検証状態であり、保持する全計算を今回再実行したという意味ではない。
+
+v0.51では系19.47を追加した。verify_regular_jordanian.pyのcheck_rank_three_line_four_four_residual_petriを対象実行し、階数十となる七つの商の族でPetri階数が高々五であることを有理函数体上で確認した。LuaLaTeX・latexmkで230頁とSyncTeXを生成し、最終ログと208–209頁の組版を確認した。形式証明器は未実施。
 
 v0.50では命題19.46を追加した。verify_regular_jordanian.pyのcheck_rank_three_line_four_four_pencilsを対象実行し、対角pencilの四点に対応する縮約階数、商のPetri階数8・6、右最小指数二の縮約階数11を有理数上で確認した。LuaLaTeX・latexmkで229頁とSyncTeXを生成し、最終ログと206–208頁の組版を確認した。形式証明器は未実施。
 
