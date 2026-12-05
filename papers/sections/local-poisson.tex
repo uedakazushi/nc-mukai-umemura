@@ -7210,6 +7210,49 @@ $\det B_A$ と $\det H$ はともに $(1+uc)^{-1}$ 倍される．
 固定第一関係の有限性に反する．
 \end{proof}
 
+\begin{theorem}[三直線・七重直線の Jordanian 境界の排除]
+\label{loc:jordanian-boundary-three-lines-j31-four-excluded}
+第一判別式が相異なる三直線を持ち，第二判別式が共通交点の双対な
+七重直線である Jordanian AS 境界点は存在しない．
+\end{theorem}
+\begin{proof}
+定理~\ref{loc:jordanian-boundary-three-lines-rank-one-excluded} により階数一の持上げは排除済みなので，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の標準形を用いる．
+定理~\ref{loc:jordanian-boundary-three-lines-j31-six-excluded} と
+定理~\ref{loc:jordanian-boundary-three-lines-j31-five-excluded} により
+分割 $4+1+1+1$ だけが残る．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-quotient-orientation} の
+一意な四次元安定商 $A$ は二方向の交換する冪単持上げを受け継ぐ．
+可逆矢印を $B$，これに独立に加えられる二矢印を $Y,Z$ とする．
+
+安定性から全最小指数は正で，一般階数 $r$ は $2(4-r)\le r$ を満たす．
+また判別式は可逆矢印に対応する座標の四乗なので $r<4$，従って $r=3$ である．
+右最小指数を $e$，その特異 block の始点・終点を $E,F$ とする．
+各持上げ $(P_M,Q_M)$ は一般評価の核直線を保つ冪零作用を持つので
+$Q_M|_E=0$，$P_M|_F=0$ である．
+$P_M B-BQ_M=M$ ($M=Y,Z$) により $B(E)\cap F=0$ となる．
+実際 $Bv\in F$ かつ $v\in E$ なら $Yv=Zv=0$ となり，
+正の最小指数の block には共通核がない．
+従って $(e+1)+e\le4$ なので $e=1$ である．
+双対に左指数も一で，正則部は一次元である．
+
+pencil の二方向を取り直して，この正則部上で $Y_W=0$，$Z_W=1$ とする．
+補題~\ref{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded} の
+block 方程式の記号を用い，$M=Z$ とする．
+正則作用は一次元の冪零写像なので $C=0$，また $J=0$ である．
+従って $(W,R)$ と $(L,W)$ 成分は
+\[
+ g(k_{21},k_{22})=0,\qquad (k_{12},k_{22})^{\mathsf T}p=0
+\]
+を与える．
+$g\ne0$ なら $K$ の第二行が零であり，$(L,L)$ 方程式から $h_2g=-1$ となる．
+$g=0$ なら $h_2g=0$ である．
+同様に $p\ne0$ なら $K$ の第二列が零で，$(R,R)$ 方程式から $ps_2=1$ となる．
+$p=0$ なら $ps_2=0$ である．
+一方，$(W,W)$ 方程式は $1=h_2g-ps_2$ を与えるが，
+右辺は $0,-1,-2$ のいずれかであり矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

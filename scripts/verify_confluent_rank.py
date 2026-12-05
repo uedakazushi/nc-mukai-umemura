@@ -673,6 +673,19 @@ def check_five_quotient_deformation():
     print("Exact five-dimensional quotient deformation and determinant factors checked")
 
 
+def check_four_quotient_lift():
+    g, p, k21, k12, k22, s2, h2, w1, w2 = sp.symbols("g p k21 k12 k22 s2 h2 w1 w2")
+    equations = [
+        g * k21, g * k22, p * k12, p * k22,
+        p * s2 + w1 * k12 + w2 * k22 - 1,
+        h2 * g + k21 * w1 + k22 * w2 + 1,
+        h2 * g - p * s2 - 1,
+    ]
+    basis = sp.groebner(equations, g, p, k21, k12, k22, s2, h2, w1, w2)
+    assert list(basis) == [1]
+    print("Unit ideal for the four-dimensional quotient lift checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -690,3 +703,4 @@ if __name__ == "__main__":
     check_extension_rows_and_small_primary()
     check_left_evaluation_equations()
     check_five_quotient_deformation()
+    check_four_quotient_lift()
