@@ -7599,6 +7599,56 @@ $d\ne0$ により，この三例は階数六以上を与える．
 $\rank K\le16$ に反するため，両側に共通一次因子が必要で，少なくとも片側は比例型である．
 \end{proof}
 
+\begin{theorem}[単純基点型の一次係数は両側で積に分解する]
+\label{sep:rank-four-bicubic-both-linear-coefficients-factor}
+定理~\ref{sep:rank-four-bicubic-linear-coefficient-factor} の記号で，
+$Q,R$ はともに，一次式と二次式の積に分解する．
+\end{theorem}
+\begin{proof}
+転置を許して $R$ が積に分解し，$Q$ の二次式対が独立と仮定する．
+共通一次因子を $u$ に選ぶと
+\[
+ Q=u\big(x(eu+fv)+y(iu+jv)\big),\qquad d=ej-fi\ne0
+\]
+と書ける．指定点での評価係数行列は $h\Delta$ の係数行列であり，階数は高々四である．
+$z$ の次数一と $w$ の次数一に対応する非対角ブロックは $Q\Delta,R\Delta$ の
+係数行列であり，両者の階数和は評価階数の下界である．
+$R$ は積に分解し非零なので $R\Delta$ の係数行列の階数は二である
+（二変数の独立な一次式に共通因子を掛けても独立性は保たれる）．
+一方 $Q\Delta$ の三次正方部分の行列式は符号を除いて $(f-i)d$ である．
+従って $i=f$，$d=ej-f^2\ne0$ となる．
+
+前定理の表示に戻り，$L=lx+my$ とする．
+$R(x,y;u,v)=-Q(x,y;u,v)-\Delta L(u,v)$ なので，
+$R$ の積への分解条件は
+\[
+ \rank\begin{pmatrix}-e&-f-l&-m\\-f+l&-j+m&0\end{pmatrix}=1
+\]
+である．$m\ne0$ なら $l=f,\ m=j$ となる．
+$m=0$ なら $d+l^2=0$ であり，特に $l\ne0$ である．
+
+前定理の重み $(1,0)$ の全ブロックを $A$ とし，
+初めの八列（前定理の $N$）の後の三列は元の添字で $(22,25,27)$ とする．
+$j\ne0$ のとき，左から
+$(e,-f,j,0,0,0,0,0)$ と $(0,0,0,e,-f,j,0,0)$ を掛けると，
+初めの八列は消え，残る三列は
+\[
+ (0,-C,-D),\qquad (-C,-D,0),\qquad
+ C=fm-jl,\quad D=2d+em-fl
+\]
+となる．$m\ne0$ なら $C=0,\ D=3d\ne0$，
+$m=0$ なら $C=-jl\ne0$ である．従ってこの二行は独立で，
+$\rank N\ge6$ から $\rank A=8$ を得る．
+$j=0$ なら $m=0$ かつ $l=\pm f$，$f\ne0$ である．
+$A$ の零から始まる列 $(1,2,3,5,6,7,9,10)$ からなる小行列式は
+$l=f$ で $9f^8$，$l=-f$ で $f^8$ となる．この場合も $\rank A=8$ である．
+係数計算は再現スクリプト参照．
+
+重み $(2,-1)$ のブロックは階数三であり，
+$R$ 側の二ブロックの階数和は前定理により六以上である．
+従って係数縮約階数は少なくとも $8+3+6=17$ となり矛盾する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

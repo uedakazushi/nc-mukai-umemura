@@ -1774,6 +1774,33 @@ def check_bicubic_linear_coefficient():
     return 5
 
 
+def check_bicubic_mixed_linear_coefficients():
+    """Check the marked evaluation and the mixed-case rank-eight certificates."""
+    x,y,z = q = sp.symbols("x y z")
+    u,v,w = r = sp.symbols("u v w")
+    e,f,i,j,l,m = sp.symbols("e f i j l m")
+    delta = x*v-y*u
+    quadratic = u*(x*(e*u+f*v)+y*(i*u+j*v))
+    evaluation = bicubic_coefficient_contraction(z*quadratic,q,r)
+    minor = evaluation.extract([2,5,7],[16,18,19])
+    assert sp.expand(minor.det()**2-((f-i)*(e*j-f*i))**2) == 0
+
+    quadratic = quadratic.subs(i,f)
+    swapped = quadratic.xreplace(dict(zip(q+r,r+q)))
+    form = z*quadratic-w*swapped+w*delta*(l*x+m*y)
+    contraction = bicubic_coefficient_contraction(form,q,r)
+    block = contraction.extract([2,5,7,12,15,17,21,24],
+                                [3,6,8,9,13,16,18,19,22,25,27])
+    rows = sp.Matrix([[e,-f,j,0,0,0,0,0],[0,0,0,e,-f,j,0,0]])
+    c,d = f*m-j*l, 2*(e*j-f*f)+e*m-f*l
+    expected = sp.zeros(2,8).row_join(sp.Matrix([[0,-c,-d],[-c,-d,0]]))
+    assert (rows*block-expected).applyfunc(sp.expand).is_zero_matrix
+    selected = block[:,[1,2,3,5,6,7,9,10]].subs({j:0,m:0})
+    assert sp.expand(selected.subs(l,f).det(method="domain-ge")-9*f**8) == 0
+    assert sp.expand(selected.subs(l,-f).det(method="domain-ge")-f**8) == 0
+    return 4
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1893,6 +1920,7 @@ def main(rational=False):
         'bicubic_double_base_contraction_ranks_Q': check_bicubic_double_base_contraction(),
         'bicubic_leading_coefficient_minors_Q': check_bicubic_leading_coefficient(),
         'bicubic_linear_coefficient_minors_Q': check_bicubic_linear_coefficient(),
+        'bicubic_mixed_linear_coefficient_checks_Q': check_bicubic_mixed_linear_coefficients(),
         'AS': False,
     }, indent=2))
 
