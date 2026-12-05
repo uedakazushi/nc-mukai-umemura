@@ -925,6 +925,22 @@ def check_linear_kernel_rank_one_evaluation_row():
     return [rank(b_arrow), rank(contraction)]
 
 
+def check_both_linear_middle_polynomial():
+    """Compare both extension directions on the two-dimensional middle net."""
+    operator = sp.Matrix(2, 2, sp.symbols("m:4"))
+    source = sp.Matrix(sp.symbols("z:2"))
+    a, b, c = sp.symbols("a b c")
+    identity = sp.eye(2)
+    first_row = (a*identity+b*operator)*source+c*operator*(operator*source)
+    second_component = (a*identity+b*operator)*source
+    third_component = c*operator*source
+    obstruction = second_component+operator*third_component
+    target = (a*identity+b*operator+c*operator**2)*source
+    assert (first_row-target).applyfunc(sp.expand).is_zero_matrix
+    assert (obstruction-target).applyfunc(sp.expand).is_zero_matrix
+    return target.rows
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1017,6 +1033,7 @@ def main(rational=False):
         'rank_six_five_dimensional_residual_ranks_Q': check_rank_six_five_dimensional_residual(),
         'linear_kernel_skew_subquotient_ranks_Q': check_linear_kernel_skew_subquotient_ranks(),
         'linear_kernel_rank_one_evaluation_and_contraction_Q': check_linear_kernel_rank_one_evaluation_row(),
+        'both_linear_middle_polynomial_dimension_Q': check_both_linear_middle_polynomial(),
         'AS': False,
     }, indent=2))
 
