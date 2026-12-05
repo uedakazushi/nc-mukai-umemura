@@ -47,8 +47,8 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.12}
-\title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
+\newcommand{\PaperVersion}{0.13}
+\title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
 
@@ -62,7 +62,9 @@ $3$-representation-infinite 代数へ移し，二つの二次関係の incidence
 $\mathcal I_8$ と逆 Serre 条件によって記述する．
 末端の二つの階数条件から，第一関係の Grassmann 多様体上で
 準有限かつ非分岐な completion 候補空間を得る．
-始点の逆 Serre ブロックからは，第二の積を固定した第一関係も有限候補となる．
+始点の逆 Serre ブロックからは，第二の積を固定した第一関係も有限候補となり，
+その四対四 net はすべて半安定である．MU の第二 net を固定した射影的候補空間は
+被約一点であり，第二 net の MU を含む開近傍では第一関係は高々一つとなる．
 候補数は一様有界であり，一様有限判定の存在は AS locus の構成可能性と同値である．
 Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合には，
 同変性を仮定せず，全 AS completion をそれぞれ既知の一同型類に分類する．
@@ -159,7 +161,14 @@ Grant--Iyama\cite[Theorem 3.13, Corollary 4.3, Theorem 4.21]{GrantIyama20}
 任意の第一関係での有限性を得る．
 Theorem~\ref{rec:finite-first-relations} は始点ブロックを直接計算し，
 第二関係を固定した第一関係にも準有限・非分岐な候補商を与える．
-これにより，同じ分類問題を七対七と四対四の両方向から扱える．さらに第\ref{mug:section}節では，
+Corollary~\ref{rec:first-net-semistable} により，全 AS 対象の第一 net は
+判別曲線の仮定なしで半安定となる．
+Theorem~\ref{rev:projective-mu} は四次元以下の Borel 固定因子だけを用いて，
+MU の第二 net を固定した射影的候補空間全体を被約一点と決定する．
+Corollary~\ref{rev:open-at-most-one} では，その相対射が MU の第二 net の
+開近傍上で閉埋め込みとなり，各第二 net に対する AS 第一関係の高々一意性を得る．
+この逆向きの方法は第二 net の半安定性を前提とせず，全 AS 候補に適用できる．
+同じ分類問題を七対七と四対四の両方向から扱える．さらに第\ref{mug:section}節では，
 この有限性と MU の $\SL_2$ 作用から，固定 MU 第一関係の全 AS completion の一意性を証明する．
 第\ref{juc:section}節では，$C$ 上の Borel 作用を仮定せず相対逆 twist を構成する．
 一般的な twist の構成\cite{GZ98}に加えて，通常の自己準同型と相対接空間を
@@ -353,7 +362,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/recognition}
 \input{sections/completion-petri}
 
-\part{第一関係ごとの分類と古典幾何}
+\part{固定関係式の分類と古典幾何}
 \input{sections/first-net}
 \input{sections/mu-completion}
 \input{sections/jordanian-completion}

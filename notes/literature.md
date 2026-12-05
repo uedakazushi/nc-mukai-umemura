@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.12
+2026-12-05 / v0.13
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -428,5 +428,7 @@ D3とMUの直線Hilbert schemeの自然な同定は未証明。D4の点評価同
 本稿 `ptd:smooth-quartic-endpoint` は、対称性なしで三対二端因子の全決定因子schemeを滑らかな第一判別曲線と同定する。この具体的認識の先行性は未確認。非thetaの線束でも端因子は存在するので、AS必要性を導く際には拡大・逆Serre条件が別途必要である。
 
 `rec:finite-first-relations` は、始点(0,0)のExtを直接計算して固定第二関係のPGL4候補商を構成する。自由商・非分岐性・準有限性には [Stacks06PH](https://stacks.math.columbia.edu/tag/06PH)、[04GA](https://stacks.math.columbia.edu/tag/04GA)、[03ZG](https://stacks.math.columbia.edu/tag/03ZG) の既知理論を使う。2026-12-05に各箇所の一次本文を確認した。候補の有限性を対称化・一意性・AS性の十分条件としない。
+
+`rec:first-net-semistable` は四対四Schur表現のEuler不等式から全AS第一netの半安定性を証明する。これとKingの射影的GIT、Borel固定点定理、既存の四次元以下の全interval型を組み合わせ、`rev:projective-mu` では固定β_MUの射影的rank locus全体を被約一点と決定した。Reynolds演算子による相対GITの基底変更、有限射の単位写像とNakayamaにより、`rev:open-at-most-one` のMU開近傍での閉埋め込みを得る。これらの一般的な道具は既知であり、具体的な階数排除・固定第二netの全AS一意性・近傍への適用の先行性は未確認。全βの存在や全AS像の網羅性は未証明である。
 
 Faenzi Theorem7.2の一般XおよびProposition8.3のMUの自然な対角解消は、端因子の拡大接続写像μのrank-dropを対角として読む条件付き計算にも使う。一般の滑らかなXへ仮定なしに延長せず、計算の式・限界は [completion_extensions.md](completion_extensions.md) §9に置く。

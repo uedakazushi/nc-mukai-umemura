@@ -1,10 +1,10 @@
 # 不安定な completion：Petri 制限と extension 問題
 
-2026-12-05 / v0.12
+2026-12-05 / v0.13
 
 ## 範囲と再開先
 
-W が King 半安定性を強制するという証明・反例は未完成である。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
+W が第二netのKing半安定性を強制するという証明・反例は未完成である。第一netの半安定性は証明済みであり、現在の主経路は逆向き射影rank locusの像の認識（主稿 `rev:projective-section`）。本ノートは第二netの不安定候補を除く補助経路を扱う。現在の強い必要条件の完全証明は主稿 [completion-petri.tex](../papers/sections/completion-petri.tex) に置く。以下はその帰結、固定因子の計算方法、まだ役立つ障害を整理する。canonical overlap の concise 性は三型への還元にも Petri 制限にも不要である。
 
 ## 1. Schur 性と Petri 写像が残す三型
 

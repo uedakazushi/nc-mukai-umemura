@@ -1,6 +1,6 @@
 # 対称第一関係から幾何的 thread への認識
 
-2026-12-05 / v0.12
+2026-12-05 / v0.13
 
 主稿 `atr:constant-rank` と `geo:section` に、束条件と滑らかさから canonical completion の AS-regular 性を得る証明を収めた。このノートは仮定・写像・残る分類問題を整理し、本文の証明は複製しない。
 

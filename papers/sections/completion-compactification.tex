@@ -328,3 +328,167 @@ Proposition~\ref{cpp:proper-propagation} を適用すればよい．
 一般点上では二つの点を持つ．この例が示す欠落は proper 性または適切な境界排除である．
 \end{remark}
 
+
+\subsection{MU の第二関係を固定した射影的第一関係空間}
+\label{rev:projective-section}
+
+$\mathfrak M_4$ を $\theta(c,f)=f-c$ に関する次元 $(4,4)$ の
+半安定 Kronecker 表現の射影的 GIT モジュライとする．
+$\mathcal B=\operatorname{Surj}(B\otimes C,F)$ 上で
+\[
+ \kappa_{N,\beta}=\sum_{b=0}^2N_b\otimes\beta_b
+ \colon R_{\mathrm{fr}}\otimes C\longrightarrow A\otimes F
+\]
+の $21$ 次小行列式が定める閉不変部分の相対 GIT 商を
+\[
+ p_{\mathrm{rev}}:\overline{\mathcal Z}_{\mathrm{rev}}
+ \ \subset\ \mathcal B\times\mathfrak M_4\longrightarrow\mathcal B
+\]
+と置く．標数零の線型簡約群に対する Reynolds 演算子は基底環上線型であるから，
+閉不変部分の GIT 商とその基底変更は両立する．これは射影射である．
+閉点は polystable 代表が
+$\rank\kappa_{N,\beta}\le20$ を満たす同型類であり，この階数条件は
+半安定代表から associated graded への特殊化でも保存される．
+安定部分上では，この閉部分のスキーム構造は通常の determinantal ideal の
+商への降下と一致する．
+
+\begin{theorem}[MU の逆向き射影 fiber]\label{rev:projective-mu}
+MU の第二 net $\beta_{\mathrm{MU}}$ を固定すると
+\[
+ (\overline{\mathcal Z}_{\mathrm{rev}})_{\beta_{\mathrm{MU}}}
+   \simeq\operatorname{Spec}\kk.
+\]
+その点は canonical MU の第一 net であり，安定かつ
+$\rank\kappa=20$ である．従って第二 net が
+$\beta_{\mathrm{MU}}$ と同型な AS completion は，$A$ の基底変更を除いて
+canonical MU の一つだけである．
+\end{theorem}
+\begin{proof}
+$E_7,H_7,F_7$ を $V_6$ 上の $\mathfrak{sl}_2$ 行列とし，
+$H_7=\operatorname{diag}(-3,-2,-1,0,1,2,3)$，
+$E_7$ の直下対角をすべて $1$，$F_7$ の直上対角を
+$(6,10,12,12,10,6)$ とする．すなわち
+$[H_7,E_7]=E_7$，$[E_7,F_7]=2H_7$ である．
+第一関係を Borel 同変な三矢印表現として記述する際には，積の矢印基底は
+その双対基底なので，固定する第二 net を
+\begin{equation}\label{rev:dual-beta}
+ (\beta_0,\beta_1,\beta_2)
+   =\frac16(F_7,-2H_7,-E_7)
+\end{equation}
+と取る．既存の Borel 計算の一つの interval から得られる七次元表現
+$(-E_7,H_7,F_7)/6$ との関係は
+$(\beta_0,\beta_1,\beta_2)=(\beta^{\mathrm{raw}}_2,-2\beta^{\mathrm{raw}}_1,
+\beta^{\mathrm{raw}}_0)$ である．この縮約は $\SL_2$ 不変であり，固定 $\beta$ の $C,F$ 上の共役作用と
+第一 net の矢印作用を合わせることで，逆向き rank locus に Borel 作用が降下する．
+また $\Hom_{\SL_2}(V_2\otimes V_6,V_6)$ は一次元なので，第二 net は
+非零スカラーと基底変更を除いて MU の標準的な積である．
+
+Lemma~\ref{bfb:interval-bound}，Lemma~\ref{bfb:open-orbit} および
+Proposition~\ref{bfb:small-factors} の四次元以下の Borel 型の網羅を使う．
+これらの型と開軌道の判定は固定する相手方の net に依存しない．
+$I_{a,l}=I(a,l)$ と書くと，必要な全型における開軌道の計算は次のとおりである．
+ここで最後の列は本証明の固定 $\beta_{\mathrm{MU}}$ と組んだ階数である．
+\[
+\begin{array}{c|c|c|c|c}
+ n& R_{\mathrm{fr}}&A&\dim\operatorname{End}_{\mathrm{Kr}}&\rank\kappa\\\hline
+ 1&I_{1,1}&I_{0,1}&1&6\\
+ 2&I_{0,2}&I_{0,2}&1&14\\
+ 3&I_{0,3}&I_{0,3}&1&21\\
+ 4&I_{0,4}&I_{0,4}&1&20\\
+ 4&I_{0,3}\oplus I_{1,1}&I_{0,3}\oplus I_{0,1}&1&27\\
+ 4&I_{0,3}\oplus I_{1,1}&I_{0,3}\oplus I_{1,1}&4&28\\
+ 4&I_{0,3}\oplus I_{2,1}&I_{0,3}\oplus I_{1,1}&1&27
+\end{array}
+\]
+Borel 同変写像空間の次元を $h$ と書くと，各行で
+$h=\dim\operatorname{End}_{\mathsf B}(R_{\mathrm{fr}})
++\dim\operatorname{End}_{\mathsf B}(A)-1$ と
+$\dim\operatorname{End}_{\mathsf B}(N)=1$ が成立する．
+従って既存の開軌道補題により，通常の End が $1$ の行の Schur 表現は
+表示した一軌道だけであり，End が $4$ の行には Schur 表現が存在しない．
+これらの等式と階数は
+\path{scripts/verify_reverse_mu_fiber.py} が有理数上で再現する．
+
+Borel 固定な polystable 表現の有限個の stable 因子の同型類は，
+Borel の連結性によりそれぞれ固定される．真の分割については
+\[
+\begin{array}{c|rrrr}
+\text{分割}&1+1+1+1&2+1+1&2+2&3+1\\\hline
+\rank\kappa&24&26&28&27
+\end{array}
+\]
+となる．階数は直和に関して加法的であるため，いずれも $20$ 以下にならない．
+従ってこの射影的 rank locus に厳密半安定な Borel 固定点はない．
+また厳密半安定部分は射影的な Borel 不変閉部分であるから，非空なら Borel
+固定点を持つはずであり，矛盾する．
+
+$n=4$ の最初の表現 $N_*$ は Schur なので
+Corollary~\ref{rec:first-net-semistable} により半安定である．
+その階数は $20$ なので上の rank locus に入り，前段から実際には安定である．
+他の安定な Borel 固定点は表により排除される．$N_*$ と既存の canonical MU
+第一関係との一致も同じ証明書に含まれる．具体的には，既存の第一関係を
+$N^{\mathrm{old}}$ とし，$N^{\mathrm{d}}=(N^{\mathrm{old}}_2,-N^{\mathrm{old}}_1/2,
+N^{\mathrm{old}}_0)$ と置くと，
+\[
+ N_{*,b}X=YN^{\mathrm{d}}_b\quad(b=0,1,2),\qquad
+ X=\operatorname{antidiag}(6,6,3/2,1),\quad
+ Y=\operatorname{antidiag}(6,2,1,1),
+\]
+であり，$\det X=54$，$\det Y=12$ である．
+
+この点では $\dim\ker\kappa=\dim\operatorname{coker}\kappa=8$ であり，
+通常の Petri 微分
+\[
+ \operatorname{Hom}(R_{\mathrm{fr}},A)^{\oplus3}
+ \longrightarrow\operatorname{Hom}(\ker\kappa,\operatorname{coker}\kappa),
+ \qquad \dot N\longmapsto
+ \left[\sum_b\dot N_b\otimes\beta_b\right]
+\]
+の階数は $17$ である．基底変更の微分の階数は $31$ なので，安定 GIT 商での
+接空間の次元は $48-17-31=0$ となる．証明書は Petri 行列と基底変更行列を
+有理数上で構成し，この二つの階数とその積が零であることも検査する．
+従って $[N_*]$ は被約な孤立点である．連結な Borel は射影的 rank locus の
+各既約成分を保ち，各成分は Borel 固定点を持つ．唯一のその点で接空間が零
+なので，どの成分もこの一点である．局所環も被約であり，fiber 全体は
+$\operatorname{Spec}\kk$ となる．
+
+最後に任意の AS completion の第一 net は
+Corollary~\ref{rec:first-net-semistable} により半安定であり，
+$\rank\kappa=20$ である．その GIT class は上の唯一の安定点に等しいので，
+表現そのものが $N_*$ と同型である．
+\end{proof}
+
+\begin{corollary}[第二 net の近傍での第一関係の高々一意性]
+\label{rev:open-at-most-one}
+$\mathcal B$ に $\beta_{\mathrm{MU}}$ を含む Zariski 開近傍 $\Omega$ が存在して，
+\[
+ p_{\mathrm{rev}}^{-1}(\Omega)\longrightarrow\Omega
+\]
+は閉埋め込みになる．その全点で第一 net は安定かつ $\rank\kappa=20$ である．
+従って各 $\beta\in\Omega$ に対し，AS 第一関係は $A$ の基底変更を除いて
+高々一つである．この結論は $\Omega$ の各点での completion の存在を主張しない．
+
+さらに $T\to\mathcal B$ 上に既知の半安定な階数 $20$ の completion の族があり，
+その像が $\beta_{\mathrm{MU}}$ を通るとする．$T$ をこの点の開近傍へ制限すると
+\[
+ \overline{\mathcal Z}_{\mathrm{rev}}\times_{\mathcal B}T\simeq T
+\]
+となる．特に既知の族が AS ならば，その第二 net を持つすべての AS completion
+はこの族に属する．
+\end{corollary}
+\begin{proof}
+MU fiber は有限なので，射の非準有限部分の proper な像を除くと
+$p_{\mathrm{rev}}$ は有限になる．その fiber が $\operatorname{Spec}\kk$ であることから，
+単位写像
+\[
+ \mathcal O_\Omega\longrightarrow
+   (p_{\mathrm{rev}})_*\mathcal O_{\overline{\mathcal Z}_{\mathrm{rev}}}
+\]
+の余核は MU 点での特殊化が零である．有限射の基底変換と Nakayama の補題により，
+$\Omega$ をさらに縮めればこの写像は全射となり，閉埋め込みを得る．
+安定性と階数 $20$ に反する閉部分の proper な像を除けば，後者の条件も
+$\Omega$ 上で成立する．AS 第一関係は半安定であり，安定点と S 同値な
+半安定表現はその安定代表自身に同型なので，高々一意性が従う．
+最後に閉埋め込みは基底変換で保たれ，仮定した既知の族はその section を与える．
+section を持つ閉埋め込みは同型である．
+\end{proof}

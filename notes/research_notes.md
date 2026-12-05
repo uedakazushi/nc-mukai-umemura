@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.12
+2026-12-05 / v0.13
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -30,6 +30,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | I8 の92次元非AS成分 | `cmp:non-as-component`、flag模型と有理数上の接空間rank38 | 本文に証明、独立点検、再現計算。全点でC-support≤4。 |
 | 固定第一関係の有限性 | `rec:schur-tangent`, `rec:finite-completions` | 末端Ext複体と接空間を同定。任意のRで有限開軌道、相対商は非分岐・準有限。N(R)は非有効な存在。 |
 | 固定第二関係の有限性 | `rec:initial-schur-tangent`, `rec:finite-first-relations` | 始点(0,0)の複体(1,16,32,64)、階数(15,17)から第一netのSchur性と固定Sでの相対剛性。PGL4商はGr(14,21)上準有限非分岐。対称性不要。Schur(4,4)のEuler制限により第一netは自動的にθ半安定。MU/Jordanianの始点ブロックをQ上で直接検算。 |
+| 逆向き射影MU fiberと開近傍 | `rev:projective-mu`, `rev:open-at-most-one` | 第一netの自動半安定性を用い、固定β_MUの射影的(4,4) rank≤20空間をSpec Cと決定。全n≤4 Borel型・polystable分割を排除し、Petri17・orbit31で接0。第二netのMU開近傍で相対射は閉埋め込み、AS第一関係は高々一つ。存在・全域被覆は未主張。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
 | Jordanian第一関係の全AS completion | `juc:uniqueness`, `juc:relative-untwist`, `juc:decorated-tangent` | Ga持上げと相対逆twistで通常Schur・相対剛性を保存。全fiber一意性を独立監査、行列恒等式はQで検算。 |
@@ -117,6 +118,10 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 主稿 `rec:first-serre` の複体の項の次元は `(195,2104,4550,3864)`、最初の逆 Serre 条件は三つの階数 `(195,1909,2641)` に等しい。末端ブロック `k→End C→Hom(S,F)→Hom(K,Q)` の次元は `(1,49,98,64)`。Ext1=0 が Schur 性、Ext2=0 が固定Rの接空間と軌道方向の一致を与える。有限型 fiber の開軌道は有限個であり、一般の AS completion に適用できる。
 
 逆向きにも、第二関係Sを固定すると始点ブロックk→End A→Hom(R,E)→Hom(K,Q)が次元(1,16,32,64)を持つ。二つのExt消滅は階数(15,17)に等しく、第一netのSchur性と固定Sのfiber tangent=軌道接空間を与える。PGL4の自由商Q_in→Gr(14,21)は準有限・非分岐であり、固定βの第一net候補も有限個となる。直接の微分計算による結果で、反対代数を同じ数値型に同一視していない。候補の一意性・対称化・AS十分性は別課題である。
+
+第一netはSchur (4,4)のEuler不等式により必ず半安定である。従って全AS候補は、第二netの全射空間上の相対射影(4,4) rankκ≤20 locusへ入る。MUの第二netを固定したfiberはschemeとしてSpec C（`rev:projective-mu`）。Borel固定の全安定候補のκ階数はn=1,2,3で6,14,21、n=4の四型で20,27,28,27。真のpolystable分割の階数24,26,28,27は閾値を超え、唯一残る安定MU点の商接空間は48−17−31=0となる。双対矢印基底と既存MU行列との可逆intertwinerも `scripts/verify_reverse_mu_fiber.py` で厳密確認する。
+
+相対射のproper性とMU fiberの一点性から、第二netの開近傍Ωで射は有限となる。単位写像の余核にNakayamaを用いると閉埋め込みが得られ、全点で第一netは安定・κrank20とできる（`rev:open-at-most-one`）。従ってΩではAS第一関係は高々一つであり、既知族がsectionを与える基底上で相対候補空間全体がその基底と一致する。Ωの全点での候補の存在やAS性を示してはいない。研究の主経路はこの閉像と全域の追加成分の認識へ移り、第二netの半安定性は補助課題となる。 Ω外の厳密半安定な第一netでは、同じGIT点に複数のSchur拡大が対応し得るため、射影商の点分類だけで元の同型類を尽くしたとは扱わない。
 
 各Rの有限判定段数N(R)は有限軌道集合の下降列が安定することによる。**一度 `U_N(R)=U_{N+1}(R)` を観察しても、その後の安定は結論できない。** 段数の計算可能な上界や全R共通の段数はまだない。準有限商の存在は粗い大域モジュライの分離性を意味しない。
 
