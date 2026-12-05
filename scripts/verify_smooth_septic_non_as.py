@@ -1333,7 +1333,13 @@ def check_four_four_double_rank_two():
         (tangent, ((-m,1,t), (0,0,1), (1,0,0)), True),
         (tangent_infinity, ((1,0,t), (0,0,1), (0,1,0)), True),
     )
-    for net, directions, is_tangent in cases:
+    u_rows = (
+        ([t,1,0], [t,-1,0,1,0,0,0,0,1], [0,0,0,0,0,0,1,0,0]),
+        ([1,0,0], [1,0,0,0,-1,0,0,0,1], [0,0,0,0,0,0,0,1,0]),
+        ([-t,0,1], [-1,-m,0,0,0,0,0,1,0], [0,0,0,0,0,0,-1,0,0]),
+        ([t,0,1], [0,-1,0,0,0,0,1,0,0], [0,0,0,0,0,0,1,0,0]),
+    )
+    for (net, directions, is_tangent), (xi_data, phi_data, h_data) in zip(cases,u_rows):
         for transposed in (False, True):
             arrows = net.T if transposed else net
             p, first, second = (
@@ -1342,6 +1348,12 @@ def check_four_four_double_rank_two():
             zero = sp.zeros(*arrows.shape)
             contraction = sp.BlockMatrix(
                 [[zero,second,-first], [-second,zero,p], [first,-p,zero]]).as_explicit()
+            if not transposed:
+                xi, phi, h = (sp.Matrix([row]) for row in (xi_data,phi_data,h_data))
+                assert (xi*p).is_zero_matrix
+                assert (phi*contraction).is_zero_matrix
+                wanted_row = sp.Matrix.hstack(sp.zeros(1,4),xi*first,sp.zeros(1,4))
+                assert (h*contraction-wanted_row).is_zero_matrix
             for specialization in ({}, {t:0}, {m:0}, {t:0,m:0}):
                 kernel = sp.Matrix.hstack(*contraction.subs(specialization).nullspace())
                 dual = sp.Matrix.vstack(*(v.T for v in p.subs(specialization).T.nullspace()))
@@ -1351,6 +1363,11 @@ def check_four_four_double_rank_two():
                 coefficients = sp.Matrix(list(dual*row)).jacobian([a,b,c])
                 wanted = sp.diag(0,0,1) if transposed and is_tangent else sp.diag(0,1,1)
                 assert coefficients.nullspace() == wanted.nullspace()
+                if transposed:
+                    tensor = kernel.T.reshape(3,3)
+                    assert rank(tensor) == (2 if is_tangent else 3)
+                    if is_tangent:
+                        assert tensor[1,:].is_zero_matrix
     return len(cases)
 
 
