@@ -296,3 +296,5 @@ python3 scripts/verify_ga_schur.py --scan
 第一が三直線以上、第二が双対な七重直線の場合、第二pencilの一般階数六では左右最小指数が二以下で、正則部分は少なくとも二次元。安定なら一般階数は五または六で、六では左右とも一または二。主稿 `loc:jordanian-boundary-sevenfold-minimal-indices`。
 
 七重直線の第二pencilの一般階数六で左右いずれかの最小指数が二なら、正則根は高々二つ。混合指数(1,2),(2,1)では正則部分の重根が必要。主稿 `loc:jordanian-boundary-sevenfold-regular-roots`。
+
+四直線と七重直線の縮約を、第二の可逆矢印の逆行列に線形な階数補正へ還元。一般階数六で支持条件を満たすとき、正則部分が全て一次blockで、根が第一の四点または指定有理函数の零点に限られる場合を、縮約階数のスカラー変形と末端Schur性により排除した。主稿 `loc:jordanian-boundary-sevenfold-bordered-rank`。

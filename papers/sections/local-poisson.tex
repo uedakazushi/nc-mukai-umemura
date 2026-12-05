@@ -3386,6 +3386,84 @@ Kronecker 標準形において，$V_\lambda$ の $V/E$ への像は
 根ごとに一次独立である．よって根の個数は $\dim W/E$ 以下である．
 \end{proof}
 
+\begin{proposition}[四直線と七重直線における縮約の階数補正]
+\label{loc:jordanian-boundary-sevenfold-bordered-rank}
+Proposition~\ref{loc:jordanian-boundary-four-lines-sevenfold} の状況で，
+第二 net を $(B,Y,Z)$ と書く．$B$ は可逆である．
+$L=\operatorname{diag}(Y+d_i Z)_{i=1}^4$ と置き，二成分の補助空間との写像を
+\[
+ U(s,t)_i=a_i(s+d_i t),\qquad
+ V(w)=\left(\sum_i d_i b_i w_i,-\sum_i b_i w_i\right)
+\]
+とする．$\bar U$ は $U$ の余核 $\operatorname{coker} L$ への合成，
+$\bar V=V|_{\ker L}$ とする．$L^{-}$ を像上の右逆を延長した写像とすると，
+縮約の階数は
+\[
+ \rank L+\rank\bar U+\rank\bar V-14+
+ \rank\left[
+ B^{-1}\oplus B^{-1}+VL^{-}U
+ \right]_{\ker\bar U\to\operatorname{coker}\bar V}
+\]
+である．
+
+第二 pencil の一般階数が六で，右・左最小指数を $e,f$ とする．
+$|\operatorname{supp}b|\ge e+2$ と $|\operatorname{supp}a|\ge f+2$ が成り立つとき，
+正則部分がすべて一次 block で，その根がすべて $d_1,\ldots,d_4$ または
+$h(\lambda)=\sum_i a_i b_i/(d_i-\lambda)$ の極以外の有限零点である場合は排除される．
+特に共通支持が四なら，この型の正則部分は存在しない．
+\end{proposition}
+\begin{proof}
+$X_{ij}=a_i b_j(d_j-d_i)$ だから縮約は $L+U(B\oplus B)V$ である．
+$\bigl(\begin{smallmatrix}L&U\\V&-(B^{-1}\oplus B^{-1})\end{smallmatrix}\bigr)$
+を消去すると，その階数は縮約の階数に十四を加えた値となる．
+一方，先に $L$ の pivot を消去すると残余は
+$\bigl(\begin{smallmatrix}0&\bar U\\\bar V&-(B^{-1}\oplus B^{-1})-VL^{-}U\end{smallmatrix}\bigr)$
+となる．$\bar U,\bar V$ の pivot を消去して階数式を得る．
+
+排除の仮定の下で $VL^{-}U$ の誘導写像が零になることを示す．
+すなわち，補助入力 $(s,t)\in\ker\bar U$ に対し，
+$Lw=U(s,t)$ の解で $Vw=0$ となるものを取れることを示せばよい．
+この条件は pencil の Kronecker block ごとに検査できる．
+$c_i=a_i b_i$ と置くと $\sum c_i=\sum d_i c_i=0$ である．
+
+右特異 block では，変数を $u$ として標準形の式を $w_j+u w_{j+1}$ とする．
+Proposition~\ref{loc:jordanian-boundary-sevenfold-minimal-indices} により $e\le2$ である．
+指数零なら入力が零である．指数一なら $s+ut$ に対して定数解 $(s,t)$ を取れる．
+指数二なら定数列 $(s_1,s_2,t_2)$ と
+一次係数 $(t_1-s_2,0,0)$ を持つ解 $w(u)$ を取れる．
+各 $i$ で $a_i w(d_i)$ を取れば，$V$ による第二成分は零であり，
+第一成分は零または第一基底ベクトルの倍数となる．
+指数二の場合，$V(\ker L)$ は，
+$b_i\ne0$ の点で $(u,-1)\otimes(u^2,-u,1)$ を評価した列の張る空間である．
+四点の Vandermonde 行列が可逆なので，最高次係数である
+$(1,0)\otimes(1,0,0)$ を含む．よってこの成分も核による補正で消せる．
+左特異 block は転置による同じ計算である．転置では
+$X^{\mathsf T}=[-b^{\mathsf T}a^{\mathsf T},D]$ と書け，
+$a,b$ の支持が交換し，$VL^{-}U$ の誘導写像の零性は双対な零性に移る．
+
+根 $d_j$ の一次正則 block は定数倍を除いて $u-d_j$ である．
+$a_j\ne0$ なら $\ker\bar U$ の条件は $s+d_j t=0$ だから，
+各行に $w_i=a_i t$ を取れる．二つの moment 条件から $Vw=0$ である．
+$a_j=0$ なら $b_j\ne0$ である．$i\ne j$ の行を解いて $w_j=0$ と置くと，
+$Vw$ の第一成分に第二成分の $d_j$ 倍を加えた値は
+$\sum_{i\ne j}c_i(s+d_i t)=0$ である．
+従って $Vw$ は第 $j$ 行の核による補正で消える．
+それ以外の有限根 $\lambda$ の一次 block では，各行に
+$w_i=a_i(s+d_i t)/(d_i-\lambda)$ を取る．moment 条件から
+$Vw=(\lambda,-1)h(\lambda)(s+\lambda t)$ なので，$h(\lambda)=0$ なら同じ結論となる．
+このように全 block で誘導写像が零となる．
+
+従って $B$ を任意の非零スカラー倍にしても残余写像の階数は変わらず，
+縮約階数二十が保たれる．末端条件 $W$ は開なので，
+Theorem~\ref{rec:finite-completions} によりこの曲線の一般点は元の第二 net と同型となる．
+具体的には末端の有限個の軌道は階数二十の fiber 内で開であり，
+元の軌道の逆像は曲線の非空開部分である．
+$B$ をスカラー倍する矢印トーラスのうち，第二 net の同型類を固定する元の集合は
+部分群なので，非空開部分を含めばトーラス全体となる．
+これは Proposition~\ref{loc:torus-invertible-distinguished-arrow} により Schur 性に反する．
+共通支持が四なら左右指数が二以下なので双方の支持条件が自動的に成り立つ．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
