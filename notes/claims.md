@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.51 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.52 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -148,6 +148,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指定点階数4・両一次核を全排除 | `sep:both-zero-rank-six-rank-four-both-linear-excluded` | 指定点階数4では第二の左右核がともに一次式となる候補を全排除。中央の核直線上の作用が非零なら第二商の拡大が分裂し，零なら固定第一関係の有限性に反する。 |
 | 指定点を通る束と核空間の制約 | `sep:both-zero-rank-four-pencil-base-orders`、`sep:both-zero-rank-four-kernel-span-reduction` | 指定点での核生成元の位数を差し引くと束の最小指数を得る。階数4で左右に基点がなければ次数和≤4。核の組合せが恒等零なら左右の張る次元和≤8。両二次で非零なら誘導評価は一点で階数3，その外で階数4。 |
 | 両二次核の双対式は零 | `sep:both-zero-rank-four-quadratic-pairing-zero` | 指定点階数4で左右の原始核がともに二次式なら双対式は零。非零なら五次ブロックの交代縮約は階数14で，外側の一次関係式を加えると階数15。全縮約の階数16と共通左右核の消滅は両立しない。 |
+| 最小の核張りと両二次の外側評価 | `sep:both-zero-minimal-kernel-span`、`sep:both-zero-rank-four-quadratic-three-three-outer` | 次数aの原始核がa+1次元を張れば部分は(a+1,a)でSchur。a=2なら縮約は全射。指定点階数4で両二次核が各三次元を張れば，中間は可換(2,2)で，外側指定評価には階数1が必要。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
