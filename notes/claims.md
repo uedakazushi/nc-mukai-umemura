@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.69 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.70 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -135,3 +135,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 四直線と七重直線の一般階数六で支持条件を満たす場合、正則部は少なくとも四次元で、安定なら最小指数は(1,1)。正則部四では可逆矢印のスカラー候補は高々一つ。主稿 `loc:jordanian-boundary-sevenfold-regular-size`。
 
 四直線と七重直線で第二pencilの指数が(1,1)なら、第一側の四点に載る正則Jordan blockは高々二つ。可逆矢印による右特異blockの始点像は対応する評価像の共通部分に入り、右特異blockの終点とは交わらない。主稿 `loc:jordanian-boundary-sevenfold-evaluation-blocks`。
+
+四直線と七重直線で指数(1,1)の場合、正則部分で可逆なpencil方向の冪単持上げは正則部分上で非零。正則部分が相異なる四単根の場合を排除し、作用像が一次元ならその核を正則根の方向に制限。主稿 `loc:jordanian-boundary-sevenfold-nonzero-regular-action`。

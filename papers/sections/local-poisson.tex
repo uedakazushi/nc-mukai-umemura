@@ -3667,6 +3667,51 @@ $2\le4-g_a$ である．$g_a=2$ なら等号により射影は同型となる．
 前系の等号 $q=4-g$ から残りの主張が従う．
 \end{proof}
 
+\begin{corollary}[正則部分における冪単作用の非自明性]
+\label{loc:jordanian-boundary-sevenfold-nonzero-regular-action}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-evaluation-blocks} の状況で，
+可逆矢印に加える pencil 矢印が正則部分上で可逆なら，
+対応する冪単生成元の正則部分への誘導作用は非零である．
+特に正則部分が相異なる四つの単根からなる場合は排除される．
+また二次元冪単 Lie 代数の正則部分への像が一次元なら，
+その核は正則部分が特異になる pencil 方向である．
+\end{corollary}
+\begin{proof}
+可逆と仮定した pencil 矢印を $Z$ に選び，
+Kronecker 分解を右特異 block $R$，正則部分 $W$，左特異 block $L$ の順に取る．
+各頂点の基底により $Z$ の三つの対角 block は
+$(0,1)$，$I_4$，$(0,1)^{\mathsf T}$ と書ける．
+$B$ を外側の可逆矢印とする．前系の包含により $B_{LR}=0$ である．
+$S=B_{WR}$，$H=B_{LW}$ と書くと，前系の単射およびその双対から，
+$S$ は単射，$H$ は全射である．
+
+対応する冪単持上げを終点 $P$ と始点 $Q$ として
+$PB-BQ=Z$ とする．$P,Q$ は二つの pencil 矢印を intertwine するので，
+$R$ と $R\oplus W$ を保つ．実際，$R$ の始点は一般の右核直線で張られ，
+終点はその pencil 像で張られる．$R\oplus W$ は転置側で得た
+左特異 block のこれらの空間の消滅空間である．
+$R,L$ 上の誘導作用はそれぞれ Schur な特異 block 上の冪零自己準同型だから零である．
+また $P_{WW}=Q_{WW}$ は $Z_{WW}=I_4$ から従う．
+
+正則部分への誘導作用が零と仮定する．
+$P_{RW}=\phi$ と書くと，$PZ=ZQ$ より $Q_{RW}$ の第二行は $\phi$ である．
+$PB-BQ=Z$ の $(R,R)$ と $(W,W)$ の成分は
+\[
+ \phi S=(0,1),\qquad P_{WL}H-SQ_{RW}=I_4 .
+\]
+第二式を $\ker H$ に制限すると $\ker H\subset\im S$ となる．
+両方とも二次元なので等しい．特に $S$ の第二列 $s_2$ にこの式を適用すると
+$s_2=-SQ_{RW}s_2$ となる．$S$ は単射だが，
+$Q_{RW}s_2$ の第二成分は $\phi s_2=1$ なので，第二座標で矛盾する．
+従って誘導作用は非零である．
+
+正則部分の四つの根が相異なる単根なら，正則部分上の pencil の自己準同型は
+各固有直線を保つ対角行列であり，冪零なものは零に限られる．
+一般の pencil 方向は正則部分上可逆であるから，これは先の結論に反する．
+正則部分への像が一次元の場合は，核をなす方向で誘導作用が零であるから，
+その方向は正則部分上で特異でなければならない．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
