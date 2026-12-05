@@ -129,7 +129,7 @@ def check_tangent_small_factors():
 
 
 def check_tangent_four_three_pairs():
-    """Use function-field ranks for the five (3,4) forms and their Hom table."""
+    """Check the factor ranks, Hom table and terminal obstruction for (4,4)."""
     x, y, z, a, b, lam = sp.symbols('x y z a b lambda_tangent')
     d = 2*a/(6-a)
     cross = sp.Matrix([[0, z, -y], [-z, 0, x], [y, -x, 0]])
@@ -191,9 +191,12 @@ def check_tangent_four_three_pairs():
     # The remaining pairs admit generic rank-preserving extension directions.
     for arrows, expected in ((split, 1), (nonsplit, 2)):
         kappa_subnet = field_matrix(contraction(arrows, factors[3].T))
+        assert kappa_subnet.rank() == 10
         cokernel = kappa_subnet.transpose().nullspace().to_Matrix()
         for quotient in (factors[0], factors[4]):
-            kernel = field_matrix(contraction(arrows, quotient)).nullspace().to_Matrix().T
+            kappa_quotient = field_matrix(contraction(arrows, quotient))
+            assert kappa_quotient.rank() == 10
+            kernel = kappa_quotient.nullspace().to_Matrix().T
             assert cokernel.rows == kernel.cols == 2
             connecting_columns = [
                 (cokernel * sp.kronecker_product(arrow, sp.eye(3)[:, i]*sp.eye(3)[j, :])
@@ -201,6 +204,48 @@ def check_tangent_four_three_pairs():
                 for arrow in arrows for i in range(3) for j in range(3)
             ]
             assert field_matrix(sp.Matrix.hstack(*connecting_columns)).rank() == expected
+
+
+    # The nonsplit first net with quotient A1. Strip the common factor
+    # from the function-field kernel and certify specialization by unit minors.
+    subnet, quotient = factors[3].T, factors[0]
+    subnet_contraction = contraction(nonsplit, subnet)
+    quotient_contraction = contraction(nonsplit, quotient)
+    kernel = field_matrix(quotient_contraction).nullspace().to_Matrix().T
+    kernel = kernel.applyfunc(lambda entry: sp.cancel(entry/lam**2))
+    cokernel = field_matrix(subnet_contraction.T).nullspace().to_Matrix()
+    assert kernel.extract([1, 4], [0, 1]).det() == 6
+    assert cokernel.extract([0, 1], [6, 9]).det() == -1
+    assert (quotient_contraction*kernel).applyfunc(sp.expand) == sp.zeros(16, 2)
+    assert (cokernel*subnet_contraction).applyfunc(sp.expand) == sp.zeros(2, 16)
+
+    def rank_derivative(arrows, left, right, size):
+        return sp.Matrix.hstack(*[
+            (left * sp.kronecker_product(arrow, sp.eye(size)[:, i]*sp.eye(size)[j, :])
+             * right).reshape(left.rows*right.cols, 1)
+            for arrow in arrows for i in range(size) for j in range(size)
+        ])
+
+    mu = rank_derivative(nonsplit, cokernel, kernel, 3).applyfunc(sp.expand)
+    assert not mu.has(lam)
+    assert mu.rank() == 2
+    extension = sp.eye(27)[:, 0]
+    assert mu*extension == sp.zeros(4, 1)
+    source_gauge = sp.Matrix(4, 3, sp.symbols('extension_source:12'))
+    target_gauge = sp.Matrix(3, 4, sp.symbols('extension_target:12'))
+    equations = [entry for variable in (x, y, z)
+                 for entry in target_gauge*quotient.diff(variable)
+                 - subnet.diff(variable)*source_gauge]
+    gauge, _ = sp.linear_eq_to_matrix(equations, list(source_gauge)+list(target_gauge))
+    assert gauge.row_join(extension).rank() == 25
+
+    off_diagonal = x*sp.eye(3)[:, 0]*sp.eye(3)[0, :]
+    net = subnet.row_join(off_diagonal).col_join(sp.zeros(4, 4).row_join(quotient))
+    kappa = field_matrix(contraction(nonsplit, net))
+    assert kappa.rank() == 20
+    petri = rank_derivative(nonsplit, kappa.transpose().nullspace().to_Matrix(),
+                            kappa.nullspace().to_Matrix().T, 7)
+    assert field_matrix(petri).rank() == 26
 
 
 def main(repo_root):

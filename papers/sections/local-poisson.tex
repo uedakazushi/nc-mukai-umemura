@@ -1394,7 +1394,7 @@ $(U,V)$ は次の二つの形に限られる：
  (D_{4xz-y^2}^{\mathsf T},A_1),\qquad
  (D_{4xz-y^2}^{\mathsf T},H_a).
 \]
-これらの組の extension と AS 性は未判定である．
+これらの組の末端条件は次の命題で調べる．
 \end{corollary}
 \begin{proof}
 $U,V$ はともに安定で，Borel 群がその同型類を固定する．
@@ -1425,6 +1425,71 @@ $\dim\operatorname{Hom}(V,U)$ の一般値の表は
 階数条件と合わせれば表示した二組だけが残る．
 この階数と Hom の検算は
 \texttt{scripts/verify\_regular\_jordanian.py} で再現できる．
+\end{proof}
+
+\begin{proposition}[$c_-=c_+=4$ の末端排除]
+\label{loc:jordanian-tangent-four-four-excluded}
+Proposition~\ref{loc:jordanian-tangent-no-three} の向きで第一判別式が
+$L^2Q$ の Jordanian AS 境界点は $c_-=c_+=4$ を満たさない．
+従って不安定化指標は $(4,5)$ または $(5,5)$ である．
+\end{proposition}
+\begin{proof}
+第一 net を固定し，系~\ref{loc:jordanian-tangent-four-four-pairs} の
+$U=D_{4xz-y^2}^{\mathsf T}$ と $V=A_1$ または $H_a$ を用いる．
+Schur 性から $\Hom(V,U)=0$ であり，三矢印 Kronecker の Euler 形式
+$4\cdot3+3\cdot4-3\cdot3\cdot3=-3$ により
+$\dim\Ext^1(V,U)=3$．分裂拡大は Schur でない．
+追加矢印の係数から誘導される写像を
+\[
+ \mu:\Ext^1(V,U)\longrightarrow
+ \Hom(\ker\kappa_V,\operatorname{coker}\kappa_U)
+\]
+とする．両対角階数が十のとき，block 消去により全階数二十は
+$\mu(e)=0$ と同値である．
+非零の階数保存拡大は $\PP(\ker\mu)$ で動く．
+安定な両因子は傾きが異なるので $U$ は中間項の
+Harder--Narasimhan 部分として復元され，商も復元される．
+両因子の自己同型はスカラーなので，異なる射影拡大類は
+異なる中間項を与える．候補点の近傍では矢印の合成写像の全射性を保ち，
+この族から固定第一関係の incidence fiber $Y_R$ への写像を得る．
+Proposition~\ref{rec:schur-tangent} によれば $W$ の軌道は
+$Y_R$ で開であるから，候補点を通るこのような正次元の族は存在できない．
+特に $\rank\mu=2$ が必要である．
+
+以下の階数計算は
+\texttt{scripts/verify\_regular\_jordanian.py} で再現できる．
+両対角階数は有理函数体上で十である．従って全パラメーターで十以下であり，
+両者が十の開集合では核と余核は束となる．
+分裂商の第一 net では両組とも $\mu$ の一般階数は一であるため，
+この開集合の特殊値でも一以下となり，排除される．
+
+非分裂商の第一 net で $V=H_a$ とする．追加矢印の全係数からの
+連結写像の有理函数体 $\mathbb Q(\lambda,a)$ 上の階数は二である．
+従って両対角階数が十の開集合では全ての点で二以下である．
+候補点で $\lambda$ を固定して $a$ を動かすと，近傍で対角階数十，
+$\Hom(V,U)=0$ および $\rank\mu=2$ が保たれる．
+局所自由な $\Ext^1(V,U)$ の中で $\ker\mu$ は直線束となり，
+その局所生成元は候補を通る階数保存拡大の族を与える．
+極大小行列式のイデアルの座標環で $u^3=a uv$ かつ $uv\ne0$ なので，
+固定矢印基底で異なる $a$ は同型でない商を与える．
+従ってこの族も候補点の軌道の開性に反する．
+
+最後に非分裂商の第一 net で $V=A_1$ とする．
+多項式で表した $\ker\kappa_V$ と $\operatorname{coker}\kappa_U$ の双対の
+基底にはそれぞれ定数の二次小行列式 $6,-1$ があるので，
+両対角階数が十のどの点でも基底として使える．
+この基底で追加矢印の全係数からの連結写像は定数行列で階数二であり，
+非零の射影拡大類はただ一つである．代表元として $3\times3$ の
+右上 block に $xE_{11}$ を入れられる．実際，これは連結写像の核に入り，
+基底変更の微分の像に属さない．
+この代表元の縮約行列は函数体上で階数二十である．
+縮約の右核と余核を用い，第二 net の全矢印係数の変位を
+$\Hom(\ker\kappa,\operatorname{coker}\kappa)$ へ送る写像の階数は
+$\mathbb Q(\lambda)$ 上で二十六である．全縮約階数二十の開集合では
+この写像は束写像なので特殊値でも階数は二十六以下となる．
+第二関係空間の変位は全矢印係数の変位から全射で得られるため，
+これは末端の $\delta^2$ の階数と同じである．
+式\eqref{rec:terminal-gate} の要求する階数五十に反する．
 \end{proof}
 
 \begin{proposition}[閉残余の一般点への条件付き還元]
