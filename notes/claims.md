@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.127 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.128 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -225,6 +225,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 右側二次系の五行型では係数縮約階数十五を排除 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-fifteen-excluded` | 外側の補 syzygy による縮約補正は非交代。残余階数二以下を強制すると一般階数不足または共通核・余核。 |
 | 右側二次系の五行型では係数縮約階数十四も排除 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-fourteen-excluded` | 全一次 syzygy net の縮約が単射なので補行・列が一次元の核・余核に非零に作用。残余階数三と両立せず。 |
 | 係数縮約十三の外側矢印 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-thirteen-outer` | 両側五次元張りを全排除。三角形にした商の冪零作用は，残る場合に末端の非スカラー自己準同型を与える。張り五・六で補行非零なら外側の一次式を固定。 |
+| 係数縮約十三・張り五と六では補行を排除 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-rank-thirteen-mixed` | 下側非対角が非零なら両一次因子は x、第一拡大行は二重根。第一連結の最後の指定余核での値が非零。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

@@ -2413,6 +2413,19 @@ def check_rank_three_five_row_rank_thirteen_outer():
         for A, r, c, W in zip((B, X, Y), row, column, bottom)
     ]
     assert contraction(*arrows).rank() == 18
+
+    # Mixed spans: lift the x-supported quotient kernel through the core.
+    projection = sp.Matrix.vstack(*(v.T for v in B.T.nullspace()))
+    embedding = sp.eye(5).col_join(sp.zeros(10, 5))
+    equations = embedding.row_join(core).col_join(
+        sp.zeros(2, 15).row_join(projection*Y))
+    possible_columns = sp.Matrix.hstack(*(v[:5, 0] for v in equations.nullspace()))
+    assert possible_columns.columnspace() == [
+        2*sp.eye(5)[:, 1], sp.eye(5)[:, 0], 2*sp.eye(5)[:, 2]]
+    lift = sp.zeros(10, 1).col_join(e4/2)
+    assert core*lift == -embedding*sp.eye(5)[:, 2]
+    assert all(v[13] == 0 for v in core.nullspace())
+    assert (row[2]*lift[10:15, 0])[0] == sp.Rational(1, 2)
     return 18
 
 
