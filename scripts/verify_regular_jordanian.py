@@ -96,6 +96,22 @@ def main(repo_root):
         (septic_quadric+15*z**2)*(septic_quadric+120*z**2)
     assert sp.expand((x*beta_star[0]+y*beta_star[1]+z*beta_star[2]).det(
         method='domain-ge')-septic_determinant) == 0
+    # The conic data on the two arrow planes are dual in this basis.
+    first_quadric = sp.Matrix([[0, -q(1, 2), q(1, 2)],
+                               [-q(1, 2), -1, 0], [q(1, 2), 0, 0]])
+    first_tangent = sp.Matrix([1, 0, 0])
+    second_tangent = sp.Matrix([0, 0, 1])
+    first_square = first_tangent * first_tangent.T
+    second_square = second_tangent * second_tangent.T
+    dual_quadric = first_quadric.inv()
+    assert dual_quadric * first_tangent == 2 * second_tangent
+    coordinates = sp.Matrix([x, y, z])
+    assert sp.expand((coordinates.T * dual_quadric * coordinates)[0]
+                     + z**2 - septic_quadric) == 0
+    for c in [0, 12]:
+        assert (first_quadric + c * first_square).inv() == dual_quadric - 4 * c * second_square
+    for d in [1, 16, 121]:
+        assert (dual_quadric + d * second_square).inv() == first_quadric - q(d, 4) * first_square
     # Check the existing Jordanian model has this exact normal form.
     sys.path.insert(0,str(repo_root/'scripts'))
     import verify_classification as vc
@@ -123,6 +139,7 @@ def main(repo_root):
         'canonical_b':[str(representative[x]) for x in b],
         'known_Jordanian_product_exactly_identified':True,
         'second_net_septic_factorization':str(septic_determinant),
+        'dual_discriminant_conics_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
