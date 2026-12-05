@@ -7027,6 +7027,75 @@ $H$ は $(\xi_0 a,\xi_0 b+\xi_1 a,\xi_0 c+\xi_1 b,\xi_1 c)$ に比例する．
 これが二変数三次式の因数分解の条件である．
 \end{proof}
 
+\begin{theorem}[次数対 $(2,3)$ では混合指定評価はない]
+\label{sep:two-three-four-four-mixed-excluded}
+命題~\ref{sep:two-three-four-four-cubic-evaluation} の状況で，
+外側二因子の指定評価の階数はともに二である．
+\end{theorem}
+\begin{proof}
+混合型を仮定し，命題~\ref{sep:two-three-four-four-cubic-evaluation} に従って
+階数一の三次核側を部分 $U$ に取る．
+第一の一次因子は部分であり，商 $W$ の指定評価は階数二である．
+$U$ には補題~\ref{sep:cubic-minimal-span-rank-one-evaluation} の標準形を用いる．
+その最初の二行は $(x,y,0,0),(0,x,y,0)$ で，指定評価の像は第三終点直線である．
+縮約余核の双対生成元は $\phi=(0,e_1^*,e_2^*)$ である．
+実際，これを左から縮約行列に掛けると零となり，縮約余核は一次元である．
+
+商の縮約核の生成元を $v=(v_0,v_1,v_2)$ とする．
+そのテンソル階数は二以上である（命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の
+商の標準形から従う）．
+$v_0=0$ なら残る二成分は $\ker W(p)$ に入り，
+$\rank W(p)=2$ からその核は一次元なので矛盾する．従って $v_0\ne0$ である．
+
+第二拡大の非対角係数を $(D,P,Q)$ とする．
+$\mathcal L\subset\operatorname{coker}U(p)$ は候補の評価連結の像直線である．
+補題~\ref{sep:schur-net-evaluation-ext-bound} の全射により，
+評価連結の像が $\mathcal L$ に入るという条件は三次元の $\Ext^1(W,U)$ に一つの線型条件を課す．
+縮約連結零の条件はこれと独立である．
+実際 $D=0$ なら評価連結は零だが，縮約連結の値
+\[
+ \phi(Qv_1-Pv_2,-Qv_0,Pv_0)=-e_1^*Qv_0+e_2^*Pv_0
+\]
+は任意に取れる．
+従って両条件を満たす拡大空間は一次元で，候補はその中で評価連結が非零である．
+この空間のうち評価連結が零なら分裂する．
+特に $D=0$ で $P,Q$ が第三終点直線だけに値を持つものは全て分裂を表す．
+
+$\xi=(\xi_0,\xi_1,0)$ を $\operatorname{coker}U(p)$ 上の
+$\mathcal L$ の非零消滅行とする．
+候補で第一連結が零であることから，
+$r_U(u)=(aX_U+bY_U)u_1+cY_Uu_2$ に対し
+$h\kappa_{T,U}=\xi r_U$ を満たす行 $h=(h_0,h_1,h_2)$ が存在する．
+また商への第一連結も零である．
+上の分裂代表についての第一連結の $U$ への成分は
+\[
+ a\xi Pv_1+b\xi Qv_1+c\xi Qv_2
+             -h(Qv_1-Pv_2,-Qv_0,Pv_0)
+\]
+であり，任意のそのような $P,Q$ に対して零でなければならない．
+これは分裂形での部分と商の条件から従い，
+$D=0$ を保つ分裂変更によっても消滅は変わらない
+（定理~\ref{sep:both-zero-rank-four-quadratic-four-four-mixed-excluded} と同じ議論）．
+
+$h_i$ の第三成分を $k_i$ とすると，$P,Q$ の像は第三直線に入り $\xi P=\xi Q=0$ なので，
+残余の消滅は $k_0v_2=k_2v_0,\ k_0v_1=k_1v_0$ を与える．
+$v$ のテンソル階数は二以上なので $k_0=0$，
+さらに $v_0\ne0$ により $k_1=k_2=0$ となる．
+従って $h$ の全成分は最初の二終点だけに支えられる．
+
+このとき $h\kappa_{T,U}=\xi r_U$ の第二・第三成分は
+\[
+ h_0Y_U=\xi(aX_U+bY_U),\qquad -h_0X_U=c\xi Y_U
+\]
+である．最初の二行の表示を代入すると
+\[
+ a\xi_0=0,\quad a\xi_1+b\xi_0=0,\quad
+ b\xi_1+c\xi_0=0,\quad c\xi_1=0 .
+\]
+従って $(\xi_0s+\xi_1t)(as^2+bst+ct^2)$ は恒等的に零であり，
+両因子の非零性に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

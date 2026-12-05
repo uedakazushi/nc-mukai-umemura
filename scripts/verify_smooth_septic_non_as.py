@@ -1517,6 +1517,30 @@ def check_cubic_rank_one_first_row():
     return coefficients.cols
 
 
+def check_cubic_mixed_split_obstruction():
+    """Check the mixed split obstruction in the cubic rank-one normal form."""
+    beta = sp.Matrix(1,4,sp.symbols("beta:4"))
+    gamma = sp.Matrix(1,4,sp.symbols("gamma:4"))
+    delta = sp.Matrix(1,4,sp.symbols("delta:4"))
+    p = sp.Matrix.vstack(sp.zeros(2,4),beta)
+    x = sp.Matrix.vstack(sp.eye(4)[0,:],sp.eye(4)[1,:],gamma)
+    y = sp.Matrix.vstack(sp.eye(4)[1,:],sp.eye(4)[2,:],delta)
+    zero = sp.zeros(3,4)
+    contraction = sp.BlockMatrix([[zero,y,-x],[-y,zero,p],[x,-p,zero]]).as_explicit()
+    e1, e2 = sp.eye(3)[0,:], sp.eye(3)[1,:]
+    phi = sp.Matrix.hstack(sp.zeros(1,3),e1,e2)
+    assert (phi*contraction).is_zero_matrix
+
+    a,b,c,l,m = sp.symbols("a b c l m")
+    xi = sp.Matrix([[l,m,0]])
+    h0 = sp.Matrix([[0,-c*l,0]])
+    second = xi*(a*x+b*y)-h0*y
+    third = c*xi*y+h0*x
+    assert second == sp.Matrix([[a*l,a*m+b*l,b*m+c*l,0]])
+    assert third == sp.Matrix([[0,0,c*m,0]])
+    return 4
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1630,6 +1654,7 @@ def main(rational=False):
         'two_three_pairing_jordan_contraction_ranks_Q': check_two_three_pairing_jordan_types(),
         'higher_three_five_residual_conditions_Q': check_higher_three_five_residual(),
         'cubic_rank_one_first_row_coefficients_Q': check_cubic_rank_one_first_row(),
+        'cubic_mixed_split_obstruction_coefficients_Q': check_cubic_mixed_split_obstruction(),
         'AS': False,
     }, indent=2))
 
