@@ -112,6 +112,17 @@ def main(repo_root):
         assert (first_quadric + c * first_square).inv() == dual_quadric - 4 * c * second_square
     for d in [1, 16, 121]:
         assert (dual_quadric + d * second_square).inv() == first_quadric - q(d, 4) * first_square
+    # In each tangent-dominant chart the first determinant starts in order two.
+    u_var = sp.symbols('u_tangent')
+    first_net = x * net[0] + y * net[1] + z * net[2]
+    for c in (0, 12):
+        normalized = first_net.subs(z, z + y - c * x)
+        assert normalized.subs({x: 1, y: 0, z: 0}).rank() == 3
+        moved = normalized.subs({y: u_var * y, z: u_var**2 * z}, simultaneous=True)
+        first_det = sp.Poly(moved.det(method='domain-ge'), u_var)
+        assert first_det.coeff_monomial(1) == 0 and first_det.coeff_monomial(u_var) == 0
+        assert sp.expand(first_det.coeff_monomial(u_var**2)
+                         - (6-c)*x**2*(x*z-y**2)) == 0
     # Check the existing Jordanian model has this exact normal form.
     sys.path.insert(0,str(repo_root/'scripts'))
     import verify_classification as vc
@@ -140,6 +151,7 @@ def main(repo_root):
         'known_Jordanian_product_exactly_identified':True,
         'second_net_septic_factorization':str(septic_determinant),
         'dual_discriminant_conics_checked':True,
+        'tangent_dominant_first_net_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
