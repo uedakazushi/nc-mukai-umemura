@@ -2047,6 +2047,48 @@ def check_rank_two_linear_kernel_terminal():
     return len(cases)
 
 
+def check_linear_bezout_exact_residual():
+    """Verify the lift over the coefficient ring and sample the rank formula."""
+    B = sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]])
+    X = sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]])
+    Y = sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]])
+    u,v,a,b,c = sp.symbols("u v a b c")
+    E = sp.Matrix([u,0,v])
+    t0 = sp.Matrix([u/2,0,0])
+    t1 = sp.Matrix([0,-u/2,0])
+    t2 = sp.Matrix([v,0,-u/2])
+    assert Y*t1-X*t2 == -E and -Y*t0+B*t2 == sp.zeros(3,1)
+    assert X*t0-B*t1 == sp.zeros(3,1)
+    assert ((a*X+b*Y)*t1+c*Y*t2+b*E)[0] == b*u/2
+
+    identity = sp.eye(4)
+    for p0,q0 in ((0,0),(1,0),(0,1),(1,1)):
+        u = sp.Matrix([[0,0,p0,2*p0]])
+        v = sp.Matrix([[0,0,1,0]])
+        q = sp.Matrix([q0,2*q0,0,0])
+        w = sp.Matrix([0,1,0,0])
+        P = u.col_join(sp.zeros(1,4)).col_join(v)
+        Q = q.row_join(sp.zeros(4,1)).row_join(w)
+        M = sp.Matrix([[1,1,2,3],[0,-1,4,1],[0,0,1,2],[0,0,0,-1]])
+        second = [
+            T.row_join(upper).col_join(lower.row_join(W))
+            for T,upper,lower,W in zip(
+                (B,X,Y),(sp.zeros(3,4),sp.zeros(3,4),P),
+                (sp.zeros(4,3),sp.zeros(4,3),Q),(sp.zeros(4),identity,M))
+        ]
+        for a,b,c in ((1,0,-1),(0,0,1),(1,2,3)):
+            first = [
+                T.row_join(sp.zeros(3,1)).col_join(sp.Matrix([row]))
+                for T,row in zip((B,X,Y),((0,0,0,1),(0,a,0,0),(0,b,c,0)))
+            ]
+            total = sum((sp.kronecker_product(t,arrow) for t,arrow in zip(first,second)),
+                        sp.zeros(28))
+            regular = a*identity+b*M+c*M**2+c*(q*v-w*u/2)
+            residual = (q*u/2).col_join(regular).col_join(u*(b*identity/2+c*M))
+            assert rank(total) == 19+rank(residual)
+    return 12
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2171,6 +2213,7 @@ def main(rational=False):
         'quadratic_bezout_five_extension_cases_Q': check_quadratic_bezout_five_extensions(),
         'quadratic_bezout_cubic_kernel_cases_Q': check_quadratic_bezout_cubic_kernels(),
         'rank_two_linear_kernel_terminal_cases_Q': check_rank_two_linear_kernel_terminal(),
+        'linear_bezout_exact_residual_cases_Q': check_linear_bezout_exact_residual(),
         'AS': False,
     }, indent=2))
 
