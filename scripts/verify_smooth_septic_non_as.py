@@ -1105,6 +1105,63 @@ def check_invertible_quadratic_middle():
     return kernels
 
 
+def check_quadratic_hyperplane_quotients():
+    """Check the three row nets and the square factors of the rank-one quotients."""
+    x, y, z, k = sp.symbols("x y z k")
+    linear = (x, y, z)
+    quadrics = (
+        (x*x, x*y, x*z, y*y, y*z),
+        (x*x, y*y, x*z, y*z, z*z),
+        (x*x-y*y, y*y-z*z, x*y, x*z, y*z),
+    )
+    rows = (
+        [[-y,x,0,0,0], [-z,0,x,0,0], [0,-z,y,0,0],
+         [0,-y,0,x,0], [0,-z,0,0,x], [0,0,0,-z,y]],
+        [[-z,0,x,0,0], [0,0,-y,x,0], [0,-z,0,y,0],
+         [0,0,-z,0,x], [0,0,0,-z,y]],
+        [[0,0,-z,y,0], [0,x,-y,z,0], [0,0,-z,0,x],
+         [z,0,0,-x,y], [y,y,-x,0,z]],
+    )
+    kernels = (
+        [(-sp.eye(6)[3,:], sp.eye(6)[0,:], sp.zeros(1,6)),
+         (sp.eye(6)[2,:]-2*sp.eye(6)[4,:], sp.eye(6)[1,:], sp.eye(6)[0,:]),
+         (-sp.eye(6)[5,:], 2*sp.eye(6)[2,:]-sp.eye(6)[4,:], sp.eye(6)[3,:])],
+        [(-sp.eye(5)[3,:], sp.zeros(1,5), sp.eye(5)[0,:]),
+         (sp.zeros(1,5), -sp.eye(5)[4,:], sp.eye(5)[2,:])],
+        [],
+    )
+    ranks = []
+    for data, forms, dual in zip(rows, quadrics, kernels):
+        net = sp.Matrix(data)
+        assert (net*sp.Matrix(forms)).applyfunc(sp.expand).is_zero_matrix
+        a, b, c = (net.diff(t) for t in linear)
+        assert rank(sp.Matrix.hstack(a,b,c)) == net.rows
+        zero = sp.zeros(*net.shape)
+        contraction = sp.BlockMatrix(
+            [[zero,-c,b], [c,zero,-a], [-b,a,zero]]).as_explicit()
+        contraction_rank = rank(contraction)
+        assert contraction.rows-contraction_rank == len(dual)
+        if dual:
+            witnesses = sp.Matrix.vstack(*(sp.Matrix.hstack(*v) for v in dual))
+            assert rank(witnesses) == len(dual)
+            assert (witnesses*contraction).is_zero_matrix
+        ranks.append(contraction_rank)
+    assert ranks == [15, 13, 15]
+
+    r = sp.Matrix(rows[0])
+    quotients = (
+        (sp.Matrix.vstack(r[0,:], r[3,:], 2*r[2,:]-r[4,:]-k*r[1,:],
+                          r[5,:]+k*r[2,:]-2*k*r[4,:]), -2*(y-k*x)**2),
+        (sp.Matrix.vstack(r[0,:], r[3,:], r[1,:], r[2,:]-2*r[4,:]), 2*x*x),
+    )
+    for quotient, factor in quotients:
+        cofactors = sp.Matrix([
+            (-1)**i*quotient[:, [j for j in range(5) if j != i]].det()
+            for i in range(5)])
+        assert (cofactors-factor*sp.Matrix(quadrics[0])).applyfunc(sp.expand).is_zero_matrix
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1205,6 +1262,7 @@ def main(rational=False):
         'mixed_quadratic_connection_target_dimension_Q': check_mixed_quadratic_connection(),
         'dependent_quadratic_deformation_obstruction_rank_Q': check_dependent_quadratic_connection(),
         'invertible_quadratic_middle_hom_dimensions_Q': check_invertible_quadratic_middle(),
+        'quadratic_hyperplane_contraction_ranks_Q': check_quadratic_hyperplane_quotients(),
         'AS': False,
     }, indent=2))
 
