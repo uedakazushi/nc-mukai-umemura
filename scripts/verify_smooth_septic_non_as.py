@@ -10,6 +10,8 @@ A separate exact F_101 witness checks the open rank conditions for (3,5) flags.
 """
 import argparse
 import json
+from itertools import combinations_with_replacement, product
+from random import Random
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
@@ -153,6 +155,72 @@ def check_rank_three_extension_witness():
             'kappa_rank': 20, 'extension_map_rank': extension_rank}
 
 
+def check_maximal_double_embedding_fibers():
+    """Certify the maximal strata and a rank-120 tangent minor in each."""
+    def partitions(total, length):
+        return [parts for parts in combinations_with_replacement(range(total + 1), length)
+                if sum(parts) == total]
+
+    def hom_dimension(source, target):
+        return sum(max(0, b - a + 1) for a in source for b in target)
+
+    types_a = [(m, u, v) for u in range(1, 5) for v in range(1, u + 1)
+               for m in range(1, v + 1) if u + v <= 5]
+    maximal = set()
+    for count_a, count_b in product(range(3), range(6)):
+        for types, lengths in product(combinations_with_replacement(types_a, count_a),
+                                      combinations_with_replacement(range(1, 6), count_b)):
+            source_length = sum(m for m, u, v in types)
+            target_length = sum(u + v for m, u, v in types) + sum(lengths)
+            if source_length > 3 or target_length > 5:
+                continue
+            torsion_end = sum(u + 3*v for m, u, v in types) + sum(lengths)
+            for k, l in product(partitions(3-source_length, 4), partitions(5-target_length, 2)):
+                dimension = (132 + count_a + count_b - hom_dimension(k, k) - hom_dimension(l, l)
+                             + 3*hom_dimension(k, l) + source_length + 10*target_length - torsion_end)
+                assert dimension <= 178
+                if dimension == 178:
+                    maximal.add((types, lengths, k, l))
+
+    def pencil(degrees, roots):
+        first = [sp.eye(d).col_join(sp.zeros(1, d)) for d in degrees]
+        second = [sp.zeros(1, d).col_join(sp.eye(d)) for d in degrees]
+        return (sp.diag(*first, *[sp.eye(1) for t in roots]),
+                sp.diag(*second, *[t*sp.eye(1) for t in roots]))
+
+    expected = set()
+    ranks = []
+    for count in range(3):
+        k = (0,)*(count+1) + (1,)*(3-count)
+        l = (2-count, 3-count)
+        expected.add((((1, 1, 1),)*count, (), k, l))
+        source = pencil(k, list(range(count)))
+        target = pencil(l, [t for t in range(count) for repeat in range(2)])
+        constraints = sp.BlockMatrix([
+            [sp.kronecker_product(p.T, sp.eye(7)), -sp.kronecker_product(sp.eye(3), q)]
+            for p, q in zip(source, target)
+        ]).as_explicit()
+        basis = constraints.nullspace()
+        tangent = sp.zeros(126, 157)
+        rng = Random(81)
+        for arrow in range(3):
+            vector = sum((rng.randrange(-3, 4)*b for b in basis), sp.zeros(64, 1))
+            assert all(coefficient.is_Integer for coefficient in vector)
+            beta = sp.Matrix(7, 7, list(vector[:49])).T
+            first = sp.Matrix(3, 5, list(vector[49:])).T
+            for index in range(2):
+                row = 21*(2*arrow+index)
+                col = 56*index
+                tangent[row:row+21, col:col+21] = sp.kronecker_product(sp.eye(3), beta)
+                tangent[row:row+21, col+21:col+56] = -sp.kronecker_product(first.T, sp.eye(7))
+                tangent[row:row+21, 112+15*arrow:127+15*arrow] = -sp.kronecker_product(sp.eye(3), target[index])
+        tangent_rank = DomainMatrix.from_Matrix(tangent).convert_to(sp.GF(101)).rank()
+        assert tangent_rank == 120
+        ranks.append(tangent_rank)
+    assert maximal == expected
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -219,6 +287,7 @@ def main(rational=False):
         'initial_Ext2_dimension': 32-(16-end_dimension)-petri_rank,
         'cross_extension_checks': check_septic_cross_extensions(),
         'rank_three_extension_witness': check_rank_three_extension_witness(),
+        'maximal_double_embedding_tangent_ranks_F101': check_maximal_double_embedding_fibers(),
         'AS': False,
     }, indent=2))
 
