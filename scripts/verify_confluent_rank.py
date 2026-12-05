@@ -310,8 +310,26 @@ def check_j31_contraction():
                     == 2 * y.rank() + plus.rank() + minus.rank()
                     - 2 * size + delta_plus + delta_minus + crossing
                 )
+                if kernel_y:
+                    kernel = sp.Matrix.hstack(*kernel_y)
+                    h0 = y.row_join(z * kernel).rank() - y.rank()
+                    assert delta_minus + crossing >= h0
+                    if delta_plus == 0 and delta_minus + crossing == h0:
+                        kernel_lminus = minus.nullspace()
+                        inclusion = plus.row_join(kernel)
+                        if kernel_lminus:
+                            inclusion = inclusion.row_join(sp.Matrix.hstack(*kernel_lminus))
+                        assert inclusion.rank() == plus.rank()
+                        left_kernel = y.T.nullspace()
+                        projection = sp.Matrix.hstack(*left_kernel).T
+                        kernel_phi = (projection * z * kernel).nullspace()
+                        if kernel_phi:
+                            assert (
+                                minus.row_join(kernel * sp.Matrix.hstack(*kernel_phi)).rank()
+                                == minus.rank()
+                            )
                 count += 1
-    print(f"{count} exact contraction-rank comparisons for Jordan type (3,1)")
+    print(f"{count} exact contraction-rank and crossing comparisons for Jordan type (3,1)")
 
 
 def check_two_two_equations():

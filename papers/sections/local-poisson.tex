@@ -5891,6 +5891,112 @@ $f_YSe_2=2$，$(Hg_Y)_2=-2$ を得る．
 $f_Y\ne0$ により $g_Y\in\mathbb C s_3$ となり，$Hg_Y=0$ と矛盾する．
 \end{proof}
 
+\begin{proposition}[Jordan 型 $(3,1)$ の縮約が要求する正則部分の大きさ]
+\label{loc:jordanian-boundary-three-lines-j31-mixed-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-rank-six-roots} の状況で，
+根零の長さ一の正則 block の個数を $h_0$ とする．このとき
+\[
+ 2g_0-h_0+g_++g_-\ \ge\ 4+\delta_+ .
+\]
+従って正則部分の大きさは四以上で，混合指数 $(1,2),(2,1)$ は排除される．
+第二 net が安定なら左右最小指数は $(1,1)$ に限られる．
+このとき正則部分は，根零にある長さ一または二の block と，
+根 $\pm1$ にある長さ一の block のみからなる．
+
+さらに第二 net が安定なら，
+\[
+ \ker Y+\ker L_-\subset\im L_+,\qquad
+ \ker Y\cap Z^{-1}(\im Y)\subset\im L_-,\qquad
+ j+\delta_-=h_0 .
+\]
+特に Kronecker 分解の右特異始点を $E$ とすると，
+$B(E)\subset\im L_+$ である（ここでは独立な始点・終点基底で
+可逆矢印を $B$ と書いた）．このとき右特異始点から左特異終点への
+可逆矢印の成分の階数は高々一である．
+\end{proposition}
+\begin{proof}
+$K=\ker Y$，$K_-=K\cap\im L_-$ と置き，
+$\phi:K\to\operatorname{coker}Y$ を $Z$ から誘導される写像とする．
+Kronecker 分解で右特異 block の寄与は零である．
+実際，右特異 block の $Y$ は終点へ全射であり，$Z$ も同じ終点に値を取る．
+左特異 block には核がない．正則 block を $uI-J$ と書けば，
+根零での寄与は $\ker J\to\operatorname{coker}J$ の自然写像による．
+長さ一なら階数一，長さ二以上なら $\ker J\subset\im J$ なので零である．
+従って $\rank\phi=h_0$ となる．
+
+残余写像
+\[
+ C_*=[Y+ZL_-]_{\ker(YL_-)\to\operatorname{coker}(YL_+)}
+\]
+を自然な射影 $\operatorname{coker}(YL_+)\to\operatorname{coker}Y$ と合成すると，
+$Y$ の項は消え，その像は $\phi(K_-)$ である．
+ここで $L_-(\ker(YL_-))=K_-$ を用いた．
+従って $j\ge\rank(\phi|_{K_-})$ であり，
+$\dim(K/K_-)=\delta_-$ だから $\delta_-+j\ge h_0$ である．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-rank-six-roots} の等式に代入すると
+表示の不等式を得る．
+
+$2g_0-h_0$ は根零の一次 block を一，それ以外の根零の block を二と数える．
+$g_++g_-$ は根 $\pm1$ の各 block を一と数える．従って左辺は正則部分の
+大きさ $m$ 以下であり，$m\ge4$ となる．混合指数では $m=3$ なので矛盾する．
+安定なら指数は正であり，和と $m$ の和が六だから $(1,1)$，$m=4$ である．
+従って全ての不等式に等号が成立し，正則 block は表示の根と長さに限られる．
+また $\delta_+=0$，$\delta_-+j=h_0$ で，
+$j=\rank(\phi|_{K_-})$，$\ker\phi\subset K_-$ である
+（後者は $K/K_-\to\phi(K)/\phi(K_-)$ の全射が同型であることによる）．
+これで $K\subset\im L_+$ と第二の包含を得る．
+
+等号により，$\im C_*$ から $\phi(K_-)$ への射影は同型である．
+$v\in\ker L_-$ なら $C_*(v)$ は $Yv$ で表され，この射影で零になるから
+$Yv\in\im(YL_+)$ である．従って $v\in K+\im L_+=\im L_+$ である．
+右指数一の核直線は相異なる二点で右特異始点を張るので，
+零と $-1$ の二点でこの包含を用いれば $B(E)\subset\im L_+$ となる．
+左指数一の block では $L_+$ の像は一次元なので，
+左特異終点への成分の階数は高々一である．
+\end{proof}
+
+\begin{corollary}[Jordan 型 $(3,1)$ の正則部分に必要な長さ二の block]
+\label{loc:jordanian-boundary-three-lines-j31-nonsemisimple-root}
+前命題の状況で第二 net が安定とする．
+第二 pencil の正則部分には，根零に長さ二の Jordan block が必要である．
+さらに，Kronecker 分解で根零の正則始点空間を $W_0$ とすれば，
+\[
+ B(W_0)\not\subset\im L_+
+\]
+である．従ってこの像の非零成分は，$W_0$ の固有直線でなく
+一般固有ベクトルに由来する．
+\end{corollary}
+\begin{proof}
+左右指数は一である．右特異始点を $E$，正則部分の根 $-1$ の始点空間を
+$W_-$ とする．$F_+=\im L_+$ と置く．前命題から
+\[
+ B(E+W_-+\ker(Y|_{W_0}))\subset F_+
+\]
+である．実際，$W_-\subset\ker L_-$ であり，$W_0$ の根零の固有空間は $\ker Y$ に入る．
+一方，$Z$ から誘導される $V_{\rm source}\to V_{\rm target}/F_+$ の核は
+\[
+ U=E\oplus W_-\oplus W_0
+\]
+である．右特異終点は $F_+$ に入り，根 $-1,0$ では $L_+$ が正則部で可逆である．
+根 $1$ の正則 block は一次なので，その上で $L_+$ は零，$Z$ は可逆である．
+左指数一の block では $Z$ の像と $L_+$ の像は異なる直線なので，
+商への写像は同型である．従って誘導写像
+$\bar Z:V_{\rm source}/U\to V_{\rm target}/F_+$ は同型であり，その空間は非零である．
+
+$Z$ に対応する冪単持上げを $P,Q$ とする．$P L_+=L_+ Q$ から
+$P$ は $F_+$ を保ち，$PZ=ZQ$ から $Q$ は $U$ を保つ．
+もし $B(W_0)\subset F_+$ なら $B(U)\subset F_+$ であり，
+$PB-BQ=Z$ と $PZ=ZQ$ を商へ下ろせる．
+$\bar Z^{-1}\bar B=S$ とおくと，これらの式は
+\[
+ [\bar Q,S]=I_{V_{\rm source}/U}
+\]
+を与える．標数零ではトレースが矛盾する．
+従って $B(W_0)$ は $F_+$ に含まれない．
+しかし $\ker(Y|_{W_0})$ の像は $F_+$ に含まれるので，
+根零に長さ二の block がなければならない．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
