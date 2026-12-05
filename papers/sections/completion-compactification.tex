@@ -2272,5 +2272,91 @@ $T$ は $N$ の直和因子でもある．ゆえに $N$ は Schur ではない�
 始点 gate が第一 net の Schur 性を強制することから最後の主張が従う．
 \end{proof}
 
-この命題は，残る $2+2$，$3+1$ および安定な $(4,4)$ の候補を排除しない．
+\begin{proposition}[滑らかな七次判別曲線における $3+1$ 型の始点条件]
+\label{sep:three-one-initial}
+$N$ を Jordan--H\"older 分割 $3+1$ の半安定表現とし，安定因子を
+$T$ と $S_p$ （それぞれ次元 $(3,3)$ と $(1,1)$）とする．
+$\operatorname{rank}\kappa_N=20$ で始点検査
+\eqref{rec:initial-gate} を満たすなら，$p\in C_\beta$ かつ
+$\operatorname{rank}\kappa_T=14$ である．
+
+$N$ を $0\to U\to N\to V'\to0$ と表示し，$\{U,V'\}=\{T,S_p\}$ とする．
+固定した $T,\beta$ に対して $p$ を $C_\beta$ 上で動かすと，
+connecting map
+\[
+ \mu_p:\operatorname{Ext}^1_{\mathrm{Kr}_3}(V',U)
+ \longrightarrow
+ \operatorname{Hom}(\ker\kappa_{V'},\operatorname{coker}\kappa_U)
+\]
+は階数三の束から階数七の束への写像となる．始点検査のためには
+$\operatorname{rank}\mu_p=2$ であり，さらに $p$ は
+$\{\operatorname{rank}\mu\le2\}\subset C_\beta$ の被約孤立点でなければならない．
+後者の条件は誘導微分
+\[
+ T_pC_\beta\longrightarrow
+ \operatorname{Hom}(\ker\mu_p,\operatorname{coker}\mu_p)
+\]
+が非零であることと同値である．
+\end{proposition}
+
+\begin{proof}
+安定因子 $U,V'$ は同じ slope を持ち次元が異なるので，両方向の Hom は零であり，
+自己準同型はスカラーである．三矢印 Kronecker の Euler 形式から
+$\dim\operatorname{Ext}^1(V',U)=3$ となる．
+始点の Schur 条件から拡大類 $e$ は非零である．
+block 三角行列の対角 block の可逆な小行列を消去すると
+\[
+ \operatorname{rank}\kappa_N
+ =\operatorname{rank}\kappa_U+\operatorname{rank}\kappa_{V'}
+  +\operatorname{rank}\mu_p(e)
+\]
+となる．この消去は対角 block が定階数の族で局所的に行え，
+階数二十の条件を定める小行列式のイデアルにも同じ簡約を与える．
+
+$p\notin C_\beta$ では $\kappa_{S_p}$ が可逆なので，
+どちらの拡大方向でも $\mu_p=0$ である．
+従って階数二十は $\operatorname{rank}\kappa_T=13$ と同値であり，
+固定因子の任意の非零拡大で保たれる．
+$p\in C_\beta$ では $\kappa_{S_p}$ の核・余核は一次元なので
+$\operatorname{rank}\mu_p(e)\le1$ である．
+このとき $\operatorname{rank}\kappa_T$ は十三または十四である．
+十三の場合，階数二十は $\mu_p(e)\ne0$ という開条件である．
+両場合で，固定因子の射影拡大空間には $[e]$ を通る階数二十の
+二次元開近傍がある．
+
+ここで拡大族の接ベクトルが中間項の自明変形を与える場合を考える．
+双対数環上で中間項を自明化すると，その中の元の部分表現の一階変形は
+$\operatorname{Hom}_{\mathrm{Kr}_3}(U,V')$ で記述される．
+実際，各頂点で部分空間の変形を商への写像のグラフで書くと，
+矢印による保存条件はこれらの写像が表現の射をなすことである．
+この Hom は零なので，部分表現と商も自明に変形する．
+固定した両因子の同一視の変更はスカラーだけであり，
+射影拡大類の一階変形も零となる．従って上の二次元接空間は
+固定 $\beta$ の階数二十の接空間の軌道による商に単射する．
+ここで関係込みの Kronecker 行列から第一関係空間へ移る際に
+source の基底変更を除き，残る target の軌道による商は
+Proposition~\ref{rec:initial-schur-tangent} の $\operatorname{Ext}^2$ である．
+よって剛性に反する．
+
+残る場合は $p\in C_\beta$，$\operatorname{rank}\kappa_T=14$ で，
+階数二十は $\mu_p(e)=0$ と同値である．
+Kronecker 拡大複体の微分は両方向の Hom の消滅により定階数であり，
+曲線上の拡大空間は局所自由である．$S_p$ の基底は曲線上局所的に選べる．
+核と余核の定階数性から $\mu$ も束写像となる．上の接空間の議論は
+$p$ を動かす射影拡大類にも適用できる．中間項の自明化が部分表現と商を固定すれば，
+一次因子 $S_p$ も自明に変形する．その同型類は矢印の比
+$[p_0:p_1:p_2]$ で定まるため，$p$ の一階変形も零となる．
+従って $\mu_p(e)=0$ の射影 incidence の接空間は始点の
+$\operatorname{Ext}^2$ に単射する．
+
+特に固定 $p$ で $\mathbb P(\ker\mu_p)$ の接空間が零でなければならないので，
+$\operatorname{rank}\mu_p=2$ を得る．この階数二の点の近くでは可逆な二次小行列を用いて，
+射影 incidence は $\operatorname{rank}\mu\le2$ の退化閉部分スキームと同型である．
+実際，核の生成元の二成分が残りの成分によって一意に決まり，
+残る方程式は Schur 補行列の成分である．その微分が表示した誘導微分であり，
+曲線が滑らかなので，接空間零と被約孤立点であることは同値である．
+\end{proof}
+
+この必要条件の下でも，階数十四の安定 $T$ の全域と両方向の退化閉部分スキーム，
+さらに末端検査の判定は残る．$2+2$ と安定な $(4,4)$ も未判定であり，
 滑らかな七次判別曲線を持つ AS 対象の不存在は未証明である．
