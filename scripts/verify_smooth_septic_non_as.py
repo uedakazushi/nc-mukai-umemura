@@ -941,6 +941,24 @@ def check_both_linear_middle_polynomial():
     return target.rows
 
 
+def check_both_linear_mixed_outer_obstruction():
+    """Check the deficient outer quotient at the distinguished point."""
+    b_arrow = sp.Matrix([[0, 0], [0, 0], [0, 1]])
+    x_arrow = sp.Matrix([[0, 0], [0, 0], [-1, 0]])
+    y_arrow = sp.Matrix([[0, -1], [1, 0], [0, 0]])
+    zero = sp.zeros(3, 2)
+    contraction = sp.BlockMatrix([[zero, y_arrow, -x_arrow],
+                                   [-y_arrow, zero, b_arrow],
+                                   [x_arrow, -b_arrow, zero]]).as_explicit()
+    assert rank(contraction) == 6
+    a, b, c = sp.symbols("a b c")
+    source = sp.Matrix([-b, 0, 0, 0, 0, -a])
+    target = sp.Matrix([0, 0, 0, 0, b, -a, 0, c, 0])
+    assert target-contraction*source == sp.Matrix([0, 0, 0, 0, 0, 0, 0, c, -b])
+    assert rank(contraction[:6, :]) == 6
+    return rank(contraction)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1034,6 +1052,7 @@ def main(rational=False):
         'linear_kernel_skew_subquotient_ranks_Q': check_linear_kernel_skew_subquotient_ranks(),
         'linear_kernel_rank_one_evaluation_and_contraction_Q': check_linear_kernel_rank_one_evaluation_row(),
         'both_linear_middle_polynomial_dimension_Q': check_both_linear_middle_polynomial(),
+        'both_linear_mixed_outer_obstruction_rank_Q': check_both_linear_mixed_outer_obstruction(),
         'AS': False,
     }, indent=2))
 
