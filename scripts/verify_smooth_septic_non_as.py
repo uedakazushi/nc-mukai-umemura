@@ -444,6 +444,31 @@ def check_skew_three_one_shear():
     return True
 
 
+def check_skew_three_one_graded_blocks():
+    """Compare the full and degree-wise residual ranks over Q."""
+    grades = [list(range(2)), list(range(2, 5)), list(range(5, 7))]
+    size = sum(map(len, grades))
+    y = sp.diag(sp.Matrix([[0, 1], [0, 0]]), sp.diag(1, 2, 3), sp.diag(4, 5))
+    b = sp.zeros(size)
+    b[2:5, :2] = sp.Matrix([[1, 2], [3, 0], [1, 1]])
+    b[5:7, 2:5] = sp.Matrix([[2, 1, 0], [0, 1, 2]])
+    commutator = b*y-y*b
+    polynomial = (y-sp.eye(size))*(y-2*sp.eye(size))
+    residual = sp.BlockMatrix([[commutator, polynomial], [sp.zeros(size), b]]).as_explicit()
+    rows, columns, blocks = [], [], []
+    for i, current in enumerate(grades):
+        preceding = grades[i-1] if i else []
+        following = grades[i+1] if i+1 < len(grades) else []
+        block_rows = current + [size+j for j in following]
+        block_columns = preceding + [size+j for j in current]
+        blocks.append(residual.extract(block_rows, block_columns))
+        rows.extend(block_rows)
+        columns.extend(block_columns)
+    assert residual.extract(rows, columns) == sp.diag(*blocks)
+    assert rank(residual) == sum(rank(block) for block in blocks)
+    return [rank(block) for block in blocks]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -517,6 +542,7 @@ def main(rational=False):
         'skew_three_one_polynomial_extension_checked': check_skew_three_one_extension(),
         'skew_three_one_mobius_deformation_checks': check_skew_three_one_mobius_deformations(),
         'skew_three_one_shear_checked': check_skew_three_one_shear(),
+        'skew_three_one_graded_block_ranks_Q': check_skew_three_one_graded_blocks(),
         'AS': False,
     }, indent=2))
 
