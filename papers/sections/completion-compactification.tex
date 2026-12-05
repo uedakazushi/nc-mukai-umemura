@@ -11383,6 +11383,52 @@ $x+y$ を法として $z^2d+zyu+y^2(w-v)$ となり，二成分は一次従属�
 従って左核の張りは五次元未満となる．
 \end{proof}
 
+\begin{proposition}[四・六張りの両二次核で六次元側の正則因子]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic}
+一次外積で両核が二次，張りの次元対が $(4,6)$ とする．
+六次元側を外側部分 $F$ に置くと，第二 net の対角は $\ell,K,F$ であり，
+$F$ は $BI_3$ または
+\[
+ F=xI_3+y e_1e_2^{\mathsf T}+z e_1e_3^{\mathsf T},\qquad x=B,quad p=(1:0:0)_{(z,x,y)}
+\]
+に取れる．後者の場合，第一の一次因子はこの向きで部分である．
+第一拡大二次式は相異なる二根を持ち，$\ell$ は $B$ と異なる方の根に対応する．
+\end{proposition}
+\begin{proof}
+張りの和が十なので，命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-blocks} と
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-saturated} を適用する．
+$F$ は一般方向 $x$ で正規化して可換な二矢印を持つ正方因子である．
+右核を $(Bt,V,0)$ と書くと，$V$ の三成分は $B$ を法として独立である．
+実際，その一次従属は元の二次式の六成分の間の一次従属に持ち上がる．
+
+可換矢印の同時一般固有空間で分解する．
+ある成分で対角の一次式が $B$ と比例しなければ，
+$B=0$ 上でその成分の $F$ は一般に可逆である．
+$FV=-BE(t)t$ によりその成分の $V$ が $B$ で割れるため，独立性に反する．
+従ってすべての対角成分は $B$ に比例し，正規化後には $B$ に等しい．
+指定評価で $F(p)$ の階数は一以下なので $B(p)=0$ である．
+同時上三角基底を選ぶと，厳密上三角部は $B$ と独立な二変数のみを含む．
+$B=0$ 上で第二行の唯一の非対角係数は $V_3$ を殺すので零である．
+第一行の非対角二係数が一次従属なら，両方が零である．
+実際，非零なら $V_2,V_3$ の間に定数係数の従属を生む．
+両係数が独立なら，指定方向を保つ座標変更および最後の二基底の変更で
+上記の表示を得る．
+
+非スカラーの場合，$F(p)$ は階数一を持つので $\ell(p)=0$ である．
+対角指定評価の階数の和と第二縮約の階数の和はそれぞれ三と十七に達する．
+従って命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-minimal-spans} の階数加法の議論が
+この三ブロックにも適用でき，第一の一次因子を部分とする向きで
+各因子の $\operatorname{im} f(M)$ は $\operatorname{im} R$ に入る．
+もし第一の一次因子が元の向きで商なら，$F^{\mathsf T}$ に適用することになり，
+$M^{\mathsf T}=e_2e_1^{\mathsf T}$ と $R^{\mathsf T}=e_3e_1^{\mathsf T}$ の像が異なるため，
+$f(0)=f'(0)=0$ を得る．$\ell$ の固有値も $f$ の根なので $\ell$ は $B$ に比例する．
+しかし $\ell$ が $B$ に比例すれば，元の向きで $e_1$ を用いた $\ell$ から $F$ への
+非零写像が全体の冪零自己準同型を与え，末端 Schur 性に反する．
+従って第一の一次因子は元の向きで部分である．
+$F$ に対する同じ包含から $f(0)=0$ が従い，
+$\ell$ の固有値は零とは異なるもう一つの根である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
