@@ -2953,6 +2953,49 @@ $\mathbb C[t]/(t^6)$ 上の行列 $X+tB$ として階数を計算できる．
 次数一の生成元を $Y$ に取り直せば最後の表示を得る．
 \end{proof}
 
+\begin{corollary}[四直線と二直線の一生成元型の排除]
+\label{loc:jordanian-boundary-four-lines-two-lines-monogenic-excluded}
+Proposition~\ref{loc:jordanian-boundary-four-lines-two-lines-cyclic} の状況で，
+六次元代数の次数一部分は二次元である．
+\end{corollary}
+\begin{proof}
+次数一部分が一次元と仮定する．
+前命題により，第二矢印は
+\[
+ \left(\operatorname{diag}(I_6,0), \begin{pmatrix}J_6&e_0\\0&0\end{pmatrix}, \operatorname{diag}(-d_iJ_6,1)\right)
+\]
+であり，$d_i$ は第一の四固有値のいずれかである．
+Proposition~\ref{loc:jordanian-boundary-four-lines-two-lines-normal-form} により，
+各 $\rho$ を固定し，固有値を順に $1,-1,\rho,-\rho$ とすれば，
+第一の支持の選び方は次で尽くされる．
+二群のサイズが $1,3$ または $3,1$ なら合わせて八通り，
+$2,2$ で一辺欠くなら二頂点の選択六通りと欠く辺の選択四通り，
+完全支持なら二頂点の選択六通りである．
+三重み型では最低と最高の順序付き選択で十二通りである．
+これに第二側の四つの比と三つの $\rho$ を合わせ，全六百通りとなる．
+完全支持だけは左上から三成分を一とした残り一成分の有理函数体上で扱う．
+
+末端 Petri 微分は全矢印の一次変位を縮約の核から余核への写像に送る．
+計算では $\kappa$ の核と余核をトーラス重みごとに求め，
+各変位も重みごとに分けて行簡約する．
+
+\texttt{scripts/verify\_regular\_jordanian.py} の有理数・有理函数体上の計算では，
+各 $\rho$ で同じ表を得る．
+\[
+\begin{array}{c|r|c|c}
+\text{第一の支持}&\text{候補数}&\rank\kappa&\text{末端 Petri 階数}\\\hline
+1+3\text{ または }3+1 & 32 &20&32,33,38\\
+2+2\text{ の三辺} &96&20&33,34,38\\
+2+2\text{ の完全支持} &24&20&34,38\\
+(1,2,1) &48&21& -
+\end{array}
+\]
+三重み型は縮約階数二十に反する．完全支持の族では一般縮約階数が二十であるため，
+階数二十の開集合上で核と余核は束となり，特殊値で Petri 階数は増えない．
+従ってこの族を含む全ての縮約階数二十の候補で末端 Petri 階数は高々三十八である．
+必要な階数五十に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

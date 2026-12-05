@@ -7,7 +7,8 @@ not by random samples.  The final check identifies the representative
 with the existing Jordanian product.  No arbitrary Jordan type is claimed.
 """
 import argparse
-from itertools import product
+from collections import Counter, defaultdict
+from itertools import combinations, permutations, product
 from math import factorial
 from pathlib import Path
 import sys
@@ -807,6 +808,111 @@ def check_rank_three_line_last_partition():
         check(Y, -root*Y, top_alpha, top_beta, expected)
 
 
+
+def check_four_lines_two_lines_one_generator():
+    """Verify the contraction and terminal Petri ranks of all monogenic cases."""
+    parameter = sp.Symbol('entry')
+    shift = sp.zeros(6)
+    for i in range(5):
+        shift[i+1, i] = 1
+    second_x = sp.diag(sp.eye(6), 0)
+    second_y = shift.row_join(sp.eye(6)[:, 0]).col_join(sp.zeros(1, 7))
+    second_source, second_target = (*range(1, 7), 0), (*range(6), 0)
+
+    def field(matrix):
+        return sp.polys.matrices.DomainMatrix.from_Matrix(matrix).to_field()
+
+    def rank_pair(first, weights, second):
+        source = [i+j for i in weights for j in second_source]
+        target = [i+j for i in weights for j in second_target]
+        contraction = sum((sp.kronecker_product(arrow, matrix)
+                           for arrow, matrix in zip(first, second)), sp.zeros(28))
+        assert all(contraction[i, j] == 0 for i, j in product(range(28), repeat=2)
+                   if target[i] != source[j])
+        right, left, right_weights, left_weights = [], [], [], []
+        for weight in sorted(set(source) | set(target)):
+            src = [i for i, w in enumerate(source) if w == weight]
+            dst = [i for i, w in enumerate(target) if w == weight]
+            part = contraction.extract(dst, src)
+            for vectors, degrees, indices, matrix in (
+                (right, right_weights, src, part), (left, left_weights, dst, part.T)
+            ):
+                basis = field(matrix).nullspace().to_Matrix()
+                for vector in basis.tolist():
+                    embedded = sp.zeros(28, 1)
+                    for i, value in zip(indices, vector):
+                        embedded[i] = value
+                    vectors.append(embedded)
+                    degrees.append(weight)
+        rank = 28-len(right)
+        if rank != 20:
+            return rank, None
+
+        kernel = sp.Matrix.hstack(*right)
+        cokernel = sp.Matrix.vstack(*(vector.T for vector in left))
+        positions = defaultdict(list)
+        for i, j in product(range(8), repeat=2):
+            positions[left_weights[i]-right_weights[j]].append((i, j))
+        columns = defaultdict(list)
+        for arrow, degree in zip(first, (1, 0, 0)):
+            for i, j in product(range(7), repeat=2):
+                weight = second_target[i]-second_source[j]+degree
+                if weight in positions:
+                    left_slice = cokernel[:, [7*k+i for k in range(4)]]
+                    right_slice = kernel[[7*k+j for k in range(4)], :]
+                    derivative = left_slice*arrow*right_slice
+                    columns[weight].append(sp.Matrix([derivative[a, b]
+                                                      for a, b in positions[weight]]))
+        return rank, sum(field(sp.Matrix.hstack(*block)).rank() for block in columns.values())
+
+    expected = Counter({
+        ('star', 20, 32): 24, ('star', 20, 33): 4, ('star', 20, 38): 4,
+        ('tree', 20, 33): 48, ('tree', 20, 34): 24, ('tree', 20, 38): 24,
+        ('full', 20, 34): 12, ('full', 20, 38): 12, ('diamond', 21, None): 48,
+    })
+    for ratio in (sp.Integer(7), sp.Integer(2), sp.Rational(13, 11)):
+        eigenvalues = (sp.S.One, -sp.S.One, ratio, -ratio)
+        diagonal = sp.diag(*eigenvalues)
+        forms = []
+        for size in (1, 2, 3):
+            for targets in combinations(range(4), size):
+                edges = [(i, j) for i, j in product(targets, range(4)) if j not in targets]
+                weights = [int(i in targets) for i in range(4)]
+                central = sp.zeros(4)
+                for edge in edges:
+                    central[edge] = 1
+                if size != 2:
+                    forms.append(('star', central, weights))
+                    continue
+                for edge in edges:
+                    tree = central.copy()
+                    tree[edge] = 0
+                    forms.append(('tree', tree, weights))
+                central[edges[-1]] = parameter
+                forms.append(('full', central, weights))
+        for low, high in permutations(range(4), 2):
+            middle = sorted(set(range(4))-{low, high})
+            weights = [1]*4
+            weights[low], weights[high] = 0, 2
+            central = sp.zeros(4)
+            m, n = middle
+            central[m, low] = central[n, low] = central[high, m] = 1
+            dl, dm, dn, dh = (eigenvalues[i] for i in (low, m, n, high))
+            coefficient_m = 1/(dm-dh)-1/(dl-dm)
+            coefficient_n = 1/(dn-dh)-1/(dl-dn)
+            central[high, n] = -coefficient_m/coefficient_n
+            forms.append(('diamond', central, weights))
+
+        results = Counter()
+        for label, central, weights in forms:
+            first = (central, diagonal, sp.eye(4))
+            for eigenvalue in eigenvalues:
+                second = (second_x, second_y, sp.diag(-eigenvalue*shift, 1))
+                rank, petri = rank_pair(first, weights, second)
+                results[label, rank, petri] += 1
+        assert results == expected, (ratio, results)
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -820,6 +926,7 @@ def main(repo_root):
     check_rank_three_line_stable_factors()
     check_rank_three_line_repeated_three_factor()
     check_rank_three_line_last_partition()
+    check_four_lines_two_lines_one_generator()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -938,6 +1045,7 @@ def main(repo_root):
         'rank_three_line_stable_factor_ranks_checked':True,
         'rank_three_line_repeated_three_factor_excluded':True,
         'rank_three_line_last_partition_excluded':True,
+        'four_lines_two_lines_one_generator_cases_excluded':600,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
