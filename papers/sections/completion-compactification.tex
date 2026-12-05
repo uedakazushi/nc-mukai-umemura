@@ -9361,6 +9361,57 @@ $\rank F(p)+\rank D(p)\le1$ を強制する．
 指定評価階数三を加えると全縮約階数二十に達するので，第一縮約連結は零である．
 \end{proof}
 
+\begin{corollary}[張りの和が十の一次外積に対する第一連結]
+\label{sep:both-zero-marked-rank-three-linear-bezout-saturated}
+前命題で $r_0+s_0=4$ とする．外側の正方 net $D,F$ は，
+同じ一般方向 $x$ の評価を単位行列とすると，残りの二矢印が可換である．
+第一の一次因子が部分なら $W=D$，商なら $W=F^{\mathsf T}$ とし，
+対応する外積因子をそれぞれ $P=A,B$ とする．
+$W=xI+yM+zR$ と書く．第一拡大行の係数を $(\alpha,\gamma,\delta)$ とすると
+\[
+ \operatorname{im}(\alpha I+\gamma M+\delta M^2)\subset\operatorname{im}R.
+\]
+$f_h(x,y)=\alpha y^2-\gamma xy+\delta x^2$ とおく．$R=0$ なら $P\mid f_h$．
+$\rank R=1$ なら，$M,R$ の $\operatorname{im}R$ 上のスカラーを $\mu,\rho$ として
+$P\mid f_h(x,y)(x+\mu y+\rho z)$ である．
+従って選ばれた側の原始核次数が四なら $R\ne0$ で，$P$ は後者の積の定数倍である．
+さらに $P=B$ の場合は $\rho=0$ で，$x+\mu y$ は $P$ の重因子となる．
+\end{corollary}
+\begin{proof}
+前命題のブロック順序で，交代縮約も三ブロック下三角である．
+階数十七への下界 $2s_0+9+2r_0$ が等号なので，
+$D,F$ の縮約階数はそれぞれ $2s_0,2r_0$ である．
+可逆な一般評価を単位行列にし，それを使って二組のピボットを消去すると，
+残りは他の二矢印の交換子である．従って両組は可換である．
+同じ階数等号により，縮約核から最上段対角ブロック $D$ の縮約核への射影は全射である．
+実際，その像の余次元は，下側の二ブロックを含む部分と商の間の縮約連結の階数であり，
+階数等号はこの連結を零にする．転置して最下段の $F$ にも同じことを適用できる．
+
+第一の一次因子が商の場合は全体を転置して第一拡大行を用いる．
+第一縮約連結は零なので，その値を商 $W$ の指定余核に射影する．
+縮約核が商の縮約核 $(Rv,v,Mv)$ に全射するため，
+定理~\ref{sep:both-zero-marked-rank-three-linear-kernel-excluded} と同じ行の計算から
+$\operatorname{im}(\alpha I+\gamma M+\delta M^2)\subset\operatorname{im}R$ を得る．
+係数三つは同時には零でない．
+
+$R=0$ の場合，$f_h(x,y)W^{-1}$ は多項式行列である．
+実際，$M$ を代入した二次式が零であり，$f_h(x,y)$ と
+$y^2(\alpha I+\gamma M+\delta M^2)$ の差は $xI+yM$ の多項式倍である．
+階数一の場合，$\operatorname{im}R$ で割った商では $R$ が零で，
+同じ計算により $f_h$ がその商での逆行列の分母を消す．
+$W$ を $\operatorname{im}R$ に沿ったブロック上三角に書くと，
+上側対角の一次式 $x+\mu y+\rho z$ を追加で掛ければ全逆行列が多項式になる．
+
+いずれの場合も，このような逆行列の分母を消す多項式 $Q$ は $P$ で割れる．
+実際，対象側の原始核恒等式は $W^{\mathsf T}V=-P H$ と書ける．
+$Q$ は転置の逆行列の分母も消すので，これを用いると
+$P$ が $QV$ の各成分を割り，原始性から $P\mid Q$ となる．
+次数三の $P=B$ は指定方向 $z$ に依存しないから，$\rho=0$ である．
+この場合 $R^2=0$ であり，$R$ は商から $\operatorname{im}R$ への全射を誘導する．
+これは $M$ と両立するため，商の $M$ も固有値 $\mu$ を持つ．
+従って $\alpha+\gamma\mu+\delta\mu^2=0$ となり，$x+\mu y$ は $f_h$ を割る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
