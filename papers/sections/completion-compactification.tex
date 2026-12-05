@@ -10472,6 +10472,48 @@ $A,B$ は一次式である．
 従ってどちらも $f_h$ は重根を持つ．これが $A,B$ の共通の支持である．
 \end{proof}
 
+\begin{corollary}[右側二次系の五行型では片側二次核が必要]
+\label{sep:both-zero-marked-rank-three-rank-three-quadratic-system-five-rows-cubic-excluded}
+命題~\ref{sep:both-zero-marked-rank-three-rank-three-quadratic-system-five-rows} の
+五行型で両核が三次となる AS 候補は存在しない．
+\end{corollary}
+\begin{proof}
+前命題の特殊型を考える．必要なら全体を転置して第一の一次因子を部分とし，
+二変数の座標を選んで $H=\left(\begin{smallmatrix}0&1\\2&0\end{smallmatrix}\right)$ とする．
+前命題の第一連結の条件から第一拡大行は $(0,0,1)$ に比例し，
+両外側の一次因子は $x$ に比例する．行と列を並べ替え，外側の非零スカラーを吸収すると
+第二 net は
+\[
+ \begin{pmatrix}
+ x&0&0\\ C&U_*&0\\ G&E&x
+ \end{pmatrix}
+\]
+となる．$U_*$ の係数基底は $(x^2,xy,y^2,xz,yz)$ とする．
+指定評価で $U_*$ の階数三が全階数を使うから，$E_z$ は $U_*(p)$ の行空間に入る．
+最後の行に中央の行を加えて $E_z=0$ にし，最後の列を中央の列に加えて $E_x=0$ にする．
+この後，指定評価の階数三は $G_z=0$ をも強制するので，最後の行は指定余核の座標を与える．
+$E_y=(d_1,d_2,d_3,d_4,d_5)$ と書く．
+
+前命題の $U_*$ の縮約核には，$(z,x,y)$ の順に
+$(-e_5,-e_2,e_3)$ がある．これは同命題の
+五次係数行列の $B_*,X,Y$ を代入して直接確認できる．
+この元は最初の一次因子への入力を零とし，最後の一次因子への入力を加えることで
+全第二縮約核へ持ち上がる．実際，中央と最後の二ブロックの縮約階数は
+対角階数の和 $13+2$ に等しく，その縮約連結は零である．
+この持ち上げに対し，最後の行の縮約の第二出力成分を考える．
+最後の一次因子は $x$ であり，第二出力成分は常に零なので，
+$E_z=E_x=0$ を使うと残る条件は
+$-E_y(-e_5)=d_5=0$ である．
+第一拡大行の値は $y$ 矢印を $y$ 入力成分に適用したものである．
+最後の一次因子の $y$ 矢印は零だから，最後の行での値は $E_y e_3=d_3$ である．
+指定余核への第一連結の消滅により $d_3=0$ を得る．
+
+右核は $(0,x\mathbf m,L)$ と書け，$\mathbf m=(x^2,xy,y^2,xz,yz)^{\mathsf T}$ である．
+最後の行の核恒等式は $L=-E(t)\mathbf m(t)$ である．
+$x=0$ 上でこの右辺は $-d_3y^3-d_5y^2z=0$ となり，
+$L$ も $x$ で割れるため原始性に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
