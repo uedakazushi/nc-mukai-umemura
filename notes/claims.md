@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.147 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.148 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -247,6 +247,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四・六張りの平方因子型で部分向きを排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-sub-excluded` | 部分向きでは第一連結と核の独立性から唯一の標準形を得る。その末端 Petri 階数は37。 |
 | 四・六張りの平方因子型で非零指定矢印は二次元束に属する | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-pencil` | 指定矢印が非零なら一次元の冪零束を排除。二次元束では右核恒等式の H₃ は外側一次因子を法として y² の非零倍。 |
 | 四・六張りの平方因子型で非零指定矢印を排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-excluded` | 二次元束で第一連結は u=0、v=w を強制し、左核の外側成分が外側商の一次式で割れる。 |
+| 一次外積で四・六張りを排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-excluded` | 指定評価零の最後の型を二族に正規化し、各々の末端 Petri 階数は有理関数体上で36。一定階数上で全点を排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

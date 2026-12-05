@@ -12079,6 +12079,71 @@ $-b_1+b_2+C_y^{\mathsf T}(T_2-T_1)=C_y^{\mathsf T}T_2$ である．
 左核は原始二次にならない．
 \end{proof}
 
+\begin{theorem}[一次外積で四・六張りを排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-excluded}
+一次外積で左右の核の張りの次元対が $(4,6)$ である AS 候補は存在しない．
+\end{theorem}
+\begin{proof}
+両二次核は定理~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic-excluded}
+で排除されている．前系までにより残る三次核側は商向きの平方因子型で，
+$F=xI_3+yM$，$M=e_1e_2^{\mathsf T}$ に取れる．四次元側の外側商 $\ell$ が
+指定点を通る場合は $\ell=x+y$，通らない場合は $\ell=x+z$ とする．
+転置後の第一拡大行は $(0,0,1)$ である．
+
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark}
+から，$E_z e_1=0$，$M(E_y e_1+E_z e_3)=0$ である．
+従って $H=E(t)t$ の第二成分は $x=0$ 上で $y^2$ の倍数であり，
+第三成分とは独立である（右核の下二成分は $-xH_2,-xH_3$ である）．
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-sub-excluded} と同じ
+中心化群と分裂変更を使って，$H=(0,y^2,zy)^{\mathsf T}$ に正規化できる．
+実際，下二成分を $x=0$ 上で $y^2,zy$ に取り，各 $x$ 倍数を除いた後，
+第一成分に残る $y^2,zy$ を下二成分で消せる．
+従って $E_z=e_3e_3^{\mathsf T}$，$E_x=0$，$E_y=e_2e_3^{\mathsf T}$ に取れる．
+$C_x=0$，$C_z=d e_1$，$C_y=(u,v,w)^{\mathsf T}$ とする．
+$C_z$ の正規化には，$\ell=x+y$ の場合は $B_K$，$\ell=x+z$ の場合は $B_K-X_K$ を用いる．
+
+転置して上段の縮約核 $(0,a,M^{\mathsf T}a)$ の持ち上げを考える．
+中央への持ち上げは標準交代の縮約方程式から
+\[
+ T_0=(-a_3/2,0,0)^{\mathsf T},\quad
+ T_1=(0,-a_3/2,0)^{\mathsf T},\quad
+ T_2=(-a_2,0,a_3/2)^{\mathsf T}
+\]
+である．最下段への持ち上げを $(b_0,b_1,b_2)$ とする．
+$\ell=x+y$ なら直接の分裂変更で $G_x=G_y=0$ とできる．
+$G_z=g$ とおくと，最下段の第二・第三縮約成分の和から
+\[
+ 0=-C_y^{\mathsf T}T_0+C_z^{\mathsf T}(T_2-T_1)+g^{\mathsf T}(M^{\mathsf T}-I)a
+\]
+を得る．従って $g=(-d,-d,u/2)^{\mathsf T}$ である．
+$\ell=x+z$ なら $G_x=G_z=0$ とし，$G_y=j$ とおける．
+最下段の第一・第二縮約成分の和から
+\[
+ 0=C_y^{\mathsf T}(T_1-T_0)+C_z^{\mathsf T}T_2+j^{\mathsf T}a
+\]
+を得るので $j=(0,d,(v-u)/2)^{\mathsf T}$ である．
+いずれの場合も残る二式は最下段の持ち上げを決める式であり，
+従ってこの表示の族では第二縮約は階数十七で一定である．
+
+転置した第一拡大行の最上段成分は $(M^{\mathsf T})^2a=0$ であり，
+中央成分 $Y_K^{\mathsf T}T_2+E_y^{\mathsf T}M^{\mathsf T}a$ の第一成分は零である．
+$\ell=x+z$ の場合，指定像は $K$ の中央第一成分が零の平面に射影し，
+最下段全体を含む．$\ell=x+y$ の場合も，$(d,u)\ne(0,0)$ の開集合では同じである．
+実際，この開集合で指定評価階数は三であり，中央への射影の階数は二である．
+$(d,u)=(0,0)$ では指定評価階数二となるので候補から外れる．
+従って第一連結は各族のこの範囲で零となる．
+ここでは最下段自身の縮約核への第一拡大行の値も指定像に入る．
+以上により両族の候補域で全縮約は階数二十で一定である．
+
+第一 net の最下行を $(z,x,y)$ の順に
+$(0,0,0,1),(0,0,0,0),(0,0,1,0)$ とする．
+二族の表示を代入した末端 Petri 写像の階数は，
+ともに有理関数体 $\mathbb Q(d,u,v,w)$ 上で三十六である（再現スクリプト参照）．
+全縮約核・余核は一定階数の開集合上のベクトル束なので，
+各点で末端 Petri 階数は三十六以下である．
+これは末端条件~\eqref{rec:terminal-gate} に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

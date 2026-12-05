@@ -952,4 +952,8 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 
 ### 11.162. 張り (4,6) の平方因子型で非零指定矢印を排除
 
-`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-excluded`。二次元束で H₃=y²、E_x=0 とし、転置の第一連結の中央第一成分から E_z の B=−2、D=2A を得る。最下段成分から u=0、v=w となり、左核の外側成分は y(x+y) の倍数。左核が原始二次であることに反する。指定評価零のみが残る。
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-excluded`。二次元束で H₃=y²、E_x=0 とし、転置の第一連結の中央第一成分から E_z の B=−2、D=2A を得る。最下段成分から u=0、v=w となり、左核の外側成分は y(x+y) の倍数。左核が原始二次であることに反する。指定評価零は次項で排除する。
+
+### 11.163. 一次外積で張り (4,6) を全排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-excluded`。最後の平方因子・商向き・指定評価零で H=(0,y²,zy)。一次商が指定点を通る場合と通らない場合の二族は全縮約階数20、末端 Petri 階数36を有理関数体上で得る。一定階数上の半連続性から特殊点も全排除。
