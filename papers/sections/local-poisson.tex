@@ -2876,6 +2876,83 @@ $\beta_z$ は次数零なので核と余核の重みは同じである．
 合計階数が六であるから，重みは高々七つである．
 \end{proof}
 
+\begin{proposition}[四直線と二直線の境界での第二 net の巡回性]
+\label{loc:jordanian-boundary-four-lines-two-lines-cyclic}
+Proposition~\ref{loc:jordanian-boundary-four-lines-two-lines-normal-form} の状況で，
+同時転置を許せば第二 net は
+\[
+ \beta_x=\begin{pmatrix}I_6&0\\0&0\end{pmatrix},\qquad
+ \beta_y=\begin{pmatrix}Y&u\\0&0\end{pmatrix},\qquad
+ \beta_z=\begin{pmatrix}Z&0\\0&1\end{pmatrix}
+\]
+と書ける．$Y,Z$ はある共通の次数分解で次数一であり，
+六次元の部分表現 $M=(I_6,Y,Z)$ の縮約階数は十六である．
+$Y,Z$ が生成する単位的代数は六次元の連結な次数付き代数であり，
+$M$ の空間は $u$ を単位元と同一視した左正則加群である．
+その次数一部分が一次元なら，ある $d_i\in\{1,-1,\rho,-\rho\}$ について
+$Y=J_6$，$Z=-d_iJ_6$ とでき，$u$ は Jordan 鎖の始点に取れる．
+\end{proposition}
+\begin{proof}
+Corollary~\ref{loc:jordanian-boundary-four-lines-two-lines-second-weights}
+により $\beta_x$ の核と余核は同じ重み $j$ にあり，
+核から余核への $\beta_z$ は同型である．
+核の補空間と像を $\beta_x$ で同一視して $\beta_x=\operatorname{diag}(I_6,0)$ とする．
+核の $\beta_z$ による像を target の補空間に選び，
+source の補空間を $\beta_z$ のその座標が零となるように選べば，
+重みを保ったまま $\beta_z=\operatorname{diag}(Z,1)$ とできる．
+また $\beta_y$ の右下成分は零であるから
+$\beta_y=\bigl(\begin{smallmatrix}Y&u\\v&0\end{smallmatrix}\bigr)$ と書ける．
+六次元の空間では source の重みを用いると，$Y,Z$ は重みを一つ上げ，
+$u$ は重み $j+1$，$v$ は重み $j$ にしか成分を持たない．
+
+$\beta_x,\beta_z$ と可換な自己準同型は，両頂点で
+$\operatorname{diag}(A,d)$ の形であり，$AZ=ZA$ である．
+全矢印と可換であるには，さらに $AY=YA$，$Au=du$，$vA=dv$ が必要である．
+六次元空間の最低・最高重みを $m,n$ とすると，
+最低重みから最高重みへの非零写像を他で零とした $A$ は $Y,Z$ と可換である．
+もし $m\ne j+1$ かつ $n\ne j$ なら，$Au=0$，$vA=0$ なので
+$d=0$ として非スカラー自己準同型が得られ，矛盾する．
+従って $m=j+1$ または $n=j$ である．
+前者では $v=0$，後者では $u=0$ である．
+後者は転置によって前者へ移るので，以下 $v=0$ とする．
+このとき $u$ は零でなく，重み $j+1$ が一次元である．
+実際，さもなくば $u$ を殺す上のような写像 $A$ が取れる．
+
+$Y,Z$ が正次数なので，$M$ の安定因子はすべて $x$ であり，
+残る商は一次因子 $z$ である．その縮約は $I_4$ で可逆なので，
+全縮約階数二十は $\rank\kappa_M=16$ を与え，固定 $M,z$ の全拡大で保たれる．
+Euler 形式と $\Hom(z,M)=0$ から $\dim\Ext^1(z,M)=6$ である．
+$z$ は組成因子として一度しか現れないので，商とその核は中間項から一意に復元される．
+従って固定 $M,z$ の非零拡大の同型軌道は射影空間で
+高々 $\dim\End(M)-1$ 次元である．
+末端条件が満たされるとこの軌道が階数二十の fiber で開になるため，
+五次元の射影拡大空間で開でなければならない．
+ゆえに $\dim\End(M)\ge6$ である．
+
+$u$ は $Y,Z$ で六次元空間を巡回生成する．
+実際，生成する部分空間が真なら，その商から一次因子 $x$ への射と，
+$x$ から $M$ への射を合成して，$u$ を殺す非零自己準同型を得る．
+これは上の $d=0$ の条件を満たし，第二 net の Schur 性に反する．
+従って $A\mapsto Au$ は $\End(M)$ から六次元空間への単射であり，
+次元の下界と合わせて同型となる．
+生成代数 $\mathcal B=\mathbb C\langle Y,Z\rangle$ の $u$ での評価も同型である．
+全射性は巡回性による．$b u=0$ なら任意の $A\in\End(M)$ について
+$bAu=Abu=0$ であり，評価の全射性から $b=0$ である．
+従って $\mathcal B$ は六次元で，その次数零部分はスカラー，$Y,Z$ は次数一であり，
+$M$ はその左正則加群である．
+
+次数一が一次元なら，$\mathcal B$ は $\mathbb C[t]/(t^6)$ であり，
+$Y=aJ_6,Z=bJ_6$ となる．$B=aD+bI_4$ が可逆なら，
+$\kappa_M=X\otimes I_6+B\otimes J_6$ は，
+$\mathbb C[t]/(t^6)$ 上の行列 $X+tB$ として階数を計算できる．
+定数倍を除いてその行列式は $t^4$ である
+（$X$ は重みを一つ上げ，$B$ は重み零である）．
+従って Smith 標準形の四つの付値の和は四で，各付値は六未満である．
+縮約階数は $24-4=20$ となり，必要な十六に反する．
+従って $B$ は特異であり，$a\ne0$，$b/a=-d_i$ である．
+次数一の生成元を $Y$ に取り直せば最後の表示を得る．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
