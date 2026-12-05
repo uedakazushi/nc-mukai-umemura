@@ -1856,11 +1856,24 @@ def check_bicubic_last_pairing_forms():
     return [len(excluded),sum(len(minors) for _,_,minors in charts)]
 
 
+def quadratic_bezout_arrows(f,g,q,r):
+    x,y,_ = q
+    u,v,_ = r
+    monomials = [(i,j,2-i-j) for i in range(3) for j in range(3-i) if i+j >= 1]
+    swap = dict(zip(q,r))
+    h = sp.cancel((f*g.xreplace(swap)-g*f.xreplace(swap))/(x*v-y*u))
+    arrows = []
+    for i,j in ((1,2),(2,0),(0,1)):
+        polynomial = sp.Poly(h*(q[i]*r[j]-q[j]*r[i]),*q,*r)
+        arrows.append(sp.Matrix(5,5,lambda i,j:
+            polynomial.coeff_monomial(monomials[i]+monomials[j])))
+    return arrows
+
+
 def check_quadratic_bezout_five_extensions():
     """Check the two connecting conditions and the quotient action."""
     x,y,z = q = sp.symbols("x y z")
     u,v,w = r = sp.symbols("u v w")
-    monomials = [(i,j,2-i-j) for i in range(3) for j in range(3-i) if i+j >= 1]
     extension = sp.Matrix(5,2,sp.symbols("E:10"))
     variables = list(extension)
     zero = sp.zeros(5)
@@ -1871,14 +1884,7 @@ def check_quadratic_bezout_five_extensions():
     )
     checked = 0
     for f,g,(a,b,c),matrices in cases:
-        swap = dict(zip(q,r))
-        h = sp.cancel((f*g.xreplace(swap)-g*f.xreplace(swap))/(x*v-y*u))
-        arrows = []
-        for i,j in ((1,2),(2,0),(0,1)):
-            polynomial = sp.Poly(h*(q[i]*r[j]-q[j]*r[i]),*q,*r)
-            arrows.append(sp.Matrix(5,5,lambda i,j:
-                polynomial.coeff_monomial(monomials[i]+monomials[j])))
-        X,Y,B = arrows
+        X,Y,B = quadratic_bezout_arrows(f,g,q,r)
         contraction = sp.BlockMatrix([[zero,Y,-X],[-Y,zero,B],[X,-B,zero]]).as_explicit()
         kernel, = contraction.nullspace()
         assert kernel[:5,:].is_zero_matrix
@@ -1945,6 +1951,55 @@ def check_quadratic_bezout_five_extensions():
                 assert rank(sp.Matrix.hstack(*petri)) == 36
             checked += 1
     return checked
+
+
+def check_quadratic_bezout_cubic_kernels():
+    """Check the two decisive residual entries in the three outer charts."""
+    x,y,z = q = sp.symbols("x y z")
+    r = sp.symbols("u v w")
+    p0,p1,q0,q1,rho = variables = sp.symbols("p0 p1 q0 q1 rho")
+    zero = sp.zeros(5,1)
+    skew = (
+        sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]]),
+        sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]]),
+        sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]]),
+    )
+    charts = (
+        (y*y-x*x,x*y,(1,0,-1),1,1,(21,25),20),
+        (y*y-x*x,x*y,(1,0,-1),1,-1,(21,25),20),
+        (x*x,y*y,(0,0,1),0,0,(23,24),13),
+    )
+    for f,g,(a,b,c),alpha,beta,rows,column in charts:
+        X,Y,B = quadratic_bezout_arrows(f,g,q,r)
+        second = (
+            B.row_join(sp.zeros(5,2)).col_join(sp.zeros(2,7)),
+            X.row_join(sp.zeros(5,2)).col_join(
+                sp.zeros(2,5).row_join(sp.Matrix([[0,1],[1,0]]))),
+            Y.row_join(zero).row_join(sp.Matrix([p0,p1,0,0,0])).col_join(
+                sp.Matrix([[0,0,0,0,0,0,alpha],
+                           [q0,q1,0,0,0,beta,rho if alpha == beta else 0]])),
+        )
+        first = [
+            arrow.row_join(sp.zeros(3,1)).col_join(sp.Matrix([row]))
+            for arrow,row in zip(skew,((0,0,0,1),(0,a,0,0),(0,b,c,0)))
+        ]
+        total = sum((sp.kronecker_product(t,arrow) for t,arrow in zip(first,second)),
+                    sp.zeros(28))
+        constant = total.subs(dict.fromkeys(variables,0))
+        _, pivot_columns = constant.rref()
+        _, pivot_rows = constant.extract(range(28),pivot_columns).T.rref()
+        assert len(pivot_rows) == len(pivot_columns) == 20
+        assert set(rows).isdisjoint(pivot_rows) and column not in pivot_columns
+        base = constant.extract(pivot_rows,pivot_columns)
+        inverse = base.inv()
+        perturbation = inverse*(total.extract(pivot_rows,pivot_columns)-base)
+        assert (perturbation**4).is_zero_matrix
+        pivot_inverse = (sp.eye(20)-perturbation+perturbation**2-perturbation**3)*inverse
+        residual = (total.extract(rows,[column])
+                    -total.extract(rows,pivot_columns)*pivot_inverse
+                    *total.extract(pivot_rows,[column]))
+        assert residual.applyfunc(sp.expand) == sp.Matrix([-p0,-p1])
+    return len(charts)
 
 
 def main(rational=False):
@@ -2069,6 +2124,7 @@ def main(rational=False):
         'bicubic_mixed_linear_coefficient_checks_Q': check_bicubic_mixed_linear_coefficients(),
         'bicubic_last_pairing_forms_Q': check_bicubic_last_pairing_forms(),
         'quadratic_bezout_five_extension_cases_Q': check_quadratic_bezout_five_extensions(),
+        'quadratic_bezout_cubic_kernel_cases_Q': check_quadratic_bezout_cubic_kernels(),
         'AS': False,
     }, indent=2))
 
