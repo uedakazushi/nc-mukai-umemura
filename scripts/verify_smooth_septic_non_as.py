@@ -1489,6 +1489,34 @@ def check_higher_three_five_residual():
     return expected.cols
 
 
+def check_cubic_rank_one_first_row():
+    """Check the projected hyperplane and the first-row binary cubic coefficients."""
+    beta = sp.Matrix(1,4,sp.symbols("beta:4"))
+    gamma = sp.Matrix(1,4,sp.symbols("gamma:4"))
+    delta = sp.Matrix(1,4,sp.symbols("delta:4"))
+    a0,b0,c0,d0,mu,nu,rho = sp.symbols("A B C D mu nu rho")
+    v1 = sp.Matrix((a0,b0,c0,mu))
+    v2 = sp.Matrix((b0,c0,d0,nu))
+    equations = sp.Matrix([(beta*v1)[0]-gamma[3]*rho,
+                           (beta*v2)[0]-delta[3]*rho,
+                           (delta*v1-gamma*v2)[0]])
+    left = sp.Matrix([[delta[3],-gamma[3],-beta[3]]])
+    assert (left*equations.jacobian([mu,nu,rho])).applyfunc(sp.expand).is_zero_matrix
+    expected = sp.Matrix([[
+        delta[3]*beta[0]-beta[3]*delta[0],
+        delta[3]*beta[1]-gamma[3]*beta[0]-beta[3]*(delta[1]-gamma[0]),
+        delta[3]*beta[2]-gamma[3]*beta[1]-beta[3]*(delta[2]-gamma[1]),
+        -gamma[3]*beta[2]+beta[3]*gamma[2]]])
+    assert (left*equations.jacobian([a0,b0,c0,d0])-expected).is_zero_matrix
+    a,b,c,s,t,l0,l1 = sp.symbols("a b c s t l0 l1")
+    row = l0*(a*a0+b*b0+c*c0)+l1*(a*b0+b*c0+c*d0)
+    coefficients = sp.Matrix([row]).jacobian([a0,b0,c0,d0])
+    cubic = sp.Poly((l0*s+l1*t)*(a*s*s+b*s*t+c*t*t),s,t)
+    assert coefficients == sp.Matrix([[cubic.coeff_monomial(s**(3-i)*t**i)
+                                         for i in range(4)]])
+    return coefficients.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1601,6 +1629,7 @@ def main(rational=False):
         'linear_side_deformation_coefficient_dimension_Q': check_linear_side_deformation(),
         'two_three_pairing_jordan_contraction_ranks_Q': check_two_three_pairing_jordan_types(),
         'higher_three_five_residual_conditions_Q': check_higher_three_five_residual(),
+        'cubic_rank_one_first_row_coefficients_Q': check_cubic_rank_one_first_row(),
         'AS': False,
     }, indent=2))
 
