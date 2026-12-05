@@ -2312,6 +2312,34 @@ def check_four_six_square_cubic_quotient_terminal_petri():
     return results
 
 
+def check_four_five_quadratic_terminal_petri():
+    """Check the nonsplit doubled quotient normal form, over the rationals."""
+    e1, e2, e3 = (sp.eye(3)[:, index] for index in range(3))
+    skew = (e2*e3.T-e3*e2.T, e3*e1.T-e1*e3.T, e1*e2.T-e2*e1.T)
+    zero_column = sp.zeros(3, 1)
+    first = [
+        arrow.row_join(zero_column).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, -1, 1, 0)))
+    ]
+    extension = sp.Matrix([[0, 0, 1], [1, 0, 0]])
+    directions = zip(
+        (sp.Matrix([[0, 0], [1, 0]]), sp.eye(2), sp.eye(2)), skew,
+        (e1*sp.Matrix([[1, 0]]), sp.zeros(3, 2), sp.zeros(3, 2)),
+        (sp.Matrix([[-1, 0], [0, 0]]), sp.zeros(2), sp.zeros(2)),
+        (sp.zeros(2, 3), sp.zeros(2, 3), extension),
+    )
+    second = []
+    for index, (quotient, middle, column, corner, edge) in enumerate(directions):
+        second.append(sp.BlockMatrix([
+            [quotient, sp.zeros(2, 3), sp.zeros(2)],
+            [column, middle, sp.zeros(3, 2)],
+            [corner, edge, int(index == 1)*sp.eye(2)],
+        ]).as_explicit())
+    result = terminal_petri_rank(first, second)
+    assert result == 36
+    return result
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -2808,6 +2836,7 @@ def main(rational=False):
         'four_six_distinct_cubic_terminal_petri_rank_Q': check_four_six_distinct_cubic_terminal_petri(),
         'four_six_square_cubic_sub_terminal_petri_rank_Q': check_four_six_square_cubic_sub_terminal_petri(),
         'four_six_square_cubic_quotient_terminal_petri_ranks_Q': check_four_six_square_cubic_quotient_terminal_petri(),
+        'four_five_quadratic_terminal_petri_rank_Q': check_four_five_quadratic_terminal_petri(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
