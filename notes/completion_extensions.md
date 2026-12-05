@@ -433,3 +433,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.33. 一般階数四・五のSchur第二net
 
 `sep:schur-rank-five-kernel-support`、`sep:both-zero-rank-five-at-p-excluded`。一般階数三以下はSchur性と最小・最大destabilizerで排除。一般階数四・五で一般核と矢印像の次元が等しいなら、半安定の場合は有限個の安定因子の評価で矛盾。不安定の場合は一般核が最小destabilizerに入り、一般階数四では像の次元に、五ではpencilが強制する四次元の部分に矛盾する。交代因子の縮約階数は16以上となり、一次因子の評価点の階数は4以下。
+
+### 11.34. Schur第二netの一般階数四の排除
+
+`sep:schur-rank-four-excluded`、`sep:rank-five-one-dimensional-characters`、`sep:both-zero-rank-five-at-p-three`。補方向のpencilはVU=0。一般階数四なら各pencilの正の最小指数が階数三以上を強制し矛盾。一般階数五で核の像が三次元なら一次元部分（双対では商）の矢印比が正次元に動く。両方が正次元なら射影平面で交わり非スカラー自己準同型を生む。半安定では両者は有限。従って両判別式零の指定点は階数≤3、半安定なら≤2。

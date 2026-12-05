@@ -2994,6 +2994,85 @@ $\rank\kappa_{T,\beta}\ge2\cdot5+3+3=16$ を得る．
 一次因子の縮約階数 $\rank\beta(p)$ を加えても二十以下でなければならないので，結論が従う．
 \end{proof}
 
+
+\begin{proposition}[Schur 第二 net の一般階数四の排除]
+\label{sep:schur-rank-four-excluded}
+次元 $(7,7)$ の Schur な三矢印 net の一般階数は五以上である．
+\end{proposition}
+\begin{proof}
+命題~\ref{sep:schur-rank-five-kernel-support} により，一般階数四だけを排除すればよい．
+一般評価を $\operatorname{diag}(I_4,0_3)$ とし，
+補方向の pencil を
+\[
+ \begin{pmatrix} A(s,t)&U(s,t)\\ V(s,t)&0\end{pmatrix}
+\]
+と書く．階数四以下の接条件から右下は零である．
+最初の評価の $x$ 倍を加えて Schur 補を取ると
+$V(s,t)(xI_4+A(s,t))^{-1}U(s,t)=0$ なので，
+$x^{-1}$ の係数から $V(s,t)U(s,t)=0$ を得る．
+従って二つの一般階数の和は四以下である．
+
+ところが前命題から，一般評価の右核の全矢印像の和は少なくとも四次元である．
+よって $U$ の二係数の像は四次元を張り，共通核は Schur 性により零である．
+一般階数を $a$ とすれば，$4\times3$ pencil $U$ の
+右・左最小指数の個数は $3-a,4-a$ であり，それらは全て正である．
+よって $a\ge(3-a)+(4-a)$ なので $a\ge3$ である．
+$V$ にも双対に同じ下界が成り立ち，階数和が四以下であることに反する．
+\end{proof}
+
+\begin{proposition}[一般階数五における核の像と一次元因子]
+\label{sep:rank-five-one-dimensional-characters}
+次元 $(7,7)$ の Schur net の一般階数を五とし，
+一般の左右核の全矢印像の和の次元をそれぞれ $s,t$ とする．
+すると $s,t\in\{3,4\}$ で，$s+t\ge7$ である．
+半安定な場合は $s=t=4$ である．
+\end{proposition}
+\begin{proof}
+一般評価を $\operatorname{diag}(I_5,0_2)$ とし，
+前命題と同じ記号で補方向の pencil を取る．ここでも $VU=0$ である．
+命題~\ref{sep:schur-rank-five-kernel-support} と，
+$U$ および $V^{\mathsf T}$ の source が二次元で矢印が二本であることから，
+$s,t$ はそれぞれ三または四である．
+
+$s=3$ と仮定する．$U$ をその像の和である三次元空間 $E$ に値を持つ
+$3\times2$ pencil とみなす．
+共通核は零であり，像は $E$ を張るので，階数一の pencil の
+共通核または共通像の議論から，一般階数は二である．
+左最小指数は正で，一または二である．
+二であれば $E$ 上で $U$ を殺す次数一以下の多項式行は存在しない．
+しかし $VU=0$ であるから，このとき $V$ の両係数は $E$ を殺すことになり，
+$t\le5-3=2$ となって矛盾する．
+従って左最小指数は一で，残る部分は一次元の正則 block である．
+その始点と終点の直線は元の net の $(1,1)$ 部分を与え，
+その矢印比が定める直線は評価点 $q$ を通る（$\beta(q)$ が始点を殺す）．
+双対に $t=3$ なら，同じ性質を持つ $(1,1)$ 商が得られる．
+
+全ての $(1,1)$ 部分の矢印比の集合を $Z_{\rm sub}$，
+全ての $(1,1)$ 商の矢印比の集合を $Z_{\rm quo}$ とする．
+これらは矢印係数の双対射影平面の閉部分集合である．
+部分または商の二つの頂点の直線（商の場合は余次元一の核）を取る
+固有な旗スキーム上で，矢印比が射を定めるためである．
+三つの矢印が同時に零になることは，共通核および共通左核がないことから排除される．
+両集合が同じ点を持てば，同型な一次元商から一次元部分を経由して
+階数一の非零自己準同型が生じるので，Schur 性に反する．
+他方，$s=3$ なら一般の $q$ を通る直線が $Z_{\rm sub}$ から得られるので
+$\dim Z_{\rm sub}\ge1$ である．同様に $t=3$ なら $\dim Z_{\rm quo}\ge1$ である．
+射影平面の二つの正次元閉集合は交わるので，$s=t=3$ は不可能である．
+半安定なら一次元の平衡部分および商の矢印比は固定された安定組成因子に限られ，
+両集合は有限である．従って $s=t=4$ となる．
+\end{proof}
+
+\begin{corollary}[両判別式が恒等零で第二の一般階数が五の場合の指定点]
+\label{sep:both-zero-rank-five-at-p-three}
+命題~\ref{sep:both-zero-second-rank-four} の状況で，第二 net の一般階数が五なら，
+第一 net の一次元組成因子の評価点 $p$ で $\rank\beta(p)\le3$ である．
+第二 net が半安定なら $\rank\beta(p)\le2$ である．
+\end{corollary}
+\begin{proof}
+前命題と交代縮約の下界から，三次交代因子の縮約階数は
+$2\cdot5+s+t$ 以上である．一次因子の階数を加えて二十以下なので結論を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
