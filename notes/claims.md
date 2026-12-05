@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.46 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.47 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -48,6 +48,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数三の直線型の第二 pencil | `loc:jordanian-boundary-line-rank-three-pencil` | 第一の四根に対応する第二pencilの階数和は高々20。安定な第二netではpencil一般階数5または6。6なら左右最小指数一、四点で階数5、隣接連結写像は零。特異二因子の重み差1–3で正則因子の重みは二択。 |
 | 安定階数六の第二pencilの全排除 | `loc:jordanian-boundary-line-pencil-rank-six-excluded` | 33重み配置のうち28は線形階数で矛盾、残る5は有理数上のGröbner基底が{1}。安定第二netのpencilは一般階数五に限る。 |
 | 安定階数五の正則部分の必要性 | `loc:jordanian-boundary-line-pencil-regular-summand` | 正則部分なしの34配置を排除。22は線形矛盾、8はGa方程式のGröbner基底が{1}、残る4もdet(X+Z)=0を加えて基底{1}。正則部分は一次元、左右最小指数は(1,1)。 |
+| 一次正則因子の根の制限 | `loc:jordanian-boundary-line-pencil-marked-roots` | 有限の非指定根は逆元変数を加えた31配置のイデアルが全て単位。無限遠は最後の配置で縮約階数22。根は0,1,2,3に限る。 |
+| 階数三の直線型の安定第二netの排除 | `loc:jordanian-boundary-line-pencil-stable-excluded` | 指定根では19個の対角pivotを消去した残余が階数一。三つの隣接写像のうち高々一つが非零。372配置をGa方程式とdet(X+Z)=0で全排除。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |

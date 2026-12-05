@@ -1978,6 +1978,78 @@ Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} によれば
 正則部分が一次元なら，四つの正の最小指数の和は四なので全て一である．
 \end{proof}
 
+\begin{corollary}[一次正則因子の根の制限]
+\label{loc:jordanian-boundary-line-pencil-marked-roots}
+Corollary~\ref{loc:jordanian-boundary-line-pencil-regular-summand} の仮定の下で，
+一次正則因子の根は，Proposition~\ref{loc:jordanian-boundary-line-rank-three-pencil}
+の正規化における $0,1,2,3$ のいずれかである．
+\end{corollary}
+\begin{proof}
+根が四点と異なるとする．第二 pencil は前の系の $L_1$ を用いて
+\[
+             Z+uY=\operatorname{diag}(L_1,L_1,f,L_1^{\mathsf T},L_1^{\mathsf T})
+\]
+と書ける．ここで有限の根 $r$ なら $f=u-r$，無限遠なら $f=1$ である．
+四点の対角縮約階数は全て五なので，隣接する核から次の余核への
+誘導写像は零である．
+五 block の最低重みを零とし，左二 block と右二 block を
+それぞれ重みの昇順に並べる．
+前の系と同様に，重みには空隙がなく，最高重みは一以上四以下である．
+また最高重み未満の各切断で左 block 数は右 block 数より多い．
+正則 block の defect は零であり，この二つの条件で重み配置は三十一通りとなる．
+
+有限の根では，次数一で pencil を保つ持上げの線形方程式は，
+各配置で定数の最大階数小行列式を持つ．
+従って多項式の基底を全ての $r$ で同時に使える．
+隣接写像の条件は四点における核と余核が正則 block を含まないので
+$r$ に依存しない．$PX-XQ=Y$ の成分に
+\[
+                  v\prod_{i=0}^3(r-i)-1=0
+\]
+を加え，$r,v$ も変数に入れる．
+\texttt{scripts/verify\_regular\_jordanian.py} の厳密計算では，
+このイデアルの有理数上の Gr\"obner 基底は
+三十一通り全てで $\{1\}$ である．
+
+無限遠では，持上げ方程式で十七通り，
+$\det(X+Z)=0$ を追加して十三通りを排除する．
+残る重みは block 順に $(0,1,2,3,4)$ であり，
+同じ計算により $X$ は $(2,2),(4,3),(5,5),(6,7)$ の四成分だけが非零である．
+それぞれは重み順に隣接する pencil block を結ぶため，
+五 block のスカラー基底変更で四成分を $-1,-2,2,1$ に正規化できる．
+この代表で縮約階数を計算すると二十二であり，必要階数二十に反する．
+\end{proof}
+
+\begin{corollary}[階数三の直線型の安定第二 net の排除]
+\label{loc:jordanian-boundary-line-pencil-stable-excluded}
+Jordanian AS 境界点の第一判別式が三本以上の異なる直線を含み，
+共通交点の第一矢印が階数三なら，第二 net は不安定または厳密半安定である．
+\end{corollary}
+\begin{proof}
+安定と仮定する．前の系により，一次正則因子の根は $0,1,2,3$ の一つである．
+縮約の四対角 block の階数はその一点で四，他の三点で五である．
+各対角 block で可逆な階数分の小行列を選ぶ．
+これらの行と列による全縮約の $19\times19$ 小行列は block 下三角で可逆である．
+消去後の残余行列は厳密な block 下三角であり，
+最初の下対角にある三つの block は，基底変換を除いて
+\[
+         \ker(Z+iY)\xrightarrow{X}\operatorname{coker}(Z+(i+1)Y),
+                  \qquad i=0,1,2
+\]
+である．実際，直下の block では中間の対角 block を経由する補正がなく，
+始点側の核と終点側の余核への射影だけが残る．
+残余行列の階数は一であり，直下の二つの異なる block がともに非零なら，
+それぞれから選んだ非零成分を対角とする二次小行列式は非零となる．
+従ってこれら三つの誘導写像のうち高々一つが非零である．
+
+前の系の三十一の重み配置それぞれで，
+四つの根と，非零を許す三つの隣接位置を選ぶ．
+この計三百七十二の場合で残る二つの隣接連結写像を零とし，
+持上げ方程式と $\det(X+Z)=0$ を課す．
+\texttt{scripts/verify\_regular\_jordanian.py} の有理数上の計算により，
+全ての場合で線形階数の矛盾または Gr\"obner 基底 $\{1\}$ を得る．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
