@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.52 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.53 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -55,6 +55,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数三の直線型の(4,4)安定商 | `loc:jordanian-boundary-line-four-four-pencil` | 一般階数三の縮約階数十候補はPetri階数8・6で排除。一般階数二の右指数二も階数11で排除。商は右指数一で、左指数と正則次元は((0,1),0)か((0,0),1)。双対も同様。 |
 | 階数三の直線型の不安定第二netの全排除 | `loc:jordanian-boundary-line-four-four-excluded` | (4,4)の残る二形の重みと階数10を確定。各族で商のPetri階数は高々5で必要階数10に反する。第二netは厳密半安定に限る。 |
 | 階数三の直線型の厳密半安定分割 | `loc:jordanian-boundary-line-semistable-partitions` | 二次安定因子なし。三次因子は縮約階数8の一型。サイズは六分割で、三分割では全一次因子xかつ階数加法。 |
+| 階数三の直線型の3+3+1排除 | `loc:jordanian-boundary-line-repeated-three-excluded` | 階数17の三次因子同士の拡大は一型。xとの階数保存拡大の射影空間が四次元で末端剛性に反する。全分割で一次因子はx。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |

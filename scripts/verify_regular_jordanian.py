@@ -632,6 +632,77 @@ def check_rank_three_line_stable_factors():
     }
 
 
+
+def check_rank_three_line_repeated_three_factor():
+    x, y, z = sp.symbols('x y z')
+    factor = sp.Matrix([[z, 0, x], [y, -x, x], [0, z, y]])
+    arrows = [factor.diff(variable) for variable in (x, y, z)]
+    shift = sp.zeros(4)
+    for i in range(3):
+        shift[i+1, i] = 1
+    first = [shift, sp.diag(0, 1, 2, 3), sp.eye(4)]
+
+    def contraction(matrices):
+        rows, cols = matrices[0].shape
+        return sum((sp.kronecker_product(arrow, matrix)
+                    for arrow, matrix in zip(first, matrices)), sp.zeros(4*rows, 4*cols))
+
+    P, Q = sp.zeros(3), sp.zeros(3)
+    P[2, 0] = Q[1, 0] = 1
+    assert [P*arrow-arrow*Q for arrow in arrows] == [arrows[1], sp.zeros(3), sp.zeros(3)]
+    contraction_factor = contraction(arrows)
+    kernel = sp.Matrix.hstack(*contraction_factor.nullspace())
+    cokernel = sp.Matrix.vstack(*(v.T for v in contraction_factor.T.nullspace()))
+    source, target = (0, 1, 1), (0, 0, 1)
+
+    def graded_matrix(target_weights, source_weights, degree, label):
+        positions = [(i, j) for i, ti in enumerate(target_weights)
+                     for j, sj in enumerate(source_weights) if ti-sj == degree]
+        variables = sp.symbols(f'{label}:{len(positions)}')
+        matrix = sp.zeros(3)
+        for (i, j), variable in zip(positions, variables):
+            matrix[i, j] = variable
+        return matrix, variables
+
+    for offset, expected in zip(range(-2, 2), (1, 2, 3, 4)):
+        entries = [graded_matrix(target, source, degree-offset, label)
+                   for degree, label in ((-1, 'x'), (0, 'y'), (0, 'z'))]
+        extension = [matrix for matrix, _ in entries]
+        lift_target, target_variables = graded_matrix(target, target, 1-offset, 'p')
+        lift_source, source_variables = graded_matrix(source, source, 1-offset, 'q')
+        variables = tuple(variable for _, uv in entries for variable in uv)
+        variables += target_variables + source_variables
+        equations = [
+            entry for i, (arrow, block) in enumerate(zip(arrows, extension))
+            for entry in (P*block-block*Q+lift_target*arrow-arrow*lift_source
+                          -(extension[1] if i == 0 else sp.zeros(3)))
+        ]
+        differential, _ = sp.linear_eq_to_matrix(equations, variables)
+        images = [
+            cokernel*contraction([block.subs(dict(zip(variables, vector)))
+                                  for block in extension])*kernel
+            for vector in differential.nullspace()
+        ]
+        assert sp.Matrix.hstack(*(image.reshape(16, 1) for image in images)).rank() == 1
+        assert next(image for image in images if image != sp.zeros(4)).rank() == expected
+
+    off_diagonal = x*sp.eye(3)[:, 2]*sp.eye(3)[0, :]
+    repeated = factor.row_join(off_diagonal).col_join(sp.zeros(3, 3).row_join(factor))
+    repeated_arrows = [repeated.diff(variable) for variable in (x, y, z)]
+    contraction_repeated = contraction(repeated_arrows)
+    assert contraction_repeated.rank() == 17
+    for subnet, quotient in ((contraction_repeated, shift), (shift, contraction_repeated)):
+        left = sp.Matrix.vstack(*(v.T for v in subnet.T.nullspace()))
+        right = sp.Matrix.hstack(*quotient.nullspace())
+        m, n = subnet.rows//4, quotient.cols//4
+        images = [
+            (left*sp.kronecker_product(arrow, sp.eye(m)[:, i]*sp.eye(n)[j, :])
+             *right).reshape(left.rows*right.cols, 1)
+            for arrow in first for i in range(m) for j in range(n)
+        ]
+        assert sp.Matrix.hstack(*images).rank() == 1
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -643,6 +714,7 @@ def main(repo_root):
     check_rank_three_line_four_four_pencils()
     check_rank_three_line_four_four_residual_petri()
     check_rank_three_line_stable_factors()
+    check_rank_three_line_repeated_three_factor()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -759,6 +831,7 @@ def main(repo_root):
         'rank_three_line_four_four_pencils_checked':True,
         'rank_three_line_four_four_residual_petri_excluded':True,
         'rank_three_line_stable_factor_ranks_checked':True,
+        'rank_three_line_repeated_three_factor_excluded':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
