@@ -3887,6 +3887,70 @@ $I_E=[C|_E,(B_{WW})_{EE}]$ を得る．これは跡の矛盾である．
 Jordan 分割は $(2,1)$ である．
 \end{proof}
 
+\begin{corollary}[二つの二重根と共通支持の評価点]
+\label{loc:jordanian-boundary-sevenfold-two-double-evaluations}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の状況で，
+正則根の重複度が $(2,2)$ とする．共通支持の評価点にある二重根は
+長さ二の Jordan block を持ち，その一般固有空間への冪単作用の核は
+その根に対応する pencil 方向である．
+さらに二つの二重根がともに共通支持の評価点にある場合は排除される．
+\end{corollary}
+\begin{proof}
+正則部分で $(Y,Z)=(-J,I_4)$ とし，二つの二次元一般固有空間を $E_1,E_2$，
+固有値を $\lambda_1,\lambda_2$ とする．前と同じく
+$S=B_{WR}$，$H=B_{LW}$，$T=B_{WW}$ と置く．
+$Y,Z$ に対応する二つの持上げの正則部分を $C_y,C_z$，
+終点の $(R,W)$ 成分を $f_y,f_z$，始点の $(W,L)$ 成分を $g_y,g_z$ とし，
+$F=(f_y,f_z)^{\mathsf T}$，$G=(g_y,g_z)$ とする．
+前二系と同じ block 方程式から $FS=I_2$，$HG=-I_2$ であり，
+$i=y,z$ に対して
+\[
+ M_i=[C_i,T]+(-Jg_i,g_i)H-S\binom{-f_iJ}{f_i},\qquad
+ (M_y,M_z)=(-J,I_4)
+\]
+を得る．二つの持上げの交換関係から
+$f_yC_z=f_zC_y$，$C_y g_z=C_z g_y$ も成り立つ．
+
+各 $E_j$ への作用は交換する冪零行列の一次元以下の空間に入る．
+正則全体への作用は前系により忠実なので，双方の像が一次元である．
+その非零生成元を $N_j$ とし $C_i|_{E_j}=c_{ij}N_j$ と書く．
+$K_j=\im N_j=\ker N_j$ とすると，上の交換関係により，
+$f_i|_{K_j}$ と $g_i$ の $E_j/K_j$ への像は，
+それぞれ $i$ に関して $c_{ij}$ に比例する．
+
+$\lambda_j$ が共通支持の評価点なら，
+Corollary~\ref{loc:jordanian-boundary-sevenfold-evaluation-blocks} により $S$ の
+$E_j$ 成分は $\im(J-\lambda_j I)|_{E_j}$ に入る．
+また $H$ は $\ker(J-\lambda_j I)|_{E_j}$ を殺す．
+実際，その核のベクトルは可逆矢印で，別の少なくとも二つの
+$a_i\ne0$ の評価点での像の共通部分へ入るため，左特異 block への成分が零になる．
+半単純根なら $S$ と $H$ の対応する成分がともに零となり，
+正則方程式の $E_j$ 対角 block は交換子だけである．
+$i=z$ で跡を取ると $2=0$ となるので，根は長さ二の Jordan 型である．
+その場合 $S$ の $E_j$ 成分は $K_j$ に入り，$H$ は $K_j$ を殺す．
+正則方程式の $E_j$ 成分の跡では，交換子は消え，
+残る二項は $f_i|_{K_j}$ と $g_i\bmod K_j$ だけに依存するので $c_{ij}$ に比例する．
+一方，左辺の跡は $i=y,z$ の順に $-2\lambda_j,2$ である．
+従って $(c_{yj},c_{zj})$ は $(-\lambda_j,1)$ に比例し，
+核は根の方向である．
+
+両根が共通支持上にあると仮定して $K=K_1\oplus K_2$ と置く．
+$\im S=\ker H=K$ である．上の比例関係は
+$f_y|_K=-f_zJ|_K$ と，$W/K$ 上の $\bar g_y=-\bar J\bar g_z$ を与える．
+従って $\binom{-f_zJ}{f_z}|_K=F|_K$ および
+$(-\bar J\bar g_z,\bar g_z)=\bar G$ である．
+$FS=I_2$ から $SF|_K=I_K$，$HG=-I_2$ から $\bar G\bar H=-I_{W/K}$ となる．
+$Z$ の正則方程式を $K$ に制限し，また $W/K$ へ落とすと，
+それぞれ
+\[
+ C_z(T|_K)=2 I_K,\qquad -\overline{TC_z}=2 I_{W/K}
+\]
+を得る．ここで $C_z$ は $K$ を殺し，$W/K$ から $K$ への同型を誘導する．
+$A:K\to W/K$ を $T$ の制限と射影の合成とし，
+この同型を $C_z^\flat$ と書けば，上の二式は
+$C_z^\flat A=2I_K$ と $A C_z^\flat=-2I_{W/K}$ を要求し，矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

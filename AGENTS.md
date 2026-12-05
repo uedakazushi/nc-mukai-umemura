@@ -1,6 +1,6 @@
 # nc-mukai-umemura 作業指示
 
-2026-12-05 / 構成 v1（数学 v0.73）
+2026-12-05 / 構成 v1（数学 v0.74）
 
 ## 再開・文脈管理（必須）
 - [research-hub](https://github.com/uedakazushi/research-hub) の該当項目を確認し、最新mainの `00_research_plan.md` と適用される AGENTS.md を読む。この2文書のみ通常の必読とする。hub全体、README、全ノート、全原稿、全文献、全検証記録の通読を要求しない。

@@ -314,3 +314,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線で指数(1,1)、正則根の重複度(2,1,1)の場合、二重根は長さ二のJordan blockで第一側の四点の外にある。半単純二重根と評価点上の二重根を冪単block方程式で排除。主稿 `loc:jordanian-boundary-sevenfold-semisimple-double-excluded`。
 
 四直線と七重直線で指数(1,1)の場合、冪単作用が正則部分で消える方向は正則部分の階数二以下。複数根ならその方向は非半単純な三重根以上。従って重複度(2,1,1)を全排除、(2,2)は忠実な作用のみ。主稿 `loc:jordanian-boundary-sevenfold-zero-action-rank`。
+
+四直線と七重直線で指数(1,1)、重複度(2,2)の場合、共通支持上にある根は長さ二のJordan型であり、対応する一般固有空間への作用の核を定める。両根が共通支持上にある場合は、可逆矢印のblock方程式で排除。主稿 `loc:jordanian-boundary-sevenfold-two-double-evaluations`。
