@@ -5746,6 +5746,151 @@ $t$ が負なら候補はない．候補点で一般階数も $t$ なら，
 従って候補は最大公約式の単根に限られる．
 \end{proof}
 
+\begin{proposition}[Jordan 型 $(3,1)$ における階数六の第二 pencil の根]
+\label{loc:jordanian-boundary-three-lines-j31-rank-six-roots}
+系~\ref{loc:jordanian-boundary-three-lines-j31-contraction} の状況で，
+第二 pencil の一般階数を六とする．$\ker Y$ を $K$ と置き，
+\[
+ \delta_\pm=\dim K-\dim(K\cap\im L_\pm),\qquad
+ j=\rank\bigl([ZL_-+Y]_{\ker(YL_-)\to\operatorname{coker}(YL_+)}\bigr)
+\]
+とする（可逆矢印は恒等に正規化した）．このとき
+\[
+ 2g_0+g_++g_-=4+\delta_++\delta_-+j .
+\]
+特に左辺が四なら
+\[
+ \ker Y+\ker L_-\subset\im L_+,\qquad \ker Y\subset\im L_- .
+\]
+
+第二 net が安定なら $g_0\ge1$，すなわち $\rank Y\le5$ である．
+左右最小指数が $(2,2)$ なら，正則部は根零の長さ一の block 二つに限られる．
+混合指数 $(1,2),(2,1)$ で $g_0=1$ なら，
+正則部は根零の長さ一の block 一つと，
+根 $1$ または根 $-1$ に集中する長さ一の block 二つからなる．
+これら二つの指数の場合で表示の根条件が等号なら，上の像の包含が必要である．
+\end{proposition}
+\begin{proof}
+$r_0,r_\pm$ を $Y,L_\pm$ の階数とすると，
+積の階数は
+\[
+ \rank(YL_\pm)=r_\pm-\dim(K\cap\im L_\pm)
+              =r_0+r_\pm-7+\delta_\pm .
+\]
+系~\ref{loc:jordanian-boundary-three-lines-j31-contraction} の縮約の小行列について
+対角 block を消去すると，必要な階数六はこれら二つの階数と $j$ の和である．
+$r_0=6-g_0$，$r_\pm=6-g_\pm$ を代入して等式を得る．
+左辺が四なら $\delta_\pm=j=0$ である．
+$\delta_\pm=0$ は $K\subset\im L_\pm$ と同値である．また $v\in\ker L_-$ に対し
+$j=0$ から $Yv\in\im(YL_+)$ となるので，
+$v\in\im L_++K=\im L_+$ である．
+
+第二 net を安定と仮定する．左右最小指数は正なので正則部の大きさは四以下である．
+$g_0=0$ なら上式から $g_++g_-\ge4$ であり，正則部の大きさは四，
+左右指数は $(1,1)$ で，すべての正則 block が根 $1,-1$ にある長さ一の block となる．
+従って両評価像の共通部分 $\im L_+\cap\im L_-$ は右特異終点 $F$ に等しい．
+実際，左指数一の block では二点の像が異なる直線であり，
+正則部分の各 block では少なくとも一方の像が零である．
+一方 $g_0=0$ だから $K$ は右特異始点 $E$ 内の核直線であり，
+上の等号条件により $K\subset F$ となる．
+しかし命題~\ref{loc:jordanian-boundary-sevenfold-minimal-indices} の
+冪単方程式から $E\cap F=0$ である．これで $g_0=0$ は排除された．
+
+左右指数が二なら正則部の大きさは二で，重み付きの和が四以上となるには
+二 block がともに根零で長さ一であるしかない．
+混合指数では正則部の大きさは三であり，$g_0=1$ なら $g_++g_-\ge2$ である．
+従ってすべて長さ一である．指数二があると正則根は高々二つなので
+（Corollary~\ref{loc:jordanian-boundary-sevenfold-regular-roots}），
+零以外の二 block は同じ根 $1$ または $-1$ に集中する．
+\end{proof}
+
+\begin{corollary}[Jordan 型 $(3,1)$ における最小指数 $(2,2)$ の排除]
+\label{loc:jordanian-boundary-three-lines-j31-two-two-excluded}
+前命題の状況で，左右最小指数は $(2,2)$ ではない．
+従って安定で一般階数六なら指数は $(1,1),(1,2),(2,1)$ に限られる．
+\end{corollary}
+\begin{proof}
+指数 $(2,2)$ では前命題の計算により正則部は根零の一次 block 二つで，
+重み付きの和は四である．Kronecker 分解を右特異，正則，左特異の順に取り，
+両特異 block の $Y,Z$ は，右側で $(I_2,0),(0,I_2)$，左側でその転置とする．
+正則部は $Y_W=0,\ Z_W=I_2$ である．
+この基底で可逆矢印を $B$ とし，
+\[
+ K=B_{LR},\quad S=B_{WR},\quad H=B_{LW},\quad T=B_{WW},\quad
+ v=Ke_3,\quad \rho=e_3^{\mathsf T}K,\quad s_3=Se_3,\quad h_3=e_3^{\mathsf T}H
+\]
+と置く．$e_3$ は該当する三次元空間の第三基底である．
+等号での $\ker Y$ の二つの像への包含は，この基底では
+$B(\ker Y)\subset\im L_+\cap\im L_-$ となる．特に
+$v$ は左特異終点での二つの像の交叉 $\mathbb C(1,0,-1)^{\mathsf T}$ に属する．
+また $v=0$ なら $s_3\ne0$ である．実際，そうでなければ右特異始点の
+$e_3$ は $B$ により右特異終点に入り，冪単方程式から従う
+$B(E)\cap F=0$ に反する．
+
+非零方向 $M=\alpha Y+\beta Z$ の持上げを $P,Q$ とする．
+Kronecker 旗を保ち，両特異 block 上の作用は零である．
+$C=P_{WW}=Q_{WW}$ と書くと，$C$ は冪零である．
+二つの intertwining 方程式から
+\[
+ Q_{RW}=\begin{pmatrix}0\\0\\ f\end{pmatrix},\quad
+ P_{RW}=\binom{0}{f},\qquad
+ Q_{WL}=(0,g),\quad P_{WL}=(0,0,g),
+\]
+また
+\[
+ A=P_{RL}=\begin{pmatrix}a&b&c\\b&c&d\end{pmatrix},
+ \qquad Q_{RL}=A^{\mathsf T}
+\]
+となる．ここで $f$ は行，$g$ は列である．
+$PB-BQ=M$ の成分から
+\[
+ \begin{split}
+ CS+g\rho&=0,\qquad HC+vf=0,\\
+ [C,T]+g h_3-s_3 f&=\beta I_2,\\
+ AK+\binom{0}{f}S&=M_R,\qquad -KA^{\mathsf T}-H(0,g)=M_L.
+ \end{split}
+\]
+最後の二式にそれぞれ $A^{\mathsf T}$ と $A$ を掛け，
+$M_L=M_R^{\mathsf T}$ と Hankel 形を用いると，
+\[
+ 2\begin{pmatrix}
+ \alpha a+\beta b & \alpha b+\beta c\\
+ \alpha b+\beta c & \alpha c+\beta d
+ \end{pmatrix}
+ =\binom{0}{f}S A^{\mathsf T}-AH(0,g).
+\]
+
+二次元正則部の二つの作用は交換する冪零行列なので，
+$C=0$ となる非零方向がある．$v\ne0$ ならその方向で $f=0$ であり，
+正則方程式から $\beta=0$ となる．方向を $Y$ と取れば最後の式の第一列から
+$a=b=0$ である．しかし $(L,L)$ の第一列は $-c v=e_1$ を要求し，
+$v\in\mathbb C(1,0,-1)^{\mathsf T}$ に反する．
+従って $v=0$ である．
+
+$\rho\ne0$ なら $C=0$ となる方向で $g=0$ なので，同様に方向を $Y$ と取れ，
+最後の式の第一行から $a=b=0$ となる．
+$(R,R)$ の第一行は $c\rho=e_1^{\mathsf T}$ を要求するので $c\ne0$ であり，
+$(L,L)$ の第二列は $-cKe_2=e_2$ を要求する．
+従って $(R,R)$ の第二行第二列により $fSe_2=2$ である．
+正則方程式は $s_3 f=0$ となるが，$s_3\ne0$ なので矛盾する．
+
+残りは $v=\rho=0$ であり，$K=\operatorname{diag}(K_0,0)$ と書ける．
+$(R,R)$ の第一行と $(L,L)$ の第一列を $M=Y,Z$ に対して用いれば
+$K_0$ は可逆な交代行列となる．また $(R,R)$ の第二行第三列から
+$f_Ys_3=0$，$f_Zs_3=1$ を得る．もし $C_Y=C_Z=0$ なら，
+$Z$ の正則方程式を $s_3$ に適用すると $g_Zh_3s_3=2s_3$ となり，
+$g_Z$ は $s_3$ に比例する．その方程式の左辺全体の像が $\mathbb C s_3$ に入るため矛盾する．
+従って非零の正則作用がある．$CS=0$，$HC=0$ から
+その像は $\mathbb C s_3$ に等しく，$Hs_3=0$ である．
+正則方程式を $s_3$ に適用すれば $C_ZTs_3=2s_3$，$C_YTs_3=0$ なので $C_Y=0$ となる．
+$M=Y$ で $K_0=\left(\begin{smallmatrix}0&k\\-k&0\end{smallmatrix}\right)$ とすれば，
+$(R,R)$ の第一行から $a=0,b=-1/k$ である．
+$(R,R)$ の第二行第二列と $(L,L)$ の第二行第二列から
+$f_YSe_2=2$，$(Hg_Y)_2=-2$ を得る．
+ところが $Y$ の正則方程式は $g_Yh_3=s_3f_Y$ であるから，
+$f_Y\ne0$ により $g_Y\in\mathbb C s_3$ となり，$Hg_Y=0$ と矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

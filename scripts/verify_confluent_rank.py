@@ -296,8 +296,63 @@ def check_j31_contraction():
                     sp.zeros(size).row_join(y * minus)
                 )
                 assert contraction.rank() == 2 * size + reduced.rank()
+                kernel_y = y.nullspace()
+                yp, ym = y * plus, y * minus
+                delta_plus = plus.row_join(sp.Matrix.hstack(*kernel_y)).rank() - plus.rank() if kernel_y else 0
+                delta_minus = minus.row_join(sp.Matrix.hstack(*kernel_y)).rank() - minus.rank() if kernel_y else 0
+                kernel_minus = ym.nullspace()
+                crossing = (
+                    yp.row_join((scale * y + z * minus) * sp.Matrix.hstack(*kernel_minus)).rank()
+                    - yp.rank() if kernel_minus else 0
+                )
+                assert (
+                    reduced.rank()
+                    == 2 * y.rank() + plus.rank() + minus.rank()
+                    - 2 * size + delta_plus + delta_minus + crossing
+                )
                 count += 1
     print(f"{count} exact contraction-rank comparisons for Jordan type (3,1)")
+
+
+def check_two_two_equations():
+    def blocks(rows):
+        return sp.Matrix.vstack(*(sp.Matrix.hstack(*row) for row in rows))
+
+    right_y = sp.eye(2).row_join(sp.zeros(2, 1))
+    right_z = sp.zeros(2, 1).row_join(sp.eye(2))
+    y = sp.diag(right_y, sp.zeros(2), right_y.T)
+    z = sp.diag(right_z, sp.eye(2), right_z.T)
+    f = sp.Matrix(1, 2, sp.symbols("f:2"))
+    g = sp.Matrix(2, 1, sp.symbols("g:2"))
+    a, b, c, d = sp.symbols("a b c d")
+    hankel = sp.Matrix([[a, b, c], [b, c, d]])
+    regular = sp.Matrix(2, 2, sp.symbols("c0:4"))
+    p = blocks([
+        [sp.zeros(2), sp.zeros(1, 2).col_join(f), hankel],
+        [sp.zeros(2), regular, sp.zeros(2, 2).row_join(g)],
+        [sp.zeros(3, 2), sp.zeros(3, 2), sp.zeros(3)],
+    ])
+    q = blocks([
+        [sp.zeros(3), sp.zeros(2, 2).col_join(f), hankel.T],
+        [sp.zeros(2, 3), regular, sp.zeros(2, 1).row_join(g)],
+        [sp.zeros(2, 3), sp.zeros(2), sp.zeros(2)],
+    ])
+    assert p * y == y * q and p * z == z * q
+    beta = sp.Symbol("beta")
+    alpha = sp.Symbol("alpha")
+    change = sp.Matrix(7, 7, sp.symbols("B:49"))
+    k, s, h, t = change[4:, :3], change[2:4, :3], change[4:, 3:5], change[2:4, 3:5]
+    m = alpha * y + beta * z
+    residual = p * change - change * q - m
+    identities = (
+        residual[2:4, :3] - regular * s - g * k[2, :],
+        residual[4:, 3:5] + h * regular + k[:, 2] * f,
+        residual[2:4, 3:5] - (regular * t - t * regular) - g * h[2, :] + s[:, 2] * f + beta * sp.eye(2),
+        residual[:2, :3] - hankel * k - sp.zeros(1, 2).col_join(f) * s + m[:2, :3],
+        residual[4:, 5:] + k * hankel.T + h * sp.zeros(2, 1).row_join(g) + m[4:, 5:],
+    )
+    assert all(identity.expand().is_zero_matrix for identity in identities)
+    print("Five symbolic block equations checked for minimal indices (2,2)")
 
 
 if __name__ == "__main__":
@@ -308,3 +363,4 @@ if __name__ == "__main__":
     check_three_dimensional_factor()
     check_confluent_symmetry()
     check_j31_contraction()
+    check_two_two_equations()
