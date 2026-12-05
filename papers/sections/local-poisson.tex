@@ -3534,6 +3534,97 @@ Proposition~\ref{loc:torus-invertible-distinguished-arrow} により真部分群
 最大公約式において候補は単根となる．
 \end{proof}
 
+\begin{corollary}[共通支持四の場合の正則根への始点条件]
+\label{loc:jordanian-boundary-sevenfold-full-support-jets}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction} の状況で，
+共通支持が四とする．正則根 $\lambda$ における最大 Jordan block の大きさを
+$k_\lambda$ とし，
+\[
+ w_\lambda=k_\lambda-\boldsymbol 1_{\{d_1,d_2,d_3,d_4\}}(\lambda)
+\]
+と置く．このとき $\sum_\lambda w_\lambda\ge2$ である．
+従って，指定点の一次 block 以外に寄与する正則データが，
+指定点外の一つの根での一次 block だけ，または指定点の一つの根での
+高々二次の block だけである場合は排除される．
+\end{corollary}
+\begin{proof}
+固有基底を対角変換して $a_i=1$ とし，$c_i=b_i$ とする．
+\[
+ E=\{c\in\mathbb C^4:\ \textstyle\sum_i c_i=\sum_i d_ic_i=0\}
+\]
+は二次元である．$c$ を各成分非零の開部分で動かすと，
+$L,U,\ker\bar U$ は固定される．また $\im\bar V$ は各行の核からの像の和であり，
+各像は $c_i$ の非零スカラー倍で変わらないので固定される．
+従って残余写像は同じ二空間の間の $T_1+T_0(c)$ で，
+$T_0:E\to\Hom(\ker\bar U,\operatorname{coker}\bar V)$ は線型である．
+これは固定した余核への線型写像なので，その定義は各成分が零となる $c$ にも延びる．
+特異 block における $T_0$ の零性は前二命題の計算による．
+
+$h_c(u)=\sum_i c_i/(d_i-u)$ とし，
+$n_c(u)=\bigl(\prod_i(d_i-u)\bigr)h_c(u)$ と置く．
+二つの moment 条件により $n_c$ は高々一次である．
+$n_c(d_i)$ は $c_i$ の非零定数倍であるから，
+$c\mapsto n_c$ は一次以下の多項式空間への同型である．
+四点以外の根の大きさ $k$ の block では，$T_0(c)$ の零条件は
+$h_c(J)=0$，すなわち $n_c$ がその根で $k$ 次以上消えることである．
+根 $d_j$ の大きさ $k$ の block では，前命題の式により，固定した
+$\ker N$ による商で
+$-c_j I+N\sum_{i\ne j}c_i((d_i-d_j)I-N)^{-1}$ が零となることが必要十分である．
+これは $(u-d_j)h_c(u)$ が $d_j$ で $k-1$ 次以上消えること，
+従って $n_c$ が同じ次数以上消えることと同値である．
+よって線型写像 $T_0$ の核は，$n_c$ が
+$\prod_\lambda(u-\lambda)^{w_\lambda}$ で割れるものに対応し，
+その階数は $\min(2,\sum_\lambda w_\lambda)$ である．
+
+もし $T_0$ の核に非零の $\dot c$ があれば，$c+z\dot c$ の縮約階数は
+$z=0$ の近傍で二十のままである．第二関係は固定されている．
+この変位が第一 net の基底変更から来るなら，$I_4,D$ が固定されるため，
+第一両頂点で同じ対角行列 $G=\operatorname{diag}(g_i)$ による交換子となる．
+$X_{ij}=c_j(d_j-d_i)$ なので，各 $i\ne j$ について
+$\dot c_j/c_j=g_i-g_j$ が必要である．三つ以上の異なる添字を使うと
+すべての $g_i$ は等しく，$\dot c=0$ となる．
+従って非零の核方向は Proposition~\ref{rec:initial-schur-tangent} の
+始点接空間条件に反する．これで必要な不等式を得る．
+\end{proof}
+
+\begin{corollary}[一般階数六での正則部分の大きさ]
+\label{loc:jordanian-boundary-sevenfold-regular-size}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction} の支持条件の下では，
+正則部分の大きさ $m$ は少なくとも四である．
+特に第二 net が安定なら，左右の最小指数は $(1,1)$ に限られ，$m=4$ である．
+$m=4$ の場合，第一側の四点の外の正則根は $h$ の零点でなく，
+四点のうち片側支持だけに属する点に大きさ二以上の正則 block があるなら，
+その点でも $h$ は非零である．さらに $B$ のスカラー倍で末端条件を満たす候補は高々一つで，
+両側の添字 $a_i b_j\ne0$，$i\ne j$ に対して
+$B(\ker(Y+d_jZ))\subset\im(Y+d_iZ)$ が必要である．
+\end{corollary}
+\begin{proof}
+$p=\rank L$，$u=\rank\bar U$，$v=\rank\bar V$ と置く．
+補正行列の可逆項を誘導した写像 $T_1$ は，
+十四次元の同型を余次元 $u$ の部分空間に制限し，次元 $v$ の空間で割ったものなので，
+$\rank T_1\ge14-u-v$ である．
+従って $t=\rank(T_1+T_0)\ge14-u-v-q$．
+前命題の $t=34-p-u-v$ を代入して $q\ge p-20$ を得る．
+四点上の正則 Jordan block の個数を $g$ とすれば，
+特異 block の階数は一定であり，正則の各 block は根で一だけ階数が落ちるため，
+$p=24-g$ である．一方，定数補正への正則 block の寄与は各 block の大きさ以下で，
+四点上では大きさより少なくとも一小さい．特異 block の寄与は零だから $q\le m-g$ である．
+よって $4-g\le q\le m-g$ から $m\ge4$ が従う．
+左右の最小指数の和と $m$ の和は六だから，安定性で両指数が正なら $(1,1)$ に限られる．
+$m=4$ では補正階数の上界が全 block で達成される必要があり，
+前命題の寄与の式から $h$ に関する主張を得る．
+さらに $m=4$ では $q=p-20$ なので，$t+q=14-u-v$ となる．
+ある候補スカラー $z_0$ があれば $R=T_1+z_0T_0$ の階数は $t$ である．
+$T_1=R-z_0T_0$ の階数は下界と上界が一致して $t+q$ となる．
+この下界の等号は $\im\bar V\subset (B^{-1}\oplus B^{-1})\ker\bar U$ と同値である．
+$\bar U(B\oplus B)\bar V=0$ の $(i,j)$ 成分は
+$\ker(Y+d_j Z)$ 上で $a_i b_j(d_j-d_i)B$ を $\operatorname{coker}(Y+d_i Z)$
+へ送るので，表示した包含を得る．
+上界の等号のため $\im R$ と $\im T_0$ は直和であり，$(R,T_0)$ の像はその直和全体である．
+任意の $z\ne z_0$ に対し $T_1+zT_0=R+(z-z_0)T_0$ の階数は従って $t+q$ である．
+$q$ は Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction} の有限性により正なので，別の候補はない．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
