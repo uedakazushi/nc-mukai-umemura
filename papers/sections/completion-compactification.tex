@@ -6160,9 +6160,14 @@ $\langle e_2,e_3\rangle$ に含まれる直線を割る．
 
 \begin{proposition}[両二次核の張り $(3,4)$ における指定評価]
 \label{sep:both-zero-rank-four-quadratic-three-four-evaluation}
-命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の $(3,4)$ の向きで，
-$U$ を $(3,2)$ 部分，$V=\beta/U$ を次元 $(4,5)$ の商，
-$M,W$ をそれぞれ中間 $(1,1)$ 因子と最大の旗の商 $(3,4)$ とする．
+指定点で全体の階数が四，交代縮約階数が十六であるとする．
+命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の $(3,4)$ の向き，
+または同じ次元 $(3,2),(1,1),(3,4)$ の旗を持ち，
+外側が一般全射・一般単射で，$U$ が三次元を張る原始二次核から復元され，
+三因子の交代縮約階数が $6,2,8$ の場合を考える．
+旗は一般左右核から復元され，$W$ は Schur とする．
+$U$ を部分，$V=\beta/U$ を次元 $(4,5)$ の商，
+$M,W$ をそれぞれ中間因子と旗の最大商とする．
 第一の一次因子は部分，$\rank U(p)=1,\ \rank V(p)=3$ であり，
 $V$ から $U$ への評価連結は零である．
 さらに $\rank W(p)$ は二または三であり，
@@ -6495,8 +6500,8 @@ $M(p)\ne0$ の場合は $14+2+33-4=45$ 以上，
 $M(p)=0$ の場合も $14+1+33-4=44$ 以上である．
 両端条件は元の点を含む開近傍で保たれる．
 
-旗は右核と左核の張りから復元できるので，
-同型は旗を保つ基底変更で与えられる．
+旗は右核と左核の張りから復元できる場合を考える．
+このとき同型は旗を保つ基底変更で与えられる．
 非対角の基底変更の次元は，始点・終点を合わせて
 $M\to U$ が $3+2$，$W\to M$ が $3+4$，$W\to U$ が $9+8$ で，計二十九である．
 対角では $U$ の頂点基底変更が十三次元，
@@ -6513,6 +6518,7 @@ $M\to U$ が $3+2$，$W\to M$ が $3+4$，$W\to U$ が $9+8$ で，計二十九�
 \begin{proposition}[張り $(3,4)$ の残余で中央直前の拡大は非分裂]
 \label{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle}
 命題~\ref{sep:both-zero-rank-four-quadratic-three-four-maximal-quotient} の状況で，
+$\ker\kappa_{T,W}$ の生成元のテンソル階数は二以上とする．
 $M=(0,1,0)$，第一拡大行を $(a,b,c)=(0,b,1)$ に取る．
 補題~\ref{sep:quadratic-three-span-fixed-first-row} の部分標準形の $J$ は
 \[
@@ -6590,15 +6596,12 @@ $q$ はこの像を法として非零で，商は一次元なので $\eta q=0$ �
 従って $J$ の第二行は零となり，原始性から $r\ne0$ となる．
 \end{proof}
 
-\begin{theorem}[指定点階数四では左右核がともに二次式となる場合はない]
-\label{sep:both-zero-rank-four-both-quadratic-excluded}
-定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で指定点階数が四なら，
-第二 net の原始左右核生成元の次数は同時に二にならない．
-\end{theorem}
+\begin{proposition}[テンソル階数二以上の商縮約核を持つ $(3,2),(1,1),(3,4)$ 旗の排除]
+\label{sep:both-zero-rank-four-three-four-flag-excluded}
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle} の仮定を満たす候補は存在しない．
+\end{proposition}
 \begin{proof}
-定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded} により，
-同時転置を除くと両二次核の残りは $(u,w)=(3,4)$ である．
-命題~\ref{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle} に従い
+前命題に従い
 $M=(0,1,0)$，第一拡大行は $(0,b,1)$ と取る．
 $U$ の標準形における誘導行列と最下行は
 \[
@@ -6661,6 +6664,19 @@ $U^{\mathsf T}$ の $B,X$ を保つ始点・終点の基底変換は
 $U$ は全体の一般右核が張る空間と矢印像から復元できるので，
 これらの第二 net は互いに非同型である．
 固定第一関係の有限性に反し，最後の分岐も排除された．
+\end{proof}
+
+\begin{theorem}[指定点階数四では左右核がともに二次式となる場合はない]
+\label{sep:both-zero-rank-four-both-quadratic-excluded}
+定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で指定点階数が四なら，
+第二 net の原始左右核生成元の次数は同時に二にならない．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded} により，
+同時転置を除くと両二次核の残りは $(u,w)=(3,4)$ である．
+その商縮約核のテンソル階数は
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle} の表示計算により二以上なので，
+前命題が適用される．
 \end{proof}
 
 \begin{theorem}[指定点階数四では片側にも一次核はない]
@@ -6739,7 +6755,7 @@ $(Qv_1-Pv_2,-Qv_0,Pv_0)$ を消去した式である．
 この族で指定評価と全縮約の階数は四と十六のままであり，
 第一関係と連結条件も保たれるため，両端条件を元の点の開近傍で保てる．
 
-定理~\ref{sep:both-zero-rank-four-both-quadratic-excluded} の最後の基底変更計算と同じく，
+命題~\ref{sep:both-zero-rank-four-three-four-flag-excluded} の最後の基底変更計算と同じく，
 $U_d$ の同型不変量は $dr$ を含む．
 従って $d$ が変われば $U_d$ は互いに非同型であり，
 一般右核から $U_d$ が復元されるので第二 net も互いに非同型である．
@@ -6821,6 +6837,74 @@ $D$ が恒等的に零なら共通左核が生じる．
 実際，そのどちらかが非零なら消去後の残余に非零成分が残り，縮約階数は三以上になる．
 従って残る二矢印も左上成分だけを持つ（右下成分は行列式恒等零から零）．
 この場合も $\beta$ の最後の二行の間に共通左核が生じて矛盾する．
+\end{proof}
+
+\begin{theorem}[指定点階数四・次数対 $(2,3)$ では張り $(4,4)$ のみが残る]
+\label{sep:both-zero-rank-four-two-three-spans}
+定理~\ref{sep:both-zero-rank-four-two-three-pairing-zero} の $(a,b)=(2,3)$ の向きで
+$(u,w)=(4,4)$ である．
+さらに $(a,b)=(2,4)$ で双対式 $h$ が恒等的に零となる候補は存在しない．
+\end{theorem}
+\begin{proof}
+$(2,3)$ では $h=0$ なので $u\ge3,\ w\ge4,\ u+w\le8$ である．
+まず $(u,w)=(3,4)$ とする．
+命題~\ref{sep:both-zero-minimal-kernel-span} を両側に適用すると，
+部分 $U$ は $(3,2)$，商 $W$ は $(3,4)$ であり，
+その間に $(1,1)$ 因子がある．旗は原始核から復元され，$W$ は Schur である．
+$U$ の縮約は全射，$W$ は一般評価で単射であり，
+全体の一般階数から中間因子は非零なので，その縮約階数は二である．
+$W$ の縮約階数は，三つの評価 pivot の二組と一般核の二つの独立な矢印像
+（$W$ を転置する）から八以上であり，
+$U$ の縮約階数六と全体の階数十六から八に等しい．
+
+もし $\ker\kappa_{T,W}$ の生成元がテンソル階数一なら，
+その三成分は一つの非零始点ベクトルの倍数である．
+縮約方程式から，その始点ベクトルの矢印像は固定一次式と固定終点ベクトルの積となる．
+このベクトルを始点基底の一つに取ると，$W$ の全極大小行列式に共通一次因子が生じる．
+しかし $W^{\mathsf T}$ の極大小行列式は原始三次核の非零定数倍である
+（命題~\ref{sep:both-zero-minimal-kernel-span} の証明）．
+従って商の縮約核のテンソル階数は二以上であり，
+命題~\ref{sep:both-zero-rank-four-three-four-flag-excluded} により排除される．
+
+次に $(u,w)=(3,5)$ とする．この議論は $b=3,4$ のいずれにも適用できる．
+$h=0$ と $u+w=8$ から部分 $U$ は $(3,2)$，商 $W$ は $(4,5)$ であり，
+縮約階数は六と十である．
+命題~\ref{sep:both-zero-minimal-kernel-span} により $U$ の核は三次元を張る原始二次核であり，
+$W$ は一般評価で単射，左核がその双対終点全体を張るので Schur である．
+系~\ref{sep:both-zero-rank-four-quadratic-saturated-spans} の
+$(3,5)$ の指定評価の議論は，左核の次数に依らず適用できる．
+また命題~\ref{sep:both-zero-rank-four-quadratic-three-five-orientation} の前半の変形の議論は
+$U,W$ の次元，評価と縮約の階数，及び $U$ の核の原始性だけを使う．
+従って第一の一次因子は部分，$U(p)$ は階数一，$W(p)$ は階数三であり，評価連結は零である．
+
+定理~\ref{sep:both-zero-rank-four-quadratic-three-five-excluded} の最初の消去を用いる．
+評価連結零の第二拡大空間は一次元であり，候補は非分裂なので，
+任意の $v=(v_0,v_1,v_2)\in\ker\kappa_{T,W}$ について
+\[
+ a\xi Pv_1+h_0Pv_2-h_2Pv_0+(b'\xi-h_0)Qv_1+c\xi Qv_2+h_1Qv_0=0
+\]
+が任意の $P,Q$ で成り立つ．ここで $(a,b',c)$ は第一拡大行の係数である．
+補題~\ref{sep:quadratic-three-span-fixed-first-row} の基底を取り $c=1$ とすれば
+$J=\left(\begin{smallmatrix}u_0&d\\v'&e\end{smallmatrix}\right)$，
+$a=u_0e-dv'$，$b'=-u_0-e$，
+$h_0=-(Je_1)^{\mathsf T}$，$h_1=(-s,r)$，$h_2=(J(-s,r)^{\mathsf T})^{\mathsf T}$ である．
+$P=0$ とすると $Q$ の二行の係数から
+\[
+ v_2=e v_1+s v_0,\qquad v'v_1+r v_0=0
+\]
+を得る．$(v',r)\ne(0,0)$ であり，さもなければ $U^{\mathsf T}$ の第一列が
+固定直線に値を持って全小行列式に共通因子が生じる．
+従って二つの式により，すべての核テンソルは一定の係数直線と始点のテンソル積に入る．
+$\dim\ker\kappa_{T,W}=2$ なので，ある二次元始点部分空間 $K$ があり，
+係数のある平面上で $W(t)$ は $K$ を殺す．
+その平面の方程式を $\ell$ とし，$K$ の基底を始点の二基底に取ると，
+$W$ の二列が $\ell$ で割れる．従って全極大小行列式は $\ell^2$ で割れる．
+しかし $W$ の極大小行列式は四次であり，原始左核の次数が三以上なので，
+共通因子の次数は高々一となる．これは矛盾である．
+
+$(2,3)$ に残るのは $(u,w)=(4,4)$ だけである．
+$(2,4)$ で $h=0$ なら $u\ge3,\ w\ge5,\ u+w\le8$ から $(3,5)$ に限られ，
+既に排除した．
 \end{proof}
 
 \begin{corollary}[一次因子との拡大を計算する商 net]

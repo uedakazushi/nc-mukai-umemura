@@ -1470,6 +1470,25 @@ def check_two_three_pairing_jordan_types():
     return ranks
 
 
+def check_higher_three_five_residual():
+    """Check that the residual forces all contraction kernels onto one coefficient line."""
+    u, d, v, e, r, s = sp.symbols("u d v e r s")
+    w0, w1, w2 = sp.symbols("w0 w1 w2")
+    j = sp.Matrix([[u,d],[v,e]])
+    xi = sp.Matrix([[1,0]])
+    h0 = -j[:,0].T
+    h1 = sp.Matrix([[-s,r]])
+    h2 = (j*h1.T).T
+    a, b = j.det(), -j.trace()
+    q_coefficients = (b*xi-h0)*w1+xi*w2+h1*w0
+    expected = sp.Matrix([[w2-e*w1-s*w0,v*w1+r*w0]])
+    assert (q_coefficients-expected).applyfunc(sp.expand).is_zero_matrix
+    p_coefficients = a*xi*w1+h0*w2-h2*w0
+    expected_p = -j[:,0].T*expected[0]-j[:,1].T*expected[1]
+    assert (p_coefficients-expected_p).applyfunc(sp.expand).is_zero_matrix
+    return expected.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1581,6 +1600,7 @@ def main(rational=False):
         'three_four_final_deformation_coefficients_Q': check_three_four_final_deformation(),
         'linear_side_deformation_coefficient_dimension_Q': check_linear_side_deformation(),
         'two_three_pairing_jordan_contraction_ranks_Q': check_two_three_pairing_jordan_types(),
+        'higher_three_five_residual_conditions_Q': check_higher_three_five_residual(),
         'AS': False,
     }, indent=2))
 
