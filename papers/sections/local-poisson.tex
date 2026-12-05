@@ -3625,6 +3625,48 @@ $\ker(Y+d_j Z)$ 上で $a_i b_j(d_j-d_i)B$ を $\operatorname{coker}(Y+d_i Z)$
 $q$ は Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction} の有限性により正なので，別の候補はない．
 \end{proof}
 
+\begin{corollary}[第一の四点に載る正則 block の個数]
+\label{loc:jordanian-boundary-sevenfold-evaluation-blocks}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-regular-size} の状況で，
+第二 pencil の左右最小指数が $(1,1)$ とする．
+第一側の四点のうち $a_i\ne0$ の点に載る正則 Jordan block の個数を $g_a$，
+$b_i\ne0$ の点に載る個数を $g_b$ とすると
+$g_a,g_b\le2$ である．従って第一側の四点に載る block の総数 $g$ は高々二つで，
+定数補正階数 $q=4-g$ は少なくとも二である．
+
+さらに，右特異 block の始点と終点を $E_R,F_R$ とし，
+正則部分の終点を $W_F$ とする．このとき $B(E_R)$ は
+$F_R\oplus W_F$ に入り，$F_R$ と交わらない．その $W_F$ への射影は
+$a_i\ne0$ の点での正則部分の像の共通部分に含まれる二次元空間である．
+$g_a=2$ ならこの射影は共通部分全体への同型である．左側にも双対な主張が成り立つ．
+\end{corollary}
+\begin{proof}
+右最小指数一の block の核直線は pencil の相異なる二点で $E_R$ を張る．
+$a_i\ne0$ の各 $i$ について，$b_j\ne0$ かつ $j\ne i$ となる $j$ は
+少なくとも二つある．前系の包含をこれらの点に適用して
+\[
+ B(E_R)\subset J_a:=\bigcap_{i:a_i\ne0}\im(Y+d_i Z)
+\]
+を得る．左最小指数一の block の像は相異なる二点で異なる直線なので，
+共通部分に寄与しない．右特異 block の像は一定の $F_R$ である．
+正則部分では根ごとの block が直和で，根でない点では像が全体，
+根では各 block が余次元一の像となる．
+従って $J_a=F_R\oplus J_a^{\rm reg}$，
+$J_a^{\rm reg}\subset W_F$，$\dim J_a^{\rm reg}=4-g_a$ である．
+
+$B$ で両頂点を同一視すると，Proposition~\ref{loc:jordanian-boundary-sevenfold-minimal-indices}
+の証明中の $E\cap F=0$ はここで $B(E_R)\cap F_R=0$ を意味する．
+実際，二つの始点持上げは一般の核直線を殺し，終点持上げはその pencil 像を殺す．
+交わりにベクトルがあれば $P_iB-BQ_i=M_i$ により対応する始点ベクトルは
+$Y,Z$ の共通核に属するが，右最小指数が一なので共通核は零である．
+従って $B(E_R)$ の $J_a^{\rm reg}$ への射影は単射で，
+$2\le4-g_a$ である．$g_a=2$ なら等号により射影は同型となる．
+転置すれば左右と $a,b$ の支持が入れ替わるので $g_b\le2$ も得る．
+両支持はそれぞれ少なくとも三で和集合は四であり，共通支持も三以上なので
+少なくとも一方は四座標全体である．従って $g=\max(g_a,g_b)\le2$ である．
+前系の等号 $q=4-g$ から残りの主張が従う．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

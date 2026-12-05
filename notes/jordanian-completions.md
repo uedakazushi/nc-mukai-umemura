@@ -304,3 +304,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線で共通支持四・一般階数六の場合、異なる正則根ごとの最大Jordan長の和（第一側の四点では一を引く）は二以上。二次元の第一係数のうち定数補正に見えない方向があると始点接空間条件に反する。主稿 `loc:jordanian-boundary-sevenfold-full-support-jets`。
 
 四直線と七重直線の一般階数六で支持条件を満たす場合、正則部は少なくとも四次元で、安定なら最小指数は(1,1)。正則部四では可逆矢印のスカラー候補は高々一つ。主稿 `loc:jordanian-boundary-sevenfold-regular-size`。
+
+四直線と七重直線で第二pencilの指数が(1,1)なら、第一側の四点に載る正則Jordan blockは高々二つ。可逆矢印による右特異blockの始点像は対応する評価像の共通部分に入り、右特異blockの終点とは交わらない。主稿 `loc:jordanian-boundary-sevenfold-evaluation-blocks`。
