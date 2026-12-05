@@ -351,6 +351,32 @@ def check_positive_three_four_flag_tangents():
     return ranks
 
 
+def check_skew_factor_pivots():
+    """Exact pivot and border checks for the alternating three-dimensional factor."""
+    size = 7
+    zero = sp.zeros(size)
+    identity = sp.eye(size)
+    x = sp.diag(*range(size)) + identity[:, 0]*identity[6, :] + identity[:, 6]*identity[2, :]
+    y = identity[:, 1]*identity[6, :] + identity[:, 6]*identity[3, :] + identity[:, 4]*identity[5, :]
+
+    def contraction(b):
+        return sp.BlockMatrix([[zero, y, -x], [-y, zero, b], [x, -b, zero]]).as_explicit()
+
+    assert rank(contraction(identity)) == 14 + rank(x*y-y*x)
+    singular = contraction(sp.diag(sp.eye(6), 0))
+    pivot = list(range(7, 13)) + list(range(14, 20))
+    remain = list(range(7)) + [13, 20]
+    reduced = singular.extract(remain, remain) - (
+        singular.extract(remain, pivot) * singular.extract(pivot, pivot).inv()
+        * singular.extract(pivot, remain)
+    )
+    assert reduced[:7, 7:] == y[:, -1].row_join(-x[:, -1])
+    assert reduced[7:, :7] == (-y[-1, :]).col_join(x[-1, :])
+    assert reduced[7:, 7:] == sp.zeros(2)
+    assert rank(reduced) >= 4
+    return rank(reduced)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -420,6 +446,7 @@ def main(rational=False):
         'maximal_double_embedding_tangent_ranks_F101': check_maximal_double_embedding_fibers(),
         'positive_two_three_flag_tangent_ranks_Q': check_positive_two_three_flag_tangents(),
         'positive_three_four_flag_tangent_ranks_Q': check_positive_three_four_flag_tangents(),
+        'skew_factor_singular_pivot_residual_rank_Q': check_skew_factor_pivots(),
         'AS': False,
     }, indent=2))
 

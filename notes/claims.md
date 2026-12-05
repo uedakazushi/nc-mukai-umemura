@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.11 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.12 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -106,6 +106,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 正次元の小旗を持つ例外の余次元九 | `sep:moving-two-three-codim-nine`, `sep:moving-small-flags-codim-nine` | 正次元の(2,3)・(3,4)旗はいずれも第二net像の次元≤138。(2,3)で一般の二つのtargetが互いに素なら次元≤136。候補像の次元139の成分では一般に両方の旗が有限。 |
 | 滑らかな七次判別曲線の全候補像の余次元九 | `sep:septic-as-codim-nine` | 最大次元三型の階数低下を避ける射影直線と、次元177の型の最大階数の点を検算。固定第二netの接空間が38次元以上のデータは次元≤176、候補像は全体で次元≤138。 |
 | 固定復元部分からの拡大の孤立性と始点検査 | `sep:septic-extension-initial-gate` | Hom(U,N)は包含の一次元。始点合格なら固定Uでの射影拡大類は定階数層の被約孤立点。r<20なら拡大行列写像は単射、r=20ならその核は拡大類の直線。全始点検査は孤立性と固定βでの制限変位像が三次元であることに同値。 |
+| 第一判別式が恒等零となる組成因子と第二の階数低下 | `rec:first-net-zero-determinant`, `sep:zero-first-determinant-second-drop` | 安定四次では恒等零を排除。半安定四次の恒等零は標準三次交代因子と一次因子の場合だけ。始点を満たすなら第二netに階数≤5の評価が必要。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
