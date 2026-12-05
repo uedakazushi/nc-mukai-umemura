@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.87 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.88 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -170,4 +170,4 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 
 第一三直線と第二七重直線では第一中心矢印は階数二。第一の共通冪単持上げは階数一でDの重根が長さ二Jordan型、または持上げが(3,1)で明示的な固有値関係を満たす。主稿 `loc:jordanian-boundary-three-lines-sevenfold-first`。
 
-階数一の場合、正則blockごとの縮約補正を局所Smith指数で計算できる。伝達関数hが恒等的に零なら、特異blockは寄与せず、第一重根にある長さ一の正則blockと左右の付加行列の指数α＝β＝1が必要。h≠0の場合の型の排除と、残るblockでの両端条件は未判定。主稿 `loc:jordanian-boundary-three-lines-confluent-rank`。
+階数一では伝達関数hの恒等零をSchur性とトーラスの議論で排除。第一netはD固定・スカラー・同時転置を許してhの分子の射影類ごとに高々一形。一般階数六の第二pencilでは正則・特異blockの補正を決定し、全補正零を排除。正の補正を持つ型の両端条件とJordan型(3,1)は未判定。主稿 `loc:jordanian-boundary-three-lines-transfer-block-contributions`。

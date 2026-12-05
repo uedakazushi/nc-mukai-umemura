@@ -4905,6 +4905,7 @@ $h\equiv0$ なら，特異 block の寄与はすべて零である．
 $r=2$，$\alpha=\beta=1$，かつ $k=1$ の場合に限り，その寄与は一である．
 従ってこの場合の AS 候補は，第二 pencil が第一の重複根に
 長さ一の正則 block を持ち，かつ $\alpha=\beta=1$ でなければならない．
+実際には Corollary~\ref{loc:jordanian-boundary-three-lines-transfer-normal-form} で $h=0$ を排除する．
 \end{proposition}
 \begin{proof}
 縮約は $L+U(B\oplus B)V$ であるから，同じ補助行列の消去を使える．
@@ -4948,6 +4949,107 @@ Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank} と同じく，
 末端条件の開性と固定第一関係の有限性により，第二 net の同型類が
 この矢印トーラスで固定される．$\beta_x=B$ の可逆性から
 Proposition~\ref{loc:torus-invertible-distinguished-arrow} に反する．
+\end{proof}
+
+\begin{corollary}[階数一の持上げの伝達関数と第一 net の標準形]
+\label{loc:jordanian-boundary-three-lines-transfer-normal-form}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の階数一の場合に，
+$D=J_2(d_0)\oplus d_1\oplus d_2$ とする．このとき
+\[
+ h(u)=b(D-uI)^{-1}a\not\equiv0 .
+\]
+分母を $\det(D-uI)$ として書いた分子 $p(u)$ は次数一以下である．
+$D$ を固定し，$D$ と可換な基底変更，$x$ の非零スカラー倍，
+および同時転置を許すと，第一 net の候補は $[p]\in\mathbb P^1$ ごとに
+高々一形である．$p(d_0)=0$ の一形では左右いずれか一方の
+$d_0$ 成分が巡回でなく，$p(d_0)\ne0$ なら両側ともその成分は巡回である．
+$p(d_i)=0$ ($i=1,2$) の場合は，その単根における $a,b$ のちょうど一方が零である．
+\end{corollary}
+\begin{proof}
+重根成分で $a=(A_1,A_2)^{\mathsf T}$，$b=(B_1,B_2)$ と書き，
+$c_0=B_1A_1+B_2A_2$，$\eta=B_1A_2$ とする．単根の積を $c_1,c_2$ とすると
+\[
+ h(u)=\frac{c_0}{d_0-u}-\frac{\eta}{(d_0-u)^2}
+       +\frac{c_1}{d_1-u}+\frac{c_2}{d_2-u}.
+\]
+二つの moment 条件は $h$ の無限遠での位数が三以上であることに等しく，
+分子の次数を一以下にする．
+
+$h=0$ ならすべての $c_i$ と $\eta$ が零である．
+重根成分で $a,b$ がともに非零なら $A_2=B_1=0$ が従う．実際，
+$A_2\ne0$ なら $\eta=0$ から $B_1=0$ となり，さらに $c_0=0$ から $B_2=0$ となる．
+同様に $B_1\ne0$ は $a=0$ を強制する．
+従って重根の Jordan 冪零部を全空間へ零で延長した $N$ は
+$Na=bN=0$ を満たし，$D,X$ と可換となって Schur 性に反する．
+重根成分で少なくとも一方が零なら，単根成分でも各 $c_i=0$ なので，
+$a$ と $b$ は互いに素な一般固有空間の和に支持される．
+$a$ の支持だけをスカラー倍する基底変更は $D$ を固定して $X$ をスカラー倍する．
+これは命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の証明と
+同じく，固定第一関係の有限性と第二矢印 $B$ の可逆性に反する．
+
+$p$ の代表を選ぶと部分分数の係数は確定する．代表の変更は
+$X$ のスカラー倍で許される．$\eta\ne0$ なら重根成分の $a$ は巡回なので，
+$D$ と可換な基底変更でこれを $(0,1)^{\mathsf T}$ とでき，
+$b=(\eta,c_0)$ が確定する．$\eta=0$ なら $p(d_0)=0$ であり，
+非零の一次以下の分子は他の二点で消えず，重根での極は単純である．
+従って $c_0,c_1,c_2$ はすべて非零である．重根成分では
+$A_2,B_1$ のちょうど一方が零で，同時転置と Jordan 鎖の反転で
+$A_2=0$ とできる．そこで $a=(1,0)^{\mathsf T}$ とし，これを固定する
+Jordan block の中心化群によって $b=(c_0,0)$ とできる．
+
+単根では $c_i\ne0$ なら $(a_i,b_i)=(1,c_i)$ にできる．
+$c_i=0$ なら両方が零であることは Schur 性に反するので，
+$(1,0)$ と $(0,1)$ の二つである．分子は同時に二点で消えないので，
+この選択が必要な単根は高々一つで，そのときは $\eta\ne0$ である．
+同時転置は $X=[ab,D]$ を $[-b^{\mathsf T}a^{\mathsf T},D^{\mathsf T}]$ に移し，
+$h$ の符号だけを変える．$x$ の符号変更と重根の再正規化を合わせると
+単根での二つの選択が交換される．
+\end{proof}
+
+\begin{corollary}[階数六の第二 pencil における補正の寄与]
+\label{loc:jordanian-boundary-three-lines-transfer-block-contributions}
+前系の状況で第二 pencil の一般階数を六とし，正則根を有限とする．
+根 $\lambda$ の長さ $k$ の正則 block の $T_0$ への寄与は
+\[
+ \begin{cases}
+ k-\min(k,2),&\lambda=d_0,\\
+ k-1,&\lambda=d_1,d_2,\\
+ k-\boldsymbol 1_{\{p(\lambda)=0\}},&\lambda\notin\{d_0,d_1,d_2\}.
+ \end{cases}
+\]
+右最小指数 $e$ の特異 block の寄与は，
+$e=2$，$b,bD,bD^2,bD^3$ が一次従属，かつ $\deg p=1$ の場合に一，
+それ以外では零である．左は $a,Da,D^2a,D^3a$ を用いた双対である．
+これらの寄与の和が零となる候補は排除される．
+\end{corollary}
+\begin{proof}
+正則 block では Proposition~\ref{loc:jordanian-boundary-three-lines-confluent-rank} を使う．
+$G$ は少なくとも四つの単元 pivot を持つ．実際，
+$\lambda$ が $D$ の根なら，前系の標準形から
+$[F\ a]$ と $\binom{F}{b}$ の少なくとも一方が四つの単元 pivot を持つ．
+根でなければ $F$ 自身が四つ持つ．従って $m=0$，$n=\operatorname{ord}_\lambda p$ である．
+$D$ の根で $p$ が消えない場合は $\alpha=\beta=0$ であり，
+消える場合は $\{\alpha,\beta\}=\{0,1\}$ で $n=1$ となるので
+$\min(k,\alpha)+\min(k,\beta)$ と $\min(k,n)$ が相殺する．
+根以外では $\alpha=\beta=0$ である．
+
+右特異 block では Proposition~\ref{loc:jordanian-boundary-sevenfold-minimal-indices}
+により $e\le2$ である．指数零では入力が零である．
+指数一では方程式 $w_1+Dw_2=a s_1+Da v_1$ の解を
+$(a s_1,a v_1)$ と取れば $V(w)=0$ になる．
+指数二では二行の方程式に対する解を
+\[
+ w=(a s_1+Da(v_1-s_2),\,a s_2,\,a v_2)
+\]
+と取る．$V(w)$ は第一成分の第一座標だけが非零になり得て，
+その値は $(bD^2a)(v_1-s_2)$ である．核は
+$(D^2q,-Dq,q)$ の形であり，この座標方向が $V(\ker L)$ に入ることは
+$ bD^3 $ が $b,bD,bD^2$ の張る空間に属さないことと同値である．
+前系の標準形では $b$ の巡回次元は三または四で，
+前者に限り上の四行が一次従属である．また $bD^2a\ne0$ は
+無限遠での展開から $\deg p=1$ と同値である．
+左特異 block は転置による．
+最後は全補正が零の場合の可逆矢印のスカラー倍と有限性の議論による．
 \end{proof}
 
 \begin{proposition}[閉残余の一般点への条件付き還元]

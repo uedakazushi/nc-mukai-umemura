@@ -75,5 +75,70 @@ def check():
     print(f"{count} exact block-rank comparisons passed")
 
 
+def correction_rank(block, inputs, outputs):
+    with_inputs = block.row_join(inputs)
+    with_outputs = block.col_join(outputs)
+    full = with_inputs.col_join(outputs.row_join(sp.zeros(outputs.rows, inputs.cols)))
+    return full.rank() - with_inputs.rank() - with_outputs.rank() + block.rank()
+
+
+def check_normal_forms():
+    count = 0
+    for numerator in (sp.Integer(1), u, u - 1, u - 2, u - 3):
+        f = D - u * sp.eye(4)
+        c0, eta, c1, c2 = sp.symbols("c0 eta c1 c2")
+        h = -c0 / u - eta / u**2 + c1 / (1 - u) + c2 / (2 - u)
+        equation = sp.Poly(sp.cancel(f.det() * h - numerator), u)
+        coefficients = sp.solve(equation.all_coeffs(), (c0, eta, c1, c2))
+        c0, eta, c1, c2 = (coefficients[c] for c in (c0, eta, c1, c2))
+        if eta:
+            a, b = sp.Matrix([0, 1, 1, 1]), sp.Matrix([[eta, c0, c1, c2]])
+        else:
+            a, b = sp.Matrix([1, 0, 1, 1]), sp.Matrix([[c0, 0, c1, c2]])
+
+        for root in (0, 1, 2, 3, 4):
+            for size in (1, 2, 3):
+                identity = sp.eye(size)
+                jordan = root * identity
+                for i in range(size - 1):
+                    jordan[i, i + 1] = 1
+                block = sp.kronecker_product(D, identity) - sp.kronecker_product(sp.eye(4), jordan)
+                inputs = sp.kronecker_product(a, identity)
+                outputs = sp.kronecker_product(b, identity)
+                actual = correction_rank(block, inputs, outputs)
+                if root == 0:
+                    predicted = size - min(size, 2)
+                elif root in (1, 2):
+                    predicted = size - 1
+                else:
+                    predicted = size - int(numerator.subs(u, root) == 0)
+                assert actual == predicted, (numerator, root, size, actual, predicted)
+                count += 1
+
+        for d, right_a, right_b in ((D, a, b), (D.T, b.T, a.T)):
+            for e in (1, 2):
+                y, z = sp.zeros(e, e + 1), sp.zeros(e, e + 1)
+                for i in range(e):
+                    y[i, i] = 1
+                    z[i, i + 1] = 1
+                identity = sp.eye(4)
+                # Order the coordinates by singular block position.
+                block = sp.kronecker_product(y, identity) + sp.kronecker_product(z, d)
+                ti, si = sp.eye(e), sp.eye(e + 1)
+                inputs = sp.kronecker_product(ti, right_a).row_join(
+                    sp.kronecker_product(ti, d * right_a)
+                )
+                outputs = sp.kronecker_product(si, right_b * d).col_join(
+                    sp.kronecker_product(si, -right_b)
+                )
+                actual = correction_rank(block, inputs, outputs)
+                krylov = sp.Matrix.vstack(*(right_b * d**j for j in range(4)))
+                predicted = int(e == 2 and krylov.rank() == 3 and sp.degree(numerator, u) == 1)
+                assert actual == predicted, (numerator, e, actual, predicted)
+                count += 1
+    print(f"{count} exact normal-form block-rank comparisons passed")
+
+
 if __name__ == "__main__":
     check()
+    check_normal_forms()
