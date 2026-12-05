@@ -610,6 +610,28 @@ def check_rank_three_line_four_four_residual_petri():
         assert petri_rank(second_family) == expected
 
 
+
+def check_rank_three_line_stable_factors():
+    x, y, z, parameter = sp.symbols('x y z parameter')
+    shift = sp.zeros(4)
+    for i in range(3):
+        shift[i+1, i] = 1
+    first = [shift, sp.diag(0, 1, 2, 3), sp.eye(4)]
+    factor = sp.Matrix([[z, 0, x], [y, -x, parameter*x], [0, z, y]])
+    kappa = sum((sp.kronecker_product(arrow, factor.diff(variable))
+                 for arrow, variable in zip(first, (x, y, z))), sp.zeros(12))
+    assert shift.rank() == 3
+    assert first[-1].rank() == 4
+    assert kappa.subs(parameter, 1).rank() == 8
+    over_field = sp.polys.matrices.DomainMatrix.from_Matrix(kappa).to_field()
+    columns = over_field.rref()[1]
+    rows = over_field.extract(range(12), columns).transpose().rref()[1]
+    assert len(columns) == 11
+    assert sp.factor(kappa.extract(rows, columns).det()) in {
+        (parameter-1)**3, -(parameter-1)**3,
+    }
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -620,6 +642,7 @@ def main(repo_root):
     check_rank_three_line_small_quotients()
     check_rank_three_line_four_four_pencils()
     check_rank_three_line_four_four_residual_petri()
+    check_rank_three_line_stable_factors()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -735,6 +758,7 @@ def main(repo_root):
         'rank_three_line_small_quotients_petri_checked':True,
         'rank_three_line_four_four_pencils_checked':True,
         'rank_three_line_four_four_residual_petri_excluded':True,
+        'rank_three_line_stable_factor_ranks_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

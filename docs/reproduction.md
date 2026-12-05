@@ -1,10 +1,12 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.51
+2026-12-05 / v0.52
 
 ## 1. 現行証明と今回の検証範囲
 
 以下は現行結果の検証状態であり、保持する全計算を今回再実行したという意味ではない。
+
+v0.52では命題19.48を追加した。verify_regular_jordanian.pyのcheck_rank_three_line_stable_factorsを対象実行し、一次因子の縮約階数3・4、三次因子の階数8と一般階数11を確認し、消去した小行列式で特殊値を検査した。LuaLaTeX・latexmkで231頁とSyncTeXを生成し、最終ログと209–210頁の組版を確認した。形式証明器は未実施。
 
 v0.51では系19.47を追加した。verify_regular_jordanian.pyのcheck_rank_three_line_four_four_residual_petriを対象実行し、階数十となる七つの商の族でPetri階数が高々五であることを有理函数体上で確認した。LuaLaTeX・latexmkで230頁とSyncTeXを生成し、最終ログと208–209頁の組版を確認した。形式証明器は未実施。
 
