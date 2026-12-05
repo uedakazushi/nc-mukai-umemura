@@ -404,6 +404,31 @@ def check_skew_three_one_extension():
     return True
 
 
+def check_skew_three_one_mobius_deformations():
+    """Exact commutator and polynomial factors, including nonsemisimple Y."""
+    y = sp.diag(0, 0, 1, 2)
+    y[0, 1] = 1
+    b = sp.Matrix([[0, 1, 2, 3], [4, 0, 2, 1], [1, 4, 3, 1], [2, 0, 3, 1]])
+    identity = sp.eye(4)
+    parameter = sp.Symbol("s")
+    cases = [
+        (y**2-y, (parameter-1)*y+identity, parameter, -1),
+        (y**2, parameter*y+identity, 1, 0),
+        (y, identity, parameter, None),
+    ]
+    for polynomial, denominator, multiplier, linear_coefficient in cases:
+        inverse = denominator.inv()
+        transformed_y = multiplier*y*inverse
+        transformed_b = inverse*b
+        commutator = transformed_b*transformed_y-transformed_y*transformed_b
+        expected = multiplier*inverse**2*(b*y-y*b)*inverse
+        assert (commutator-expected).applyfunc(sp.cancel).is_zero_matrix
+        transformed_polynomial = (transformed_y if linear_coefficient is None
+                                  else transformed_y**2+linear_coefficient*transformed_y)
+        assert (transformed_polynomial-multiplier*inverse**2*polynomial).applyfunc(sp.cancel).is_zero_matrix
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -475,6 +500,7 @@ def main(rational=False):
         'positive_three_four_flag_tangent_ranks_Q': check_positive_three_four_flag_tangents(),
         'skew_factor_singular_pivot_residual_rank_Q': check_skew_factor_pivots(),
         'skew_three_one_polynomial_extension_checked': check_skew_three_one_extension(),
+        'skew_three_one_mobius_deformation_checks': check_skew_three_one_mobius_deformations(),
         'AS': False,
     }, indent=2))
 
