@@ -226,7 +226,11 @@ def check_positive_two_three_flag_tangents():
     first_source = (0, 1)
     first_target = (0, 1, 2)
     ranks = []
-    cases = [((2, 3), (3, 4, 5), True), ((1, 2), (1, 2, 3), False)]
+    cases = [
+        ((2, 3), (3, 4, 5), True),
+        ((1, 2), (1, 2, 3), False),
+        ((2, 3), (2, 3, 4), False),
+    ]
     for second_source, second_target, rank_two_bottom in cases:
         rng = Random(63)
         arrows = [
@@ -246,6 +250,29 @@ def check_positive_two_three_flag_tangents():
         ]).as_explicit()
         tangent_rank = rank(tangent)
         assert tangent_rank == 22
+        ranks.append(tangent_rank)
+    return ranks
+
+
+def check_positive_three_four_flag_tangents():
+    """Show the first flag is rigid at a point of each maximal smooth pair type."""
+    ranks = []
+    cases = [((3, 4, 5), (3, 4, 5, 6)), ((1, 2, 3), (1, 2, 3, 4))]
+    for second_source, second_target in cases:
+        rng = Random(63)
+        arrows = [
+            sp.Matrix(7, 7, lambda i, j: rng.randrange(-3, 4)
+                      if (j >= 3 or i < 4)
+                      and (j not in second_source or i in second_target) else 0)
+            for _ in range(3)
+        ]
+        tangent = sp.BlockMatrix([
+            [sp.kronecker_product(sp.eye(3), arrow[4:7, 3:7]),
+             -sp.kronecker_product(arrow[:4, :3].T, sp.eye(3))]
+            for arrow in arrows
+        ]).as_explicit()
+        tangent_rank = rank(tangent)
+        assert tangent_rank == 24
         ranks.append(tangent_rank)
     return ranks
 
@@ -318,6 +345,7 @@ def main(rational=False):
         'rank_three_extension_witness': check_rank_three_extension_witness(),
         'maximal_double_embedding_tangent_ranks_F101': check_maximal_double_embedding_fibers(),
         'positive_two_three_flag_tangent_ranks_Q': check_positive_two_three_flag_tangents(),
+        'positive_three_four_flag_tangent_ranks_Q': check_positive_three_four_flag_tangents(),
         'AS': False,
     }, indent=2))
 
