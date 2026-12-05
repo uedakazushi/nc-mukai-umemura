@@ -1746,6 +1746,34 @@ def check_bicubic_leading_coefficient():
     return 3
 
 
+def check_bicubic_linear_coefficient():
+    """Verify the Sylvester determinant and the inner-block rank certificates."""
+    x,y,z = q = sp.symbols("x y z")
+    u,v,w = r = sp.symbols("u v w")
+    e,f,g,i,j,k,l,m = sp.symbols("e f g i j k l m")
+    first = e*u*u+f*u*v+g*v*v
+    second = i*u*u+j*u*v+k*v*v
+    quadratic = x*first+y*second
+    form = z*quadratic-w*quadratic.xreplace(dict(zip(q+r,r+q)))+w*(x*v-y*u)*(l*x+m*y)
+    matrix = bicubic_coefficient_contraction(form,q,r)
+    sylvester = matrix.extract([1,4,11,14],[23,26,28,29])
+    resultant = sp.resultant(first.subs(v,1),second.subs(v,1),u)
+    assert sp.expand(sylvester.det()+resultant) == 0
+    inner = matrix.extract([2,5,7,12,15,17,21,24],[3,6,8,9,13,16,18,19])
+    assert sp.expand(inner.det(method="domain-ge")-resultant**2) == 0
+    common = inner.subs({g:0,k:0})
+    d = e*j-f*i
+    columns = [1,2,3,5,6,7]
+    minor = common.extract([0,1,2,3,4,5],columns)
+    assert sp.expand(minor.det(method="domain-ge")-(f-i)**2*d**2) == 0
+    symmetric = common.subs(i,f)
+    minor = symmetric.extract([0,1,3,4,6,7],columns)
+    assert sp.expand(minor.det(method="domain-ge")+j**2*(e*j-f*f)**2) == 0
+    minor = symmetric.subs(j,0).extract([0,2,3,5,6,7],columns)
+    assert sp.expand(minor.det(method="domain-ge")+f**6) == 0
+    return 5
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1864,6 +1892,7 @@ def main(rational=False):
         'two_four_pairing_contraction_block_columns_Q': check_two_four_pairing_contraction(),
         'bicubic_double_base_contraction_ranks_Q': check_bicubic_double_base_contraction(),
         'bicubic_leading_coefficient_minors_Q': check_bicubic_leading_coefficient(),
+        'bicubic_linear_coefficient_minors_Q': check_bicubic_linear_coefficient(),
         'AS': False,
     }, indent=2))
 
