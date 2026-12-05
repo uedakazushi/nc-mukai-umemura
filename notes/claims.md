@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.118 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.119 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -216,6 +216,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 五次元固定像側の第一拡大の根 | `sep:both-zero-marked-rank-three-linear-bezout-fixed-five-span-first` | 指定方向次数一なら外積根は第一拡大行の根。第一の一次因子が商なら重根で、対角に残る二一次因子の少なくとも一方が外積因子に一致。 |
 | 指定双対係数階数三の右側二次系 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system` | 六行の係数部分は縮約階数十五。右核が三次以上なら両核三次・張り六、左側二式は二変数三次式の偏導関数。 |
 | 三次式の偏導関数型に対する第一連結 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-first` | 第一の一次因子は部分。二次式が相異なる二因子を持ち、一方は B。三次式は両因子の三乗の非自明な線型結合。 |
+| 指定双対係数階数三の偏導関数型を排除 | `sep:both-zero-marked-rank-three-rank-three-quadratic-system-gradient-excluded` | 最後の行への第一連結を指定評価で消去すると右核の第六成分まで右共通因子で割れ、原始性に反する。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
