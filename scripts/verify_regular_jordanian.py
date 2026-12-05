@@ -46,7 +46,41 @@ def normalise(beta,e,h,f):
     return beta,b
 
 
+def check_tangent_first_lifts():
+    """Check the nilpotent lifts in both tangent-dominant first-net forms."""
+    parameter = sp.symbols('lambda_tangent')
+    factors = [sp.diag(1, 0), sp.Matrix([[0, 1], [1, 0]]), sp.diag(0, 1)]
+    variants = [
+        (sp.zeros(2), sp.eye(2),
+         [[0, 0, 0, -2], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 3, 0]],
+         [[0, -1, 0, -2], [0, 0, -2, 0], [0, 0, 0, 0], [0, 0, 3, 0]]),
+        (sp.Matrix([[0, 1], [0, 0]]), sp.Matrix([[0, parameter], [1, 0]]),
+         [[0, 0, -2, 0], [1, 0, 0, 0], [0, 0, 0, 3*parameter+3], [0, 0, 0, 0]],
+         [[0, -1, -2, 0], [0, 0, 0, -2*parameter-2], [0, 0, 0, 3*parameter+2], [0, 0, 0, 0]]),
+    ]
+    for pencil, extension, target_rows, source_rows in variants:
+        arrows = [sp.diag(factors[0], sp.eye(2)), sp.diag(factors[1], pencil),
+                  factors[2].row_join(extension).col_join(sp.zeros(2, 4))]
+        target, source = sp.Matrix(target_rows), sp.Matrix(source_rows)
+        for arrow, derivative in zip(arrows, [arrows[1], 2*arrows[2], sp.zeros(4)]):
+            assert (target*arrow-arrow*source-derivative).applyfunc(sp.expand) == sp.zeros(4)
+        assert target**4 == source**4 == sp.zeros(4)
+
+    assert sp.Matrix(variants[0][2]).rank() == 3
+    assert sp.Matrix(variants[0][3]).rank() == 2
+    assert (sp.Matrix(variants[0][3])**2).rank() == 1
+    target, source = map(sp.Matrix, variants[1][2:])
+    assert target.subs(parameter, -1).rank() == 2
+    assert (target.subs(parameter, -1)**2).rank() == 1
+    assert (target**3)[1, 3] == -6*(parameter+1)
+    assert source.subs(parameter, -sp.Rational(1, 2)).rank() == 2
+    assert (source**2 - (-4*parameter-2)*sp.eye(4)[:, 0]*sp.eye(4)[3, :]).applyfunc(
+        sp.expand) == sp.zeros(4)
+    assert sp.gcd(source[1, 3], source[2, 3]) == 1
+
+
 def main(repo_root):
+    check_tangent_first_lifts()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -152,6 +186,7 @@ def main(repo_root):
         'second_net_septic_factorization':str(septic_determinant),
         'dual_discriminant_conics_checked':True,
         'tangent_dominant_first_net_checked':True,
+        'tangent_dominant_nilpotent_lifts_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

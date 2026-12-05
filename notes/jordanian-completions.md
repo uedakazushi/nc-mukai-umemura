@@ -170,3 +170,9 @@ python3 scripts/verify_ga_schur.py --scan
 `loc:jordanian-boundary-tangent-dominant`。第一L²Qまたは第二L⁵Qでは、残る滑らかな因子を基準に印付きデータを正則基底変更で戻すと、接線平方の相対係数ρは極を持つ。s²=ρとしてconicを保つトーラス、符号、既知のGaで一般点の矢印作用を揃える。双対側では一矢印だけが支配し、その矢印は可逆（双対側の各因子で接線平方の係数は非零）。従って相手側のnetが半安定なら、同一の(1,1)因子の直和とS同値でSchurに反する。ゆえに第二L⁵Qは排除、第一L²Qなら第二netは不安定でdet≡0。第二detはLQ³も排除済みなので、零か同一点を通る直線積に限る。
 
 残る第一L²Qでは、u=s⁻¹でxA+uyB+u²zCの形に移す。Aの階数は3、最初の行列式項はu²x²Qの非零倍。Aをdiag(I₃,0)としたときBの右下成分は零。最後の行・列をu⁻¹倍して、極限[[xI₃,ya],[yb,zd]]（ba,d≠0）を得る。ker bとaの張る直線に分けると安定二次因子と同型な一次因子二つの直和で、これが第一netのS同値類。非分裂な第一netと不安定第二netの三型（`ptd:three-types`）の交わりの判定が残る。
+
+### L²Q型の第一netのBorel標準形
+
+`loc:jordanian-tangent-first-normal-form`。第一netはSchurなので、同型な一次因子Sを部分と商の両端に持てない。転置を許せば安定二次因子Tを部分とし、商PはS²かSの非分裂自己拡大。Borel作用でExt¹(S,S)・Ext¹(S,T)の不変直線は各一つ。P=S²ならExt¹(S,T)への二列が基底でなければSchur性に反し、一型になる。非分裂P=(I₂,J₂,0)ならsocleへの制限が非零の不変直線に入り、余る重み−1の成分はPの単冪自己同型で消す。重み−2の上三角成分を標準化すると、第三矢印だけにE=[[0,λ],[1,0]]が残る。λは固定矢印基底の同型不変量。いずれもBorel不変なSchur第一netだがAS completionは主張しない。
+
+`loc:jordanian-tangent-block-test`。第二netの部分や商γ=(X,Y,Z)に対し、縮約は対角[[X,Y],[Y,Z]]、I₂⊗X+J⊗Yと、上三角E⊗Zから計算できる。三不安定型のrank7/13、10/10、13/7をこの式とconnecting mapで検査する。Gaのtraceless liftについて、分裂商の(A,R)型は(J₄,J₃+J₁)。非分裂商ではAはλ=−1でJ₃+J₁、他はJ₄。Rはλ=−1/2でJ₂+J₂、他はJ₃+J₁。明示liftの恒等式は `verify_regular_jordanian.py` でλを変数のまま検算できる。

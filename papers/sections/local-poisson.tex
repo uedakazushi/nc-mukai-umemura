@@ -1112,6 +1112,132 @@ $y$ が両非対角成分に非零で現れるので，安定であり左右基�
 これで安定因子の主張を得る．
 \end{proof}
 
+\begin{proposition}[$L^2Q$ 型の第一 net の拡大標準形]
+\label{loc:jordanian-tangent-first-normal-form}
+第一判別式が $L^2Q$ になる Jordanian AS 境界点を考え，
+$L=x$，$Q=xz-y^2$ と取る．必要なら第一・第二 net を同時に転置すると，
+第一 net は次の形に移る：
+\[
+ \begin{aligned}
+ N_0&=\begin{pmatrix}T_0&0\\0&I_2\end{pmatrix},\quad
+ N_1=\begin{pmatrix}T_1&0\\0&J\end{pmatrix},\quad
+ N_2=\begin{pmatrix}T_2&E\\0&0\end{pmatrix},
+ \\
+ (T_0,T_1,T_2)&=
+ \left(
+ \begin{pmatrix}1&0\\0&0\end{pmatrix},
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \begin{pmatrix}0&0\\0&1\end{pmatrix}
+ \right).
+ \end{aligned}
+\]
+ここで $(J,E)$ は $(0,I_2)$，または
+\[
+ J=\begin{pmatrix}0&1\\0&0\end{pmatrix},
+ \qquad E=\begin{pmatrix}0&\lambda\\1&0\end{pmatrix}
+ \quad(\lambda\in\mathbb C)
+\]
+である．これらは指定した矢印基底での Borel 不変な Schur 第一 net の標準形である．
+$\lambda$ はこの基底を固定した同型で不変である．対応する第二 net の存在は未判定である．
+\end{proposition}
+\begin{proof}
+Theorem~\ref{loc:jordanian-boundary-tangent-dominant} から，
+第一 net の安定因子は $T$ と同じ一次因子 $S=(1,0,0)$ 二つである．
+$S$ が部分と商の両方に現れれば，その合成が非スカラー自己準同型を与える．
+従って安定因子の列では $T$ は最初か最後であり，転置により
+$0\to T\to N\to P\to0$ とできる．$P$ の安定因子は $S$ 二つである．
+$T$ の重複度は一なので，$T$ の部分表現は一意である．
+
+定理~\ref{loc:jordanian-boundary-discriminants} により，
+$N$ の同型類は conic と接線を保つ Borel 群で固定される．
+矢印の係数空間の基底 $b_0,b_1,b_2$ に，
+冪零作用 $b_0\mapsto b_1\mapsto 2b_2\mapsto0$ と
+トーラス重み $(0,1,2)$ を取る．この作用は
+二次対称行列空間における標準の合同作用である．
+$T$ の target は二次元基底で重み $(0,1)$，source はその双対とする．
+$S$ では source と target をともに自明な表現とする．
+
+$S$ から $T$ への拡大の上三角列を $e_b=(a_b,b_b')^{\mathsf T}$ とすると，
+拡大類の座標は
+\[
+ v_1=b_2'-a_1,\qquad v_2=-a_2
+\]
+である．実際，$T_b$ による source 側 coboundary と
+$S=(1,0,0)$ による target 側 coboundary で割ると，この二座標が残る．
+トーラス重みは $-1,-2$，冪零作用は
+$(v_1,v_2)\mapsto(-3v_2,0)$ である．
+最後の式は target の冪零作用と矢印側の作用との差を
+$e_b$ に適用すれば得られる．
+$\operatorname{Ext}^1(S,S)$ も第二・第三矢印の二座標により表され，
+冪零作用は $(f_1,f_2)\mapsto(-2f_2,0)$ となる．
+
+$P=S^{\oplus2}$ なら拡大類は
+$\mathbb C^2\to\operatorname{Ext}^1(S,T)$ である．
+この写像に核があると $P$ の非スカラー自己準同型で拡大類を固定するものがあり，
+$N$ が Schur であることに反する．
+従ってこれは同型であり，二列の基底を選んで $E=I_2$ と表せる．
+
+$P$ が非分裂なら，Borel 群はその同型類を固定するので
+$\operatorname{Ext}^1(S,S)$ における対応直線は上の冪零作用の核である．
+従って $P=(I_2,J,0)$ とできる．
+$\iota:S\to P$ と $\pi:P\to S$ を socle の包含と商への射とする．
+安定因子の違いと Kronecker 圏の遺伝性により
+\[
+ 0\to\operatorname{Ext}^1(S,T)\xrightarrow{\pi^*}\operatorname{Ext}^1(P,T)
+   \xrightarrow{\iota^*}\operatorname{Ext}^1(S,T)\to0
+\]
+は完全である．$N$ が Schur なら拡大類 $e$ の $\iota^*$ による像は非零である．
+零なら $\iota\pi$ が拡大を固定し非スカラー自己準同型に持ち上がるからである．
+この像の直線も Borel 群が固定するので，$v_2=0$ である．
+
+$P$ の両端に socle の重みを一，商の重みを零とするトーラス作用を取る．
+この作用は表示した $P$ の矢印と両立し，完全列の左端の重みは $-1,-2$，
+右端は $-2,-3$ となる．$\iota^*e$ は重み $-2$ の直線にあるので，
+$e$ は重み $-1,-2$ の成分だけを持つ．
+$P$ の自己同型 $1+c\iota\pi$ は $e$ に $c\pi^*\iota^*e$ を加える．
+この方向は完全列の左端の重み $-1$ 全体であり，その成分を消せる．
+残った重み $-2$ の拡大は，同じ重みの上三角成分だけで代表できる．
+socle 列の候補は第二矢印の第一行と第三矢印の第二行であり，
+source 側 coboundary により前者を消せる．$v_1$ を一に正規化すると
+第三矢印の第二行が一になる．商の列では第三矢印の第一行だけが
+重み $-2$ なので，その係数を $\lambda$ とすれば表示した $E$ を得る．
+
+逆に分裂商の場合の同型拡大類は一軌道なので Borel 不変で Schur である．
+非分裂商の場合も $\iota^*e\ne0$ により Schur である．実際，
+$\operatorname{Hom}(P,T)=\operatorname{Hom}(T,P)=0$ で，
+$P$ の自己準同型はスカラーと $\iota\pi$ の線型結合であり，
+$\pi^*\iota^*e\ne0$ が非スカラー成分を排除する．
+$P$ の冪零作用は source を零，target を $J$ とすれば取れる．
+この作用で $e$ の微分は重み $-1$ の核成分に入るので，自己同型 $1+c\iota\pi$
+で吸収できる（重み零がなく，二階の作用は零である）．
+トーラスも $e$ をスカラー倍にするため，同型類は Borel 不変である．
+重み $-2$ の coboundary は socle 列での先の調整だけであり，
+商列の第三矢印の第一行を動かさない．従って $v_1=1$ の正規化後の
+$\lambda$ は同型不変量である．
+\end{proof}
+
+\begin{remark}[第二 net の部分と商に対する検査]
+\label{loc:jordanian-tangent-block-test}
+この標準形に対して任意の第二 net の部分または商 $\gamma=(X,Y,Z)$ を取ると，
+縮約の二つの対角 block は
+$\begin{psmallmatrix}X&Y\\Y&Z\end{psmallmatrix}$ と
+$I_2\otimes X+J\otimes Y$ であり，上三角 block は $E\otimes Z$ である．
+従って縮約階数は二対角 block の階数の和に，後者の核から前者の余核への
+$E\otimes Z$ の誘導写像の階数を加えたものである．
+Proposition~\ref{ptd:three-types} と Theorem~\ref{ptd:rank-reduction} の三型は，
+この同じ式を第二 net の部分と商に適用することで検査できる．
+
+また $b_0\mapsto b_1\mapsto2b_2\mapsto0$ の traceless な持上げは
+Schur 性により一意であり，
+$X_A N_b-N_bX_R=N_{D_B b}$ を解けばその Jordan 型が得られる．
+分裂商では $(X_A,X_R)$ の型は $(J_4,J_3\oplus J_1)$ である．
+非分裂商では $X_A$ は $\lambda=-1$ のとき $J_3\oplus J_1$，
+それ以外は $J_4$ である．$X_R$ は $\lambda=-1/2$ のとき $J_2\oplus J_2$，
+それ以外は $J_3\oplus J_1$ である．
+これらの線形方程式と Jordan 型は
+\texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
+\end{remark}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
