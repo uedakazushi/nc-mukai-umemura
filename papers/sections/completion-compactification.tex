@@ -11720,6 +11720,51 @@ $L_2 x=B$ によって割れるものができる．
 従って $K(p)$ の核 $\mathbb C p$ は $E(p)$ によって殺される．
 \end{proof}
 
+\begin{corollary}[四・六張りの異根型で残る向きと指定評価]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-quotient}
+前系の異根型で六次元側を外側部分に置くと，
+第一の一次因子は部分であり，四次元側の外側商 $\ell$ は指定点を通らない．
+\end{corollary}
+\begin{proof}
+第一の一次因子が商であると仮定する．三次核側を外側部分に置いた
+元の向きで $F=xI_2\oplus(x+\lambda y)$（$\lambda\ne0$）とする．
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-mark} により
+両一次式は指定点を通る．
+$\ell(p)=0$ なら前系により $E(p)p=0$ である．
+$\ell(p)\ne0$ の場合も，$\ell$ の始点からの指定評価が商への射影で一階数を占めるため，
+$K,F$ の始点からの指定評価は階数二である．従ってやはり $E(p)p=0$ である．
+
+転置して第一拡大行を使う．$F^{\mathsf T}$ の指定評価は零であり，
+第二縮約の階数加法からその縮約核は全体に持ち上がる．
+第一連結を最上段の $F^{\mathsf T}$ の指定余核に射影すると $f(0)=f(\lambda)=0$ となる．
+従って第一拡大行を $(0,-\lambda,1)$ に正規化できる．
+また転置した指定評価像の $K^{\mathsf T}$ 成分の第一座標は零である．
+実際，$K(p)^{\mathsf T}$ の第一行は零で，$E(p)p=0$ から $E(p)^{\mathsf T}$ の第一行も零である．
+
+元の向きで分裂変更により $E_x=0$ とする．$F_x=I_3$ なので可能である．
+$F$ の二重スカラー成分のうち一つに対する $E_z,E_y$ の行を
+$(0,l,n),(h,i,j)$ と書く．$E(p)p=0$ が $E_z$ の第一成分の零を与える．
+対応する $F^{\mathsf T}$ の縮約核の元 $(0,a,0)$（$a$ はその成分の基底ベクトル）
+を中央へ持ち上げた成分を $(T_0,T_1,T_2)$ とする．
+$K^{\mathsf T}$ の縮約方程式は，標準交代行列 $K$ を用いて
+\[
+ \kappa_K(T_0,T_1,T_2)=
+ ((h,i,j)^{\mathsf T},0,-(0,l,n)^{\mathsf T})
+\]
+である．特に $T_1$ の第二成分は $(h-n)/2$，$T_2$ の第二成分は零である．
+従って第一拡大行の中央第一成分は
+$\lambda(h-n)/2-\lambda h=-\lambda(h+n)/2$ である．
+第一項は $-\lambda Y_K^{\mathsf T}T_1$，第二項は $-\lambda E_y^{\mathsf T}a$ から来る．
+指定評価像の同成分が零なので $h+n=0$ となる．
+
+これを二重スカラー成分の両行に適用する．
+$E(t)t$ の対応する二成分は $x=0$ で $z^2$ と $zy$ の係数が消え，
+ともに $y^2$ の倍数となる．
+従って右核恒等式から，前系と同様に外側核二成分の非零定数結合が
+$B=x(x+\lambda y)$ で割れ，六次元張りに反する．
+以上により第一の一次因子は部分である．前系により $\ell(p)\ne0$ が従う．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

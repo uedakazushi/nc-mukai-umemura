@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.141 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.142 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -241,6 +241,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四・六張りの三次核側の外側因子 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic` | 外積二次式が相異二因子なら二重スカラーと単純スカラー、平方なら階数一以下の平方零束を伴う単一スカラー。 |
 | 四・六張りの三次核で相異二因子は指定点を通る | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-mark` | 指定点を避ける単純因子の拡大を動かすと、階数を保つ局所次元は3以上、固定商上の同型軌道は高々1。固定第一関係の有限性に反する。 |
 | 四・六張りの異根型で全外側因子が指定点を通る場合の向き | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-orientation` | 六次元側を外側部分とすると第一一次因子は商で、E(p)p=0。逆向きでは指定余核と第一連結が右核の二成分を外積因子を法として従属させる。 |
+| 四・六張りの異根型で残る向きと指定評価 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-quotient` | 第一一次因子が商の向きでは、転置後の第一連結から二重スカラー側の核二成分が外積因子を法として従属。残る異根型では第一一次因子は部分、外側商は指定点外。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
