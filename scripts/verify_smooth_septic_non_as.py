@@ -1568,6 +1568,8 @@ def check_degree_six_pairing_forms():
                if i+j >= 2), r, 9),
         ((x*x,x*y,y*y), (r0*r0,r0*r1,r0*r2,r1*r1,r1*r2,r2*r2), 6),
     )
+    at_base = (x*z,y*z,x*x,x*y,y*y)
+    forms += ((at_base, tuple(f.xreplace(dict(zip(q,r))) for f in at_base), 13),)
     for left, right, expected in forms:
         diagonal = sp.Matrix([l*f.subs(dict(zip(r,q))) for l in left for f in right])
         degree = sp.Poly(diagonal[0],*q).total_degree()
@@ -1668,23 +1670,27 @@ def check_two_four_pairing_contraction():
     return [len(cols) for _,cols in supports]
 
 
+def bicubic_coefficient_contraction(form,q,r):
+    cubics = [(i,j,3-i-j) for i in range(4) for j in range(4-i)]
+    matrices = []
+    for i,j in ((1,2), (2,0), (0,1)):
+        polynomial = sp.Poly(form*(q[i]*r[j]-q[j]*r[i]), *q,*r)
+        matrices.append(sp.Matrix(10,10,lambda u,v:
+            polynomial.coeff_monomial(cubics[u]+cubics[v])))
+    a,b,c = matrices
+    zero = sp.zeros(10)
+    return sp.BlockMatrix([[zero,-c,b],[c,zero,-a],[-b,a,zero]]).as_explicit()
+
+
 def check_bicubic_double_base_contraction():
     """Verify coefficient ranks on the rank-two bilinear charts."""
-    q = sp.Matrix(sp.symbols("q:3"))
-    r = sp.Matrix(sp.symbols("r:3"))
+    q = sp.symbols("q:3")
+    r = sp.symbols("r:3")
     t = sp.Symbol("t")
-    cubics = [(i,j,3-i-j) for i in range(4) for j in range(4-i)]
     wedge = q[0]*r[1]-q[1]*r[0]
 
     def contraction(bilinear):
-        matrices = []
-        for i,j in ((1,2), (2,0), (0,1)):
-            polynomial = sp.Poly(wedge*bilinear*(q[i]*r[j]-q[j]*r[i]), *q,*r)
-            matrices.append(sp.Matrix(10,10,lambda u,v:
-                polynomial.coeff_monomial(cubics[u]+cubics[v])))
-        a,b,c = matrices
-        zero = sp.zeros(10)
-        return sp.BlockMatrix([[zero,-c,b],[c,zero,-a],[-b,a,zero]]).as_explicit()
+        return bicubic_coefficient_contraction(wedge*bilinear,q,r)
 
     matrix = contraction(q[0]*r[1]+t*q[1]*r[0])
     indices = [2,3,5,6,7,8,9,13,16,17,18,19,22,23,25,26,27,28,29]
@@ -1699,6 +1705,45 @@ def check_bicubic_double_base_contraction():
     ]
     assert remaining == [20,21,19]
     return exceptional + remaining
+
+
+def check_bicubic_leading_coefficient():
+    """Verify the pivot elimination and the three minors over Q."""
+    x,y,z = q = sp.symbols("x y z")
+    u,v,w = r = sp.symbols("u v w")
+    e,f,g,i,j,k,l,m = sp.symbols("e f g i j k l m")
+    b0,b1,b2,b3 = sp.symbols("b:4")
+    delta = x*v-y*u
+    quadratic = x*(e*u*u+f*u*v+g*v*v)+y*(i*u*u+j*u*v+k*v*v)
+    swapped = quadratic.xreplace(dict(zip(q+r,r+q)))
+    leading = z*w*delta
+    binary = delta*(b0*x*u+b1*x*v+b2*y*u+b3*y*v)
+    form = leading+z*quadratic-w*swapped+w*delta*(l*x+m*y)+binary
+    pivot = [1,2,4,5,7,12,14,15,17,21,22,24,25,27]
+    constant = bicubic_coefficient_contraction(leading,q,r).extract(pivot,pivot)
+    assert constant.det() == 9
+    inverse = constant.inv()
+    matrix = bicubic_coefficient_contraction(form,q,r)
+    perturbation = inverse*(matrix.extract(pivot,pivot)-constant)
+    assert (perturbation**3).applyfunc(sp.expand).is_zero_matrix
+
+    def residual(matrix, perturbation, rows, columns):
+        pivot_inverse = (sp.eye(len(pivot))-perturbation+perturbation**2)*inverse
+        return (matrix.extract(rows,columns)
+                -matrix.extract(rows,pivot)*pivot_inverse*matrix.extract(pivot,columns)
+                ).applyfunc(sp.expand)
+
+    cubic = residual(matrix,perturbation,[9,11,29],[11,19,29])
+    assert sp.expand(cubic.det()-2*e**4/3) == 0
+    no_quadratic = dict.fromkeys((e,f,g,i,j,k),0)
+    matrix = matrix.subs(no_quadratic)
+    perturbation = perturbation.subs(no_quadratic)
+    diagonal = [8,9,16,18]
+    assert sp.expand(residual(matrix,perturbation,diagonal,diagonal).det()-4*b0**4) == 0
+    alternating = [6,8,16,18]
+    minor = residual(matrix,perturbation,alternating,alternating)
+    assert sp.expand(minor.subs({b0:0,b3:0,b2:-b1}).det()-81*b1**4) == 0
+    return 3
 
 
 def main(rational=False):
@@ -1818,6 +1863,7 @@ def main(rational=False):
         'degree_six_pairing_form_dimensions_Q': check_degree_six_pairing_forms(),
         'two_four_pairing_contraction_block_columns_Q': check_two_four_pairing_contraction(),
         'bicubic_double_base_contraction_ranks_Q': check_bicubic_double_base_contraction(),
+        'bicubic_leading_coefficient_minors_Q': check_bicubic_leading_coefficient(),
         'AS': False,
     }, indent=2))
 
