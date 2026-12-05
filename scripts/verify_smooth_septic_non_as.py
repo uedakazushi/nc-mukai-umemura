@@ -564,6 +564,26 @@ def check_skew_three_one_right_block():
     return ranks
 
 
+def check_skew_three_one_connecting_rows():
+    """Check the right-block kernel and the induced extension row."""
+    a, b, c = sp.symbols("a b c")
+    results = {}
+    for index in (2, 3):
+        x = sp.eye(index).row_join(sp.zeros(index, 1))
+        y = sp.zeros(index, 1).row_join(sp.eye(index))
+        zero = sp.zeros(index, index+1)
+        contraction = sp.BlockMatrix([[zero, y, -x], [-y, zero, zero], [x, zero, zero]]).as_explicit()
+        identity = sp.eye(index+2)
+        vectors = sp.zeros(index+1, index+2).col_join(identity[:index+1, :]).col_join(identity[1:, :])
+        assert (contraction*vectors).is_zero_matrix
+        assert rank(vectors) == contraction.cols-rank(contraction) == index+2
+        row = zero.row_join(a*x+b*y).row_join(c*y)
+        expected = (a*identity[:index, :] + b*identity[1:index+1, :] + c*identity[2:, :])
+        assert row*vectors == expected
+        results[index] = vectors.cols
+    return results
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -641,6 +661,7 @@ def main(rational=False):
         'skew_three_one_terminal_weight_counts': check_skew_three_one_terminal_weights(),
         'singular_skew_factor_borders_Q': check_singular_skew_factor_border_ranks(),
         'skew_three_one_right_block_ranks_Q': check_skew_three_one_right_block(),
+        'skew_three_one_connecting_kernel_dimensions_Q': check_skew_three_one_connecting_rows(),
         'AS': False,
     }, indent=2))
 

@@ -3142,6 +3142,88 @@ $\sum_j\max(e-f_j,0)$ であり，$\sum_j f_j\le h$ である．
 従って $h=3$ である．
 \end{proof}
 
+
+\begin{theorem}[両判別式恒等零・第二一般階数五の全排除]
+\label{sep:both-zero-rank-five-excluded}
+両端条件を満たす incidence 点で第一判別式が恒等的に零なら，
+第二 net の一般階数は六である．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:zero-first-regular-second-excluded} と
+命題~\ref{sep:schur-rank-four-excluded} により，一般階数五を排除すればよい．
+命題~\ref{sep:both-zero-rank-five-equality} の向きと記号を使う．
+すなわち，第一 net は三次交代因子 $T$ を商とし，一次因子 $x_p$ を部分とする
+非分裂拡大である．第二 net の最小不安定化部分 $U$ は
+右最小指数 $e=2$ または $3$ の block であり，$p$ の矢印は $U$ 上で零である．
+$B=\beta(p)$ と置くと，$\rank B=3$，$\rank\kappa_{T,\beta}=17$ である．
+全縮約の階数は二十なので，この拡大が縮約核から余核に誘導する
+\[
+ \ker\kappa_{T,\beta}\longrightarrow\operatorname{coker}B
+\]
+は零である．
+
+$p$ を第一座標とし，補二方向で $U$ の右 block を
+$X=(I_e\mid0)$，$Y=(0\mid I_e)$ とする．
+交代因子は矢印空間の基底変更を合同変換で吸収できるので，
+$U$ に対する縮約を
+\[
+ \kappa_{T,U}=\begin{pmatrix}0&Y&-X\\-Y&0&0\\X&0&0\end{pmatrix}
+\]
+と書ける．核の第一成分は $X,Y$ の共通核が零であるため零となり，
+他の二成分は $Yv_1=Xv_2$ を満たす．従って核は
+\[
+ (0,v_1,v_2),\qquad
+ v_1=(z_0,\ldots,z_e),\qquad v_2=(z_1,\ldots,z_{e+1})
+\]
+で表され，次元は $e+2$ である．
+この核は $\ker\kappa_{T,\beta}$ に入るが，後者の次元は四である．
+従って $e=2$ で，包含は等号である．
+
+$x_p$ への拡大行は coboundary で
+\[
+ e_0=0,\qquad e_1=(0,a,0),\qquad e_2=(0,b,c)
+\]
+に取れる．実際，$x_p$ の矢印が $(1,0,0)$ なので $e_0$ を消せ，
+交代因子の後二矢印による残りの coboundary が $e_1$ の第一・第三成分と
+$e_2$ の第一成分を消す．非分裂性から $(a,b,c)\ne0$ である．
+核全体が $U$ に含まれるので，拡大行を核に作用させた写像は，
+$U$ の終点に値を持つ次の二行の行列で表される．
+\[
+ \begin{pmatrix} a&b&c&0\\0&a&b&c\end{pmatrix}.
+\]
+これは $(a,b,c)\ne0$ なら全射である．
+連結写像が零なので，$U$ の終点は $\im B$ に含まれなければならない．
+しかしこの包含があれば，全ての拡大行が連結写像を零にする．
+従って固定した第二 net，上の一次因子と交代因子のもとで，
+射影平面 $\mathbb P^2_{[a:b:c]}$ 全体が縮約階数二十を与える．
+両安定因子は非同型で重複度一なので，非分裂な中間項の同型から
+一次部分と商が復元され，同型な拡大類はスカラー倍に限られる．
+始点条件は開であるため，候補点を含むこの射影平面の開集合は
+固定第二関係の有限性（定理~\ref{rec:finite-first-relations}）に反する．
+\end{proof}
+
+
+\begin{corollary}[両判別式恒等零・一般階数六の指定点]
+\label{sep:both-zero-rank-six-at-p-five}
+定理~\ref{sep:both-zero-rank-five-excluded} の状況で，
+第一 net の一次元因子の評価点 $p$ は第二 net の階数五以下の評価点である．
+$\rank\beta(p)=5$ なら，第二 net は不安定で，
+一般の左右核の全矢印像の和の次元は順序を除き $(1,2)$，
+三次交代因子の縮約階数は十五である．
+\end{corollary}
+\begin{proof}
+一般階数は六なので，一般の左右核は直線である．
+その全矢印像の和の次元を $s,t$ とすると，共通核も共通左核もないため $s,t\ge1$ である．
+$s=1$ なら一般の右核とその矢印像は $(1,1)$ 部分を与え，
+その矢印比の直線は一般評価点を通る．双対に $t=1$ なら同じことが $(1,1)$ 商について成り立つ．
+命題~\ref{sep:rank-five-one-dimensional-characters} の議論により，
+Schur net の部分・商の矢印比の閉集合は交わらないので，
+両方が正次元となることはない．ゆえに $s+t\ge3$ である．
+命題~\ref{sep:both-zero-second-rank-four} の縮約の下界から
+$20\ge\rank\kappa_{T,\beta}+\rank\beta(p)\ge 12+s+t+\rank\beta(p)$ となり，
+結論を得る．最後の不安定性は同命題の半安定な場合の上界 $\rank\beta(p)\le4$ から従う．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
