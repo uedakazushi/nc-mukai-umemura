@@ -2285,6 +2285,47 @@ def check_rank_three_quadratic_five_rows():
     return [15, 14, 13]
 
 
+def check_rank_three_higher_system_left_quadratic():
+    """Check the coefficient nets and allowed extra rows for cubic right systems."""
+    x, y, z, u, v, w = sp.symbols('x y z u v w')
+    left, right = (x, y, z), (u, v, w)
+
+    def monomials(degree):
+        return [(i, j, degree-i-j) for i in range(degree+1) for j in range(degree-i+1)]
+
+    def contraction(X, Y, B):
+        zero = sp.zeros(B.rows, B.cols)
+        return sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+
+    for form in (z*u*v-x*u**2+y*v**2, z*u**2+y*u*v+x*v**2):
+        arrows = []
+        for i, j in ((1, 2), (2, 0), (0, 1)):
+            polynomial = sp.Poly(form*(left[i]*right[j]-left[j]*right[i]), *left, *right)
+            arrows.append(sp.Matrix(6, 10, lambda a, b: polynomial.coeff_monomial(
+                monomials(2)[a]+monomials(3)[b])))
+        assert sp.Matrix.hstack(*arrows).rank() == 6
+        rows = sp.Matrix.vstack(*arrows)
+        basis = sp.Matrix.hstack(*rows.T.columnspace()).T
+        assert basis.rows == 6
+        indices = list(rows.rref()[1])
+        change = basis[:, indices].inv()
+        X, Y, B = [arrow[:, indices]*change for arrow in arrows]
+        core = contraction(X, Y, B)
+        assert B.rank() == 3 and core.rank() == 17
+
+        right_monomials = sp.Matrix([u**i*v**j*w**k for i, j, k in monomials(3)])
+        kernel_entries = basis*right_monomials
+        coefficients = sp.symbols('e:18')
+        Ez, Ex, Ey = [sp.Matrix(1, 6, coefficients[i:i+6]) for i in (0, 6, 12)]
+        syzygy = ((Ez*w+Ex*u+Ey*v)*kernel_entries)[0]
+        equations = sp.Poly(syzygy, u, v, w).coeffs()
+        equations.extend(list(Ez*sp.Matrix.hstack(*B.nullspace())))
+        equations.extend(list(contraction(Ex, Ey, Ez)*sp.Matrix.hstack(*core.nullspace())))
+        constraint = sp.linear_eq_to_matrix(equations, coefficients)[0]
+        assert 18-constraint.rank() == 6
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2415,6 +2456,7 @@ def main(rational=False):
         'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
+        'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
         'AS': False,
     }, indent=2))
 
