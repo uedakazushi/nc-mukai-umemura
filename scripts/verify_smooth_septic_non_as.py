@@ -1063,6 +1063,26 @@ def check_mixed_quadratic_connection():
     return len(v0)
 
 
+def check_dependent_quadratic_connection():
+    """Verify the dependent quotient lift and its constant-rank deformation."""
+    d, e, r, s, tau, tau0 = sp.symbols("d e r s tau tau0")
+    b = sp.Matrix([[0, 0], [0, 0], [0, 1]])
+    x = sp.eye(3)[:, :2]
+    y = sp.Matrix([[0, d], [0, e], [r, s]])
+    w = sp.eye(2)[:, 0]
+    v1, v2 = sp.Matrix([s, -r]), sp.Matrix([-d*r, -e*r])
+    assert (y*v1-x*v2).is_zero_matrix
+    assert (b*v2+e*y*w).is_zero_matrix
+    assert (-b*v1-y*w).is_zero_matrix
+    b_m = sp.Matrix([[0, sp.Symbol("beta")], [0, sp.Symbol("gamma")]])
+    p0, p1, q0, q1 = (sp.Matrix(sp.symbols(f"{name}:2"))
+                       for name in ("p0_", "p1_", "q0_", "q1_"))
+    value = b_m*(-d*r*p0-e*r*p1+(tau-s)*q0+r*q1)
+    moved = value.subs(dict(zip(q1, q1-(tau-tau0)*q0/r)), simultaneous=True)
+    assert (moved-value.subs(tau, tau0)).applyfunc(sp.expand).is_zero_matrix
+    return rank(value.jacobian([*p0, *p1, *q0, *q1]))
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1161,6 +1181,7 @@ def main(rational=False):
         'both_linear_final_extension_obstruction_cases_Q': check_both_linear_final_extension_obstruction(),
         'quadratic_kernel_pairing_ranks_Q': check_quadratic_kernel_pairing(),
         'mixed_quadratic_connection_target_dimension_Q': check_mixed_quadratic_connection(),
+        'dependent_quadratic_deformation_obstruction_rank_Q': check_dependent_quadratic_connection(),
         'AS': False,
     }, indent=2))
 
