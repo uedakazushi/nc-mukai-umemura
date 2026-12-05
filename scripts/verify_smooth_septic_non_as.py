@@ -959,6 +959,22 @@ def check_both_linear_mixed_outer_obstruction():
     return rank(contraction)
 
 
+def check_both_linear_middle_evaluation_pivots():
+    """Check the evaluation residual and the split condition at a full middle arrow."""
+    f0, f1, g0, g1, h = sp.symbols("f0 f1 g0 g1 h")
+    matrix = sp.Matrix([[1, 0, g0], [0, 0, g1], [f0, f1, h]])
+    reduced = matrix[1:, 1:] - matrix[1:, :1]*matrix[:1, 1:]
+    assert reduced == sp.Matrix([[0, g1], [f1, h-f0*g0]])
+    assert reduced.det() == -f1*g1
+    a = sp.Matrix(2, 2, sp.symbols("a:4"))
+    x0 = sp.Matrix(sp.symbols("x:2"))
+    x1 = a*x0
+    shift = -x0
+    assert (x0+shift).is_zero_matrix
+    assert (x1+a*shift).is_zero_matrix
+    return reduced.rows
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1053,6 +1069,7 @@ def main(rational=False):
         'linear_kernel_rank_one_evaluation_and_contraction_Q': check_linear_kernel_rank_one_evaluation_row(),
         'both_linear_middle_polynomial_dimension_Q': check_both_linear_middle_polynomial(),
         'both_linear_mixed_outer_obstruction_rank_Q': check_both_linear_mixed_outer_obstruction(),
+        'both_linear_middle_evaluation_residual_size_Q': check_both_linear_middle_evaluation_pivots(),
         'AS': False,
     }, indent=2))
 
