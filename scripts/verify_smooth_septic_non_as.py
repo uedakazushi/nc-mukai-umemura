@@ -6,6 +6,7 @@ then proves smoothness in characteristic zero.  --rational-smoothness runs
 the same three affine Jacobian ideal calculations directly over Q (~33 s).
 The connecting-map formulas are also checked over Q in the three cases
 used by the cyclic-vector proof of the small-partition exclusion theorem.
+A separate exact F_101 witness checks the open rank conditions for (3,5) flags.
 """
 import argparse
 import json
@@ -95,6 +96,63 @@ def check_septic_cross_extensions():
                      'the all-point theorem is proved by cyclicity, not sampling'}
 
 
+def check_rank_three_extension_witness():
+    """Certify one open rank condition on the (3,5)-flag incidence."""
+    beta = [sp.Matrix(block) for block in [
+        [
+            (-2, -1, -3, 1, 2, 0, 0),
+            (0, 0, 2, 0, -1, 1, -1),
+            (-3, -1, -3, 0, -1, -1, -2),
+            (0, 2, 1, -2, 3, 1, 1),
+            (3, 1, 2, 3, 3, 2, -2),
+            (0, 0, 0, 0, -3, -1, -1),
+            (0, 0, 0, -2, 0, -2, 1),
+        ],
+        [
+            (-1, -2, -1, 2, -1, 3, 2),
+            (1, -2, 1, -1, 2, 1, 2),
+            (3, 1, 0, -1, -3, 3, 0),
+            (-3, 3, -2, 0, 2, 0, 0),
+            (0, -3, 2, -3, -1, -1, 0),
+            (0, 0, 0, 2, 3, 1, 0),
+            (0, 0, 0, -1, 0, -3, 1),
+        ],
+        [
+            (-1, 3, 2, 1, 0, -3, 0),
+            (-1, 0, 3, 1, -1, -2, -3),
+            (-1, 0, 1, -1, 3, -1, 3),
+            (3, 3, 3, -1, 0, -1, 1),
+            (-1, -1, 2, -3, -2, -3, 3),
+            (0, 0, 0, -2, -1, 3, -3),
+            (0, 0, 0, 2, -1, -3, 0),
+        ],
+    ]]
+    field = sp.GF(101)
+
+    def over_field(matrix):
+        return DomainMatrix.from_Matrix(matrix).convert_to(field)
+
+    restriction = sp.Matrix.hstack(*(arrow[:5, :3] for arrow in beta))
+    restriction_ff = over_field(restriction)
+    assert restriction_ff.rank() == 5
+    kernel = restriction_ff.nullspace().to_Matrix().T
+    reflected = [kernel[3 * b:3 * b + 3, :].T for b in range(3)]
+    kappa = sum((sp.kronecker_product(a, b)
+                 for a, b in zip(reflected, beta)), sp.zeros(28, 21))
+    kappa_ff = over_field(kappa)
+    assert kappa_ff.rank() == 20
+
+    cokernel = kappa_ff.transpose().nullspace().to_Matrix()
+    extension_columns = [
+        (cokernel * sp.kronecker_product(sp.eye(4)[:, i], b)).reshape(56, 1)
+        for b in beta for i in range(4)
+    ]
+    extension_rank = over_field(sp.Matrix.hstack(*extension_columns)).rank()
+    assert extension_rank == 9
+    return {'field': 'F_101', 'restriction_rank': 5,
+            'kappa_rank': 20, 'extension_map_rank': extension_rank}
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -160,6 +218,7 @@ def main(rational=False):
         'initial_epsilon2_rank': petri_rank,
         'initial_Ext2_dimension': 32-(16-end_dimension)-petri_rank,
         'cross_extension_checks': check_septic_cross_extensions(),
+        'rank_three_extension_witness': check_rank_three_extension_witness(),
         'AS': False,
     }, indent=2))
 

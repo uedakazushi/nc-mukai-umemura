@@ -2919,3 +2919,98 @@ $Z$ は $W$ の $B$ への像の射影化にスキームとして含まれる．
 $Z$ は非共線なのでこの像は $B$ 全体，従って $\dim W\ge3$ である．
 安定性から $B\otimes D$ の矢印像の次元は三以上であるから，ちょうど三になる．
 \end{remark}
+
+\begin{proposition}[階数三の縮約核による安定四次第一 net の復元]
+\label{sep:rank-three-reconstruction}
+滑らかな七次判別曲線を持つ第二 net $\beta$ が $(2,3)$ および $(3,4)$ の
+部分 net を持たないとする．これは第二 net の空間の非空な開条件である．
+$N$ を安定四次第一 net，$\operatorname{rank}\kappa_{N,\beta}=20$ とすると，
+縮約核の階数三のテンソルの射影 locus は次元三以上である．
+その各点の第二側支持 $D\subset C_0$ は $(3,5)$ 部分 net の source であり，
+支持写像の点の fiber は高々一点である．
+
+$W_D=\ker(B\otimes D\to F_0)$ とすると，
+各支持 $D$ から第一 net の制限 $U_D$ が
+\[
+ U_D:\ D^*\longrightarrow W_D^*,\qquad
+       (U_D)_b=(W_D\longrightarrow D)^*
+\]
+として復元される．ここで括弧内の写像は矢印 $b$ の成分への射影である．
+$N$ は $U_D$ を部分，次元 $(1,0)$ の単純表現を商とする非分裂拡大である．
+$r=\operatorname{rank}\kappa_{U_D,\beta}$ と書くと $13\le r\le20$ であり，
+始点検査を満たす場合には $r\ge14$ である．
+\end{proposition}
+\begin{proof}
+$(2,3)$ 部分 net の locus は Proposition~\ref{sep:two-three-exceptional-locus}
+で扱った．$(3,4)$ 部分 net を添えた incidence の次元は
+$147+12+12-27=144$ で，射影は固有なのでその像は真の閉集合である．
+
+$\mathbb P(\ker\kappa)$ は次元七であり，
+$\mathbb P(R\otimes C_0)$ における階数三以下の行列式 locus は余次元四である．
+射影次元定理により交わりは次元三以上で，
+階数二以下の非零テンソルは Proposition~\ref{sep:stable-four-low-rank} により存在しない．
+階数三テンソルの第一側支持 $H\subset R$ は三次元で，安定性から
+その矢印像の和は $A$ 全体である．同命題の証明で用いた二つの写像の合成から，
+$4+\dim\beta(B\otimes D)\le9$ となる．$(3,4)$ 部分 net が存在しないので
+後者は五次元である．従って $A^*\to W_D$ は四次元空間の同型である．
+この同型を成分に射影し双対化すると $N|_H=U_D$ を得る．
+もし同じ $D$ を持つ独立な二つの核テンソルがあれば，
+線型結合から得る $A^*\to W_D$ の四次の行列式は射影直線上に零点を持つ．
+その零点のテンソルは非零で階数三なので，上の同型性に反する．
+
+商を $S$ と略記する．$N$ の安定性から拡大は分裂しない．
+$U_D$ の共通核は零で，$U_D$ は傾き $4/3$ で安定である．実際，
+$N$ の安定性により source 次元一または二の像の和はそれぞれ二または三以上であり，
+全 source の像の和は $A$ を張る．
+$\operatorname{Hom}(S,U_D)=0$ と Euler 形式から $\operatorname{Ext}^1(S,U_D)$ は九次元である．
+拡大の変位は，追加する一列ずつの矢印 $e_b$ に対し
+\[
+ \phi_e:C_0\longrightarrow\operatorname{coker}\kappa_{U_D,\beta},
+ \qquad v\longmapsto\left[\sum_b e_b\otimes\beta_b(v)\right]
+\]
+で与えられる．縮約階数は $r+\operatorname{rank}\phi_e$ なので $13\le r\le20$ である．
+
+$r=13$ なら，階数二十を保つ条件は $\phi_e$ の単射性であり，
+元の点を含む射影拡大空間の開集合に八次元の接空間がある．
+中間項が自明な変形だけを考えると，これは固定 $N$ の source の
+超平面 $H$ の一階変形に対応し，高々三次元である．
+実際，固定中間項で $H$ を指定すれば部分と商は定まり，
+それらの同一視の違いは安定因子のスカラー自己同型であり，射影化で除かれる．
+従って第一 net の基底変更を除いた接空間には少なくとも五次元が残り，
+Proposition~\ref{rec:initial-schur-tangent} の始点剛性に反する．
+\end{proof}
+
+\begin{proposition}[一般の $(3,5)$ 旗からは階数二十の拡大が出ない]
+\label{sep:rank-three-generic-flag}
+滑らかな七次判別曲線を持つ $\beta$ に次元 $(3,5)$ の部分 net を添え，
+その source $D$ の像の和が五次元である incidence を考える．
+この incidence の稠密開部分で，
+$\operatorname{rank}\kappa_{U_D,\beta}=20$ かつ $e\mapsto\phi_e$ は単射である．
+従って一般の旗から階数二十を保つ非分裂拡大は生じない．
+\end{proposition}
+\begin{proof}
+旗を添えた全 incidence は
+$\operatorname{Gr}(3,C_0)\times\operatorname{Gr}(5,F_0)$ 上で条件十八本のベクトル束であり，
+既約で次元 $147+12+10-18=151$ である．滑らかな判別曲線の条件は非空開である．
+実際，先の例で三本の座標固有直線を $D$ に取り，その矢印像を含む五次元空間を取ればよい．
+さらに，像の和がちょうど五次元である条件も非空開である．
+$U_D$ の構成から $\ker\kappa_{U_D,\beta}$ は $D^*\otimes D$ の恒等テンソルを含み，
+$\operatorname{rank}\kappa_{U_D,\beta}\le20$ である．
+階数が二十なら共通核は零なので，先と同じ九次元の拡大空間が定義される．
+そこで $\phi$ の階数九も開条件である．
+
+有理数係数の旗の例について，$101$ で還元して $B\otimes D\to L$ の
+階数五，$\kappa_{U_D,\beta}$ の階数二十，十二本の追加矢印による
+$\phi$ の階数九を確認できる．再現コードは拡大ノートを参照．
+これは可逆な小行列を用いる同じ基底表示によって標数零での階数の下界を与える．
+階数の上界はそれぞれ五，二十，九なので所定の階数が達成される．
+従って旗を添えた既約 incidence 上で二つの開条件はともに非空で，
+滑らかな判別曲線の開条件とも交わる．$r=20$ のもとで
+階数二十を保つには $\phi_e=0$ が必要なので，単射性により分裂する．
+\end{proof}
+
+従って Proposition~\ref{sep:rank-three-reconstruction} の仮定の下で
+候補 $N$ が存在するなら，その階数三テンソルの支持はすべて
+Proposition~\ref{sep:rank-three-generic-flag} の開条件を外れる．
+これらの支持は次元三以上の族をなし，固定した $\beta$ 内での例外旗の次元または
+例外旗からの拡大の判定が残る．
