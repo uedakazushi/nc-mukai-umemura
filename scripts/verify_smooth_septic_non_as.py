@@ -975,6 +975,26 @@ def check_both_linear_middle_evaluation_pivots():
     return reduced.rows
 
 
+def check_both_linear_final_extension_obstruction():
+    """Check the gauge image and the projected obstruction in both B types."""
+    alpha, tau = sp.symbols("alpha tau", nonzero=True)
+    cases = (
+        (sp.diag(1, 0), sp.diag(tau, alpha), 1, 0),
+        (sp.Matrix([[0, 1], [0, 0]]),
+         sp.Matrix([[alpha, tau], [0, alpha]]), 0, 1),
+    )
+    for b_arrow, x_arrow, kernel_index, quotient_index in cases:
+        basis = sp.eye(2)
+        kernel = basis[:, kernel_index]
+        gauge = (x_arrow*kernel).col_join(sp.zeros(2, 1)).row_join(
+            b_arrow.col_join(x_arrow))
+        obstruction = (-x_arrow).row_join(b_arrow)[quotient_index, :]
+        assert rank(gauge) == 3
+        assert rank(obstruction) == 1
+        assert (obstruction*gauge).is_zero_matrix
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1070,6 +1090,7 @@ def main(rational=False):
         'both_linear_middle_polynomial_dimension_Q': check_both_linear_middle_polynomial(),
         'both_linear_mixed_outer_obstruction_rank_Q': check_both_linear_mixed_outer_obstruction(),
         'both_linear_middle_evaluation_residual_size_Q': check_both_linear_middle_evaluation_pivots(),
+        'both_linear_final_extension_obstruction_cases_Q': check_both_linear_final_extension_obstruction(),
         'AS': False,
     }, indent=2))
 
