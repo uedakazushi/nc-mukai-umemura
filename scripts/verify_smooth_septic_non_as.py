@@ -2249,6 +2249,42 @@ def check_rank_three_quadratic_system_first():
     return 2
 
 
+def check_rank_three_quadratic_five_rows():
+    """Verify the five-row contraction ranks and the special first maps."""
+    x, y, z, u, v, w = sp.symbols('x y z u v w')
+    left, right = (x, y, z), (u, v, w)
+    monomials = [(i, j, 2-i-j) for i in range(3) for j in range(3-i)]
+    for form, expected_rank in ((x*u+z*v, 15), (x*v+z*u, 14)):
+        arrows = []
+        for i, j in ((1, 2), (2, 0), (0, 1)):
+            product = sp.Poly(form*(left[i]*right[j]-left[j]*right[i]), *left, *right)
+            arrows.append(sp.Matrix(6, 6, lambda a, b: product.coeff_monomial(
+                monomials[a]+monomials[b])))
+        X, Y, B = arrows
+        zero = sp.zeros(6)
+        contraction = sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]])
+        assert contraction.as_explicit().rank() == expected_rank
+
+    U = sp.Matrix([[1, 0], [0, 1], [0, 0]])
+    V = sp.Matrix([[0, 0], [1, 0], [0, 1]])
+    H = sp.Matrix([[0, 1], [2, 0]])
+    B = sp.diag(U*H*V.T-V*H*U.T, sp.zeros(2))
+    X = sp.BlockMatrix([[sp.zeros(3), V*H], [-H*V.T, sp.zeros(2)]]).as_explicit()
+    Y = sp.BlockMatrix([[sp.zeros(3), -U*H], [H*U.T, sp.zeros(2)]]).as_explicit()
+    zero = sp.zeros(5)
+    contraction = sp.BlockMatrix([[zero, Y, -X], [-Y, zero, B], [X, -B, zero]]).as_explicit()
+    assert contraction.rank() == 13
+    alpha, eta, gamma = sp.symbols('alpha eta gamma')
+    # Transposing the arrows negates the transpose of the contraction.
+    source = contraction.nullspace()[0]
+    value = ((alpha*X+eta*Y)*source[5:10, 0]+gamma*Y*source[10:15, 0])[3:5, 0]
+    assert value == sp.Matrix([-eta, 2*alpha])
+    source = contraction.T.nullspace()[0]
+    value = ((alpha*X.T+eta*Y.T)*source[5:10, 0]+gamma*Y.T*source[10:15, 0])[3:5, 0]
+    assert value == sp.Matrix([-2*gamma, eta])
+    return [15, 14, 13]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2378,6 +2414,7 @@ def main(rational=False):
         'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
         'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
+        'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'AS': False,
     }, indent=2))
 
