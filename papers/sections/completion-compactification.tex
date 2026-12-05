@@ -8681,6 +8681,56 @@ $U$ は一般右核から復元できるので，非同型な $W$ は非同型�
 これは固定第一関係の有限性に反する．
 \end{proof}
 
+\begin{proposition}[指定点階数三の零双対式における三次元張りの分裂]
+\label{sep:both-zero-marked-rank-three-small-minimal-spans-excluded}
+指定点階数三，双対式零，左右の核の張りの次元の和が七以下とする．
+左右の核が張る部分と双対部分の全矢印像の次元がそれぞれ $u-1,w-1$ であり，
+指定評価階数一の側の核が三次元を張るなら，候補は存在しない．
+\end{proposition}
+\begin{proof}
+右核から得る最小の部分を $U=(C_v,L_v)$，
+左核から得る最小の双対部分に対応する商を
+$W=(C/(L_\lambda^*)^\perp,F/(F_\lambda^*)^\perp)$ とする．
+双対式零なので，$U$ は $\beta\to W$ の核 $V$ の部分である．
+$U,W$ の評価階数は一以上である．
+両方が一なら，定理~\ref{sep:both-zero-marked-rank-two-excluded} の準同型の議論により
+$\Hom(W,U)\ne0$ となって矛盾する．
+従って転置を許して $U$ の指定評価階数が一，$W$ の指定評価階数が二である．
+仮定から $\dim U=(3,2)$，$\dim W=(m,m+1)$ で，$m=2,3$ である．
+中間因子 $M=V/U$ の次元は $(k,k)$，$k=4-m$ である．
+一般評価で $U$ は全射，$W$ は単射なので $M$ は一般評価が可逆である．
+指定評価の階数加法により，$M(p)=0$，$V(p)$ の階数は一で，
+$0\to U\to V\to M\to0$ および $0\to V\to\beta\to W\to0$ の指定評価連結は零である．
+
+$\Hom(W,U)=0$ は Schur 性から従う．Euler 形式により
+$\dim\Ext^1(W,U)=m-2$ である．
+指定評価の連結を取る写像
+\[
+ \Ext^1(W,U)\longrightarrow
+ \Hom(\ker W(p),\operatorname{coker}U(p))
+\]
+は全射で，終点の次元は $(m-2)\cdot1=m-2$ である．
+従って同型である．全射性は，指定非対角矢印を任意に選べることによる．
+
+$\Hom(M,U)$ も零であることを示す．非零の $\phi:M\to U$ があれば，
+$V\to M\xrightarrow{\phi}U\to V$ は $V$ の非零自己準同型 $\theta$ となる．
+$\beta$ の $V$ による拡大類を $e\in\Ext^1(W,V)$ とし，
+その $M$ への押し出しを $d\in\Ext^1(W,M)$ とする．
+$d$ の指定評価連結は自然性により零である．
+$\phi_*d$ の指定評価連結も零なので，上の同型により $\phi_*d=0$ である．
+従って $\theta_*e=0$ となる．
+拡大の準同型の条件により，$\theta$ は商 $W$ 上で零を誘導する
+$\beta$ の自己準同型に持ち上がる．これは非零であり，Schur 性に反する．
+
+Euler 形式により $\dim\Ext^1(M,U)=k$ であり，
+指定評価連結の終点 $\Hom(\ker M(p),\operatorname{coker}U(p))$ も次元 $k$ である．
+この写像も全射なので同型である．指定評価連結が零であるから，
+$V=U\oplus M$ と分裂する．
+この表示で $e$ の $U$ への射影の指定評価連結は自然性により零であり，
+最初の同型からその射影も零となる．
+従って $\beta$ は $U$ を非自明な直和因子に持ち，Schur 性に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
