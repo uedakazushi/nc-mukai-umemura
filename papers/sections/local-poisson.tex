@@ -1935,6 +1935,49 @@ $\sum_{i,j} a_i b_j M_{ij}=Y$ である．
 従って複素数上でも解は存在しない．
 \end{proof}
 
+\begin{corollary}[一般階数五の第二 pencil は正則因子を持つ]
+\label{loc:jordanian-boundary-line-pencil-regular-summand}
+Proposition~\ref{loc:jordanian-boundary-line-rank-three-pencil} の階数三の仮定の下で
+第二 net が安定なら，共通交点の双対線上の第二 pencil の正則部分は一次元であり，
+左右の最小指数はそれぞれ $(1,1)$ である．
+\end{corollary}
+\begin{proof}
+Corollary~\ref{loc:jordanian-boundary-line-pencil-rank-six-excluded} により一般階数は五である．
+左右それぞれ二個の最小指数は安定性により全て正であるから，
+正則部分の次元は高々一である．これが零なら
+\[
+ L_1=\begin{pmatrix}1\\u\end{pmatrix},\qquad
+ L_2=\begin{pmatrix}1&0\\u&1\\0&u\end{pmatrix}
+\]
+と置いて，pencil の block の組は
+$(L_1,L_1,L_1^{\mathsf T},L_2^{\mathsf T})$ または
+$(L_1,L_2,L_1^{\mathsf T},L_1^{\mathsf T})$ である．
+四つの対角縮約階数は全て五なので，縮約階数が二十なら
+隣接する核から次の余核への写像は零である．
+
+各 block はトーラスの一つの重みに入るように取れる．
+最低重みを零とする．$X$ が重みを一だけ下げ，$Y,Z$ は重みを保つので，
+重みの間に空隙があれば直和分解が生じ，Schur 性に反する．
+また全てが同じ重みなら $X=0$ となり $PX-XQ=Y$ に反する．
+従って最高重みは一以上三以下である．
+さらに最高重み未満の各切断で，左 block の個数は右 block の個数より多くなければならない．
+実際，最低重みからその切断までの直和は三矢印の真部分表現であり，
+安定性はその defect が負であることを要求する．
+これらを満たす重みはどちらの組でも十七通りである．
+
+前の系と同じ線形条件と持上げ方程式を
+\texttt{scripts/verify\_regular\_jordanian.py} で検査する．
+二組で計三十四通りのうち，二十二通りは線形階数で矛盾し，
+さらに八通りは持上げ方程式が生成するイデアルの Gr\"obner 基底が $\{1\}$ となる．
+残る四通りは，最初の組の $(0,1,3,2),(1,0,3,2)$ と，
+後の組の $(0,1,2,3),(0,1,3,2)$ である．
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} によれば
+第二判別式は恒等的に零なので，特に $\det(X+Z)=0$ が必要である．
+これを加えたイデアルは四通り全てで有理数上の Gr\"obner 基底が $\{1\}$ である．
+従って正則部分が零の二組は排除される．
+正則部分が一次元なら，四つの正の最小指数の和は四なので全て一である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

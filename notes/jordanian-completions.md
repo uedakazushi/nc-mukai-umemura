@@ -219,4 +219,8 @@ python3 scripts/verify_ga_schur.py --scan
 
 ### 安定な一般階数六の第二 pencil の排除
 
-`loc:jordanian-boundary-line-pencil-rank-six-excluded`。左右特異blockの重み差d=1,2,3に対し四正則blockの重みは1またはd−1に正規化される（左特異blockは重み0）。全33配置で、隣接連結写像が零となる次数−1のXと、pencilを保つ次数一の(P,Q)の線形基底を求め、PX−XQ=Yを検査する。28配置は積係数を独立に扱った線形系ですでに矛盾。残る5配置も実際の積係数で有理数上のGröbner基底が{1}。同じ検算はverify_regular_jordanian.pyで再現できる。従って安定第二netのpencilは一般階数五だけで、この場合の正則部分は高々一次。一般階数五と不安定第二netは未判定。
+`loc:jordanian-boundary-line-pencil-rank-six-excluded`。左右特異blockの重み差d=1,2,3に対し四正則blockの重みは1またはd−1に正規化される（左特異blockは重み0）。全33配置で、隣接連結写像が零となる次数−1のXと、pencilを保つ次数一の(P,Q)の線形基底を求め、PX−XQ=Yを検査する。28配置は積係数を独立に扱った線形系ですでに矛盾。残る5配置も実際の積係数で有理数上のGröbner基底が{1}。同じ検算はverify_regular_jordanian.pyで再現できる。従って安定第二netのpencilは一般階数五だけで、この場合の正則部分は高々一次。一般階数五の正則部分なしは次の検算で排除する。
+
+### 安定な一般階数五の正則部分なしを排除
+
+`loc:jordanian-boundary-line-pencil-regular-summand`。一般階数5で正則部分なしなら、四つの特異blockの最小指数は1,1,1,2で、指数2は左右いずれかに現れる。重みは連続で最高重み3以下、各真の低重み切断で左block数が右block数より大きい。各17配置、計34配置を調べる。22は線形矛盾、8はGa持上げ方程式だけで矛盾、残る4は第二判別式が零であることから必要なdet(X+Z)=0を加えるとGröbner基底が{1}。安定な場合に残るのは(L₁,L₁,一次正則因子,L₁ᵗ,L₁ᵗ)。一次正則因子の根が指定四点にある場合は対角階数和が19なので、隣接連結写像を一律に零とは置けない。一般の根、指定四点の根、不安定第二netは未判定。

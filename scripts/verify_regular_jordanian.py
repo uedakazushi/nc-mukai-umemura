@@ -292,11 +292,10 @@ def check_tangent_four_three_pairs():
     assert field_matrix(petri).rank() == 26
 
 
-def check_rank_six_line_pencil_weights():
-    """Exclude all weight assignments for the stable rank-six pencil."""
+def check_line_pencil_weights(blocks, assignments, require_singular=False):
+    """Test the adjacent rank conditions and the commuting lift equations."""
     u = sp.Symbol('u')
-    pencil = sp.diag(sp.Matrix([1, u]), *(sp.Matrix([[u-i]]) for i in range(4)),
-                     sp.Matrix([[1, u]]))
+    pencil = sp.diag(*blocks)
     Y, Z = pencil.diff(u), pencil.subs(u, 0)
     kernels = []
     cokernels = []
@@ -321,43 +320,90 @@ def check_rank_six_line_pencil_weights():
 
     linear_exclusions = 0
     nonlinear_cases = []
-    for gap in (1, 2, 3):
-        for weights in product(sorted({1, gap-1}), repeat=4):
-            source = [0, *weights, gap, gap]
-            target = [0, 0, *weights, gap]
-            X, x_variables = graded_matrix(target, source, -1, 'variation')
-            P, p_variables = graded_matrix(target, target, 1, 'target')
-            Q, q_variables = graded_matrix(source, source, 1, 'source')
-            lift_basis = linear_basis(list(P*Y-Y*Q)+list(P*Z-Z*Q),
-                                      p_variables+q_variables)
-            x_basis = linear_basis([entry for i in range(3)
-                                    for entry in cokernels[i+1]*X*kernels[i]], x_variables)
-            columns = []
-            for lift in lift_basis:
-                p, q = P.subs(lift), Q.subs(lift)
-                for variation in x_basis:
-                    x = X.subs(variation)
-                    columns.append((p*x-x*q).reshape(49, 1))
-            bilinear = sp.Matrix.hstack(*columns)
-            rhs = Y.reshape(49, 1)
-            over_field = sp.polys.matrices.DomainMatrix.from_Matrix(bilinear).to_field()
-            augmented = sp.polys.matrices.DomainMatrix.from_Matrix(
-                bilinear.row_join(rhs)).to_field()
-            if over_field.rank() != augmented.rank():
-                linear_exclusions += 1
-                continue
-            nonlinear_cases.append((gap, weights))
-            a = sp.symbols(f'a:{len(lift_basis)}')
-            b = sp.symbols(f'b:{len(x_basis)}')
-            equations = bilinear*sp.Matrix([ai*bj for ai in a for bj in b])-rhs
-            groebner = sp.groebner(list(equations), *a, *b, order='grevlex', domain=sp.QQ)
-            assert list(groebner) == [1], (gap, weights)
+    determinant_cases = []
+    for weights in assignments:
+        source = [w for w, block in zip(weights, blocks) for _ in range(block.cols)]
+        target = [w for w, block in zip(weights, blocks) for _ in range(block.rows)]
+        X, x_variables = graded_matrix(target, source, -1, 'variation')
+        P, p_variables = graded_matrix(target, target, 1, 'target')
+        Q, q_variables = graded_matrix(source, source, 1, 'source')
+        lift_basis = linear_basis(list(P*Y-Y*Q)+list(P*Z-Z*Q),
+                                  p_variables+q_variables)
+        x_basis = linear_basis([entry for i in range(3)
+                                for entry in cokernels[i+1]*X*kernels[i]], x_variables)
+        x_matrices = [X.subs(variation) for variation in x_basis]
+        columns = []
+        for lift in lift_basis:
+            p, q = P.subs(lift), Q.subs(lift)
+            columns.extend((p*x-x*q).reshape(49, 1) for x in x_matrices)
+        bilinear = sp.Matrix.hstack(*columns) if columns else sp.zeros(49, 0)
+        rhs = Y.reshape(49, 1)
+        over_field = sp.polys.matrices.DomainMatrix.from_Matrix(bilinear).to_field()
+        augmented = sp.polys.matrices.DomainMatrix.from_Matrix(
+            bilinear.row_join(rhs)).to_field()
+        if over_field.rank() != augmented.rank():
+            linear_exclusions += 1
+            continue
 
+        a = sp.symbols(f'a:{len(lift_basis)}')
+        b = sp.symbols(f'b:{len(x_basis)}')
+        equations = bilinear*sp.Matrix([ai*bj for ai in a for bj in b])-rhs
+        groebner = sp.groebner(list(equations), *a, *b, order='grevlex', domain=sp.QQ)
+        if list(groebner) == [1]:
+            nonlinear_cases.append(weights)
+            continue
+
+        assert require_singular, weights
+        # The marked second discriminant is identically zero, hence X+Z is singular.
+        x = sum((bj*matrix for bj, matrix in zip(b, x_matrices)), sp.zeros(7))
+        groebner_with_det = sp.groebner([*groebner, (x+Z).det()],
+                                        *a, *b, order='grevlex', domain=sp.QQ)
+        assert list(groebner_with_det) == [1], weights
+        determinant_cases.append(weights)
+    return linear_exclusions, nonlinear_cases, determinant_cases
+
+
+def check_rank_six_line_pencil_weights():
+    u = sp.Symbol('u')
+    blocks = [sp.Matrix([1, u]), *(sp.Matrix([[u-i]]) for i in range(4)),
+              sp.Matrix([[1, u]])]
+    assignments = [(0, *weights, gap) for gap in (1, 2, 3)
+                   for weights in product(sorted({1, gap-1}), repeat=4)]
+    linear_exclusions, nonlinear_cases, determinant_cases = check_line_pencil_weights(
+        blocks, assignments)
     assert linear_exclusions == 28
     assert nonlinear_cases == [
-        (1, (0, 0, 0, 1)), (1, (0, 0, 1, 1)), (1, (0, 1, 0, 1)),
-        (1, (0, 1, 1, 1)), (2, (1, 1, 1, 1)),
+        (0, 0, 0, 0, 1, 1), (0, 0, 0, 1, 1, 1), (0, 0, 1, 0, 1, 1),
+        (0, 0, 1, 1, 1, 1), (0, 1, 1, 1, 1, 2),
     ]
+    assert not determinant_cases
+
+
+def check_rank_five_purely_singular_pencils():
+    u = sp.Symbol('u')
+    left_one = sp.Matrix([1, u])
+    left_two = sp.Matrix([[1, 0], [u, 1], [0, u]])
+    assignments = []
+    for weights in product(range(4), repeat=4):
+        highest = max(weights)
+        if min(weights) != 0 or highest == 0 or len(set(weights)) != highest+1:
+            continue
+        if all(sum(w <= cutoff for w in weights[:2])
+               > sum(w <= cutoff for w in weights[2:]) for cutoff in range(highest)):
+            assignments.append(weights)
+    assert len(assignments) == 17
+
+    for blocks, expected_determinant_cases in [
+        ([left_one, left_one, left_one.T, left_two.T],
+         [(0, 1, 3, 2), (1, 0, 3, 2)]),
+        ([left_one, left_two, left_one.T, left_one.T],
+         [(0, 1, 2, 3), (0, 1, 3, 2)]),
+    ]:
+        linear_exclusions, nonlinear_cases, determinant_cases = check_line_pencil_weights(
+            blocks, assignments, require_singular=True)
+        assert linear_exclusions == 11
+        assert len(nonlinear_cases) == 4
+        assert determinant_cases == expected_determinant_cases
 
 
 def main(repo_root):
@@ -365,6 +411,7 @@ def main(repo_root):
     check_tangent_small_factors()
     check_tangent_four_three_pairs()
     check_rank_six_line_pencil_weights()
+    check_rank_five_purely_singular_pencils()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -474,6 +521,7 @@ def main(repo_root):
         'tangent_dominant_small_factors_checked':True,
         'tangent_dominant_four_three_pairs_checked':True,
         'rank_six_line_pencil_weight_assignments_excluded':33,
+        'rank_five_purely_singular_pencil_weight_assignments_excluded':34,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
