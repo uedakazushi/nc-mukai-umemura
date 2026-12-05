@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数：現行研究方針
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 ## 1. 最優先目標と完全分類の達成基準
 
@@ -35,12 +35,15 @@
 | 全候補を記述する I8 | `cla:incidence`。関係の次元 (4,14)、三次 overlap の次元8。有限 thread は Koszul だが無限 AS 条件は別。 |
 | 小さい末端検査 W | `rec:terminal-gate`。二行列の階数 (48,50) が Schur 性・固定第一関係での剛性を与える。AS⊂U1⊂W。 |
 | 候補の有限性と一様な候補数上界 | `rec:finite-completions`, `rec:uniform-candidate-count`。Q=W/PGL7 は第一 Grassmann 上で準有限・非分岐。各 fiber の候補数は一様有界。判定段数の一様上界とは異なる。 |
+| 固定第二関係の有限候補 | `rec:initial-schur-tangent`, `rec:finite-first-relations`。始点ブロック(1,16,32,64)の階数(15,17)で第一netもSchur・相対剛的。PGL4商は第二Grassmann上で準有限・非分岐。対称性・滑らかさは不要。第一netは自動的にθ半安定（`rec:first-net-semistable`）。 |
 | 一様有限判定の正確な条件 | `rec:constructibility-equivalence`。全幾何学的点の AS locus が構成可能 ⇔ 開 ⇔ ある有限段階 Q_N と一致。成立自体と有効上界は未証明。 |
 | MU/Jordanian の固定第一関係 | `mug:global-uniqueness`, `juc:uniqueness`。同変性を仮定せず各一同型類。両 fiber では W=AS。 |
 | 古典側の構成 | `apo:betti`, `apo:finite-bundle-gate`, `geo:canonical-AS`。標準 Betti 型上で束条件を有限認識。束条件と等方三様体の滑らかさから canonical AS completion を構成。 |
-| canonical Pfaffian 境界の排除 | `apo:pfaffian-non-as`。s=t=0かつcanonical exact-rank locusではD6の全点で末端Ext²≥3。canonical AS⇒P6≠0。同じ第一関係の別completionを排除しない。 |
-| 射影的 MU fiber と伝播 | `bfb:projective-mu`, `cpp:classical-open-uniqueness`。半安定 MU fiber は Spec C。MU を含む古典側開集合では半安定 completion は canonical。全 AS に半安定性を課してはいない。 |
-| 不安定候補の端因子 | `ep:four-types`, `ep:borel-fixed`, `ptd:three-two-determinantal`。四型へ還元。MUのD3全schemeは次数6・算術種数3の既知Jacobian二重twisted cubic、D4は滑らかな既約射影三様体（`ep:four-smooth`）。単独因子の存在と不安定W点を区別。 |
+| canonical 束境界の全排除 | `apo:pfaffian-non-as`, `apo:d2-non-as`, `apo:canonical-bundle-necessary`。s=t=0・canonical exact-rank locusではD6の全点で末端Ext²≥3、D2の全点で≥1。canonical AS⇒束条件。同じ第一関係の別completionを排除しない。 |
+| 射影的 MU fiber と伝播 | `bfb:projective-mu`, `cpp:classical-open-uniqueness`。半安定 MU fiber は Spec C。MU を含む古典側開集合では半安定 completion は canonical。第二 net の全 AS 半安定性は未解決。 |
+| 不安定候補の端因子 | MUのD3は既知Jacobian二重twisted cubic、D4は点評価によりMU三様体そのもの（`ep:four-point-recognition`）。認識は古典開へ伝播し、(4,3)/(3,4)型のSchur拡大を排除（`ep:four-classical-open`）。 |
+| 滑らかな第一判別曲線 | `ptd:smooth-quartic-endpoint`。対称性を仮定せずD3(N)をdet Nの四次曲線とscheme同定。対称化は非有効線束Lのtheta条件L²=ωと同値（既知Beauville理論）。ASがtheta条件を強制するかは未解決。 |
+| 第二netによる不安定候補の制限 | `cpp:corank-one-semistable`, `cpp:unstable-rank-drop`。可逆成分ありなら半安定、全点rank6なら安定。従って不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。 |
 | 有限条件の限界 | `cmp:non-as-component` の92次元非AS成分、`apo:frobenius-not-koszul` の88次元 Frobenius・非Koszul例。これらは特定の候補・条件を排除し、同じ第一関係の全completionを排除する定理ではない。 |
 | MU の局所構造と既知量子化 | 被約 hull は9次元可換枝と2次元冪零錐。full hull の nilradical 指数3、平方長699、4-jet 還元。非零 Jordanian は HH=(1,1,0,4) で剛的。degree22 minifold・E8中心の有効な証明と証明書も保持。 |
 
@@ -56,25 +59,32 @@
 
 ### B. 半安定 completion の既存分類を、全 AS 分類へ接続する
 
-現在の有力な橋は **AS completion の θ 半安定性**である。証明できれば、既存の射影的 MU fiber と proper 性の議論から、指定された古典側開集合の全 AS completion 一意性が得られる。
+現在の有力な橋は **AS completion の第二 net の θ 半安定性**である。証明できれば、既存の射影的 MU fiber と proper 性の議論から、指定された古典側開集合の全 AS completion 一意性が得られる。
 
-不安定な W 点には、正 defect の部分表現 (3,2),(4,3),(5,4) しかない。Petri 単射性は核・余核・拡大接続写像の階数を三組に限定する。しかし低次元端因子を単独で排除する方法には実在する安定 rank-drop 因子が障害となる。最小型(3,2)の全rank locus D3を二重twisted cubicとして認識し、(4,3)のD4は滑らかな既約射影三様体と証明した（MUとの同型は未証明）。端因子、中央の次元 (m,m), m≤2 の半安定部分、拡大 class と接続写像 μ を同時に扱う。正確な入力と次の有限計算は [extension ノート](notes/completion_extensions.md) を正本とする。
+不安定な W 点の正 defect 部分表現は (3,2),(4,3),(5,4) に限られる。第二netに可逆な成分がある場合は半安定であり、全点rank6の場合は交代性なしで安定と証明した。従って検査すべき不安定候補は **det β≡0 かつどこかでrank≤5** の閉条件に入る。
+
+MUのD4を点評価の三様体としてscheme認識し、proper性とsourceの平坦性によってMUを含む古典側開集合へ同定を伝播した。この範囲では任意の(4,3)/(3,4)安定端因子間に非零Homがあるため、それらの拡大はSchurでない。残る不安定W候補は、安定な(3,2)部分表現または(2,3)商を持つ場合である。第一判別曲線が滑らかなら、前者の全端因子schemeはその四次曲線と一致する。MUでは二重twisted cubicとなる。これらを拡大class・中央m≤2・Petri単射性と同時に扱う。[extensionノート](notes/completion_extensions.md)を詳細の正本とする。
 
 ### C. 対称 net の十分条件を、仮定を分けて必要条件へ近づける
 
 対称化可能性、標準 Betti 型 s=t=0、canonical 構成が定義されること、束条件、等方三様体の滑らかさ、同じ第一関係での他 completion の不存在は別の命題である。現在の束条件・滑らかさからの構成を、これら全部の必要性へ読み替えない。
 
-canonical exact-rank locus 上で、束境界 D6（Pfaffian の零）の全点に末端Ext²≥3を証明した（`apo:pfaffian-non-as`）。五点の二乗からなる支配的正規形を関数体で計算し、一般Petri階数47を既約性と閉条件で境界全体へ延長する。従ってこの範囲のcanonical ASにはP6≠0が必要である。残る束境界 D2（rank≤2 の二次形式）は厳密な非AS例までで、全体の排除は未証明。D2の支配族を同様に調べる。個別例や有限体の欠損だけから境界全体を排除しない。特異な等方三様体の場合は、代数と幾何の比較のどの部分が残るかを先に確定する。
+s=t=0かつcanonical exact-rank locusでは、束条件の二境界D6・D2の全点を排除した。D6は末端Ext²≥3、D2は≥1である。両方とも支配的六変数族の関数体上のPetri核を構成し、既約性と小行列式の閉条件で全点へ延長する。従ってこの範囲では **canonical AS⇒束条件** が必要となった。
+
+ここで次に調べるべきものは、同じ境界の標本追加ではなく、等方三様体の滑らかさの必要性、s,tの不良、別completionの有無である。束条件＋滑らかさ⇒canonical ASは既に証明済みなので、特異な等方三様体のときに幾何的比較のどの部分が残るかを確定し、必要性の残る一段を狙う。
 
 ### D. 非対称側と追加成分を見落とさない
 
-MU/Jordanian の二つの第一関係軌道の分類は完了している。次は Q→Gr(4,12) の像、特に対称化不可能で Jordanian 軌道にも入らない第一関係を調べる。可換族と既知の剛的非可換軌道が全対象を尽くすことは予想的な候補であり、全分類定理ではない。非対称な全成分を扱う段階で、第一関係の不変量・逆 Serre 条件・必要なら shifted thread を組み合わせる。
+MU/Jordanian の二つの第一関係軌道の分類は完了している。次は Q→Gr(4,12) の像、特に対称化不可能で Jordanian 軌道にも入らない第一関係を調べる。可換族と既知の剛的非可換軌道が全対象を尽くすことは予想的な候補であり、全分類定理ではない。滑らかなdet Nの範囲では、一般の第一netを(C,L)、deg L=2・H*(L)=0で表し、対称化可能性をL²=ω_Cという具体的な条件へ移した。ただし非thetaの場合にもD3(N)≅Cは非空である。端因子の存在だけではLをthetaへ制限できない。
+
+第二netがconstant rank6なら既知理論で交代化でき、dual-socle quarticを得る。しかしその四次曲線とdet NはScorza対応を介する別対象であり、κrank20の任意のNがcanonicalな対称表示になるという網羅性は未証明。固定βで4×4の第一netを動かす反対向きの有限候補定理を証明した。始点の二行列の階数(15,17)がSchur性・相対剛性を与え、PGL4商は第二Grassmann上で準有限・非分岐である。この小さい候補問題を7×7側と併用する。Jordanianのβ(1,1,1)は可逆であり、全ASにconstant rank6を課すことはできない。
 
 ## 5. 着手順と停止基準
 
-1. **不安定候補の同時 incidence。** 最小・最大 destabilizer と中央 m≤2、拡大 class e を変数にし、μ(e)=0、必要な Hom 消滅、Petri 単射性、残りの逆 Serre ブロックを一つずつ課す。除外する型または新しい W/AS 候補を確定することを到達基準とし、既に決着した MU/Jordanian 七次元列挙の反復を目的にしない。
-2. **canonical 境界の必要性。** D6の排除を入力とし、D2の支配族で厳密な generic rank を認証して、canonical locus に限った束条件の必要性を決める。別 completion、s,t の不良、滑らかさの必要性は別課題として保持する。
-3. **第一関係の像と全被覆。** 上の認識・排除を対称側の開集合から境界へ、さらに非対称側へ進める。候補族を有限型で構成し、全幾何学的点での網羅を示す。網羅性が得られた範囲で `rec:algebraic-cover-criterion` を適用する。
+1. **残る最小端因子と拡大。** 古典開ではc=4の純粋な両端型を除外できた。D3(N)の曲線表示とその双対を使い、(3,2)部分表現または(2,3)商を持つ候補へμ(e)=0、Hom消滅、中央m≤2、det β≡0・rank-drop、他の逆Serreブロックを順に課す。曲線の認識を新しいW/AS対象の存在と混同しない。
+2. **第一関係の像を両向きから認識。** det Nが滑らかな範囲でAS⇒L²=ωを狙う。始点gateによる固定βの有限候補定理と第一netの自動半安定性を入力に、射影的(4,4)GITモジュライのrankκ≤20 locusの余分な点・境界を排除する。まず既知の定階数βからcanonicalな第一net以外が残るかを調べる。第一・第二の四次曲線を無条件に同一視しない。
+3. **canonical 必要性と全被覆。** 束境界の排除を入力として、特異な等方三様体、s,tの不良、非canonical completionを検査する。得られた候補族の全幾何学的点での網羅を示した範囲で `rec:algebraic-cover-criterion` を適用する。
+
 4. **分類に必要な局所モジュライ構造。** full hull の実際の2,3,4次係数、qgr と tilting の比較、Serre 環と中心の同定は有効な未解決問題だが、全対象の被覆・排除より優先しない。保存済みの証明・計算・着想は削除しない。
 5. **先行性と証明の監査。** Pym §4 Example 4.4 の MU 量子化、Faenzi の同変例外列、BP/ELO/HIO/Grant–Iyama の一般定理は既知の入力。各新しい認識・排除定理の仮定と証明を独立点検し、一次資料との比較を更新する。
 

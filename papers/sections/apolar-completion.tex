@@ -509,12 +509,170 @@ $\rank\delta^1=48$ なので等号である．AS completion は最初の逆 Serr
 消滅条件を満たす必要があるため，この非零 Ext により排除される．
 \end{proof}
 
-\paragraph{分類上の位置.}
-この定理は $P_6\ne0$ を，指定した canonical 開集合上の AS 性の必要条件へ
-強める．$D_2$（rank $2$ 以下の quadric を含む因子）の排除，$s=t=0$ の必要性，
-等方三様体の滑らかさの必要性，同じ第一関係上の非canonical completion の排除は
-この結論に含めない．この定理は関数体と有理数上の厳密計算を伴う証明であり，
-形式証明器による検証および新規性の最終確認は未了である．
+\subsection{階数二の二次形式を含む境界における canonical completion の排除}
+
+以下では $\mathcal U_0$ と $\mathcal U_{\mathrm{can}}$ を
+Theorem~\ref{apo:pfaffian-non-as} と同じ意味で用いる．特に
+$s=t=0$ と，canonical contraction の階数
+$\rank\ell_2=14$，$\rank\kappa=20$ を仮定する．
+$D_2$ は階数 $2$ 以下の二次形式を含む net の既約因子である．
+
+\begin{theorem}[階数二境界上の canonical 非 AS 性]\label{apo:d2-non-as}
+$D_2\cap\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ の全点で，
+canonical thread を $\Lambda_q$ とすると，最初の逆 Serre 複体の末端微分は
+\[
+ \rank\delta^2\le49,\qquad
+ \dim\Ext^2_{\Lambda_q}(I_3,P_3)\ge1
+\]
+を満たす．従ってこの canonical completion は AS-regular な
+延長を持たない．一般点では両不等式は等号であり，
+$\operatorname{End}_{\operatorname{Kr}_3}(T_\beta)=\kk$ である．
+この主張の証明は，多変数有理関数体上の厳密な線型代数の検証を含む．
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{apo:pfaffian-non-as} の証明と同様に，
+frame 付きの積 $\beta:B\otimes V\to F$ に対して
+\[
+ D_\beta(\dot\beta)
+ =L\left(\sum_{b=0}^2Q_b\otimes\dot\beta_b\right)Z
+ \in\operatorname{Hom}(Z,\operatorname{coker}\kappa)
+\]
+を考える．ここで $Z$ は $\ker\kappa$ の列表示，$L$ は
+$L\kappa=0$ を満たす余核の行表示である．
+定義域の次元は $147$，値域の次元は $64$ であり，
+$\rank D_\beta=\rank\delta^2$ である．
+$\operatorname{GL}(F)\times\operatorname{GL}(V)$ の軌道接空間
+\[
+ \mathfrak g_\beta
+ =\{(X\beta_b+\beta_bY)_{b=0}^2\mid X,Y\in\operatorname{Mat}_7\}
+\]
+は $\ker D_\beta$ に含まれる．
+
+まず，$D_2$ を支配する六変数族として
+\begin{equation}\label{apo:d2-hyperbolic-normal-form}
+ Q_0=\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},
+ \qquad Q_1=1_4,\qquad
+ Q_2=\begin{pmatrix}
+ 1&0&u&v\\0&-1&w&x\\u&w&y&0\\v&x&0&z
+ \end{pmatrix}
+\end{equation}
+を用いる．支配性を確認する．一般の $D_2$ の点で，階数 $2$ の形式を
+$\widetilde Q_0=\operatorname{diag}(1,1,0,0)$ とする．
+第二の形式の $\operatorname{rad}\widetilde Q_0$ への制限は一般に非退化なので，
+$\widetilde Q_0$ を保つ合同変換で交差ブロックを消し，その制限を $1_2$ にできる．
+残る二次元ブロックの自己共役作用素は一般に相異なる固有値を持つ．
+その対角化と，第二の形式への第一の形式の加算・定数倍，radical 側の再規格化により
+$\widetilde Q_1=\operatorname{diag}(1,-1,1,1)$ とできる．
+第三の形式の radical 側の二次元ブロックを残余の直交変換で対角化し，
+$\widetilde Q_0,\widetilde Q_1$ の加算でその先頭二つの対角成分を消す．
+一般に非零である $(0,1)$ 成分を $1$ に規格化すると
+\[
+ \widetilde Q_2=
+ \begin{pmatrix}0&1&a&b\\1&0&c&d\\a&c&e&0\\b&d&0&f\end{pmatrix}
+\]
+を得る．これらの操作は非空開集合で可能である．
+さらに $\mathbb C$ 上の固定合同変換
+\[
+ S=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}\oplus1_2
+\]
+を施し，第三の形式を $1/i$ 倍する．すると
+$S^{\mathsf T}\widetilde Q_0S=Q_0$，
+$S^{\mathsf T}\widetilde Q_1S=Q_1$ であり，
+$S^{\mathsf T}\widetilde Q_2S/i$ は式\eqref{apo:d2-hyperbolic-normal-form} の形になる．
+$(a,b,c,d,e,f)$ から $(u,v,w,x,y,z)$ への変換は可逆な線型変換である．
+従ってこの六変数族の $\operatorname{GL}_4\times\operatorname{GL}_3$ 飽和は
+$D_2$ に稠密である．
+
+次に $K=\mathbb Q(u,v,w,x,y,z)$ 上で apolar な
+$V,Z,\ell_2,\beta,\kappa$ を構成する．
+$\dot\beta_b$ の $(f,c)$ 成分を $49b+7f+c$ と番号付けする
+（$0\le b\le2$，$0\le f,c\le6$）．
+再現コード \path{scripts/verify_symmetric_boundary.py --d2-generic} は，
+\begin{equation}\label{apo:d2-witness-support}
+ \{17,24,28,31,35,38,42,45\}
+\end{equation}
+の八成分に支持する $M\in K^{147}$ を構成し，
+\[
+ L\kappa=0,\qquad \kappa Z=0,\qquad D_\beta M=0
+\]
+を厳密に検証する．支持する成分はすべて $\dot\beta_0$ に属する．
+そのため必要な八列は
+\[
+ \bigl(D_\beta(e_{7f+c})\bigr)_{\ell k}
+ =L_{\ell,f}Z_{7+c,k}+L_{\ell,7+f}Z_{c,k}
+\]
+だけで計算できる．この $64\times8$ 行列は $K$ 上で階数 $7$ である．
+行基本変形を追跡して一つの核ベクトルを作り，最後に行列積の恒等式を
+独立に検査する．多項式の最大公約因子には \texttt{python-flint 0.9.0} を用い，
+浮動小数点演算や有限体上の階数から上界を推測する操作は用いない．
+
+有理点
+\[
+ (u,v,w,x,y,z)=(2,3,5,7,11,13)
+\]
+では以上の基底と $M$ に極はない．評価行列の階数は $3$，
+$\rank V=7$，$\rank(W\otimes V\to D_3)=20$，
+$\rank Z=\rank L=8$，$\rank\beta=7$ である．
+さらに concise 条件，$s=t=0$，$\rank\ell_2=14$，
+$\rank\kappa=20$ を満たし，$P_6^2=1$ なので $D_6$ の外にある．
+同じ点における有理数上の階数は
+\[
+ \begin{array}{c|ccc}
+ &\mathfrak g_\beta&\mathfrak g_\beta+\kk M&D_\beta\\\hline
+ \text{階数}&97&98&49
+ \end{array}
+\]
+である．ここで用いた基底と核ベクトルの係数は有理関数である．
+それらの分母と，表の階数を保証する非零小行列式の分子を有限個取り，
+その積が零でない開集合へ制限すれば，すべての構成は正則であり，
+基底の階数と軌道方向からの独立性を保つ．上の有理点が属するので，
+この開集合は非空である．
+常にスカラーの一自由度が基底変換の核に含まれるので，
+$\dim\mathfrak g_\beta\le97$ であり，一般点では $97$ となる．
+上の特化により $M$ は $K$ 上でも軌道接空間から独立である．
+従って $\dim_K\ker D_\beta\ge98$，すなわち
+$\rank_KD_\beta\le49$ を得る．一方，有理点での階数 $49$ は
+関数体上の階数の下界を与えるので，一般点の階数はちょうど $49$ である．
+
+$D_2\cap\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ は既約因子 $D_2$ の非空開部分である．
+そこでは $V,Z,F,\operatorname{coker}\kappa$ はベクトル束であり，
+$\delta^2$ は正則な束写像である．条件 $\rank\delta^2\le49$ は
+$50\times50$ 小行列式の消滅という閉条件である．
+上の支配族と基底変換不変性によりこの閉条件は稠密部分で成り立つので，
+この開部分の全点に延長する．特化で得た階数を上界へ外挿しているのではなく，
+関数体上で証明した上界を閉条件によって延長している．
+
+末端複体の項の次元は $(1,49,98,64)$ であり，
+$\rank\delta^0=1$，$\rank\delta^1\le48$ だから
+\[
+ \dim\Ext^2_{\Lambda_q}(I_3,P_3)
+ =98-\rank\delta^1-\rank\delta^2\ge1
+\]
+となる．上の特化では $\dim\mathfrak g_\beta=97$，すなわち
+Kronecker 表現の自己準同型環は $\kk$ であり，$\rank\delta^1=48$ である．
+従って一般点では等号となる．この非消滅は AS-regular 延長が要求する
+最初の逆 Serre 集中条件に反する．
+\end{proof}
+
+\begin{corollary}[canonical AS 性に対する束条件の必要性]\label{apo:canonical-bundle-necessary}
+$q\in\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ とする．
+その canonical completion が AS-regular な延長を持つならば，
+\[
+ P_6(q)\ne0,\qquad
+ \mathbb P(\operatorname{im}q^*)\cap\{\text{階数 $2$ 以下の二次形式}\}=\varnothing
+\]
+である．従って Theorem~\ref{apo:finite-bundle-gate} の束条件が成り立つ．
+\end{corollary}
+\begin{proof}
+Theorem~\ref{apo:pfaffian-non-as} と Theorem~\ref{apo:d2-non-as} により，
+束条件の補集合をなす二つの既約因子 $D_6,D_2$ のどちらにも属せない．
+Theorem~\ref{apo:finite-bundle-gate} を適用する．
+\end{proof}
+
+この必要性は $s=t=0$ の canonical exact-rank locus に限った主張である．
+一般の AS completion が $s=t=0$ を満たすこと，canonical completion と一致すること，
+および対応する三様体の滑らかさの必要性は，この系からは従わない．
 
 \subsection{全 Betti 表と四次までの条件を満たす非 AS 例}
 

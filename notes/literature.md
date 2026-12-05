@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -347,7 +347,7 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 
 本稿 `apo:polar-rank` と `apo:finite-bundle-gate` は、s=t=0下のsyzygyの全点rank6を、P6≠0とrank≤2quadricの不存在へ直接同値変形する。証明はpolar cubicの空間H_pと、12×12行列の核のrank1/2/3の分類による。古典的なpolar解釈を退化点へ無説明に延長して使っていない。二つの障害の独立例をQ上で検算し、rank≤2 locusは三つのaffine chartのGröbner基底で判定した。これらの有限認識公式・境界の記述の独立した先行性は未確認。
 
-本稿 `apo:pfaffian-non-as` では、Ottaviani §4 Theorem 4.1直後のRemarkを2026-12-05に再確認し、n=4の第五secantが既約Pfaffian因子D6となることを使う。一般の五点はP3のprojective frameであり、GL4×GL3で六変数の正規形に移る。この支配族の関数体上でPetri rank47を認証し、canonical exact-rank locusのD6全点で末端Ext²≥3へ延長する。Pfaffian因子の記述は既知の入力で、canonical ASへの非消滅障害の独立した先行性は未確認。rank≤2因子D2は厳密な一点の非AS確認までで、同じ一般定理を証明したとはしない。
+本稿 `apo:pfaffian-non-as` では、Ottaviani §4 Theorem 4.1直後のRemarkを2026-12-05に再確認し、n=4の第五secantが既約Pfaffian因子D6となることを使う。一般の五点はP3のprojective frameであり、GL4×GL3で六変数の正規形に移る。この支配族の関数体上でPetri rank47を認証し、canonical exact-rank locusのD6全点で末端Ext²≥3へ延長する。Pfaffian因子の記述は既知の入力で、canonical ASへの非消滅障害の独立した先行性は未確認。rank≤2因子D2についても、支配的な六変数正規形と8成分の関数体Petri核によりgeneric rank49を証明し、canonical exact-rank locus全域にExt²≥1を延長した（`apo:d2-non-as`）。両者から束条件の必要性を得るが、任意のcompletionのcanonical性を主張しない。
 
 ### apolar構成で証明した範囲
 
@@ -355,7 +355,7 @@ Schreyer Lemma4.1は一般netのBetti表を与える。本稿 `apo:betti` はKos
 
 Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と密度で全二次生成concise locusへrank≤14として延長した。これは同定B*や束の条件を全域へ拡張する議論ではない。全点rank6のsyzygy条件の下では、Schreyer Prop4.2・Cor4.3の完全列とSerre双対性を直接適用し、Tor2,4≅B*⊗detZ⊗(detV)^−1⊗(detW)^−1を証明した。比較写像は二次extensionのČech代表からq*と同定でき、Sym²V→D4の単射性と余核V*⊗Mを証明した。Faenzi列の唯一の障害はcokerηで、rankℓ2=11+rankη、さらにcokerη≅H0(Sym²E*(2))*⊗detW^-1をderived Sym²で示した。さらに本稿 `atr:pencil-product`–`atr:constant-rank` は、rank≥3の二次形式pencilのannihilator積rank≥34を証明し、束条件だけからη全射・Tor net定階数6・全列の完全性を導く。Frobenius対の重み付き退化と有理数上の34次minorにより、定階数の主張を一般点からの単なる半連続性で代用しない。この直接証明の独立した先行性は未確認であり、その後の `geo:section` は、束条件と滑らかさから元のq,βを幾何的threadの積と同定し、canonical AS性を認識する。同じ第一関係上の他のcompletionの排除とは区別する。
 
-三偏微分netのSchur非AS例、88次元Frobenius非Koszul双対、奇数交代netのθ安定性、MU射影的rank locusのSL2固定点分類は本稿に証明を置いた。初等的帰結・具体例としての先行性は未確認である。King94 Proposition4.3（p.523）のprojectivity、Propositions3.1–3.2の安定性・polystableの対応を一次PDFで再確認し、`cpp:section`に使用した。全Borel固定点の排除と孤立被約なMU点から射影的fiber全体を決定し、指定した古典側開集合の半安定completion一意性へ伝播する。全AS半安定性は未証明なので、全ASの一般分類とはしない。
+三偏微分netのSchur非AS例、88次元Frobenius非Koszul双対、奇数交代netのθ安定性、MU射影的rank locusのSL2固定点分類は本稿に証明を置いた。初等的帰結・具体例としての先行性は未確認である。King94 Proposition4.3（p.523）のprojectivity、Propositions3.1–3.2の安定性・polystableの対応を一次PDFで再確認し、`cpp:section`に使用した。全Borel固定点の排除と孤立被約なMU点から射影的fiber全体を決定し、指定した古典側開集合の半安定completion一意性へ伝播する。第二netの全AS半安定性は未証明なので、全ASの一般分類とはしない。
 
 ### 束条件からの幾何的 thread の比較に用いる一次資料
 
@@ -386,8 +386,8 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 | 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
 | 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。束条件・滑らかさ下のcanonical AS比較は証明。全AS completionへの網羅は未解決 |
 | apolar全Betti表・束の有限判定・Faenzi比較・88次元反例 | [apolar節](../papers/sections/apolar-completion.tex)にKoszul/symmetrizer公式と厳密計算付き反例 | 束条件下の比較・η自動全射・Tor定階数6・全列は証明。滑らかさの下でcanonical AS認識も証明。全ASの網羅と別AS completionの排除は未解決。直接証明の先行性未確認 |
-| 射影的MU fiberと古典側の半安定completion | [射影的境界節](../papers/sections/completion-compactification.tex)。Borel固定点の全分類とMU局所環からfiberはSpec C、proper性で古典側の開集合へ一意性が伝播 | 全AS半安定性と全第一関係の網羅は未証明。具体的帰結の先行性未確認 |
-| 不安定候補のPetri制限とBorel固定点の全分類 | [Petri節](../papers/sections/completion-petri.tex)・[Borel節](../papers/sections/borel-boundary.tex)に証明と厳密な有限列挙 | 三つの欠損組を決定。17/55型から五・六次元因子を排除し、七次元の全373型のうち非canonicalな全型を排除。数値的Petri制限だけでは全AS半安定性は未決。先行性未確認 |
+| 射影的MU fiberと古典側の半安定completion | [射影的境界節](../papers/sections/completion-compactification.tex)。Borel固定点の全分類とMU局所環からfiberはSpec C、proper性で古典側の開集合へ一意性が伝播 | 第二netの全AS半安定性と全第一関係の網羅は未証明。具体的帰結の先行性未確認 |
+| 不安定候補のPetri制限とBorel固定点の全分類 | [Petri節](../papers/sections/completion-petri.tex)・[Borel節](../papers/sections/borel-boundary.tex)に証明と厳密な有限列挙 | 三つの欠損組を決定。17/55型から五・六次元因子を排除し、七次元の全373型のうち非canonicalな全型を排除。数値的Petri制限だけでは第二netの全AS半安定性は未決。先行性未確認 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |
@@ -414,6 +414,19 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 2026-12-05に以下の一次本文を確認した。
 
 - Pan–Russo, *Cremona transformations and special double structures*, Manuscripta Math.117 (2005),491–510, DOI [10.1007/s00229-005-0573-2](https://doi.org/10.1007/s00229-005-0573-2)、§2冒頭pp.503–504。twisted cubicの二次式netのJacobian schemeは次数6・算術種数3の二重構造で、nilpotent idealはO_P1(−4)、抽象的には平面double conicとの同型を記す。出版社metadataで巻117を照合した。本稿D3の四三次式はJacobian(ac−b²,ad−bc,bd−c²)のmaximal minorsと符号・順序を除いて一致し、Q上で検算した。したがって二重曲線自体は既知であり、今回の結果は安定端因子rank locusからのscheme上の同定として位置付ける。
-- Faenzi, *Bundles over Fano threefolds of type V22*, §5.3、Lemmas5.7–5.8（刊行p.12）。三矢印dimension(3,4)のKronecker moduliとHilb6(P2)の開部分の対応、および一般のquarticに対するVSP(6,f)の零点表示を記す。今回の双対方向のD4と数値型は合うが、rankκ≤10の方程式のscheme一致、MU特殊化と偏極の同定は未確認。この既知Kronecker実現そのものを新規性としない。
+- Faenzi, *Bundles over Fano threefolds of type V22*, §5.3、Lemmas5.7–5.8（刊行p.12）。三矢印dimension(3,4)のKronecker moduliとHilb6(P2)の開部分の対応、および一般のquarticに対するVSP(6,f)の零点表示を記す。本稿は双対方向のrankκ≤10 locusを、MUではsyzygyのminorsによって全schemeで認識し、proper性とsource平坦性で古典開へ伝播する。既知のKronecker実現そのものを新規性とせず、明示的な決定因子scheme・特殊化・拡大のHom障害を区別する。
 
-D3とMUの直線Hilbert schemeの自然な同定、D4とMUの同定、これらの端因子認識および拡大問題への適用の網羅的な先行性は未確認。既知の幾何対象が現れることと、本研究のAS分類の網羅性は別の主張である。
+D3とMUの直線Hilbert schemeの自然な同定は未証明。D4の点評価同型と古典開への伝播は本稿に証明を置いたが、端因子認識と拡大問題への適用の網羅的な先行性は未確認。既知の幾何対象が現れることと、本研究のAS分類の網羅性は別の主張である。
+
+
+### 滑らかな行列式四次曲線と逆向き認識
+
+- Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64、DOI [10.1307/mmj/1030132707](https://doi.org/10.1307/mmj/1030132707)、[arXiv:math/9910030v2](https://arxiv.org/abs/math/9910030)。Propositions3.1・3.3の非有効次数g−1線束との対応、Proposition4.2(a)のtheta characteristicと対称表示を一次本文で確認した。原稿 `net:smooth-theta-recognition` はその適用であり新規性を主張しない。転置の線束ω_C⊗L^-1、左右の次数6核埋込みを併記する。
+- Schreyer [arXiv:math/9911044v1](https://arxiv.org/abs/math/9911044)、§4 Lemma4.1直前はtheta(1)によるvertices曲線、§6 Theorem6.1・Corollary6.3は一般netのScorza–Tor–Pfaffianの構成の輪を扱う。第一判別曲線はdual-socle quarticのScorza covariant curveに対応する。二つの四次曲線そのものを同じと扱わず、構成の輪が恒等になる範囲は開集合であることを保持する。
+- Manivel–Miró-Roig [arXiv:2304.08055v1](https://arxiv.org/abs/2304.08055)、pp.25–27 Proposition39とその直前を一次本文で確認した。7×7 constant-rank-6 netのPfaffian表示を用いる。本稿 `cpp:corank-one-semistable` の交代性を仮定しない安定性は、核・余核の直線束から直接証明し、既知の行列分類と区別する。
+
+本稿 `ptd:smooth-quartic-endpoint` は、対称性なしで三対二端因子の全決定因子schemeを滑らかな第一判別曲線と同定する。この具体的認識の先行性は未確認。非thetaの線束でも端因子は存在するので、AS必要性を導く際には拡大・逆Serre条件が別途必要である。
+
+`rec:finite-first-relations` は、始点(0,0)のExtを直接計算して固定第二関係のPGL4候補商を構成する。自由商・非分岐性・準有限性には [Stacks06PH](https://stacks.math.columbia.edu/tag/06PH)、[04GA](https://stacks.math.columbia.edu/tag/04GA)、[03ZG](https://stacks.math.columbia.edu/tag/03ZG) の既知理論を使う。2026-12-05に各箇所の一次本文を確認した。候補の有限性を対称化・一意性・AS性の十分条件としない。
+
+Faenzi Theorem7.2の一般XおよびProposition8.3のMUの自然な対角解消は、端因子の拡大接続写像μのrank-dropを対角として読む条件付き計算にも使う。一般の滑らかなXへ仮定なしに延長せず、計算の式・限界は [completion_extensions.md](completion_extensions.md) §9に置く。

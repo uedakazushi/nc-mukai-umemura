@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\section{逆 Serre 検査と固定第一関係の有限分類}
+\section{逆 Serre 検査と両側の有限候補}
 \label{rec:section}
 
 \subsection{最初の逆 Serre 検査}
@@ -209,6 +209,197 @@ $N$ に関して減少する．この有限集合の減少列はある $N(R)$ �
 また一般の第一関係における $U_1$ の全点が AS であるとも主張しない．
 分類は，第一関係空間上の準有限な候補空間を求め，その有限の fiber の中で
 すべての逆 Serre 反復を満たす軌道を識別する問題へ進む．
+
+\subsection{第二の積を固定した第一関係の有限候補}
+\label{rec:reverse-gate-section}
+
+$H=\operatorname{Gr}(14,B\otimes C)$ とし，第二関係を残す射影を
+$p_2:\mathcal I_8\to H$，その fiber を $Y^S=p_2^{-1}(S)$ と書く．
+以下では $E=(A\otimes B)/R$ と置き，既存の
+$F=(B\otimes C)/S$，$K$，$Q$ の記号を用いる．
+第一関係の包含 $R\hookrightarrow A\otimes B$ を
+$r\mapsto\sum_bN_b(r)\otimes b_b$ と書き，
+$T_N=(R,A;(N_b))$ を次元 $(4,4)$ の Kronecker 表現とする．
+第一関係と第二関係の次元は異なるので，末端の検査の数値を交換して使うのではなく，
+始点の Ext ブロックを直接計算する．
+
+\begin{proposition}[始点の逆 Serre 検査]
+\label{rec:initial-schur-tangent}
+任意の $(R,S)\in\mathcal I_8$ で，
+$\operatorname{Ext}^\bullet_\Lambda(I_0,P_0)$ を計算する複体は
+\begin{equation}\label{rec:initial-complex}
+ \kk\xrightarrow{\epsilon^0}\operatorname{End}(A)
+ \xrightarrow{\epsilon^1}\operatorname{Hom}(R,E)
+ \xrightarrow{\epsilon^2}\operatorname{Hom}(K,Q)
+\end{equation}
+であり，項の次元は $(1,16,32,64)$ である．
+$\pi_E:A\otimes B\twoheadrightarrow E$，
+$q_{EC}:E\otimes C\twoheadrightarrow Q$，
+$\iota_K:K\hookrightarrow R\otimes C$ とすると，既存の微分の符号では
+\[
+ \epsilon^0(\lambda)=-\lambda1_A,\qquad
+ \epsilon^1(g)=\pi_E(g\otimes1_B)|_R,\qquad
+ \epsilon^2(v)=-q_{EC}(v\otimes1_C)\iota_K.
+\]
+特に
+\begin{align*}
+ \operatorname{Ext}^1_\Lambda(I_0,P_0)
+   &\simeq\operatorname{End}_{\mathrm{Kr}_3}(T_N)/\kk,\\
+ \operatorname{Ext}^2_\Lambda(I_0,P_0)
+   &\simeq T_RY^S\big/
+      T_R(\operatorname{PGL}(A)\cdot R).
+\end{align*}
+\end{proposition}
+\begin{proof}
+$I_0=D(\Lambda e_0)$ は頂点 $0$ に集中する単純右加群である．
+従って式\eqref{rec:complex}の $(s,t)=(0,0)$ ブロックでは，
+各次数に始点 $0$ の項だけが残り，順に
+\[
+ \operatorname{Hom}(\kk,\kk),\quad
+ \operatorname{Hom}(A,A),\quad
+ \operatorname{Hom}(R,E),\quad
+ \operatorname{Hom}(K,Q)
+\]
+を得る．$I_0$ への正次数の作用は零なので，微分の二つの項のうち
+左端の作用を使う項はすべて零である．右端の積を使う項の符号
+$(-1)^{n+1}$ から表示した三つの微分を得る．
+
+$g\in\ker\epsilon^1$ であることは
+$(g\otimes1_B)(R)\subset R$ と同値である．
+包含 $N:R\hookrightarrow A\otimes B$ は単射なので，このとき一意に
+$h\in\operatorname{End}(R)$ が存在して
+$gN_b=N_bh$ をすべての $b$ で満たす．逆も明らかである．
+従って $g\mapsto(h,g)$ は
+$\ker\epsilon^1\simeq\operatorname{End}_{\mathrm{Kr}_3}(T_N)$ を与え，
+$\operatorname{im}\epsilon^0$ はスカラー自己準同型に対応する．
+
+$\epsilon^1$ は $\operatorname{GL}(A)$ の軌道写像の微分である．
+固定した $S$ に対し，$R$ の一階変位を
+$v\in\operatorname{Hom}(R,E)$ と書く．
+$v$ を $\widetilde v:R\to A\otimes B$ へ持ち上げると，
+$\kappa_{R,\beta}$ の変位は
+$(1_A\otimes\beta)(\widetilde v\otimes1_C)$ である．
+その核 $K$ から余核 $Q$ への誘導写像は
+$q_{EC}(v\otimes1_C)\iota_K$ であり，持上げの選択によらない．
+exact-rank determinantal stratum の接空間の公式より，
+この写像が零であることは $v\in T_RY^S$ と同値である．
+すなわち $\ker\epsilon^2=T_RY^S$ であり，二番目の表示も従う．
+\end{proof}
+
+\begin{theorem}[固定第二関係に対する有限候補]
+\label{rec:finite-first-relations}
+\[
+ W_{\mathrm{in}}=
+ \{(R,S)\in\mathcal I_8\mid
+     \operatorname{Ext}^1_\Lambda(I_0,P_0)
+      =\operatorname{Ext}^2_\Lambda(I_0,P_0)=0\}
+\]
+と置く．これは
+\begin{equation}\label{rec:initial-gate}
+ W_{\mathrm{in}}
+  =\{\operatorname{rank}\epsilon^1\ge15,
+      \operatorname{rank}\epsilon^2\ge17\}
+  =\{\operatorname{rank}\epsilon^1=15,
+      \operatorname{rank}\epsilon^2=17\}
+\end{equation}
+で定まる開部分であり，検査する行列の大きさは $32\times16$ と
+$64\times32$ である．$U_1$ の全点，従ってすべての AS completion は
+$W_{\mathrm{in}}$ に属する．
+さらに次が成立する．
+\begin{enumerate}
+\item $W_{\mathrm{in}}$ 上で $T_N$ は Schur であり，
+      $\operatorname{PGL}(A)$ の作用はスキーム論的に自由である．
+\item 任意の第二関係 $S\in H$ に対し，$W_{\mathrm{in}}\cap Y^S$ は
+      有限個の $\operatorname{PGL}(A)$ 軌道の非交和である．
+      各軌道は $Y^S$ の滑らかな十五次元の開部分である．
+\item 有限型の代数空間
+      $\mathcal Q_{\mathrm{in}}=W_{\mathrm{in}}/\operatorname{PGL}(A)$
+      が存在し，$\mathcal Q_{\mathrm{in}}\to H$ は準有限かつ非分岐である．
+\end{enumerate}
+従って，第二の積 $\beta:B\otimes C\twoheadrightarrow F$ を固定すると，
+第一関係を変えて得られる AS completion の候補は $A$ の基底変更を除いて有限個である．
+\end{theorem}
+\begin{proof}
+$\epsilon^0$ は常に単射であり，$\epsilon^1$ の核は恒等写像を含むので
+$\operatorname{rank}\epsilon^1\le15$ である．その階数が $15$ の場所では
+$\epsilon^2\epsilon^1=0$ より $\operatorname{rank}\epsilon^2\le32-15=17$ となる．
+従って二つの Ext の消滅は式\eqref{rec:initial-gate}と同値で，開条件である．
+$U_1$ は十六ブロックのすべてで正次数 $1,2$ の Ext を消すので
+$U_1\subset W_{\mathrm{in}}$ である．
+
+前命題から $\operatorname{End}_{\mathrm{Kr}_3}(T_N)=\kk$ である．
+$\operatorname{GL}(A)$ で $R$ を保存する元は上の線型核の可逆元であるため，
+その安定化群はスカラー群に等しい．族上でも $\ker\epsilon^1$ は
+恒等写像が生成する階数一の部分束であり，この記述は基底変換と両立する．
+従って $\operatorname{PGL}(A)$ の安定化群スキームは自明である．
+
+各点で軌道次元は $15$ であり，前命題と Ext の消滅から
+$\dim T_RY^S=15$ でもある．局所次元は軌道次元以上かつ接空間次元以下なので
+$15$ となり，$Y^S$ はこの点で正則である．
+同次元の局所閉軌道はその各点の近傍で開になり，従って軌道全体が開である．
+$Y^S$ は有限型で既約成分が有限個なので，互いに交わらない開軌道の数も有限である．
+
+自由な滑らかな群作用の fppf 商は代数空間であり，
+$W_{\mathrm{in}}\to\mathcal Q_{\mathrm{in}}$ は
+$\operatorname{PGL}(A)$ torsor である\cite[Tag 06PH]{StacksProject}．
+有限型性はこの被覆から降下する．滑らかな torsor の接空間列と前命題により
+\[
+ T_{[R]}(\mathcal Q_{\mathrm{in}})_S
+  =T_RY^S/T_R(\operatorname{PGL}(A)\cdot R)=0.
+\]
+これはすべての幾何学的点で成立するので，相対微分層は零であり，
+有限型性と合わせて非分岐性を得る\cite[Tag 04GA]{StacksProject}．
+有限型な非分岐射は準有限である\cite[Tag 03ZG]{StacksProject}．
+
+最後に $\beta$ を固定することと $S=\ker\beta$ を固定することは，
+この問題で $F$ の基底以外には差がない．
+全射の空間 $\operatorname{Surj}(B\otimes C,F)\to H$ は
+$\operatorname{GL}(F)$ torsor なので，固定 $\beta$ 版の商と結論はこの射による
+基底変換でも得られる．
+\end{proof}
+
+\begin{corollary}[第一 net の自動半安定性]\label{rec:first-net-semistable}
+$W_{\mathrm{in}}$ 上の第一 net $T_N$ は
+$\theta(c,f)=f-c$ に関して半安定である．特にすべての AS completion の
+第一 net は半安定であり，判別曲線の滑らかさは仮定しない．
+\end{corollary}
+\begin{proof}
+実際，次元 $(4,4)$ の非零 Schur 表現は必ず半安定である．
+正 defect の部分表現 $U$ を仮定し，
+$\dim U=(c,c-d)$，$V=T_N/U$，$d\ge1$ と置く．
+$\operatorname{Hom}(V,U)$ の非零元は $T_N$ の非零平方零自己準同型を与えるので，
+Schur 性より $\operatorname{Hom}(V,U)=0$ である．
+一方，Kronecker の Euler 形式は
+\[
+ \chi(V,U)=c^2-(4+d)c+8d-d^2
+\]
+となる．$d=1,2,3$ に対する $c$ の二次式の判別式は
+$5d^2-24d+16=-3,-12,-11$ であり，いずれも負だから $\chi(V,U)>0$ である．
+これは $\chi(V,U)=-\dim\operatorname{Ext}^1(V,U)\le0$ に反する．
+$d=4$ では $c=4$，$c-d=0$ に限られ，全矢印が零となる．
+これは第一関係の包含 $R\hookrightarrow A\otimes B$ が単射であることに反する．
+従って正 defect の部分表現は存在しない．
+\end{proof}
+
+\begin{remark}[第一関係の frame と分類の限界]
+固定四次元空間 $R_{\mathrm{fr}}$ からの単射
+$N:R_{\mathrm{fr}}\hookrightarrow A\otimes B$ を変数とする場合には，
+第一関係の frame をさらに忘れる必要がある．その商群は
+$(\operatorname{GL}(R_{\mathrm{fr}})\times\operatorname{GL}(A))/\mathbb G_m$
+であり，上の $\mathcal Q_{\mathrm{in}}$ と同じ相対候補空間を与える．
+ここで $\mathbb G_m$ は，作用を $N\mapsto g_ANg_R^{-1}$ と書くときの対角スカラーである．
+
+本定理は，固定 $\beta$ の候補数の有限性と一階の相対剛性を与える．
+候補が一つであること，第一 net の対称化可能性，
+$W_{\mathrm{in}}$ の点が全て AS であることは含まない．
+前系により，全候補の S-equivalence class は射影的な
+$(4,4)$ Kronecker 半安定 GIT モジュライに入る．$\det N$ が滑らかなら
+$T_N$ は安定である（Lemma~\ref{net:no-balanced-compression}）．従ってこの GIT 空間内の
+$\operatorname{rank}\kappa_{N,\beta}\le20$ locus を調べることができる．
+この射影的 locus の余分な点や境界を排除する仕事は，本定理とは別に残る．
+厳密半安定な Schur 点がその graded 表現と GIT 上で同一視される可能性は残るため，
+$\mathcal Q_{\mathrm{in}}$ 自体が射影的だとは結論しない．
+\end{remark}
 
 \subsection{候補数の一様有界性と有限判定の構成可能性}
 \label{rec:constructible-criterion}

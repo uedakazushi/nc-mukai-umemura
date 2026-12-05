@@ -1,30 +1,33 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 ## 1. 現行証明と今回の検証範囲
 
-主稿を三部構成に整理した。第I部は全域復元・incidence・逆Serre・有限候補・Petri制限、第II部は固定第一関係の分類と古典幾何、第III部は量子化・剛性・MU局所環・中心である。既存の有効な証明、反例、計算コード、証明書を保持した。詳しい主張索引は [研究ノート](../notes/research_notes.md) に置き、本書には重複させない。
+主稿は三部構成で、第I部は全域復元・incidence・逆Serre・両側の有限候補・Petri制限、第II部は固定第一関係の分類と古典幾何、第III部は量子化・剛性・MU局所環・中心を扱う。既存の有効な証明、反例、計算コード、証明書を保持する。詳しい主張索引は [研究ノート](../notes/research_notes.md) に置く。
 
-今回、端因子の全3/7 interval型と全係数のminor恒等式、安定代表、κrank7/10、Petri rank4/9を有理数で実行確認した。D3の4×3行列、四三次式、Groebner初期ideal、Hilbert級数、dual number chartも別のsl2基底で検算した。twisted cubicのnetのJacobian minorとのidealの一致を追加検算し、Pan–Russoの既知二重構造と照合した。D3の族上再構成とD4の全体滑らかさは、複数のAI担当が独立に論理点検した。D4の三変数族の定数10-minor、Schur補行列恒等式、軌道24方向と追加3方向の独立性もQ上で実行確認した。これらは不安定W点の存在を認定する計算ではない。
+今回の新しい境界計算では、D2の六変数支配族について、Q(u,v,w,x,y,z)上の8成分Petri核、κの左核、独立した零積検査、有理点の全基底・分母・s=t=0、gauge97・核追加98・Petri49を実行確認した。最終コードは構成担当と別担当が独立実行してexit 0を確認した。D6の関数体証明書も追加依存を入れた環境で再実行し、gauge97・核追加100・Petri47を確認した。支配性・既約性・閉条件によるD2/D6全域延長は複数のAI担当が論理点検した。両境界の全点排除とcanonical AS⇒束条件は、標準Betti型・canonical exact-rank locusに限定した結論である。
 
-D6の六変数支配族について、Q(u,v,w,x,y,z)上の三本の核証明書、特化時の全基底・s=t=0、基底変更97次元・核追加100次元・Petri rank47を実行確認した。D2の一点は独立分岐で末端rank(1,48,49)をQ上で確認した。D6の全点への延長を複数のAI担当が論理点検した。D2全体の排除は未証明である。
+端因子では、D4のsyzygy基底・apolar minor恒等式・固定点の共通因子排除・6変数の普遍HomをQ上で独立実行した。D4≅X_MUの族上復元（共通直線束twistを含む）、proper性とsource平坦性による古典開への伝播、四対三型のSchur障害を独立に論理点検した。滑らかなdet Nに対するD3(N)≅Cは非被約な基底上の相互復元まで点検し、非対称な厳密例のJacobian三chart、symmetrizer次元0、κrank7、Petri rank5、接空間1を再実行した。これらは新しいAS対象の存在を認定する計算ではない。
 
-今回、固定第一関係の有限性と3RI条件の下降開集合表示を読み直し、候補数の一様有界性と「AS locusの構成可能性⇔開性⇔一様有限判定」を追加した。étale atlas、generic point、体拡大、Chevalleyの適用を論理点検し、Stacksの一次資料を確認した。これらは紙上の証明であり数値計算や形式証明器で認定した主張ではない。一様判定の成立自体・有効上界は未証明。
+始点の逆Serreブロック(0,0)を直接同定し、固定第二関係の有限候補・PGL4商の準有限非分岐性を証明、独立点検した。MU/Jordanianの同ブロックだけを既存実装でQ上直接消去し、項(1,16,32,64)、微分rank(1,15,17)、Ext(0,0,0,47)を確認した。さらにJordanianのβ(1,1,1)のdet=107053056を既存の積からQ上で確認した。一般のcorank一netの安定性、Schur(4,4)第一netの自動半安定性は本文の証明による。
 
-既存のMU/Jordanian全fiber分類、射影的MU fiber、束条件からの幾何的thread、Hochschild証明書、full hullの有限階数・nilradicalの証明は現行成果として保持する。これらのすべてを今回独立に再証明したり、全計算を再実行したりしたとは扱わない。下の表は再現資産とそれが保証する範囲を記す。今回の新しい計算と最終実行範囲は同表および組版欄で明示する。
+既存の端因子Borel全3/7型・D3のJacobian二重構造・D4の滑らかさ、MU/Jordanian全fiber分類、射影的MU fiber、束条件からの幾何的thread、Hochschild証明書、full hullの有限階数・nilradicalの結果は現行成果として保持する。これらの全計算や逆Serre全十六ブロックを今回再実行したとは扱わない。構成可能性と一様有限認識の同値も本文の証明として保持し、その成立自体・有効上界は未証明である。
 
-全第一関係のAS像と軌道・成分の網羅、一般のAS半安定性、対称側の十分条件を全対象に必要とすること、full hullの残る実際の係数、qgrとtilting模型の比較は未解決。形式証明器、独立した人手の全体確認、査読、新規性の最終確認は未実施である。
+全第一関係のAS像・軌道・成分の網羅、第二netの一般的なAS半安定性、ASによるtheta条件、滑らかさ・canonical性の必要性、full hullの残る係数、qgrとtilting模型の比較は未解決。形式証明器、独立した人手の全体監査、査読、新規性の最終確認は未実施である。
 
-Python 3、NumPy、SymPy を使用する。今回の実行はPython 3.12.16、NumPy 2.3.5、SymPy 1.14.0。新しい関数体証明書の基底順序を再現できるよう、SymPyは `requirements.txt` で1.14.0を固定する。浮動小数点計算は用いない。
+Python 3、NumPy、SymPy、python-flintを使用する。今回の環境はPython 3.12.16、NumPy 2.3.5、SymPy 1.14.0、python-flint 0.9.0。関数体証明書の基底順序と多変数gcdを再現できるよう、後二者を `requirements.txt` で固定する。FLINTはD2の `--d2-generic` に必要である。数学的階数の判定に浮動小数点計算は用いない。
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 scripts/verify_structure.py
 python3 scripts/verify_destabilizing_factors.py
 python3 scripts/verify_d3_rank_locus.py
+python3 scripts/verify_d4_point_reconstruction.py
+python3 scripts/verify_smooth_quartic_endpoint.py
 python3 scripts/verify_symmetric_boundary.py
 python3 scripts/verify_symmetric_boundary.py --d2-example
+python3 scripts/verify_symmetric_boundary.py --d2-generic
 python3 scripts/verify_classification.py
 python3 scripts/verify_completion_obstruction.py
 python3 scripts/verify_torus_completion.py
@@ -58,7 +61,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 
 `verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、Euler 行列からの Serre 作用の最大冪単性・Euler 次数22・内在的反標準環の全次数 Hilbert 有理式、主稿の引用・参照・input を確認する。構造恒等式は以前の実行結果を保持し、今回は追加した引用・参照・inputを含め同コードを再実行した。すべて一致した。
 
-`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。このコードは前段階で最終版の exit 0 を確認済みであり、今回は変更していない。浮動小数点近似による判定はない。
+`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。既存の全体検査はexit 0確認済みの結果を保持する。今回はJordanianの第二netの可逆成分の検査を追加し、その部分だけを既存積から直接再実行した。浮動小数点近似による判定はない。
 
 | 確認対象 | τ=0 | τ=1 | 根拠 |
 | --- | --- | --- | --- |
@@ -74,7 +77,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 
 ### 新しい分類結果の再現
 
-以下は現行コードに対して確認済みの結果である。v0.10では構造参照検査、pencil積の固定minorと普遍退化恒等式、Borel固定因子の五・六次元全排除、七次元の全interval列挙・全非canonical型の排除証明書と幾何的threadのBBW/RRを実行した。変更のない既存計算については、それまでの最終コードのexit 0確認を保持し、全件を今回再実行したとはしない。
+以下は現行再現資産と確認済みの範囲である。変更のない既存計算は最終コードのexit 0確認を保持する。今回実行した範囲は上記に明示し、全件を今回再実行したとはしない。
 
 | コード | 確認結果と証明への使い方 |
 | --- | --- |
@@ -86,7 +89,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_geometric_thread_bbw.py` | U*⊗U*とその−1 twistの全20partitionのBBW項、E_XのChern character、Euler行列、χ(E_X*)=8、ξ⁴=8を厳密確認。幾何的完全性とfullnessは原稿の証明による。 |
 | `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
-| `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 |
+| `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、今回(0,0)のMU/Jordanian二例だけをQ直接消去で再確認。 |
 | `verify_sl2_completions.py` | 7次元SL2表現15種の225組にEuler指標のSchur必要条件を課すと(V6,V6)だけ。整数算術のみ。本文の手証明を独立に検算。 |
 | `verify_defect_one.py` | 整数行列の独立入力から一因子(4,3,7,8)、隣接支持(4,14,4,14)、全三次overlap(8,4,3,7)、四次(1,1,1,5)、末端Ext(0,4,10,20)を確認。四次まで通る反例ではない。 |
 | `verify_ga_completions.py --repo-root .` | 七次元 Jordan 型225組から必要条件で113組、自己準同型複体の Jordan 埋込み条件で103組へ絞る。第一関係R1のtracefree安定化次元1、A=J4・B=J3、生成元 −log(1−E)/2 をQ上で確認。候補の実現性・W・ASの判定ではない。 |
@@ -97,7 +100,9 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_mu_git_fixed.py` | 小次元のSL2 Schur必要型を整数fusionで列挙。n=2,3,4,5の既約型κはQ上可逆、V2⊕V0型のdetκ=36000000 a^8b^4c^4、MUはrank20。全SL2固定polystable点の分類は本文の幾何・安定性証明と合わせる。Borel固定点や境界全体の検査ではない。 |
 | `verify_extension_obstruction.py` | 既存defect一例の因子でκrank10,10、coboundary rank21、connecting map rank3をQで検査。Hom(V,U)=3から全上三角extensionが非Schurとなる。一般の不安定候補は排除しない。 |
 | `verify_destabilizing_factors.py` | (3,2)/(4,3)の全3/7型、open-orbit witnesses、全係数のminor恒等式、安定性、κrank7/10、Petri rank4/9、接空間重み、D4の三変数族・定数10-minor・多項式恒等式・微分の独立性をQ上で確認。`verify_borel_boundary.py`・`verify_classification.py`の線型代数を利用。 |
-| `verify_symmetric_boundary.py` | D6を支配する六変数族をQ(u,v,w,x,y,z)上で構成し、18列に支持する三本のPetri核と厳密零積を検算。有理特化のgauge97・核追加100・Petri47、全基底とs=t=0を確認。全境界への延長は本文の支配性・既約性・閉条件の証明による。`--d2-example` はD2の一点だけをQ上で検査し、末端rank(1,48,49)、Ext²=1を確認する。 |
+| `verify_symmetric_boundary.py` | defaultはD6の18列・3本の関数体Petri核、gauge97・追加100・Petri47。`--d2-generic` はD2の8列・1本の関数体Petri核、gauge97・追加98・Petri49、P6²=1を検査。いずれも全基底・分母・s=t=0・ell14・κ20を確認。全境界への延長は本文の支配性・既約性・閉条件による。`--d2-example` は独立なD2一点の末端rank(1,48,49)だけを検査。 |
+| `verify_d4_point_reconstruction.py` | 既存族から対称netへの定数基底変更、2×3 syzygy行列とapolar minorsの全パラメーター恒等式、固定点の独立性・gcd1、6変数の非零Homと対角の3微分をQ上で検査。D4の全scheme認識と古典開伝播は本文の証明による。 |
+| `verify_smooth_quartic_endpoint.py` | 非対称化可能な4×4 netでdetのJacobian三chartのideal=(1)、symmetrizer次元0、安定(3,2)端因子、κrank7、Petri rank5、接空間1をQ上で確認。一般のD3(N)≅Cは本文の族上復元による。 |
 | `verify_d3_rank_locus.py` | 独立な標準sl2基底、安定代表、κrank7、四三次maximal minors、六S-polynomial、初期ideal(b,c)^3、Hilbert級数、C[b,u]/(u²)、古典的Jacobian schemeとのidealの一致をQで確認。scheme同型は本文の族上復元の証明による。 |
 | `verify_classical_bbw.py` | 3×3 boxの20partition、Cauchy–Pieri展開、Bott列を整数で全列挙し、五つのbundle twistの非零cohomology表を確認。Mukai束とnetの復元は一次資料を用いる本文の幾何的証明と合わせる。 |
 | `verify_torus_boundary.py` | MU第一関係の別のconcise非AS境界で、指定した非スカラー自己準同型と四次overlap次元4をQ上で確認。他の巡回overlapのmod1009出力だけから標数零の値を主張しない。 |
@@ -132,7 +137,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.11をLuaLaTeX・latexmkで組版し、142頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、有限認識、小端因子の行列・D3/D4の新定理・Jacobian比較、Pfaffian境界の定理と階数表を含む8頁を表示して確認した。315ラベル、49文献項目中45引用の整合性とMarkdown相対リンクを検査し、参照切れはない。全頁を拡大して再点検したという意味ではない。
+**組版確認の状態：** 2026-12-05に現行v0.12をLuaLaTeX・latexmkで組版し、153頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、始点gateと第一net半安定性、D4の点認識・行列・束twist・古典開伝播、滑らかなD3のscheme復元、D2の正規形・関数体証明、一般corank一netの安定性を含む11頁を表示して確認した。337ラベル、50文献項目中46引用の整合性とMarkdown相対リンクを検査し、参照切れはない。全頁を拡大して再点検したという意味ではない。
 
 実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 

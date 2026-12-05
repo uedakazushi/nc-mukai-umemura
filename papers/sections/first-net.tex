@@ -331,3 +331,219 @@ Faenzi 型の AS-regular $\mathbb Z$ 代数へ延長されるとは結論して�
 MU 点の形式近傍では，第\ref{mod:section}節の変形比較により，
 上の completion は指定した geometric helix の変形にも対応する．
 \end{remark}
+
+\subsection{滑らかな判別四次曲線と二つの核埋込み}
+
+以下では $N_b:R\to A$，$\dim R=\dim A=4$ とし，
+$M(x)=\sum_{b=0}^2x_bN_b$ の行列式が滑らかな平面四次曲線
+$i:C\hookrightarrow\mathbb P(B^*)$ を定めると仮定する．
+線束の twist はこの平面埋込みによるものとする．
+
+\begin{proposition}[判別線束による対称化の認識]
+\label{net:smooth-theta-recognition}
+次の完全列で定まる $L$ は $C$ 上の次数 $2$ の線束であり，
+$H^0(C,L)=H^1(C,L)=0$ を満たす．
+\[
+0\longrightarrow R\otimes\mathcal O(-2)
+ \xrightarrow{M}A\otimes\mathcal O(-1)
+ \longrightarrow i_*L\longrightarrow0.
+\]
+転置 net の対応する線束は $L^{\mathrm t}=\omega_C\otimes L^{-1}$ であり，
+次の三条件は同値である．
+\begin{enumerate}
+\item $N$ は共通可逆 symmetrizer を持つ．
+\item $L^{\otimes2}\simeq\omega_C$．
+\item 同じ $C$ 上で定まる右・左核埋込みの線束
+      $\mathcal O_C(2)\otimes L^{-1}$ と
+      $\mathcal O_C(1)\otimes L$ が同型である．
+\end{enumerate}
+滑らかな判別曲線を固定した一般 net の余分な三次元は
+$\operatorname{Pic}^2(C)$ の方向である．
+この認識自体は AS completion の存在から (2) を導くものではない．
+\end{proposition}
+\begin{proof}
+滑らかな行列式曲線上で $M$ は階数 $3$ である．階数が $2$ 以下の点では
+全 cofactor が零となり，行列式の三つの偏微分も零になるからである．
+可逆な $3\times3$ 小行列を使う局所標準形から，余核は $C$ 上の線束となる．
+表示した完全列の Euler 標数は $\chi(L(t))=4t$ なので，
+$g(C)=3$ と Riemann--Roch により $\deg L=2$ である．
+$\mathcal O(-2)$ と $\mathcal O(-1)$ のコホモロジーの消滅から acyclic 性も得る．
+\(\mathcal Hom(-,\mathcal O_{\mathbb P^2}(-3))\) を施し，
+余次元一の双対性を使うと，転置行列の余核は
+$i_*(\omega_C\otimes L^{-1})$ となる．
+
+対称行列ならこの双対完全列と元の列が一致し，(2) を得る．
+逆は Beauville\cite[Proposition 4.2(a)]{Beauville00} の対称な最小解消により，
+同じ $L$ を余核とする対称な線型行列が存在することから従う．
+最小解消の同型により元の行列も左右の定数基底変更で対称になる．
+左右同値 $PN_bQ$ が対称なら $Q^{-\mathsf T}P$ が元の net の
+共通可逆 symmetrizer である．
+
+右核直線を計算するため完全列を $C$ へ制限する．
+$\mathcal Tor_1(i_*L,\mathcal O_C)=L(-4)$ より，
+$R\otimes\mathcal O_C$ 内の右核直線束は $L(-2)$ である．
+従って右核写像の $\mathcal O(1)$ の引戻しは $L^{-1}(2)$ である．
+転置に同じ議論を施すと左核側は
+$(L^{\mathrm t})^{-1}(2)=L(1)$ となる．
+二つの線束の同型条件はちょうど $L^2=\mathcal O_C(1)=\omega_C$ である．
+一般の行列と次数 $2$ の非有効線束の対応およびその商については
+\cite[Propositions 3.1, 3.3]{Beauville00} を参照する．
+\end{proof}
+
+\begin{lemma}[滑らかな行列式が排除する圧縮]
+\label{net:no-balanced-compression}
+上の $N$ に対し，$0\ne U\subsetneq R$ と $W\subset A$ が
+$N_b(U)\subset W$ をすべての $b$ で満たすなら
+$\dim W>\dim U$ である．同じ主張は転置 net にも成り立つ．
+特に，非零 $q\in R$ に対する $\langle N_0q,N_1q,N_2q\rangle$ の次元は
+少なくとも $2$ であり，二次元の $U$ を共通の二次元 $W$ に写すことはない．
+\end{lemma}
+\begin{proof}
+$\dim W<\dim U$ なら $M(x)$ はすべて特異になる．
+$\dim W=\dim U=c$，$0<c<4$ なら，部分空間に適合する基底で
+$M(x)$ は $(c,4-c)$ のブロック上三角行列となり，行列式は
+次数 $c$ と $4-c$ の二つの斉次式の積になる．
+どちらも滑らかな平面四次曲線の既約性に反する．
+\end{proof}
+
+\begin{lemma}[右核曲線の三次小行列式表示]
+\label{net:right-kernel-curve}
+$\mathbb P(R)$ 上の $4\times3$ 行列
+\[
+ \Phi_N(q)=[N_0q\;N_1q\;N_2q]
+\]
+の $3\times3$ 小行列式で定まる閉部分スキームを $\Gamma_N$ とする．
+右核写像はスキーム同型 $C\simeq\Gamma_N$ を与える．
+これは $L^{-1}(2)$ の完全線型系による次数 $6$，種数 $3$ の埋込みである．
+\end{lemma}
+\begin{proof}
+incidence $Z=\{([x],[q])\mid M(x)q=0\}$ を考える．
+$M$ の階数が $C$ の全点で $3$ であることから，射影 $Z\to C$ は
+その核直線束の射影化であり同型である．
+一方，Lemma~\ref{net:no-balanced-compression} より $\Phi_N$ は
+$\Gamma_N$ の全点で階数 $2$ である．可逆な $2\times2$ 小行列を局所的に選ぶと，
+三次小行列式の消滅は残る Schur 補行列の消滅に等しい．
+従って $Z\to\Gamma_N$ も階数一の核束の射影化として同型である．
+これは被約点集合の比較ではなく，小行列式の定める scheme 構造の比較である．
+
+前命題から埋込みの線束は $L^{-1}(2)$ である．その次数は $6$ で，
+$h^1=0$，$h^0=4$ である．右核の座標が線型従属なら
+$\Gamma_N$ は平面に入る．その場合，滑らかな次数 $6$ の平面曲線として
+種数 $10$ となるので矛盾する．従って四つの座標は $H^0(L^{-1}(2))$ の基底である．
+\end{proof}
+
+\subsection{滑らかな第一判別曲線による最小端因子の全復元}
+
+$\mathfrak M_{3,2}$ を重み $\theta_3(c,f)=3f-2c$ に関する
+三矢印 Kronecker 安定表現のモジュライとする．
+$\dim(C_-,F_-)=(3,2)$ の表現 $\beta_b:C_-\to F_-$ に対し
+\[
+ \kappa_{N,\beta}=\sum_bN_b\otimes\beta_b:
+ R\otimes C_-\longrightarrow A\otimes F_-
+\]
+を定め，その $8$ 次小行列式で定まる閉部分スキームを
+$D_3(N)\subset\mathfrak M_{3,2}$ と書く．
+
+\begin{theorem}[滑らかな判別四次曲線上の端因子の分類]
+\label{ptd:smooth-quartic-endpoint}
+$\det M$ が滑らかな平面四次曲線 $C$ を定めるなら，
+\[
+ D_3(N)\simeq\Gamma_N\simeq C
+\]
+がスキームとして成り立つ．全幾何学的点で $\operatorname{rank}\kappa_{N,\beta}=7$ である．
+$[q]\in\Gamma_N$ から表現を復元する式は
+\[
+ W_q=\langle N_0q,N_1q,N_2q\rangle,\qquad F_q=W_q^\perp\subset A^*,
+\]
+\[
+ \psi_q:B^*\otimes F_q\longrightarrow R^*,\quad
+ \sum_b b_b^*\otimes\ell_b\longmapsto\sum_bN_b^*\ell_b,
+ \qquad C_q=\ker\psi_q,
+\]
+および包含 $C_q\subset B^*\otimes F_q$ の contraction
+$\beta_q:B\otimes C_q\to F_q$ である．
+ここで $\dim F_q=2$，$\operatorname{rank}\psi_q=3$，$\dim C_q=3$ である．
+この認識には第一 net の対称化可能性を仮定しない．
+\end{theorem}
+\begin{proof}
+まず幾何学的点について，$\beta\in D_3(N)$ と
+$0\ne z\in(\operatorname{coker}\kappa_{N,\beta})^*$ を取る．
+$z$ を写像 $F_-\to A^*$ と読む．もし $\operatorname{rank}z=1$ なら
+$z=v\otimes\varphi$ と書ける．$\kappa^*z=0$ は
+\[
+ \sum_bN_b^*v\otimes(\varphi\beta_b)=0
+\]
+である．Lemma~\ref{net:no-balanced-compression} により
+$\langle N_b^*v\rangle$ は次元 $2$ 以上なので，
+$C_-\to\mathbb C^3$，$c\mapsto(\varphi\beta_b(c))_b$ の階数は $1$ 以下である．
+従って二次元の部分空間が $\ker\varphi$ に写り，安定性に反する．
+ゆえに $z$ は単射であり，$F=\operatorname{im}z\subset A^*$ は二次元である．
+
+安定性から currying $C_-\to B^*\otimes F_-$ は単射である．
+$z$ で $F_-$ を $F$ と同一視すると，その三次元の像は
+$\ker\psi_F$ に含まれるので $\operatorname{rank}\psi_F\le3$ である．
+もし階数が $2$ 以下なら，$\operatorname{im}\psi_F$ の annihilator は
+二次元以上であり，その全体がすべての $N_b$ で共通の二次元部分空間
+$F^\perp\subset A$ に写る．これも Lemma~\ref{net:no-balanced-compression} に反する．
+従って階数は $3$，annihilator は直線 $\mathbb Cq$ であり，
+$\Phi_N(q)$ の像は $F^\perp$ に一致する．
+この結果，$q\in\Gamma_N$ で，$\beta$ は表示した $\beta_q$ に同型となる．
+
+逆に $q\in\Gamma_N$ を取る．同じ二次元圧縮の排除により
+$\psi_q$ の像は $q^\perp$ に等しく，階数は $3$ である．
+表現 $\beta_q$ に共通核はない．その像が直線に入れば
+$C_q\subset B^*\otimes\ell$ の両辺が三次元なので等号となり，
+$N_b^*\ell=0$ がすべての $b$ で成立して矛盾する．
+二次元部分空間が直線 $\ell\subset F_q$ に写る場合には
+$\psi_q|_{B^*\otimes\ell}$ の階数が $1$ 以下となり，
+$\dim\langle N_b^*\ell\rangle\le1$ に反する．
+これで $\theta_3$ 不安定となり得るすべての次元型を排除した．
+従って $\beta_q$ は安定である．
+包含 $F_q\hookrightarrow A^*$ は $\kappa_{N,\beta_q}$ を annihilate する
+非零写像 $A\otimes F_q\to\mathbb C$ を与えるから，$\beta_q\in D_3(N)$ である．
+
+次に余核が直線であることを証明する．任意の $\beta\in D_3(N)$ に対して，
+$Z=(\operatorname{coker}\kappa_{N,\beta})^*$ と置く．
+すべての $0\ne z\in Z$ で上の二つの階数がそれぞれ $2,3$ であるから，
+像部分束と annihilator を取る構成は全 $\mathbb P(Z)$ 上で正則である．
+従って射 $\mathbb P(Z)\to\Gamma_N\simeq C$ を得る．
+$C$ は種数 $3$ なので，$\mathbb P^1$ から $C$ への射は定数である．
+射影空間の任意の二点を結ぶ直線に制限すれば，この射全体が定数となる．
+同じ $q$ を与える二つの $z_0,z_1$ は，ともに $F_-\simeq F_q$ および
+$C_-\simeq C_q$ を与える．従って両同型を合成して得られる自己同型は
+$\beta$ の Kronecker 自己準同型である．安定性より自己準同型はスカラーなので，
+$[z_0]=[z_1]$ である．これで $\dim Z=1$，すなわち階数 $7$ を得る．
+
+最後に全 scheme の同型を確認する．$D_3(N)$ 上で局所的に普遍安定表現を選ぶ．
+階数 $7$ の小行列が全点を覆い，$8$ 次小行列式は定義により零なので，
+$\operatorname{coker}\kappa$ は直線束である．その双対は，直線束の twist を除いて，
+階数 $2$ の写像 $z:F_-\to A^*$ を与える．
+$F=\operatorname{im}z$ は部分束である．
+$C_-\to B^*\otimes F$ は階数 $3$ の部分束となり，$\psi_F$ はその商を経由する．
+従って $\psi_F$ の階数は scheme 上で高々 $3$ であり，
+全 fiber で階数 $3$ なので像部分束を持つ．
+その annihilator は直線束 $q\subset R$ となり，
+$N_b(q)\subset F^\perp$ が束として成立する．
+従って $\Phi_N(q)$ の三次小行列式が零で，
+射 $D_3(N)\to\Gamma_N$ が得られる．
+
+逆向きには $\Gamma_N$ 上の階数 $2$ の像束 $W_q$ とその annihilator を取り，
+$\psi_q:B^*\otimes F_q\twoheadrightarrow q^\perp$ の核から普遍族を作る．
+評価 $A\otimes F_q\twoheadrightarrow\mathcal O$ は $\kappa$ を零にするので，
+$8$ 次小行列式は族上で零である．
+二つの構成を続けると，$F_q$，$C_q=\ker\psi_q$ およびその contraction を
+もとのものに回収する．逆の合成も $\Phi_N$ の像と annihilator を回収するので恒等である．
+共通直線束による twist は安定表現のモジュライ点を変えず，
+これらの構成は基底変換と局所族の取り替えに両立する．
+よってモジュライ上へ降下して scheme の相互逆な射となる．
+\end{proof}
+
+\begin{remark}[分類への用途と残る障害]
+対称な net の vertices 曲線と次数 $6$ の埋込みは
+Schreyer\cite[\S4, Lemma 4.1 の直前]{Schreyer01} の幾何にも現れる．
+上の定理は対称性を仮定せず，この曲線を最小 Kronecker 端因子の
+determinantal moduli と族上で同定する．この具体的な認識の先行性は未確認である．
+特に非 theta の $L$ でも $D_3(N)$ は非空なので，
+最小端因子の存在だけから対称性や AS completion の存在を結論できない．
+完全分類では左右の端因子，拡大 class と接続写像を同時に扱う必要がある．
+\end{remark}

@@ -579,14 +579,254 @@ $\beta_2$ の行の第三成分 $6z/5$ を使う．
 従って非滑らかな点は存在せず，結論を得る．
 \end{proof}
 
-次元 $(4,3)$ は，Faenzi の階数四・三の束を一点で評価した Kronecker
-表現の数値型と一致する．従ってこの $D_4$ を MU 三様体そのものとして
-幾何的に回復することが自然な次の問題である．上の定理は滑らかな射影三様体
-であることまでを証明するものであり，その同型型，偏極，点評価との同定は含まない．
-Faenzi\cite[\S5.3, Lemmas 5.7--5.8]{Faenzi04} は，双対向きの三矢印
-$(3,4)$ Kronecker moduli 内で一般の $V_{22}$ を記述している．
-その零点方程式と本稿の $\rank\kappa\le10$ の scheme としての一致，
-および MU 特殊化での同定は別に確認する必要がある．
+\subsection{四対三の端因子と等方三様体の点}
+
+交代 net $\eta_b:V\to V^*$ に対する等方三次元空間を $L$ とし，
+$Q_L=V/L$ と置く．点評価から得られる三矢印表現を
+\[
+ T_L=(L,Q_L^*;\,\eta_b|_L),\qquad
+ T_L^\vee=(Q_L,L^*;\,(\eta_b|_L)^{\mathsf T})
+\]
+と書く．共通の直線束による twist は表現の同型類を変えない．
+
+\begin{lemma}[点評価の安定性]\label{ep:point-stability}
+$\dim V=7$ とし，$\eta$ の全非零形式の階数が六であると仮定する．
+任意の等方三次元空間 $L$ に対して，$T_L$ と $T_L^\vee$ は，
+それぞれ次元 $(3,4)$ と $(4,3)$ の King 安定表現である．
+\end{lemma}
+\begin{proof}
+Proposition~\ref{cpp:alternating-stable} により，
+$(V,V^*;\eta_b)$ は $\theta(c,f)=f-c$ に関して安定である．
+任意の $0\ne L'\subset L$ について，三矢印による像の和を $F'$ とすると，
+$\dim F'>\dim L'$ である．実際，$(L',F')$ は元の七対七表現の真部分表現である．
+$\dim L'=1,2,3$ のとき，それぞれ $\dim F'\ge2,3,4$ となる．
+これは三対四の安定性を与える．最後の等号の場合は表現全体である．
+双対化によって四対三の安定性も従う．
+\end{proof}
+
+\begin{theorem}[MU の四対三端因子の認識]\label{ep:four-point-recognition}
+MU の対称第一関係を $q:\operatorname{Sym}^2W\twoheadrightarrow B$ と書き，
+$V=\ker q$ とする．その Tor net の等方三様体を $X$ とすると，点評価による射
+\[
+ g:X\longrightarrow D_4,\qquad L\longmapsto[T_L^\vee]
+\]
+はスキーム同型である．特に $D_4$ は，この自然な対応の下で
+Mukai--Umemura 三様体である．
+\end{theorem}
+\begin{proof}
+まず $g$ を定義する．Lemma~\ref{ep:point-stability} により点評価は安定である．
+Lemma~\ref{geo:fundamental} の基本完全列を用いると，
+$L$ の二次元の一次 syzygy 空間 $E_L$ は
+$\ker\kappa_{T_L^\vee}^{\mathsf T}\subset W\otimes L$ に含まれる．
+従って $\rank\kappa_{T_L^\vee}\le10$ であり，$g$ は $D_4$ に入る．
+これらは束の自然な構成なので，族と両立して moduli への射を定める．
+
+逆構成を行う．$D_4$ 上では $\rank\kappa=10$ が至る所で成立する．
+階数九以下の locus は射影的な Borel 不変閉部分であり，非空なら唯一の
+Borel 固定点を含むが，そこでの階数は十である．よって空である．
+従って $E_U:=\ker\kappa_U^{\mathsf T}$ は階数二の束である．
+ここで $U=(C,F;\beta_b)$，$\dim(C,F)=(4,3)$ とする．
+$E_U\subset W\otimes F^*$ を，$2\times3$ の一次式行列 $S_U$ と読む．
+その三つの極大小行列式の張る空間を $L_U$ とする．
+
+これらの二次式は $V=\ker q$ に入る．この点は MU 固有の多項式恒等式であり，
+次のように確認する．Theorem~\ref{ep:four-smooth} の三変数族は
+既約三次元の $D_4$ への支配的な射を与える．第一関係を対称化する定数基底変換後，
+$q$ を表す対称行列を
+\[
+ N_0=\begin{pmatrix}0&0&-1&0\\0&1/2&0&0\\-1&0&0&0\\0&0&0&0\end{pmatrix},\quad
+ N_1=\begin{pmatrix}0&0&0&-1\\0&0&1/2&0\\0&1/2&0&0\\-1&0&0&0\end{pmatrix},\quad
+ N_2=\begin{pmatrix}0&0&0&0\\0&0&0&-1/2\\0&0&2&0\\0&-1/2&0&0\end{pmatrix}
+\]
+と選べる．既存の三変数族で使った第一関係行列を $\widetilde N_b$ とすると，
+この変更は $N_b=H\widetilde N_b$ であり，
+\[
+ H=\begin{pmatrix}0&0&0&-1\\0&0&1/2&0\\0&-1&0&0\\1&0&0&0\end{pmatrix}
+\]
+は可逆である．付属コードはこの定数行列の恒等式も検査する．
+$W$ の座標を $x_0,x_1,x_2,x_3$ とすると，同族上の $S_U$ は
+\[
+\begin{pmatrix}
+ -\frac23x_1+\frac5{72}qx_3&
+ -x_0-\frac5{24}qx_2-\frac56px_3&
+ \frac53px_2-(\frac{25}3pt+\frac{125}{144}q^2)x_3\\
+ \frac1{15}x_2-\frac1{12}tx_3&
+ -\frac15x_1+\frac14tx_2-\frac5{48}qx_3&
+ -x_0+\frac5{24}qx_2+\frac23px_3
+\end{pmatrix}.
+\]
+その係数を $z_{ai}\in W$ と書くと，すべての $b$ と $i<j$ に対して
+\[
+ z_{0i}^{\mathsf T}N_bz_{1j}
+ -z_{0j}^{\mathsf T}N_bz_{1i}=0
+\]
+が $\mathbb Q[p,t,q]$ 上の恒等式である．これが三つの minors の apolar 性である．
+同じ係数行列は $\kappa^{\mathsf T}$ の核に入り，固定の二次小行列式が単元なので
+全パラメーターで核の基底を与える．付属の
+\path{scripts/verify_d4_point_reconstruction.py} はこれらを厳密に検算する．
+$D_4$ は既約被約なので，この束写像の消滅は支配的な族から $D_4$ 全体へ延長する．
+ここから第一関係を変動させたときの同じ恒等式を推論してはいない．
+
+三つの minors は $D_4$ の至る所で独立で，共通因子を持たない．
+独立性の失敗は閉 Borel 不変条件である．独立性を得た後，共通一次因子を持つ
+三次元部分空間の locus も閉である．実際，それは
+$\mathbb P(W)\times\operatorname{Gr}(3,W)$ から，
+$(\ell,H)\mapsto\ell H$ で得られる射影的像である．
+これらの閉部分が非空なら唯一の Borel 固定点を含む．しかし固定点では minors は
+\[
+ \frac1{15}(x_0x_2+2x_1^2),\qquad
+ \frac23x_0x_1,\qquad x_0^2
+\]
+であり，独立で最大公約因子は一である．三つの独立な二次式の共通因子は
+一次因子でなければならないので，これで十分である．
+
+Hilbert--Burch により，$S_U$ の minors は Cohen--Macaulay twisted cubic の
+飽和 ideal を生成する．従って Proposition~\ref{geo:family} により
+$L_U\subset V$ は等方三次元空間であり，射 $h:D_4\to X$ を得る．
+この構成は minors の rank が三で一定であるため，基底変更と共通直線束 twist に
+よらず族上で定義される．Hilbert--Burch の fiberwise 完全性と平坦性により
+Hilbert scheme を経由する射としても同じ射を得る．
+
+両構成が互いに逆であることを確認する．$L\in X$ の一次 syzygy 空間は
+二次元であり，$E_L\subset\ker\kappa_{T_L^\vee}^{\mathsf T}$ も次元二なので等しい．
+従って $h(g(L))=L$ である．逆に $U\in D_4$ から得た $L_U$ の
+Hilbert--Burch syzygy 空間は共通直線束 twist を除いて $E_U$ である．
+正確には $D=\det E_U\otimes\det F$ と置くと，minors の自然写像は
+$L_U\simeq F^*\otimes D$，$E_{L_U}\simeq E_U\otimes D$ を与える．
+基本完全列により
+\[
+ W\otimes E_{L_U}\longrightarrow B\otimes L_U
+\]
+の階数は五で，余核は $Q_{L_U}^*$ である．$E_U\subset\ker\kappa_U^{\mathsf T}$
+という条件は，$\beta_U^{\mathsf T}\otimes D:B\otimes L_U\to C^*\otimes D$ が
+この写像を消すことを意味する．
+$U$ の安定性から三矢印の共通核は零なので，$\beta_U^{\mathsf T}$ は全射である．
+従って四次元の余核上に同型 $C^*\otimes D\simeq Q_{L_U}^*$ を誘導し，
+$U\otimes D^{-1}\simeq T_{L_U}^\vee$ を得る．
+これらは閉点の同型類だけでなく上述の核・余核束からの自然な復元である．
+また，$X,D_4$ は被約で，標的が分離的なので，閉点上での両合成の一致からも
+射として $h\circ g=1_X$，$g\circ h=1_{D_4}$ が従う．
+\end{proof}
+
+\begin{lemma}[等方点評価の間の非零準同型]\label{ep:point-Hom}
+$\dim V=7$ の交代 net とその等方三様体 $X$ を考える．
+$L\ne M$ ならば $\operatorname{Hom}_{\mathrm{Kr}_3}(T_M,T_L^\vee)\ne0$ である．
+さらに $T_LX\ne0$ ならば $\operatorname{Hom}_{\mathrm{Kr}_3}(T_L,T_L^\vee)\ne0$ である．
+特に $X$ が滑らかな三様体なら，すべての点対でこの Hom は非零である．
+\end{lemma}
+\begin{proof}
+矢印の規約を $\eta_b(l)(v)=\omega_b(v,l)$ とする．$L\ne M$ の場合，
+\[
+ f:M\hookrightarrow V\twoheadrightarrow V/L,\qquad
+ g:(V/M)^*\hookrightarrow V^*\twoheadrightarrow L^*
+\]
+を取る．交代性により $(f,-g)$ は $T_M\to T_L^\vee$ の準同型である．
+$L,M$ はともに三次元なので，$f=0$ は $M=L$ と同値であり，この準同型は非零である．
+
+対角では $0\ne\delta\in T_LX\subset\operatorname{Hom}(L,V/L)$ を取る．
+等方性の微分は
+\[
+ \omega_b(\delta u,v)+\omega_b(u,\delta v)=0
+ \qquad(u,v\in L)
+\]
+である．これは $(\delta,\delta^{\mathsf T})$ が
+$T_L\to T_L^\vee$ の準同型であることを意味する．
+この対応は第一成分を保つので単射である．
+\end{proof}
+
+\begin{corollary}[四対三／三対四型の Schur 障害]\label{ep:four-Schur-obstruction}
+MU 第一関係では，安定な $U,V$ が
+\[
+ \dim U=(4,3),\quad\dim V=(3,4),\quad
+ \rank\kappa_U=\rank\kappa_V=10
+\]
+を満たすとき，$\operatorname{Hom}(V,U)\ne0$ である．
+従ってこの両端因子を持つ拡大は Schur ではない．
+同じ結論は，古典的第一関係に対して，両端因子がすべてその滑らかな等方三様体の
+点評価として認識される場合にも成立する．
+\end{corollary}
+\begin{proof}
+対称第一関係における双対化は二つの端因子 rank locus を交換する．
+Theorem~\ref{ep:four-point-recognition} と Lemma~\ref{ep:point-Hom} より主張を得る．
+任意の非零 $h:V\to U$ は，拡大 $0\to U\to T\to V\to0$ に対し
+$T\to V\xrightarrow{h}U\to T$ という非零平方零自己準同型を定める．
+従って $T$ は Schur でない．
+\end{proof}
+
+\subsection{古典側の開集合への端因子認識の伝播}
+
+\begin{lemma}[平坦な source からの同型の伝播]\label{ep:proper-flat-isomorphism}
+$T$ を Noether スキーム，$X,Y$ を $T$ 上 proper な有限表示スキームとし，
+$X\to T$ は平坦とする．$T$ 上の射 $g:X\to Y$ が，閉点 $t_0\in T$ 上で
+同型 $g_{t_0}:X_{t_0}\simeq Y_{t_0}$ を誘導すると仮定する．
+このとき $t_0$ を含む開近傍 $T^\circ$ が存在し，$g_{T^\circ}$ は同型である．
+$Y\to T$ の平坦性を先に仮定する必要はない．
+\end{lemma}
+\begin{proof}
+$Y\to T$ が分離的で $X\to T$ が proper なので $g$ は proper である．
+$g$ の準有限 locus は開で，$X_{t_0}$ を含む．その補集合は $T$ 上 proper
+なので，その像を除いて $T$ を縮めると $g$ は proper かつ準有限，従って有限となる．
+
+$\mathcal F=g_*\mathcal O_X$ とする．有限射の基底変換により
+$\mathcal F\otimes k(t_0)=(g_{t_0})_*\mathcal O_{X_{t_0}}$ である．
+従って $\mathcal O_Y\to\mathcal F$ の余核は $Y_{t_0}$ 上で零である．
+Nakayama と台の proper 性により，基底をさらに縮めるとこの写像は全射となる．
+その核を $\mathcal I$ とする．$X\to T$ が平坦で $g$ が有限なので，
+$\mathcal F$ は $T$ 上平坦である．従って
+\[
+ 0\longrightarrow\mathcal I\longrightarrow\mathcal O_Y
+ \longrightarrow\mathcal F\longrightarrow0
+\]
+を $t_0$ へ制限しても左端で完全であり，$g_{t_0}$ が同型なので
+$\mathcal I\otimes k(t_0)=0$ となる．再び Nakayama と台の proper 性を使うと，
+基底を縮めて $\mathcal I=0$ とできる．従って有限射 $g$ は同型である．
+\end{proof}
+
+\begin{theorem}[古典側の開集合上の四対三認識と Schur 障害]
+\label{ep:four-classical-open}
+$T\subset S_{29}$ を，束条件と Tor 等方三様体の滑らかさを満たす
+対称第一関係の開集合とし，MU 点 $t_0$ を含むとする．
+$\mathcal X\to T$ をその等方三様体の族，
+\[
+ \mathcal D_4=\{(q,[U])\in T\times\mathfrak M_{4,3}
+                    \mid\rank\kappa_{q,U}\le10\}
+\]
+を小行列式で定める相対端因子スキームとする．
+MU 点を含む非空 Zariski 開集合 $T^\circ\subset T$ が存在して，点評価は同型
+\[
+ \mathcal X_{T^\circ}\xrightarrow{\ \sim\ }(\mathcal D_4)_{T^\circ}
+\]
+を与える．従って $T^\circ$ の任意の第一関係に対し，
+安定な $(4,3)/(3,4)$ 端因子と階数 $(10,10)$ を持つ拡大は Schur でない．
+この開集合における不安定な $W$ 点の排除問題は，
+安定な $(3,2)$ 部分表現または $(2,3)$ 商表現を持つ場合に限られる．
+\end{theorem}
+\begin{proof}
+等方 Grassmannian は相対的に十二次元の Grassmannian 内の rank 九の束の
+零点である．三次元 fiber の滑らかさは fiber 方向の Jacobian の階数九を意味するので，
+$\mathcal X\to T$ は滑らかで，特に平坦である．また射影的である．
+次元 $(4,3)$ は互いに素なので，King 半安定性と安定性が一致し，
+$\mathfrak M_{4,3}$ は射影的である．よって $\mathcal D_4\to T$ も proper である．
+
+Theorem~\ref{atr:constant-rank} により全 fiber の Tor net は定階数六である．
+Lemma~\ref{ep:point-stability} から点評価は全点安定となる．
+さらに Lemma~\ref{geo:fundamental} の基本列は基底変換と両立する束の完全列であり，
+rank 二の一次 syzygy 束 $\mathcal E_L\subset W\otimes\mathcal L$ を
+$\kappa_{T_L}$ が零にする．従ってこの写像は rank 十の商束を経由し，
+十一次小行列式は族上で恒等的に零である．対称第一関係の双対を取れば
+$T_L^\vee$ にも同じ階数上界を得る．
+これにより自然な $T$ 上の射
+$g:\mathcal X\to\mathcal D_4$ が定まる．
+共通直線束 twist と局所的な基底変更を除いた構成なので，
+第一関係や Tor 束の局所自明化に依存しない．
+
+Theorem~\ref{ep:four-point-recognition} により $g_{t_0}$ はスキーム同型である．
+Lemma~\ref{ep:proper-flat-isomorphism} を適用すれば，求める $T^\circ$ を得る．
+これは MU の多項式恒等式を任意の第一関係に延長した議論ではなく，
+族上で別に構成した点評価の射と，proper 性・平坦性を用いた伝播である．
+最後に Lemma~\ref{ep:point-Hom} と Proposition~\ref{ep:four-types} を適用する．
+三対二およびその双対の端因子を持つ場合は，ここでは排除していない．
+\end{proof}
 
 \subsection{MU 第一関係の三対二安定因子の全認識}
 \label{ptd:three-two-locus}

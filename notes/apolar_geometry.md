@@ -1,6 +1,6 @@
 # 対称第一関係から幾何的 thread への認識
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 主稿 `atr:constant-rank` と `geo:section` に、束条件と滑らかさから canonical completion の AS-regular 性を得る証明を収めた。このノートは仮定・写像・残る分類問題を整理し、本文の証明は複製しない。
 
@@ -26,41 +26,42 @@ C 上で q:Sym²W→B は concise、dim(W,B)=(4,3)、V=ker q とする。二次�
 
 この結果で、指定した古典的開集合上にはcanonicalな安定AS切断がある。射影的MU fiberの境界排除とproper性を合わせると、MUを含むZariski開集合では全θ半安定completionがこの切断に一致する（主稿 `cpp:classical-open-uniqueness`）。半安定性を仮定しない全AS completionへの拡張は未証明である。MUと非零Jordanianの固定第一関係では全AS fiberの一意性を別に証明済み。
 
-s=t=0かつcanonical exact-rank locusでは、Pfaffian境界D6の全点で末端Ext²≥3を証明した（`apo:pfaffian-non-as`）。従ってこの範囲ではcanonical AS⇒P6≠0が必要である。束条件のもう一方のrank≤2境界D2、滑らかさ、s=t=0、他completionの排除は未証明である。したがって、この有限な十分条件を全対称第一関係のAS必要十分条件とは呼ばない。非対称化可能な第一関係の像と、全AS completionのθ半安定性を引き続き調べる。
+s=t=0かつcanonical exact-rank locusでは、束境界D6の全点で末端Ext²≥3、D2の全点で≥1を証明した（`apo:pfaffian-non-as`, `apo:d2-non-as`）。従って **canonical AS⇒束条件** が必要となる（`apo:canonical-bundle-necessary`）。滑らかさ、s=t=0、任意のcompletionのcanonical性の必要性は未証明であり、この結果を全対称第一関係のAS必要十分条件とは呼ばない。
+
+次は、束条件を持つが等方三様体が特異な場合の幾何的比較を調べる。境界の標本追加を優先せず、残る仮定の必要性と同じ第一関係の別completionを検査する。
 
 一次資料の正確な箇所と書誌情報は [文献比較](literature.md) および [references.bib](../papers/references.bib) を参照する。
 
-## 4. D2 を支配する六変数正規形
+## 4. 二境界の関数体証明書
 
-一般のD2の点はrank2のquadricを指定して、GL4の合同変換とGL3のnetの基底変更により次の形へ移せる。
+両境界の全域排除には、支配的正規形の関数体上でPetri核を構成し、厳密な有理点で基底変更方向との独立性を確認する。その上で、小行列式の消滅という閉条件を既約境界の全canonical exact-rank locusへ延長する。個別点の欠損を一般点の上界へ外挿してはいない。
 
-\[
-Q_0=\operatorname{diag}(1,1,0,0),\qquad
-Q_1=\operatorname{diag}(1,-1,1,1),\qquad
-Q_2=\begin{pmatrix}
-0&1&u&v\\1&0&w&x\\u&w&y&0\\v&x&0&z
-\end{pmatrix}.
-\]
+| 境界 | 一般点のPetri rank | 軌道接空間 | 追加核方向 | 末端Ext²下界 |
+| --- | ---: | ---: | ---: | ---: |
+| D6：P6=0 | 47 | 97 | 3 | 3 |
+| D2：rank≤2 quadricあり | 49 | 97 | 1 | 1 |
 
-支配性の理由は次の通り。`ker Q0`への一般の`Q1`の制限は非退化なので、Q0を保つ合同変換でQ1の交差blockを消し、下側blockを単位行列にする。上側2×2の自己共役作用素は一般には異なる二固有値を持つので対角化できる。Q1のスカラー倍とQ0の加算で上側固有値を`1,−1`にし、下側の基底を再規格化する。残る下側O2で一般のQ2の下側2×2blockを対角化する。Q2にQ0,Q1の線型結合を加えて先頭二対角成分を零とし、Q2のスカラー倍で01成分を1にする。これらは一般点での操作であり、すべての境界点の正規形を主張しない。
-
-この支配族でcanonical行列の関数体上のPetri rankを高々49と示せれば、D6と同じ閉条件の延長により、`D2∩U0∩Ucan`全体で末端Ext²が非零となる。そのときcanonical AS⇒束条件が得られる。**この関数体上の階数上界は未確認。**
-
-## 5. D2上の厳密な一点と再現手順
+D2で使う六変数の支配族は
 
 \[
-Q_0=\operatorname{diag}(1,1,0,0),\quad Q_1=\operatorname{diag}(1,2,3,4),\quad
-Q_2=\begin{pmatrix}2&1&3&2\\1&5&2&3\\3&2&7&1\\2&3&1&11\end{pmatrix}.
+Q_0=E_{01}+E_{10},\quad Q_1=I_4,\quad
+Q_2=\begin{pmatrix}1&0&u&v\\0&-1&w&x\\u&w&y&0\\v&x&0&z\end{pmatrix}.
 \]
 
-この点は`D2\D6`に属する。`P6²=3600`、`s=t=0`、`rank ℓ2=14`、`rank κ=20`、末端複体の階数`(1,48,49)`をQ上で確認した。従ってcanonical completionはSchurで、`dim Ext²(I3,P3)=1`となり非ASである。一本の例からD2の一般点や全点へ階数欠損を拡張してはいけない。
+支配性の完全な証明は `apo:d2-hyperbolic-normal-form` の前後にある。従来のdiag(1,1,0,0)、diag(1,−1,1,1)を持つ正規形から、固定複素合同と六変数の可逆線型変換で得る。β0の8成分だけで非gauge核方向を作れるため、全64×147行列の関数体消去は不要である。
 
-```bash
-python3 scripts/verify_symmetric_boundary.py --d2-example
-```
+`scripts/verify_symmetric_boundary.py --d2-generic` は Q(u,v,w,x,y,z) 上で κの左核、選んだ64×8行列の階数7、核ベクトルの零積を厳密に検査する。多変数gcdはpython-flint 0.9.0を使い、浮動小数点・有限体の欠損は用いない。特化(2,3,5,7,11,13)で、全基底・分母・s=t=0・ell2rank14・κrank20、P6²=1、gauge97・核追加98・Petri49を確認する。D6は同スクリプトのdefaultで再現する。
 
-## 6. 核Zを固定する変位では障害を見つけられない
+独立なD2一点の `--d2-example` も保持する。P6²=3600、末端rank(1,48,49)となる具体例であり、全境界証明と単点検算の役割を区別する。入力行列はコードが正本で、ここに複製しない。
 
-canonical completionで`K=Z`と`S=im ℓ2`を固定すると、`δκ Z=0`は`δβ ℓ2=0`と同値である。実際、前者のW*の各成分は後者の`ℓ2(e_a,−)`への制限である。`rank ℓ2=14`なら、これは`δβ=Xβ`というFの基底変換だけを与える。従って分類に有効な非gaugeなPetri核ベクトルは**Zの変位を許す**必要がある。少数の射に支持する変位を探す際も、`δκ Z=0`ではなく`δκ Z∈im κ`を課す。
+## 5. 核Zを固定する変位では障害を見つけられない
 
-次の具体的な着手は、上の六変数族で有理Petri核ベクトルを一本構成し、既知の97次元のGL(F)×GL(V)軌道方向との独立性を有理数点で検証することである。全64×147行列の関数体消去を必要とはしない。D6では少数の列に支持する核の証明書が有効だったため、D2でも基底の選択と支持の縮小を先に行う。
+canonical completionでK=ZとS=im ell2を固定すると、δκ Z=0はδβ ell2=0と同値である。前者のW*の各成分は後者のell2(e_a,−)への制限であり、rank ell2=14ならδβ=XβというFの基底変更だけを与える。分類に有効な非gauge Petri核方向は **Zの変位を許す** 必要がある。少数の射に支持を絞るときも、δκ Z=0ではなくδκ Z∈im κを課す。D6/D2の証明書はこの条件を使う。
+
+## 6. 第二netからの逆向き認識と四次曲線の区別
+
+βが7×7で全非零成分rank6なら、Manivel–Miró-Roig Proposition39により基底変更で交代化できる。その最大PfaffianはHilbert関数(1,3,6,3,1)のArtin Gorenstein環を与え、dual-socle quartic f_βを復元する。この構成は第一net Nを使わない。
+
+一方、det Nが滑らかな四次曲線C_Nなら、Beauvilleの次数2の非有効線束L_Nを持つ。対称化はL_N²=ω_Cと同値である。第一判別四次曲線とf_βは別対象であり、Schreyer §6、Theorem6.1・Corollary6.3では一般netのScorza対応を介して結び付けられる。κ(N,β)rank20から **任意のNがcanonicalなScorza theta pairに対応すること** は未証明である。既存のcanonicalな構成の輪を、他のNの不存在の証明として使わない。
+
+このため固定βで4×4の第一netを動かす反対向きの有限候補問題が有用となる。始点ブロックの階数(15,17)から固定βの第一net候補は有限個であると証明した（`rec:finite-first-relations`）。Schur(4,4)表現のEuler制限により第一netは自動的に半安定である（`rec:first-net-semistable`）。次は射影的(4,4)半安定GITのrankκ≤20 locusから非canonical・非対称Nを排除する。非零Jordanianではβ(1,1,1)が可逆（det=107053056）なので、AS⇒constant rank6は全域では成立しない。

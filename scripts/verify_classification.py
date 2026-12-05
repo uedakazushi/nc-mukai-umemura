@@ -349,6 +349,12 @@ def main():
         started = time.monotonic()
         fiber = build_fiber(hh, tau)
         row = {'tau': tau, 'initial_cubic_syzygy_dimension_Q': fiber['K'].cols}
+        if tau == 1:
+            beta_sum = sum((fiber['bc'][:, 7*b:7*(b+1)] for b in range(3)), sp.zeros(7))
+            det_beta_sum = beta_sum.det()
+            assert det_beta_sum == 107053056
+            row['second_net_invertible_member_Q'] = {
+                'coordinates': [1, 1, 1], 'determinant': int(det_beta_sum)}
         row.update(verify_tensor(hh, fiber))
         row.update(verify_tangents(fiber, tau))
         row['seconds'] = round(time.monotonic() - started, 3)

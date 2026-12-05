@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 **最初に [現行研究方針](00_research_plan.md) を読む。最優先目標は Faenzi/genus 12 型 AS-regular Z 代数の完全分類である。** MU の変形に対象を限定せず、全対象の構成・AS 条件・同型判定・成分と交差・網羅性を求める。
 
@@ -12,17 +12,20 @@
 | --- | --- |
 | 全対象をどう記述するか | 四頂点3RI代数との復元、二次関係の incidence I8、逆 Serre 条件へ全域で帰着。 |
 | 第一関係を固定した候補 | 二行列の階数 (48,50) で定義する W の商 Q は準有限・非分岐。候補数は全第一関係にわたり一様有界。 |
+| 第二の積を固定した候補 | 始点の階数(15,17)から第一の4×4 netにも準有限・非分岐なPGL4候補商。対称性や判別曲線の滑らかさは不要で、第一netは自動的にθ半安定。 |
 | AS 条件の有限判定 | 各 fiber の有限段数は存在。全幾何学的点の AS locus が構成可能 ⇔ 開 ⇔ 一様な有限段階で認識可能。三条件の成立自体は未解決。 |
 | MU と非零 Jordanian の第一関係 | 同変性を仮定せず、全 AS completion はそれぞれ既知の一同型類。 |
 | 古典側の構成と一意性 | 束条件と等方三様体の滑らかさから canonical AS completion を構成。射影的 MU fiber は Spec C。MU を含む古典側開集合では全半安定 completion が canonical。 |
-| 不安定候補の小因子 | 必要な安定端因子を四型へ還元。MUの(3,2)因子全体は既知Jacobian二重twisted cubic、(4,3)因子空間は滑らかな既約射影三様体。端因子だけを排除する近道は使えず、拡大写像との同時検査が必要。 |
-| canonical Pfaffian 境界 | 標準Betti型・canonical exact-rank locusのD6全点で末端Ext²≥3。canonical ASにはP6≠0が必要。 |
-| 全分類へ残る橋 | AS⇒θ半安定、対称側の十分条件の必要性、非対称側を含む第一関係の像、追加成分の排除。 |
+| 不安定候補の小因子 | MUの(3,2)因子は既知Jacobian二重twisted cubic、(4,3)因子空間はMU三様体。後者の認識は古典開へ伝播し、(4,3)/(3,4)型のSchur拡大を排除。 |
+| 滑らかな第一判別曲線 | 対称性なしで(3,2)端因子schemeをdet Nの四次曲線と同定。対称化とtheta条件の対応を整理。ASによるtheta条件の強制は未証明。 |
+| 第二netの階数 | 可逆成分があれば半安定、全点rank6なら安定。不安定候補は至る所特異でrank≤5への落ち込みを持つ。 |
+| canonical 束境界 | 標準Betti型・canonical exact-rank locusのD6全点で末端Ext²≥3、D2全点で≥1。canonical ASには束条件が必要。 |
+| 全分類へ残る橋 | 第二netのAS⇒θ半安定、滑らかさ・canonical性の必要性、非対称側を含む第一関係の像、追加成分の排除。 |
 | 保持する構造結果 | MU の被約形式二枝、full hull の4-jet・nilradical、Jordanian の剛性・degree22 minifold、Euler 補正模型の E8 中心。 |
 
 有限 thread の Koszul 性や有限次数の Frobenius 条件だけでは AS 性は従わない。92次元の非AS成分と88次元の Frobenius・非Koszul例を保持する。全 AS completion の分類と canonical completion の認識、局所の二成分と大域の全成分を区別する。
 
-**次の一手：** 不安定候補の端因子と拡大写像を同時に制御し、Pfaffian境界を排除したcanonical な対称 net について、残るrank≤2境界を逆 Serre 障害で検査する。一様な検査段数の探索を先に終える方針から、有限型の候補族の構成・排除・全被覆を直接証明する方針へ重点を置く。詳細は [研究方針](00_research_plan.md) と [研究ノート](notes/research_notes.md)。
+**次の一手：** 古典開で残る三対二端因子とその双対を、拡大写像・Petri条件・第二netのrank-dropと同時に検査する。滑らかな第一判別曲線では、AS性がtheta条件を強制するかを調べ、固定βで4×4の第一netを動かす方法も使う。canonical側では束条件の必要性を入力として滑らかさ・別completionの問題へ進む。有限型の候補族の構成・排除・全被覆を優先する。詳細は [研究方針](00_research_plan.md) と [研究ノート](notes/research_notes.md)。
 
 ## 現行資料の役割
 

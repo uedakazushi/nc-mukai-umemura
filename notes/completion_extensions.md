@@ -1,6 +1,6 @@
 # 不安定な completion：Petri 制限と extension 問題
 
-2026-12-05 / v0.11
+2026-12-05 / v0.12
 
 ## 範囲と再開先
 
@@ -81,7 +81,7 @@ U_-=U_+の場合、両因子のSchur性とHom(U,V)=0は自動である。上表�
 
 最小・最大destabilizerを使うと、不安定なW点は (3,2) の安定部分表現、(2,3) の安定商、または (4,3)/(3,4) の安定な両端を持つ。κ階数は順に7,7,10,10。独立に(5,4)型の安定因子を列挙する必要はない（主稿 `ep:four-types`）。
 
-MU第一関係の安定な(n,n−1) Kronecker moduliに、κrank≤7（n=3）/≤10（n=4）の射影的閉部分スキームD3,D4を置く。**両者は空ではない。** 各Borel固定閉点は一つで、明示代表U3/U4のκrankは7/10、Petri rankは4/9、接空間次元は2/3。必要なBorel interval型は全3/7型で、全パラメーターのminor恒等式と開軌道論により残りを排除する（`ep:borel-fixed`）。全成分がこの固定点を通る。さらにD4では、全点安定かつκrank10の三変数族を構成し、その微分が基底変更方向と独立であることを確認した。接空間次元3と合わせ固定点は滑らかであり、非滑らか集合へのBorel固定点定理から、D4全体が滑らかな既約射影三様体となる（`ep:four-smooth`）。D4の同型型・偏極・MUとの同定は未証明。
+MU第一関係の安定な(n,n−1) Kronecker moduliに、κrank≤7（n=3）/≤10（n=4）の射影的閉部分スキームD3,D4を置く。**両者は空ではない。** 各Borel固定閉点は一つで、明示代表U3/U4のκrankは7/10、Petri rankは4/9、接空間次元は2/3。必要なBorel interval型は全3/7型で、全パラメーターのminor恒等式と開軌道論により残りを排除する（`ep:borel-fixed`）。全成分がこの固定点を通る。さらにD4では、全点安定かつκrank10の三変数族を構成し、その微分が基底変更方向と独立であることを確認した。接空間次元3と合わせ固定点は滑らかであり、非滑らか集合へのBorel固定点定理から、D4全体が滑らかな既約射影三様体となる（`ep:four-smooth`）。さらに `ep:four-point-recognition` により点評価の射X_MU→D4はscheme同型である。逆写像はkerκᵗの2×3 syzygy行列のminorsから等方三平面を回復する。支配族上のapolar恒等式をD4の既約被約性で延長し、共通因子などの閉い悪条件を唯一のBorel固定点で排除する。
 
 D3については、Borel列挙に依存しない全schemeの認識を得た。V3上の標準sl2作用をE,H,Fとすると
 
@@ -96,14 +96,51 @@ q=ax³+3bx²y+3cxy²+dy³の座標で、idealは四つの三次式
 
 により生成される。被約部分は純三乗のtwisted cubic=P1で、全schemeは次数6・算術種数3の二重構造。a=1 chartは C[b,u]/(u²)、c=b²+u、d=b³+3bu である。証明はcokerκの双対からF→V3*の階数2写像を回収し、その像Lとψ_Lの核から矢印を復元する。非被約な族上でも像・核を部分束として構成し、基底変更と共通line twistを除いて相互逆にする（`ptd:three-two-determinantal`）。閉点の全単射からscheme同型を推測したのではない。
 
-したがって、端因子のrank locusがMUで空であることを示してproper性だけで近傍を排除する道は使えない。この結果は、次の拡大問題に入力する端因子を明示するものであり、不安定なW点や新しいAS対象が存在するという結果ではない。D3の二重構造と、MU全体のfull hullのnilradicalを混同しない。二重twisted cubic自体はPan–Russo §2の古典的Jacobian schemeであり、四三次式はそのJacobian minorと一致する。今回の認識は端因子moduliとのscheme同型である。D4についてもFaenzi §5.3の一般V22のKronecker実現との比較を要する。
+したがって、端因子のrank locusがMUで空であることを示してproper性だけで近傍を排除する道は使えない。この結果は、次の拡大問題に入力する端因子を明示するものであり、不安定なW点や新しいAS対象が存在するという結果ではない。D3の二重構造と、MU全体のfull hullのnilradicalを混同しない。二重twisted cubic自体はPan–Russo §2の古典的Jacobian schemeであり、四三次式はそのJacobian minorと一致する。今回の認識は端因子moduliとのscheme同型である。D4については既存のFaenzi §5.3の一般V22のKronecker実現そのものを新規とせず、小行列式の定める全scheme、MU特殊化、拡大へのHom障害を今回の具体的認識として区別する。
 
-再現は `scripts/verify_destabilizing_factors.py`（型の全列挙・minor・安定性・接空間・D4の三変数族）と `scripts/verify_d3_rank_locus.py`（独立なsl2基底、四三次式、Groebner、局所環）。
+再現は `scripts/verify_destabilizing_factors.py`（型・minor・安定性・接空間・D4の三変数族）、`scripts/verify_d3_rank_locus.py`（独立なsl2基底、四三次式、Groebner、局所環）、`scripts/verify_d4_point_reconstruction.py`（対称化基底、syzygy、minorsのapolar性、普遍Hom）。
 
-## 6. 次に必要な検査
+## 6. 四対三型の全対のHom障害と古典開への伝播
 
-D3の決定因子表示とD4の三変数族・射影性を使い、安定端因子と中央m≤2を同時に置いたincidenceを構成する。Schur性にはHom(V,U)=0が必要で、拡大のconnecting map μ(e)=0を追加する。最小=最大の場合はdim Ext¹(V,U)=2,3,2とkerμ=Ceが必要。端因子の存在だけからこの同時条件が解けるとは限らない。
+定階数6の交代net η:V7→V7*の等方三平面LからT_L=(L,(V/L)*)を作る。T_Lとその双対は安定である。L≠Mなら包含・商写像M→V/Lと負の制限(V/M)*→L*が非零Hom(T_M,T_L^∨)を与える。対角では等方性の微分によりT_LXからこのHomへの単射がある。したがってXが滑らかな三様体なら全点対でHomは非零となる（`ep:point-Hom`）。
 
-残った候補には末端Petriの通常相対剛性と他の逆Serreブロックを適用する。準有限性・開軌道性だけでGIT半安定性やpropernessを推論しない。
+この準同型は任意の拡大0→U→T→V→0に非零平方零自己準同型T→V→U→Tを与える。MUではD4=X_MUなので、(4,3)/(3,4)、κrank(10,10)の安定端因子を持つ拡大はすべて非Schurである。
 
-[verify_petri_defect.py](../scripts/verify_petri_defect.py) はEuler数、Hom上界、Petri不等式の有限な整数帰結を独立に検算する。候補の存在を認定するコードではない。数学的証明と実行計算、形式証明器による確認は区別し、形式証明器は未使用である。
+相対点評価g:X_T→D4_Tは束条件と滑らかさを持つ古典開T上で定義される。X/Tはsmooth、D4/Tはproperであり、MU fiberではgが同型である。properかつ準有限となるよう基底を縮め、O_D→g_*O_Xの余核をNakayamaで消す。sourceの平坦性で核の特殊化も零となるため、さらに基底を縮めてgは同型となる（`ep:proper-flat-isomorphism`, `ep:four-classical-open`）。MU上の多項式恒等式を全netへ直接延長した議論ではない。
+
+従ってMUを含む非空古典開では、残る不安定W候補は安定な(3,2)部分表現または(2,3)商を持つ場合に限られる。全古典locus・全ASへの半安定性の証明はまだない。
+
+## 7. 滑らかな第一判別曲線と三対二因子
+
+det Nが滑らかな四次曲線Cなら、対称性を仮定せずD3(N)≅Cがschemeとして成立する（`ptd:smooth-quartic-endpoint`）。右核の次数6埋込みΓ_N⊂P(R)はΦ_N(q)=[N0q,N1q,N2q]の三次小行列式で定まる。F_q=imΦ_N(q)^⊥、C_q=ker(B*⊗F_q→R*)とそのcontractionで全端因子を回復する。
+
+同型は非被約基底上の部分束と商束を使って証明した。cokerκの次元1は、P(cokerκ*)から種数3曲線への射が定数であることとSchur性から従う。`verify_smooth_quartic_endpoint.py` は非対称な滑らかquarticの例で、Jacobian三chartのideal=(1)、symmetrizer次元0、κrank7、Petri rank5、接空間1をQ上で確認する。非thetaでも端因子は存在するため、これだけでAS性や対称性は結論しない。
+
+## 8. 第二netによる探索範囲の縮小
+
+可逆なβ(x)があればθ半安定である。全非零β(x)がrank6なら、交代性を仮定せずθ安定となる。後者はP2上のkernel O(−4)、cokernel O(3)とChern characterの比較から証明した（`cpp:corank-one-semistable`）。従って不安定候補はdet β≡0で、少なくとも一点でrank≤5へ落ちる。
+
+次はこの閉条件を、残る最小端因子、中央m≤2、μ(e)=0、Hom消滅、末端Petri単射性と同時に課す。最小=最大の場合のkerμ=Ceを使い、残った候補には他の逆Serreブロックを適用する。準有限性・開軌道性だけからGIT半安定性は推論しない。
+
+## 9. 対角解消から見た接続写像（条件付きの計算）
+
+Faenziの自然な対角解消が成立するXに限定する。一般のXはTheorem7.2、MUはProposition8.3で確認できる。0→K→B⊗U→Q*→0を代入すると、その対角解消は
+
+\[
+0\to E\boxtimes E\to B\otimes U\boxtimes U
+\to(Q^*\boxtimes U)\oplus(U\boxtimes Q^*)
+\to\mathcal O\to\mathcal O_\Delta\to0
+\]
+
+となる。元の解消からこの複体への包含の商はU⊠Q*上の恒等写像の二項複体であり、完全性は変わらない。中央の射は両因子の点評価、次の射は自然pairingの和で、符号は交代性に合わせる。
+
+双対の(x,y) fiberは、端因子U=T_x^∨、V=T_yに対するcochain複体1→24→27→4となる。中央はKronecker coboundary、最後はqによるsyzygy同士のcontractionで、接続写像μのcochain表示である。対角外では完全、対角上では正則埋込みのKoszul fiberの次元(1,3,3,1)から次を得る。
+
+| 点対 | Hom(V,U) | Ext¹(V,U) | rank μ | dim ker μ |
+| --- | ---: | ---: | ---: | ---: |
+| x≠y | 1 | 4 | 4 | 0 |
+| x=y | 3 | 6 | 3 | 3 |
+
+rank27→4の束写像の余核はExt³(O_Δ,O)というΔ上の直線束であり、零次Fitting idealはI_Δである。従ってcochain写像の4-minor rank-drop schemeは対角になる。Ext¹自体の次元は対角で跳ぶので、一定階数のExt束の間の写像としては記述しない。この条件付き比較の人手監査と先行性の最終確認は未了であり、本文の四対三型排除はこの精密化に依存しない。
+
+[verify_petri_defect.py](../scripts/verify_petri_defect.py) はEuler数・Hom上界・Petri不等式の整数帰結を独立に検算する。候補の存在は認定しない。形式証明器は未使用である。

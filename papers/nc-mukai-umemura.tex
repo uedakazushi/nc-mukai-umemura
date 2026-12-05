@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.11}
+\newcommand{\PaperVersion}{0.12}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -62,6 +62,7 @@ $3$-representation-infinite 代数へ移し，二つの二次関係の incidence
 $\mathcal I_8$ と逆 Serre 条件によって記述する．
 末端の二つの階数条件から，第一関係の Grassmann 多様体上で
 準有限かつ非分岐な completion 候補空間を得る．
+始点の逆 Serre ブロックからは，第二の積を固定した第一関係も有限候補となる．
 候補数は一様有界であり，一様有限判定の存在は AS locus の構成可能性と同値である．
 Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合には，
 同変性を仮定せず，全 AS completion をそれぞれ既知の一同型類に分類する．
@@ -69,9 +70,12 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 滑らかな等方三様体上の幾何的 thread と積を同定する．
 射影的な半安定 MU completion 空間は被約一点であり，
 MU を含む古典側の開集合へ半安定 completion の一意性を伝播する．
-不安定候補の小さい端因子も調べ，MU での三対二因子空間を二重 twisted cubic，
-四対三因子空間を滑らかな既約射影三様体として認識する．
-canonical 構成の開集合では，Pfaffian 境界の全点を末端 Ext の非消滅で排除する．
+不安定候補の小さい端因子も調べ，MU の三対二因子空間を二重 twisted cubic，
+四対三因子空間を MU 三様体として認識する．後者の認識と自然な Hom 障害は
+古典側の開集合へ伝播し，四対三／三対四型の不安定 Schur 拡大を排除する．
+第一判別曲線が滑らかなら，対称性を仮定せず三対二因子空間をその四次曲線と同定する．
+canonical 構成の開集合では，束条件の二境界を末端 Ext の非消滅で排除し，
+canonical AS 性に対する束条件の必要性を示す．
 有限 incidence，全巡回四次条件，Frobenius 二次双対だけでは AS 性を保証しない反例も示す．
 
 量子化と局所変形の構造を，この分類の入力として併せて記述する．
@@ -152,7 +156,10 @@ Grant--Iyama\cite[Theorem 3.13, Corollary 4.3, Theorem 4.21]{GrantIyama20}
 同じ文献の Koszul 両側解消\cite[Theorem 2.7]{GrantIyama20} から，
 第\ref{rec:section}節では最初の逆 Serre 条件を明示的な複体で検査する．
 末端の一ブロックを Kronecker 自己準同型と completion の接空間に同定すると，
-任意の第一関係での有限性を得る．さらに第\ref{mug:section}節では，
+任意の第一関係での有限性を得る．
+Theorem~\ref{rec:finite-first-relations} は始点ブロックを直接計算し，
+第二関係を固定した第一関係にも準有限・非分岐な候補商を与える．
+これにより，同じ分類問題を七対七と四対四の両方向から扱える．さらに第\ref{mug:section}節では，
 この有限性と MU の $\SL_2$ 作用から，固定 MU 第一関係の全 AS completion の一意性を証明する．
 第\ref{juc:section}節では，$C$ 上の Borel 作用を仮定せず相対逆 twist を構成する．
 一般的な twist の構成\cite{GZ98}に加えて，通常の自己準同型と相対接空間を
@@ -177,9 +184,10 @@ $\mathcal E(2)$ の大域生成性を持つ charge $3$ instanton の関係は
 \cite[Theorem 52]{ManivelMiroRoig23}で既に扱われている．
 これらを AS-regular 代数の既存分類と読み替えず，本稿では第一関係からの
 有限な束の判定と completion への比較を区別する．
-Theorem~\ref{apo:pfaffian-non-as} では，同じ Pfaffian 因子の既約性を用い，
+Theorems~\ref{apo:pfaffian-non-as}, \ref{apo:d2-non-as} は，束境界の二つの既約因子に対し，
 支配的な六変数族の関数体上で末端 Ext の非消滅を証明する．
-これにより，指定した canonical 開集合では $P_6\ne0$ が AS 性の必要条件となる．
+Corollary~\ref{apo:canonical-bundle-necessary} により，指定した canonical 開集合では
+束条件が AS 性の必要条件となる．
 Faenzi\cite[Theorem 4.5]{Faenzi04}の一般点での階数から，
 第二関係の構成が定義される非空開部分を得る．
 さらに Theorem~\ref{atr:constant-rank} では，束条件だけから Tor 積の全射性と
@@ -190,25 +198,36 @@ Polishchuk\cite[Theorem 1.2]{Polishchuk11} の束の一意性を組み合わせ�
 一般点での完全性の特殊化だけに依存しない．
 その開部分の非 AS 境界は，Frobenius 二次双対から Koszul 性を推論できないことを示す．
 第\ref{cpp:section}節では，King\cite[Propositions 3.1--3.2, 4.3]{King94}の射影的 GIT を用いるため，
-一定階数の交代 net の安定性を直接証明する．
+交代性を仮定せず一定余階数一の net の安定性を直接証明する．
+可逆な第二 net の成分を持つ場合も半安定なので，不安定候補は至る所特異で
+さらに階数五以下へ落ちる点を持つ net に限られる（Corollary~\ref{cpp:unstable-rank-drop}）．
 MU の射影的 rank locus の全 $\SL_2$ 固定点を決定し，
 その局所環と以下の Borel 固定点分類から境界全体を排除する．
 第\ref{ptd:section}節では，Schur 性から不安定な部分表現を三つの次元型に限定し，
 相対 Petri 写像の単射性を extension の核・余核への数値制限に変換する．
-Theorems~\ref{ep:four-smooth}, \ref{ptd:three-two-determinantal} は，
-MU の小さい安定端因子空間の幾何を決定する．
-これらの因子は実在するため，因子単独の排除を全 AS 半安定性の証明には使えない．
+Theorems~\ref{ep:four-point-recognition}, \ref{ptd:three-two-determinantal} は，
+MU の小さい安定端因子空間を，それぞれ MU 三様体と二重曲線として認識する．
+Theorem~\ref{ep:four-classical-open} は前者を古典側の開集合へ伝播し，
+等方点の自然な Hom から四対三／三対四型の Schur 拡大を排除する．
+三対二因子は実在するため，因子単独の排除を全 AS 半安定性の証明には使えない．
 三対二の場合に現れる二重 twisted cubic は古典的 Jacobian scheme
 \cite[\S2]{PanRusso05} と一致し，曲線そのものの新しい構成とはしない．
 四対三の場合も，一般の $V_{22}$ の Kronecker 実現
-\cite[Lemmas 5.7--5.8]{Faenzi04} と，今回の rank locus の認識を区別する．
+\cite[Lemmas 5.7--5.8]{Faenzi04} と，今回の小行列式で定めた rank locus の
+スキーム認識・MU 特殊化・不安定拡大への適用を区別する．
+滑らかな第一判別四次曲線と非有効な次数二線束の対応，および対称化と
+非有効 theta characteristic の対応は Beauville
+\cite[Propositions 3.1, 3.3, 4.2(a)]{Beauville00} の既知結果である．
+Theorem~\ref{ptd:smooth-quartic-endpoint} は，対称性を仮定しない行列 net の
+三対二端因子スキームをその四次曲線と同定する．この認識から
+AS 性による theta 条件を推論することはできない．
 第\ref{bfb:section}節では Borel 固定の安定因子の重みを有限範囲に規格化し，
 六次元以下の因子を階数条件から排除する．七次元では全 interval 列挙，
 多項式自己準同型，小行列式の余次元評価と明示的な基底変更を用いて，
 非 canonical な全型を排除する．従って射影的 MU fiber は被約一点である．
 Corollary~\ref{cpp:classical-open-uniqueness} は，これと古典側の canonical AS 切断を合わせ，
 MU を含む Zariski 開集合で半安定 completion の一意性を与える．
-全 AS completion が半安定であるかは別の未解決問題である．
+全 AS completion の第二 net が半安定であるかは別の未解決問題である．
 
 局所構造には Keller\cite{Keller03} と Lowen--Van den Bergh\cite{LVdB05}
 による Hochschild complex の高次構造の比較，Van den Bergh\cite{VdB07}

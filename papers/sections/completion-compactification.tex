@@ -2,45 +2,50 @@
 \section{射影的 MU completion 空間と古典側の一般一意性}
 \label{cpp:section}
 
-本節では，一定階数の交代 net の安定性を証明し，射影的な MU completion 空間の
+本節では，第二 net の最大階数から半安定性を認識し，射影的な MU completion 空間の
 全 Borel 固定点と境界を排除する．さらに proper 性を用いて，
 MU を含む古典側の Zariski 開集合で半安定 completion の一意性を導く．
-任意の AS completion の半安定性は未証明であり，全 AS 分類とは区別する．
+任意の AS completion の第二 net の半安定性は未証明であり，全 AS 分類とは区別する．
 これらの具体的帰結の独立した先行性は未確認である．
 
-\subsection{一定階数の交代 net は Kronecker 安定である}
+\subsection{第二 net の最大階数と Kronecker 半安定性}
 
-\begin{proposition}\label{cpp:alternating-stable}
-$\dim V=2d+1$，$d\ge1$ とし，三つの交代写像
-$\beta_b:V\to V^*$ $(b=0,1,2)$ を取る．
-すべての $0\ne x\in\mathbb C^3$ に対して
-$\beta(x)=\sum_bx_b\beta_b$ の階数が $2d$ であると仮定する．
-このとき三矢印 Kronecker 表現 $(V,V^*;\beta_b)$ は
-$\theta(c,f)=f-c$ に関して安定である．
-特に，すべての非零交代形式が階数 $6$ の七次元 net の
-三本の線型写像はこの意味で安定である．
+\begin{proposition}\label{cpp:alternating-stable}\label{cpp:corank-one-semistable}
+$\dim V=\dim F=n$ とし，三つの線型写像
+$\beta_b:V\to F$ $(b=0,1,2)$ と $\beta(x)=\sum_bx_b\beta_b$ を取る．
+$\det\beta(x)$ が恒等的に零でなければ，この三矢印 Kronecker 表現は
+$\theta(c,f)=f-c$ に関して半安定である．
+さらに $n=2d+1$，$d\ge1$ で，すべての $0\ne x\in\mathbb C^3$ に対して
+$\rank\beta(x)=2d$ なら，この表現は安定である．交代性は仮定しない．
+従って，定階数 $6$ の七対七 net は安定であり，
+特にこれを交代 net に適用できる．
 \end{proposition}
 \begin{proof}
-$n=2d+1$ とする．最大 Pfaffian の列を $p$ と書くと，一定階数の仮定と
-Pfaffian の恒等式から $\mathbb P^2$ 上の完全列
+可逆な $\beta(x)$ を部分表現に制限すれば，前半の半安定性は直ちに従う．
+後半では $\mathbb P^2$ 上の束写像
+$\beta:V\otimes\mathcal O(-1)\to F\otimes\mathcal O$ の核と余核は
+直線束 $\mathcal O(a),\mathcal O(b)$ である．$K$ 群と Chern character より
+\[
+ b-a=n,\qquad b^2-a^2=-n
+\]
+となるので，$a=-d-1$，$b=d$ である．従って完全列
 \begin{equation}\label{cpp:pfaffian-complex}
 0\longrightarrow\mathcal O(-d-1)
- \xrightarrow{p}V\otimes\mathcal O(-1)
- \xrightarrow{\beta}V^*\otimes\mathcal O
- \xrightarrow{p^t}\mathcal O(d)\longrightarrow0
+ \longrightarrow V\otimes\mathcal O(-1)
+ \xrightarrow{\beta}F\otimes\mathcal O
+ \longrightarrow\mathcal O(d)\longrightarrow0
 \end{equation}
-を得る．これは各点で可逆な $2d\times2d$ 主小行列を選べば直接確認できる．
+を得る．交代 net では左右の写像は最大 Pfaffian の列で与えられる．
 $\mathcal E=\operatorname{im}\beta$ とすると，左側の短完全列と
 $H^0(\mathcal O(-1))=H^1(\mathcal O(-d-1))=0$ から
 $H^0(\mathcal E)=0$ である．従って
 \[
- V^*\longrightarrow H^0(\mathcal O(d))
+ F\longrightarrow H^0(\mathcal O(d))
 \]
-は単射であり，$n$ 個の最大 Pfaffian は線型独立である．
-同値に，$\ker\beta(x)$ の直線は $x$ が動くと $V$ 全体を張る．
-また $\beta$ の三成分の像は $V^*$ 全体を張る．
-実際，その共通の annihilator は交代性により
-$\bigcap_{x\ne0}\ker\beta(x)=0$ だからである．
+は単射である．双対完全列を $\mathcal O(-1)$ で twist して同じ議論を施すと，
+$V^*\to H^0(\mathcal O(d))$ も単射となる．従って右核直線は $V$ 全体を，
+左核直線は $F^*$ 全体を張る．共通右核は零であり，
+$\beta$ の三成分の像は $F$ 全体を張る．
 
 $0\ne U\subsetneq V$ とし，$W=\sum_b\beta_b(U)$，
 $c=\dim U$，$f=\dim W$ と置く．任意の $x\ne0$ に対して
@@ -62,7 +67,7 @@ $\ker\beta\subset U$ となり，再びすべての kernel line が $U$ に入�
 商複体
 \[
  T:[(V/U)\otimes\mathcal O(-1)
-       \longrightarrow(V^*/W)\otimes\mathcal O]
+       \longrightarrow(F/W)\otimes\mathcal O]
 \]
 の kernel と cokernel を $\mathcal K,\mathcal L$ とする．
 複体の短完全列から
@@ -88,6 +93,28 @@ $\operatorname{ch}_2(\mathcal K)=(d-m)^2H^2/2$ でなければならず，
 を得る．これは $1\le m\le n-1$ に反する．
 従って真の非零部分空間では常に $f>c$ であり，安定性が成立する．
 \end{proof}
+
+\begin{corollary}\label{cpp:unstable-rank-drop}
+七対七の不安定な completion は必ず
+\[
+ \det\beta(x)\equiv0,\qquad
+ \exists[x]\in\mathbb P^2:\ \rank\beta(x)\le5
+\]
+を満たす．後者は射影的な determinantal incidence の像として閉条件である．
+従って全 AS 半安定性を調べる際，不安定候補の探索をこの locus に制限できる．
+\end{corollary}
+
+\begin{remark}
+定階数 $6$ の $7\times7$ net が基底変更により交代化できることは，
+Manivel--Mir\'o-Roig\cite[pp.~25--27, Proposition 39]{ManivelMiroRoig23} にも従う．
+上の安定性の証明はこの分類を用いず，核・余核直線束から直接導いたものである．
+非零 Jordanian AS completion について，保存した積の基底では
+$\det(\beta_0+\beta_1+\beta_2)=107053056\ne0$ である．
+これは \path{scripts/verify_classification.py} が有理数上で確認する．
+従って全 AS completion が一定階数六を持つわけではない．
+第一判別曲線の滑らかさと AS 条件から theta 条件または一定階数条件を導くことは，
+依然として未解決である．
+\end{remark}
 
 \begin{remark}\label{cpp:mu-stable-direct}
 MU では $V=V_6$ に不変な対称形式を入れると，
@@ -287,7 +314,7 @@ Proposition~\ref{cpp:proper-propagation} を適用すればよい．
 
 \begin{remark}[全 AS 分類に残る条件]\label{cpp:scope}
 射影的 MU fiber の境界排除と，指定した古典側開集合での半安定 completion の一意性は
-上で証明した．一方，任意の AS completion の $\theta$ 半安定性は本稿では未証明である．
+上で証明した．一方，任意の AS completion の第二 net の $\theta$ 半安定性は本稿では未証明である．
 従って前系を $T^\circ$ 上の全 AS completion の分類と読み替えるには，
 この追加条件を証明する必要がある．また，第一関係の全軌道を $T$ と
 既知の Jordanian 族で覆えるという主張も含まない．

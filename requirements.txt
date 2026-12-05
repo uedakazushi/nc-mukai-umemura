@@ -1,3 +1,6 @@
 numpy>=1.24
 # Exact symbolic certificates were checked with this basis/pivot implementation.
 sympy==1.14.0
+
+# Exact multivariate rational-function certificates for the D2 boundary.
+python-flint==0.9.0
