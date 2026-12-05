@@ -267,6 +267,39 @@ def check_confluent_symmetry():
     print(f"{count} exact confluent symmetry matrices checked ({rank_one} of rank one)")
 
 
+def check_j31_contraction():
+    rng = Random(31)
+    x = sp.zeros(4)
+    x[0, 1] = x[0, 2] = x[1, 3] = 1
+    d = sp.diag(1, -1, 0, 0)
+    d[2, 3] = 1
+    half = sp.Rational(1, 2)
+    r = sp.Matrix([[0, -half, -1, -1], [0, 0, 0, 1], [0, 0, 0, -3 * half], [0, 0, 0, 0]])
+    q = sp.Matrix([[0, -half, 0, 1], [0, 0, 0, 0], [0, 0, 0, half], [0, 0, 0, 0]])
+    p = q + x
+    assert r * d - d * r == x and r * x == x * r
+    assert p * d == d * q and p * x == x * q
+    assert r * q == q * r and r * p == p * r
+    count = 0
+    for size in range(1, 8):
+        for sparse in (False, True):
+            y = sp.Matrix(size, size, lambda i, j: rng.randint(-2, 2) if not sparse or i < j else 0)
+            z = sp.Matrix(size, size, lambda i, j: rng.randint(-2, 2) if not sparse or i < j else 0)
+            for scale in (sp.Integer(1), sp.Rational(-3, 2)):
+                contraction = (
+                    sp.kronecker_product(x, scale * sp.eye(size))
+                    + sp.kronecker_product(sp.eye(4), y)
+                    + sp.kronecker_product(d, z)
+                )
+                plus, minus = y + z, y - z
+                reduced = (y * plus).row_join(scale * y + z * minus).col_join(
+                    sp.zeros(size).row_join(y * minus)
+                )
+                assert contraction.rank() == 2 * size + reduced.rank()
+                count += 1
+    print(f"{count} exact contraction-rank comparisons for Jordan type (3,1)")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -274,3 +307,4 @@ if __name__ == "__main__":
     check_rank_one_evaluation()
     check_three_dimensional_factor()
     check_confluent_symmetry()
+    check_j31_contraction()

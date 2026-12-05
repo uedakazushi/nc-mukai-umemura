@@ -5633,6 +5633,119 @@ $w=Q_{RL}$ とすれば $(R,R)$ の第一行と $(L,L)$ 成分は
 である．対称性から $\alpha=\beta=0$ が従い矛盾する．
 \end{proof}
 
+\begin{proposition}[Jordan 型 $(3,1)$ の第一 net の標準形]
+\label{loc:jordanian-boundary-three-lines-j31-normal-form}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の
+Jordan 型 $(3,1)$ の場合に，同時転置と矢印空間の基底変更を許せば
+\[
+  X=E_{12}+E_{13}+E_{24},\qquad
+  D=\operatorname{diag}(1,-1,0,0)+E_{34}
+\]
+に取れる．ここで第一 net の矢印は $(X,I_4,D)$ である．
+特に第一 net の候補はこの意味で一形である．
+\end{proposition}
+\begin{proof}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の
+$R=J_3\oplus0$ とする表示を使う．
+旗 $\langle e_1\rangle\subset\langle e_1,e_2,e_4\rangle\subset\mathbb C^4$ を
+$D$ は保ち，$X$ は一段ずつ下げる．中段での $D$ の行列は
+\[
+ D_{\rm mid}=\begin{pmatrix}d+c&u_2\\v_2&f\end{pmatrix}.
+\]
+その二固有値は $r=d+2c$ と $s=f-c$ である．
+$X$ の中段から下段への行は $(c,u_2)$，
+上段から中段への列は $(c,-v_2)^{\mathsf T}$ である．
+後者は $D_{\rm mid}$ の $s$ 固有ベクトルであり，前者による値は
+$c^2-u_2v_2\ne0$ である．
+また $r$ 固有ベクトル $(c,c^2/u_2)^{\mathsf T}$ における前者の値は $2c^2\ne0$ である．
+これらは $u_2v_2=-c(f-d-2c)$ を代入すれば従う．
+
+従って $D$ の一般固有空間に合わせ，下段の基底を $D$ の $d$ 固有ベクトル，
+中段の基底を $s,r$ の固有ベクトル，上段を $r$ の一般固有ベクトルに取ると，
+\[
+ D=\operatorname{diag}(d,s,r,r)+\eta E_{34},\qquad
+ X=\alpha E_{12}+\beta E_{13}+\gamma E_{24}+\delta E_{14},
+ \qquad \alpha\beta\gamma\ne0 .
+\]
+第四基底を第三基底の倍数でずらすと $\delta$ を消せる．
+もし $\eta=0$ ならこの基底に重み $(2,1,1,0)$ を置いた
+トーラスが $D$ を固定し，$X$ をスカラー倍する．
+固定第一関係の有限性と第二の $x$ 矢印の可逆性に反する
+（命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の証明と同じ議論）．
+従って $\eta\ne0$ である．
+
+$y,z$ の基底変更と始点または終点での正規化により，
+$D$ に分数線型変換を施し，並びを保って $d,s,r$ を $1,-1,0$ に送れる．
+具体的に $(aD+bI)(cD+d'I)^{-1}$ と変換すると，
+$X$ は左から $(cD+d'I)^{-1}$ を掛けた形になり，その三成分は非零のままである．
+$D$ の $E_{34}$ 成分には分数線型変換の $r$ での微分が掛かり，これも非零である．
+最後に対角基底変更と $x$ の非零スカラー倍で四つの係数を一にできる．
+実際，第四基底は固定し，$X$ を $\theta=\beta\eta/(\alpha\gamma)$ 倍した後，
+第三・第二・第一基底を順に $\eta,\theta\gamma,\theta\beta\eta$ 倍すればよい．
+この標準形で実際に二つの冪単持上げは
+\[
+ R=-\tfrac12 E_{12}-E_{13}-E_{14}+E_{24}-\tfrac32 E_{34},
+ \qquad Q=-\tfrac12 E_{12}+E_{14}+\tfrac12 E_{34},\qquad P=Q+X
+\]
+と取れる．$[R,D]=X$，$RX=XR$，$PD=DQ$，$PX=XQ$，
+$[R,Q]=[R,P]=0$ は直接の積で確かめられる．
+\end{proof}
+
+\begin{corollary}[Jordan 型 $(3,1)$ における縮約と可逆矢印のスカラー]
+\label{loc:jordanian-boundary-three-lines-j31-contraction}
+前命題の標準形で，第二 net の可逆矢印を恒等にし，残る矢印を $Y,Z$ とする．
+$L_\pm=Y\pm Z$ と置く．可逆矢印を $zI_7$ ($z\ne0$) としたとき，
+縮約階数は
+\[
+ 14+\rank\begin{pmatrix}
+       Y L_+ & zY+Z L_-\\
+       0     & Y L_-
+       \end{pmatrix}.
+\]
+特に候補では $2\rank Y+\rank L_++\rank L_-\le20$ である．
+第二 pencil の一般階数が六なら，根 $0,1,-1$ 上の正則 block の個数を
+$g_0,g_+,g_-$ として $2g_0+g_++g_-\ge4$ が必要である．
+
+$A_\pm=YL_\pm$ とし，$\pi_+$ を $A_+$ の余核への射影とする．
+可逆矢印のスカラー $z$ の候補は
+\[
+ \rank\left(\pi_+(ZL_-+zY)|_{\ker A_-}\right)
+                  =t:=6-\rank A_+-\rank A_-
+\]
+を満たす．末端条件を課した候補はこの行列束の
+$(t+1)$ 次小行列式の最大公約式の単根であり，
+候補数は高々 $\min(t+1,\rank(\pi_+Y|_{\ker A_-}))$ である．
+\end{corollary}
+\begin{proof}
+第一の標準形に従って縮約の四行を並べると
+\[
+ \begin{pmatrix}
+    L_+&zI&zI&0\\
+    0&L_-&0&zI\\
+    0&0&Y&Z\\
+    0&0&0&Y
+ \end{pmatrix}.
+\]
+第一・第二行で第三・第四変数を消去し，残る二行を $-z$ 倍すると
+表示した行列になる．その階数が六なら
+$\rank(YL_+)+\rank(YL_-)\le6$ である．二つの積に Sylvester の階数不等式を
+適用すると主張の階数和を得る．一般階数六なら三点での階数低下は
+それぞれ正則 block の個数に等しいので，$2g_0+g_++g_-\ge4$ となる．
+
+最後の階数式は $A_+,A_-$ の pivot を順に消去することで従う．
+$t$ が負なら候補はない．候補点で一般階数も $t$ なら，
+スカラーを近傍で動かしても縮約階数二十と末端条件が保たれるので，
+固定第一関係に対する有限性と可逆矢印のトーラスに反する．
+従ってある $(t+1)$ 次小行列式は非零で，その次数は $t+1$ 以下，
+かつ一次係数行列 $\pi_+Y|_{\ker A_-}$ の階数以下である．
+候補で小行列式の微分がすべて零なら，
+基底変更に属さないスカラー方向が末端の階数層の接空間に入る．
+これは末端 Petri 単射性に反する．
+これらは Proposition~\ref{loc:jordanian-boundary-sevenfold-jordan-correction}
+のスカラー方向の議論と同じであり，ここでも一定 pivot の消去は候補点の近傍で可逆である．
+従って候補は最大公約式の単根に限られる．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
