@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.105 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.106 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -203,6 +203,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指定点階数三・一次外積の外側小行列式 | `sep:both-zero-marked-rank-three-linear-bezout-blocks` | 核の張りの和は十以下。外側の最大小行列式は外積因子で割れる。張りの和が十なら第二縮約階数十七で第一連結は零。 |
 | 一次外積で張りの和が十の場合の第一連結 | `sep:both-zero-marked-rank-three-linear-bezout-saturated` | 外側は可換。第一連結が選ぶ側の外積因子は第一拡大行の二次式と指定像上の一次式の積を割る。指定評価零なら二次式を割る。 |
 | 一次外積で第一連結が選ぶ四次核側の正則因子 | `sep:both-zero-marked-rank-three-linear-bezout-quartic-forms` | 正則因子は巡回的。指定矢印が半単純な一型と冪零な二型。右側では冪零二型に限る。 |
+| 四次核側と一次因子を直接つなぐ成分 | `sep:both-zero-marked-rank-three-linear-bezout-quartic-corner` | 他の成分を固定。三つの階数・連結条件を保つ直接非対角成分は、分裂変更を除き単根なら一意、重根なら一次元（非空の場合）。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
