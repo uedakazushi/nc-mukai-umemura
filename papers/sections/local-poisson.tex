@@ -2666,6 +2666,114 @@ Proposition~\ref{loc:jordanian-boundary-line-repeated-three-excluded} と同様�
 これは末端軌道の開性と矛盾する．
 \end{proof}
 
+\begin{proposition}[共通交点の第一矢印が階数三の直線型の排除]
+\label{loc:jordanian-boundary-line-rank-three-excluded}
+第一判別式が三本以上の異なる直線を含み，共通交点の第一矢印が階数三である
+Jordanian AS 境界点は存在しない．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{loc:jordanian-boundary-line-four-five-factors-excluded} により，
+第二 net の組成因子は $W_3$ と四つの一次因子 $S=x$ である．
+Schur 性により $S$ が部分と商の両端に現れる組成列はない．
+従って転置と第一基底の反転を許して，第二 net を
+$0\to W_3\to T\to M\to0$ と書ける（転置側でも三次因子の標準形は同じである）．
+$W_3$ は重複度一の安定因子であり，この部分は一意である．
+従ってトーラスと冪単群はこの列を保つ．
+
+$M$ の $X_M$ は可逆なので恒等行列に直し，また $X$ の拡大 block を零とする．
+$Y_M,Z_M$ は $X_M$ で同一視した空間で重みを一つ上げる．
+$W_3$ の source, target の重みをそれぞれ $(0,1,1),(0,0,1)$ とし，
+$M$ では source の重みを記録する（target はそれより一つ低い）．
+残る拡大 block を $E$（$y$），$F$（$z$）とする．
+$\ker Y_M\cap\ker Z_M$ の任意の非零同次ベクトルは $S$ の部分表現を定める．
+これに引き戻した拡大が分裂すれば，$T$ に $S$ が部分と商の両方として現れるので
+Schur 性に反する．従ってその空間から階数保存拡大類への写像は単射である．
+
+拡大 block $E,F$ が届く $W_3$ の target の重みは零と一だけである．
+重み一の $S$ では $Y_{W_3},Z_{W_3}$ の source からの基底変更で
+その二成分を独立に消せる．従って $M$ の共通核は重み零に集中する．
+特に最高重みは零で，途中に空隙はない．
+したがって $E,F$ は最高重みの空間 $M_0$ 上にだけあり，行は $W_3$ の最初の二行を使う．
+$W_3$ の source の第一座標への基底変更で $F$ の第一行を零とし，
+$E=(\alpha,\beta,0)^{\mathsf T}$ と書く（各成分は $M_0$ 上の線型形式）．
+縮約階数は加法的である．$e_3$ 水準での $W_3$ の余核への写像が零であることは
+$F=(0,9\alpha-3\beta,0)^{\mathsf T}$ を与える．
+従って $(\alpha,\beta)$ は $M_0$ 上で単射で，$\dim M_0\le2$ である．
+
+$M$ の冪単群の source 作用を $\Theta$ とすると
+target 作用は $\Theta+Y_M$ である．$M$ 内の方程式は
+\[
+   [\Theta,Y_M]=-Y_M^2,\qquad [\Theta,Z_M]=-Y_M Z_M
+\]
+となる．
+$M_{-1}\to M_0$ の三つの成分を $Y,Z,\theta$ と略記する．
+$W_3$ の冪単群の作用は $P=E_{31},Q=E_{21}$ であり，
+持上げの右上成分を消去すると
+\[
+ \begin{split}
+ \alpha(\theta-2Y)&=0,\\
+ (\alpha+\beta)Z&=(9\alpha-3\beta)\theta,\\
+ -\beta\theta+(\alpha+\beta)Y&=2\alpha Z .
+ \end{split}
+\]
+また $M_{-1}$ 上の縮約の核は $e_3\otimes v-e_2\otimes(Z+3Y)v$ であり，
+$e_2$ 水準に射影して
+\[
+                         (5\alpha-\beta)(Z+3Y)=0
+\]
+を得る．これらの式は
+\texttt{scripts/verify\_regular\_jordanian.py} の検算で再現できる．
+
+まず $\dim M_0=1$ とする．
+上の四式で非零の $(\theta,Y,Z)$ を持つための
+三次小行列式の条件は
+$\alpha(5\alpha-\beta)(7\alpha-\beta)=0$ である．
+各場合の解空間は一次元で，
+$Y\ne0$，$Z=-rY$，$\theta=kY$ と書くと
+\[
+ (\alpha,\beta;r,k)=(1,5;2,2),\quad (0,1;3,1),\quad (1,7;3,2)
+\]
+に正規化できる．
+共通核が下の重みにないので $\dim M_{-1}=1$ である．
+この一つ下の遷移を $(Y',Z',\theta')$ とすれば，
+$M$ 内の方程式は $(\theta+Y)(Y',Z')=\theta'(Y,Z)$ を与える．
+$\theta+Y\ne0$ であるため，この一つ下の遷移も同じ比 $Z'=-rY'$ を持ち，
+$\theta'=(k+1)Y'$ となる．また共通核がないので source は一次元である．
+これを繰り返すと $M$ の重みは四つの連続する一次元で，
+$Y_M=J_4$，$Z_M=-rJ_4$ に正規化できる．
+三つの表示で全縮約階数は二十，末端 Petri 階数は順に $41,42,42$ である．
+
+次に $\dim M_0=2$ とし，$(\alpha,\beta)$ を双対基底に取る．
+下から上の重みの次元列は $(2,2)$ または $(1,1,2)$ に限られる．
+$(2,2)$ では，上の四式を解くと $M_{-1}\to M_0$ の各列は
+任意の $u,v,w$ に対して
+\[
+        Y=(u/5-v/3+w/15,u)^{\mathsf T},\qquad
+        Z=(v,w)^{\mathsf T}
+\]
+となる．この族の一般縮約階数は二十，末端 Petri 階数は三十四である．
+
+$(1,1,2)$ では，最下位の遷移を $(y_0,z_0,\theta_0)$ とする．
+$M$ 内の方程式は
+$(\theta+Y)(y_0,z_0)=\theta_0(Y,Z)$ である．
+$\theta_0$ が零なら $\theta=-Y$ となり，上の四式により
+$Y=(0,1)^{\mathsf T}$，$Z=(1,2)^{\mathsf T}$ に正規化できる．
+最下位の $y_0,z_0$ を任意に取った族で，一般縮約階数は二十，
+末端 Petri 階数は三十四である．
+$\theta_0$ が非零なら $Y,Z,\theta$ は同じ直線に入り，
+この直線に制限した四式は先の一次元の場合と同じである．
+従って両方の遷移で $Z_M=-rY_M$，
+最下位の $Y_M$ の成分は一，次の列は
+$r=2$ なら $(1,5)^{\mathsf T}$，$r=3$ なら
+$(0,1)^{\mathsf T}$ または $(1,7)^{\mathsf T}$ に正規化できる．
+この三形では縮約階数は二十，末端 Petri 階数は $35,37,37$ である．
+
+以上の階数は同スクリプトの厳密な行簡約による．パラメーターを持つ族で
+縮約階数二十の開集合上では核と余核が束なので，
+Petri 階数は特殊値でも一般値以下である．
+全ての場合で必要な末端階数五十に届かず，矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

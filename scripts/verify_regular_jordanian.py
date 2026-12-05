@@ -703,6 +703,110 @@ def check_rank_three_line_repeated_three_factor():
         assert sp.Matrix.hstack(*images).rank() == 1
 
 
+
+def check_rank_three_line_last_partition():
+    x, y, z = sp.symbols('x y z')
+    factor = sp.Matrix([[z, 0, x], [y, -x, x], [0, z, y]])
+    Xw, Yw, Zw = [factor.diff(variable) for variable in (x, y, z)]
+    shift = sp.zeros(4)
+    for i in range(3):
+        shift[i+1, i] = 1
+    first = [shift, sp.diag(0, 1, 2, 3), sp.eye(4)]
+
+    def contraction(net):
+        return sum((sp.kronecker_product(arrow, net.diff(variable))
+                    for arrow, variable in zip(first, (x, y, z))),
+                   sp.zeros(4*net.rows, 4*net.cols))
+
+    alpha, beta, gamma, delta, lift = sp.symbols('alpha beta gamma delta lift')
+    E, F = sp.Matrix([alpha, beta, 0]), sp.Matrix([gamma, delta, 0])
+    small = contraction(factor)
+    cokernel = sp.Matrix.vstack(*(vector.T for vector in small.T.nullspace()))
+    variation = contraction(y*E+z*F)
+    assert cokernel*variation*sp.eye(4)[:, 3] == sp.Matrix([
+        0, 0, 0, -9*alpha+3*beta-3*gamma+delta])
+    normal_f = {gamma: 0, delta: 9*alpha-3*beta}
+    assert (cokernel*variation*sp.eye(4)[:, 2]).subs(normal_f).applyfunc(sp.expand) == (
+        sp.Matrix([0, 0, 5*alpha-beta, 0]))
+
+    q_top = sp.Matrix([0, gamma, alpha])
+    p_top = E+Xw*q_top
+    P = sp.eye(3)[:, 2]*sp.eye(3)[0, :]
+    assert P*E == Yw*q_top and P*F == Zw*q_top
+    q_low = lift*sp.eye(3)[:, 0]
+    assert Xw*q_low == sp.zeros(3, 1)
+    theta, yl, zl = sp.symbols('theta yl zl')
+    ey = (-E*theta+p_top*yl-Yw*q_low).subs(normal_f)
+    ez = (-F*theta+p_top*zl-Zw*q_low).subs(normal_f)
+    assert ez[0] == 2*alpha*zl-lift
+    relations = [sp.expand(expr.subs(lift, 2*alpha*zl))
+                 for expr in (-ey[0], ez[1], ey[1])]
+    relations.append((5*alpha-beta)*(zl+3*yl))
+    expected = [alpha*(theta-2*yl), (alpha+beta)*zl-(9*alpha-3*beta)*theta,
+                -beta*theta+(alpha+beta)*yl-2*alpha*zl, (5*alpha-beta)*(zl+3*yl)]
+    assert relations == [sp.expand(expr) for expr in expected[:3]]+[expected[3]]
+
+    scalar, _ = sp.linear_eq_to_matrix(relations, (theta, yl, zl))
+    polynomial = alpha*(5*alpha-beta)*(7*alpha-beta)
+    assert scalar[:3, :].det().expand() == polynomial.expand()
+    directions = ((1, 5, 2, 2), (0, 1, 3, 1), (1, 7, 3, 2))
+    for a, b, root, k in directions:
+        specialized = scalar.subs({alpha: a, beta: b})
+        assert specialized.rank() == 2
+        assert specialized*sp.Matrix([k, 1, -root]) == sp.zeros(4, 1)
+
+    y1, y2, z1, z2, q1, q2 = sp.symbols('y1 y2 z1 z2 q1 q2')
+    vector_relations = (q1-2*y1, z1+z2-9*q1+3*q2,
+                        -q2+y1+y2-2*z1, 5*z1-z2+15*y1-3*y2)
+    vector, _ = sp.linear_eq_to_matrix(vector_relations, (q1, q2, y1, y2, z1, z2))
+    assert vector.rank() == 3
+    a, b, c = sp.symbols('a b c')
+    assert vector*sp.Matrix([2*a/5-2*b/3+2*c/15, 6*a/5-7*b/3+c/15,
+                             a/5-b/3+c/15, a, b, c]) == sp.zeros(4, 1)
+    constrained, _ = sp.linear_eq_to_matrix((*vector_relations, q1+y1, q2+y2),
+                                             (q1, q2, y1, y2, z1, z2))
+    assert constrained.rank() == 5
+    assert constrained*sp.Matrix([0, -1, 0, 1, 1, 2]) == sp.zeros(6, 1)
+
+    def check(Y, Z, top_alpha, top_beta, expected_rank):
+        ey = sp.Matrix.vstack(top_alpha, top_beta, sp.zeros(1, 4))
+        ez = sp.Matrix.vstack(sp.zeros(1, 4), 9*top_alpha-3*top_beta, sp.zeros(1, 4))
+        net = (factor.row_join(y*ey+z*ez)
+               .col_join(sp.zeros(4, 3).row_join(x*sp.eye(4)+y*Y+z*Z)))
+        kappa = sp.polys.matrices.DomainMatrix.from_Matrix(contraction(net)).to_field()
+        assert kappa.rank() == 20
+        right = kappa.nullspace().to_Matrix().T
+        left = kappa.transpose().nullspace().to_Matrix()
+        columns = [
+            (left*sp.kronecker_product(arrow, sp.eye(7)[:, i]*sp.eye(7)[j, :])*right)
+            .reshape(64, 1)
+            for arrow in first for i in range(7) for j in range(7)
+        ]
+        petri = sp.Matrix.hstack(*columns).applyfunc(sp.expand)
+        assert sp.polys.matrices.DomainMatrix.from_Matrix(petri).to_field().rank() == expected_rank
+
+    for (a, b, root, _), expected in zip(directions, (41, 42, 42)):
+        check(shift, -root*shift, sp.Matrix([[0, 0, 0, a]]),
+              sp.Matrix([[0, 0, 0, b]]), expected)
+
+    top_alpha, top_beta = sp.eye(4)[2, :], sp.eye(4)[3, :]
+    Y, Z = sp.zeros(4), sp.zeros(4)
+    for i in range(2):
+        a, b, c = sp.symbols(f'a{i} b{i} c{i}')
+        Y[2, i], Y[3, i], Z[2, i], Z[3, i] = a/5-b/3+c/15, a, b, c
+    check(Y, Z, top_alpha, top_beta, 34)
+
+    Y, Z = sp.zeros(4), sp.zeros(4)
+    Y[1, 0], Z[1, 0] = sp.symbols('y_bottom z_bottom')
+    Y[3, 1], Z[2, 1], Z[3, 1] = 1, 1, 2
+    check(Y, Z, top_alpha, top_beta, 34)
+
+    for (a, b, root, _), expected in zip(directions, (35, 37, 37)):
+        Y = sp.zeros(4)
+        Y[1, 0], Y[2, 1], Y[3, 1] = 1, a, b
+        check(Y, -root*Y, top_alpha, top_beta, expected)
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -715,6 +819,7 @@ def main(repo_root):
     check_rank_three_line_four_four_residual_petri()
     check_rank_three_line_stable_factors()
     check_rank_three_line_repeated_three_factor()
+    check_rank_three_line_last_partition()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -832,6 +937,7 @@ def main(repo_root):
         'rank_three_line_four_four_residual_petri_excluded':True,
         'rank_three_line_stable_factor_ranks_checked':True,
         'rank_three_line_repeated_three_factor_excluded':True,
+        'rank_three_line_last_partition_excluded':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
