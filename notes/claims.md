@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.151 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.152 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -251,6 +251,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四・五張りの両二次核で中間因子と向きを限定 | `sep:both-zero-marked-rank-three-linear-bezout-four-five-quadratic` | 中間一次因子は四次元側の外側一次因子と同じで、非分裂二重商をなす。第一の一次因子は部分、外側二因子は第一拡大の相異なる根。二重商の指定評価は階数一、五次元側の指定方向次数は一。 |
 | 一次外積で四・五張りの両二次核を排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-five-quadratic-excluded` | 二重商の縮約核と第一連結から一つの標準形に帰着し、末端 Petri 階数36により排除。 |
 | 一次外積で四・五張りを排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-five-excluded` | 三次核を含む場合も中間一次因子は二重商を作る。第一連結の固有値条件が末端 Schur 性または指定階数に反する。 |
+| 一次外積で四・四張りを排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-four-excluded` | 中間因子を同時一般固有空間に分けると、いずれかの正則因子上の作用または直和射影が非スカラー自己準同型を与える。 |
+| 一次外積と第一判別式恒等零を全排除 | `sep:both-zero-marked-rank-three-linear-bezout-excluded`, `sep:first-discriminant-nonzero` | 張り四組を全排除。既出の指定評価・双対係数階数の排除と合わせ、第一判別式は非零。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

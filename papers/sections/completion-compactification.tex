@@ -12341,6 +12341,79 @@ $f(mI+\gamma J_2)=0$ となり，$f$ は $m$ を重根に持つ．
 その像が全指定像と $W^{\mathsf T}$ の終点との高々一次元の交わりに入ることはできない．
 \end{proof}
 
+\begin{theorem}[一次外積で四・四張りを排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-four-excluded}
+一次外積で両原始核が四次元を張る AS 候補は存在しない．
+\end{theorem}
+\begin{proof}
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-blocks} により両核は二次であり，
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-minimal-spans} の四ブロック形を取る．
+対角は一次因子 $D_0=A$，三次交代部分 $K$，二次正方因子 $Q$，一次因子 $F_0=B$ である．
+$A,B$ が比例すれば外側商から外側部分への非零写像が
+全第二 net の非零冪零自己準同型となるので，比例しない．
+
+正則因子の一般方向の矢印を単位に正規化する．
+$Q$ の残り二矢印は可換なので，同時一般固有空間で分解する．
+$A$ と同じ固有値の組を持つ部分を $Q_A$，$B$ と同じものを $Q_B$ とし，
+残りを $Q_*$ とする．
+$D_0,Q$ の商および $Q,F_0$ の部分において縮約階数の加法性が成り立つ．
+実際，第二縮約の対角階数の和が十七に達しているため，
+これらの商・部分の縮約階数が対角の和を超える余地はない．
+各同時一般固有空間への射影または制限についても同じことが言える．
+
+定理~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-five-excluded} の
+可換因子間の分裂計算とその転置形を適用する．
+$D_0$ から $Q_B,Q_*$ への非対角，および $Q_A,Q_*$ から $F_0$ への非対角を消せる．
+前者の分裂変更は $D_0$ から $Q$ へ，後者は $Q$ から $F_0$ へ行うため，
+互いに消去した成分を復活させない（$D_0$ から $F_0$ への成分は変わってよい）．
+$K$ と $Q$ の間に矢印成分はないので，$Q_*$ は全体の直和因子となる．
+末端 Schur 性から $Q_*=0$ である．
+
+$Q_A\ne0$ と仮定し，$D_0,Q_A$ を一つの商 $W_A$ にまとめる．
+$W_A$ の縮約階数は対角の和に等しいので，その一般方向の矢印を単位にすると，
+残り二矢印 $M_A,R_A$ は可換である．$W_A$ から他の部分への非対角は
+$D_0$ を経由し，$Q_A$ 上では零である．
+$D_0$ 上での $M_A,R_A$ の固有値を $m,r$ とする．
+$M_A-m I$ と $R_A-r I$ はいずれも $W_A$ の自己準同型となり，像は $Q_A$ に入る．
+どちらかが非零なら，その写像を $W_A$ の始点・終点に置き，残りの成分を零とすることで，
+全第二 net の非零冪零自己準同型が得られる．
+どちらも零なら $Q_A$ は $W_A$ 内で分裂し，他の部分への非対角もないため全体の直和因子となる．
+いずれも末端 Schur 性に反する．
+$Q_B\ne0$ の場合は転置して同じ議論を適用できる．
+従って $Q=0$ となるが，$Q$ のサイズは二であり矛盾する．
+\end{proof}
+
+\begin{corollary}[一次外積の全排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-excluded}
+指定点階数三・指定双対係数階数二の一次外積型に AS 候補は存在しない．
+\end{corollary}
+\begin{proof}
+定理~\ref{sep:both-zero-marked-rank-three-linear-kernel-excluded} と
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-blocks} により，
+左右の核の張りはそれぞれ四次元以上で，その和は十以下である．
+同時転置を除いた張りの対 $(4,4),(4,5),(4,6),(5,5)$ は，
+前定理，定理~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-five-excluded}，
+定理~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-excluded}，
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-two-five-excluded} により全て排除される．
+\end{proof}
+
+\begin{corollary}[第一判別式は恒等零ではない]
+\label{sep:first-discriminant-nonzero}
+Faenzi 型 AS-regular $\mathbb Z$ 代数の第一判別式は恒等的に零ではない．
+\end{corollary}
+\begin{proof}
+第一判別式が恒等零なら，定理~\ref{sep:both-zero-rank-five-excluded} により
+第二 net の一般階数は六である．
+定理~\ref{sep:both-zero-marked-rank-two-excluded} と
+定理~\ref{sep:both-zero-marked-rank-three-pairing-nonzero} により，
+指定点階数は三で，双対式は非零である．
+命題~\ref{sep:both-zero-marked-rank-three-nonzero-pairing-degrees} により
+指定双対係数階数は二または三であり，三は
+定理~\ref{sep:both-zero-marked-rank-three-rank-three-quadratic-system-triangular-excluded} により排除される．
+階数二なら定理~\ref{sep:both-zero-marked-rank-three-quadratic-bezout-one-quadratic} により
+外積次数は一であるが，前系に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
