@@ -309,3 +309,238 @@ MU の full hull の nilradical は，平方が非零で三乗が零である．
 Theorem~\ref{sq:normal-cartan} により
 Proposition~\ref{nil:universal-cube-zero} の仮定を満たす．
 \end{proof}
+
+\subsection{有限係数への還元と原点の有限長構造}
+\label{jet:section}
+
+以下では Proposition~\ref{nil:universal-cube-zero} の仮定と正規化を用いる．
+すなわち
+\[
+ A=\kk[[u_0,\ldots,u_8]],\quad \mathfrak m=(u_0,\ldots,u_8),\quad
+ C=\kk[a,b,c]/(ac-b^2),\quad \mathfrak p=(a,b,c)
+\]
+とし，$\deg(a,b,c)=1$，$\dim C_e=2e+1$ とする．
+相対二次式 $g_k$ の $\mathfrak m$-一次部分は
+\[
+ f_k=\sum_{\substack{0\leq i\leq8,\ 0\leq b\leq4\\i+b=k}}
+       \binom4b u_i s^{4-b}t^b,
+ \qquad (a,b,c)=(s^2,st,t^2),\qquad 0\leq k\leq12
+\]
+である．$g_k$ は fiber 次数2で斉次だが，$u$ に関して任意の形式級数係数を許す．
+\[
+ R=A[[a,b,c]]/(q,g_0,\ldots,g_{12}),\qquad q=ac-b^2,
+ \qquad
+ M_e=(A\otimes C_e)\Big/\sum_k g_k(A\otimes C_{e-2})
+\]
+と書く．$e<2$ の分母は零とする．
+この節の主張はすべて，$g_k-f_k$ の任意の高次係数に対して成立する．
+
+\begin{lemma}[低次数の cancellation の排除]\label{jet:filtered-lemma}
+$A=\kk[[u_1,\ldots,u_n]]$，$S=\operatorname{gr}_{\mathfrak m}A$ とする．
+$\Phi:A^s\to A^r$ の成分は $\mathfrak m$ に属し，その一次部分を $\Phi_1$ とする．
+\[
+ L_d:S_{d-1}^{s}\longrightarrow S_d^{r}
+\]
+を $\Phi_1$ が定める写像とする．ある $D\geq1$ について $L_D$ が全射で，
+$1\leq d\leq D-2$ の $L_d$ が単射であると仮定する．
+$M=\operatorname{coker}\Phi$ とすると
+\[
+ \mathfrak m^D M=0,\qquad
+ \operatorname{gr}_{\mathfrak m}M
+ \simeq\operatorname{coker}\bigl(S(-1)^s\xrightarrow{\Phi_1}S^r\bigr).
+\]
+\end{lemma}
+\begin{proof}
+$L_D$ の全射性から
+$\mathfrak m^DM=\mathfrak m^{D+1}M$ である．
+$\mathfrak m^DM$ は有限生成 $A$ 加群なので，Nakayama の補題により零となる．
+線形行列の cokernel も次数 $D$ 以上で零である．
+
+次数 $j<D$ の initial relation を考える．
+非零 $v\in A^s$ の最初の斉次部分を $v_e$ とする．
+$e+1<j$ なら $e+1\leq D-2$ なので
+$\Phi_1v_e\ne0$ であり，$\Phi v$ の位数は $e+1<j$ となる．
+従って位数 $j$ の relation は，係数の位数が少なくとも $j-1$ のものから生じ，
+その次数 $j$ の項は $L_j$ の像に属する．逆の包含は明らかである．
+これですべての次数における initial image の一致が従う．
+$D=1,2$ では単射性の条件は空条件と解釈する．
+\end{proof}
+
+\begin{lemma}[Cartan 行列の有限階数]\label{jet:finite-ranks}
+$S=\kk[u_0,\ldots,u_8]$ とし，$d\geq1$，$e\geq2$ に対して
+\[
+ L_{d,e}:S_{d-1}\otimes\kk^{13}\otimes C_{e-2}
+ \longrightarrow S_d\otimes C_e,
+ \qquad h\otimes e_k\otimes v\longmapsto hf_kv
+\]
+と置く．次の階数は標数零における値である．
+\[
+\begin{array}{c|r|r|r|r}
+ (d,e)&\text{行数}&\text{列数}&\operatorname{rank}L_{d,e}
+       &\dim\operatorname{coker}L_{d,e}\\\hline
+ (1,2)&45&13&13&32\\
+ (2,2)&225&117&117&108\\
+ (3,2)&825&585&585&240\\
+ (4,2)&2475&2145&2145&330\\
+ (5,2)&6435&6435&6435&0\\\hline
+ (1,3)&63&39&39&24\\
+ (2,3)&315&351&294&21\\
+ (2,4)&405&585&405&0\\
+ (1,4)&81&65&65&16\\
+ (1,5)&99&91&91&8\\
+ (1,6)&117&117&117&0
+\end{array}
+\]
+また $L_{3,3}$ は全射である．
+\end{lemma}
+\begin{proof}[計算機補助証明]
+行は $u^\beta s^{2e-j}t^j$，列は
+$u^\alpha f_k s^{2e-4-r}t^r$ で添字付ける．
+ここで $|\beta|=d$，$|\alpha|=d-1$，$0\leq j\leq2e$，
+$0\leq r\leq2e-4$ である．非零成分は
+\[
+ (L_{d,e})_{(\alpha+e_{k-b},\,b+r),(\alpha,k,r)}=\binom4b
+ \quad(0\leq b\leq4,\ 0\leq k-b\leq8)
+\]
+であり，すべて整数である．
+$u_i,s,t$ の重みをそれぞれ $8-2i,1,-1$ として重みごとの block に分ける．
+
+$e=2$ の五つの階数は
+\path{scripts/verify_schouten_module.py} で再現できる．
+各 block の最大階数は $\mathbb F_{1009}$ 上の非零 minor により証明され，
+選んだ minor の行列式を独立の消去法でも再計算する．
+五つの次数における minor の積は順に
+$96,630,609,284,400\pmod{1009}$ である．
+最大 block は $355\times355$ である．
+
+残る六つの階数は \path{scripts/verify_schouten_nilradical.py} で再現できる．
+$(2,3)$ 以外では同じ非零 minor の下界が最大階数の上界に一致する．
+$(2,3)$ については，すべての block を有理数上で厳密に消去し，
+その階数の和が $294$ となることを確認する．最大 block は $27\times27$ である．
+従ってこの場合にも有限体での階数の欠損から標数零の欠損を推測していない．
+なお cokernel の重みは $V_{10}\oplus V_6\oplus V_2$ の重みと一致する．
+$L_{3,3}$ の全射性は Lemma~\ref{nil:cartan-surjection} で証明済みである．
+\end{proof}
+
+\begin{theorem}[有限係数と tangent cone]\label{jet:finite-determinacy}
+上記の任意の相対二次模型に対して，以下が成立する．
+\begin{enumerate}
+ \item $M_2$ は長さ $715$ の $A$ 加群で，$\mathfrak m^5M_2=0$ である．
+ \item $g_k^{\leq4}$ を $g_k$ の $u$-次数4までの切断とすると
+ \[
+  (q,g_0,\ldots,g_{12})=(q,g_0^{\leq4},\ldots,g_{12}^{\leq4}).
+ \]
+ 従って $q$ を定数化した相対二次模型の ideal は，$u$ に関する4-jetで決定される．
+ \item $\mathfrak n=(\mathfrak m,\mathfrak p)R$ とすると，座標の上記の規格化の下で
+ \[
+  \operatorname{gr}_{\mathfrak n}R
+  \simeq \kk[u_0,\ldots,u_8,a,b,c]/(q,f_0,\ldots,f_{12}).
+ \]
+ 右辺はすべての変数に次数1を与えた Cartan 模型である．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+$M_2$ の presentation は，成分
+\[
+ (\Phi_1)_{b,k}=\binom4b u_{k-b}
+ \quad(0\leq b\leq4,\ 0\leq k\leq12)
+\]
+を一次部分に持つ $A^{13}\to A^5$ である．範囲外の $u_i$ は零とする．
+Lemma~\ref{jet:filtered-lemma} を $D=5$ で適用すると，
+\[
+ \dim\operatorname{gr}_{\mathfrak m}M_2=(5,32,108,240,330)
+\]
+を得る．この和が $715$ であり，$\mathfrak m^5M_2=0$ である．
+後者は $\mathfrak m^5\mathfrak p^2\subset(q,g_0,\ldots,g_{12})$ を意味する．
+
+切断した $g_k^{\leq4}$ にも同じ一次部分がある．その ideal を $J$ とすると，
+同じ議論から $\mathfrak m^5\mathfrak p^2\subset J$ である．
+差 $g_k-g_k^{\leq4}$ は双方の ideal に属するので，双方の包含が従う．
+これは同型を作る議論ではなく，同じ正規化座標における ideal の等式である．
+
+最後にすべての fiber 次数を調べる．$M_3$ には上の補題を $D=3$ で適用できる．
+必要なのは $L_{1,3}$ の単射性と $L_{3,3}$ の全射性であり，
+$L_{2,3}$ の単射性は必要ない．$M_4$ には $D=2$ で適用する．
+$\mathfrak m^2M_4=0$ は fiber の生成元を掛けることにより
+$\mathfrak m^2M_e=0$（$e\geq4$）を与える．
+また $L_{1,6}$ の全射性から $\mathfrak m M_6=0$，従って
+$\mathfrak m M_e=0$（$e\geq6$）を得る．
+よって $\mathfrak m$-Hilbert 関数は
+\begin{equation}\label{jet:all-fiber-hilbert}
+\begin{array}{c|l|r}
+e&\dim\operatorname{gr}_{\mathfrak m}M_e&\operatorname{length}_A M_e\\\hline
+2&(5,32,108,240,330)&715\\
+3&(7,24,21)&52\\
+4&(9,16)&25\\
+5&(11,8)&19\\
+e\geq6&(2e+1)&2e+1
+\end{array}
+\end{equation}
+となる．各次数において，線形 Cartan 模型から
+$\operatorname{gr}_{\mathfrak m}M_e$ への自然な全射は同じ次元を持つので同型である．
+これらの写像は fiber 方向の積と適合する．
+fiber 次数 $e$ における $\mathfrak n^dR$ の成分は
+$\mathfrak m^{\max(d-e,0)}M_e$ である．
+方程式は fiber 次数について斉次なので，異なる fiber 次数の項が
+同じ total degree の最低項を打ち消すこともない．
+従って上の同型の直和を取ると主張の次数付き環同型を得る．
+\end{proof}
+
+\begin{corollary}\label{jet:hilbert-samuel}
+$R$ の $\mathfrak n$-Hilbert 級数は
+\[
+ H_R(t)=\frac{1+3t}{(1-t)^9}+\frac{1+t}{(1-t)^2}-1-3t
+       +32t^3+132t^4+277t^5+338t^6
+\]
+である．特に $\dim R=9$，Hilbert--Samuel 重複度は $4$ である．
+\end{corollary}
+\begin{proof}
+$M_0=A$，$M_1=A^3$ から最初の項を得る．
+$C$ の Hilbert 級数は $(1+t)/(1-t)^2$ であり，その fiber 次数0,1を除くと
+第二項から $1+3t$ を引いたものとなる．
+式\eqref{jet:all-fiber-hilbert}の残りの項を $t^e$ 倍して加えると表示式になる．
+$(1-t)^9H_R(t)$ の $t=1$ における値は $4$ である．
+\end{proof}
+
+\begin{corollary}[nilradical の平方の長さ]\label{jet:nilradical-length}
+$\mathcal N=\sqrt0\subset R$ とする．$\mathcal N^2$ の長さは $699$ であり，
+その $\mathfrak n$-Hilbert 関数は
+\[
+ \bigl(\dim\mathcal N^2/\mathfrak n\mathcal N^2,
+       \dim\mathfrak n\mathcal N^2/\mathfrak n^2\mathcal N^2,
+       \dim\mathfrak n^2\mathcal N^2\bigr)=(108,261,330),
+ \qquad\mathfrak n^3\mathcal N^2=0
+\]
+である．また $\mathcal N$ の原点に支持される最大の有限長部分加群は長さ $779$ を持つ．
+\end{corollary}
+\begin{proof}
+式\eqref{nil:radical-generated}から $\mathcal N=\mathfrak m\mathfrak pR$ である．
+$\mathfrak m^2M_e=0$（$e\geq4$）なので，$\mathcal N^2$ の非零 fiber 成分は
+\[
+ (\mathcal N^2)_2=\mathfrak m^2M_2,
+ \qquad(\mathcal N^2)_3=\mathfrak m^2M_3
+\]
+だけである．前者の長さは $108+240+330=678$，後者の長さは $21$ だから合計は $699$．
+fiber の生成元による積 $C_1\otimes M_2\to M_3$ は全射であり，
+$\mathfrak m^3M_3=0$ である．従って
+$\mathfrak n\mathcal N^2$ の成分は $\mathfrak m^3M_2$ と $\mathfrak m^2M_3$，
+$\mathfrak n^2\mathcal N^2$ の成分は $\mathfrak m^4M_2$ だけとなる．
+これが表示した Hilbert 関数を与える．
+
+$\mathcal N$ の fiber 次数1の成分は $\mathfrak m A^3$ であり，$A$ 上 torsion-free である．
+fiber 次数2以上の成分は $\mathfrak mM_e$ で，$e\geq6$ では零となる．
+有限長部分から fiber 次数1への $A$-線型射影は，torsion-free な
+$\mathfrak mA^3$ に値を取るので零である．残る部分は $\mathfrak m$ で冪零で，
+fiber 変数の積も次数6で零となる．従って最大の有限長部分は正確に
+\[
+ H^0_{\mathfrak n}(\mathcal N)=\bigoplus_{e=2}^5\mathfrak mM_e
+\]
+であり，長さは $(715-5)+(52-7)+(25-9)+(19-11)=779$ である．
+\end{proof}
+
+\begin{remark}\label{jet:scope}
+有限決定性は，相対写像が fiber 変数について斉次二次であることを使う．
+任意の最小 $L_\infty$ 表示における総次数6の切断へ，座標比較なしに適用するものではない．
+また tangent cone の決定は full hull の Cartan 模型への形式同型を意味しない．
+残る問題は，$u$-次数2,3,4の係数の，基礎座標・fiber 座標・方程式の変更による同値類である．
+\end{remark}

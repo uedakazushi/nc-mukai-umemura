@@ -64,15 +64,18 @@ Bondal--Polishchuk の復元定理と高次表現論を用い，この分類を
 有限 thread の Koszul 性だけでは無限の AS 延長を保証しないことを示す．
 特に第一関係の Grassmann 多様体を支配する九十二次元の既約成分を構成し，
 その全点が AS 延長を持たないことを証明する．
-最初の逆 Serre 条件から completion の Schur 性と固定第一関係での局所剛性を導き，
+逆 Serre 検査の末端ブロックから completion の Schur 性と固定第一関係での局所剛性を導き，
 任意の第一関係に対する AS completion の同型類が有限個であることを示す．
 特に MU の第一関係では，開軌道から同変性を強制することで，
 同変性を仮定しないすべての AS completion を MU の一同型類に分類する．
+この fiber では二つの行列の階数 $48,50$ が AS 延長の必要十分条件となる．
 Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を組み合わせ，
 被約形式 hull が滑らかな9次元の可換枝と2次元の nilpotent cone の
 原点での接合であることを示す．full hull は非被約であり，原点を除く可換枝では
 長さ4の square-zero thickening となる．
-原点の nilradical は平方が非零，三乗が零であり，指数をちょうど3と決定する．
+原点の nilradical $\mathcal N$ は平方が非零，三乗が零であり，
+$\operatorname{length}\mathcal N^2=699$ と決定する．
+さらに相対方程式を可換方向の4-jetへ還元し，full hull の接錐と Hilbert--Samuel 級数を求める．
 既知の Jordanian 量子化について，非零点の Hochschild 次元
 $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を非可換枝と同定する．
 第一関係の行列 net の判別曲線と対称化可能性を計算し，
@@ -80,7 +83,7 @@ $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を�
 MU 型トーラスの開 chart では，incidence ideal の明示的な消去も与える．
 さらに非零 Cartan 型混合障害と，Euler 補正した切断環の二十面体 $E_8$ 中心を記述する．
 一般の helix 復元・量子化定理と本数値型での具体的帰結を区別する．
-全域における AS 条件の一様で有効な有限認識，第一関係の軌道の網羅，full hull の全係数と原点の詳細構造，
+全域における AS 条件の一様で有効な有限認識，第一関係の軌道の網羅，full hull の残る有限係数の同値類，
 明示的切断環と導来模型の比較は未解決である．
 \end{abstract}
 \tableofcontents
@@ -204,11 +207,12 @@ $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 一対一に対応する．大域次元と AS index が等しいことから Koszul 性が従う．
 分類は式\eqref{cla:incidence}の $\mathcal I_8^{\mathrm{3RI}}$ の軌道問題へ帰着するが，
 追加の無限消滅条件を有限の incidence 条件だけへ置き換えてはいない．
-\item 任意の第一関係を固定すると，最初の逆 Serre 条件を満たす completion は
+\item 任意の第一関係を固定すると，逆 Serre 検査の末端ブロックの
+階数条件 $(48,50)$ を満たす completion は
 有限個の自由な $\PGL_7$ 開軌道に分かれる．その相対商は第一 Grassmann 多様体上で
 非分岐かつ準有限である．各第一関係で AS 条件を判定する有限の段数は存在するが，
 一様で計算可能な段数は未決定である．MU の第一関係に限れば候補は MU の一軌道だけであり，
-最初の逆 Serre 条件が AS 延長の必要十分条件となる．
+この二つの階数条件だけで AS 延長の必要十分条件となる．
 \item $\mathcal I_8$ には第一関係の Grassmann 多様体を支配する
 九十二次元の既約成分があり，その全点が AS 延長を持たない．
 completion 全体を $28\times28$ 行列の階数条件と Kronecker 表現の Hom で記述し，
@@ -220,7 +224,10 @@ R_{\mathrm{red}}\simeq
 \kk[[a,b,c]]/(a^2+bc).
 \]
 被約形式成分はちょうど二つで，full hull は非被約である．
-その nilradical は平方が非零で三乗が零となる．
+その nilradical $\mathcal N$ は平方が非零で三乗が零となり，
+$\operatorname{length}\mathcal N^2=699$，その極大イデアル Hilbert 関数は
+$(108,261,330)$ である．相対二次模型の ideal は可換方向の次数4までで決まり，
+full hull の接錐は純 Cartan 模型，Hilbert--Samuel 重複度は4となる．
 法則スキームでは245次元の軌道方向が加わり，成分の次元は254と247になる．
 非可換成分は MU 軌道に横断的な $A_1$ 特異点を持つ．
 \item 第一関係の $4\times4$ 行列 net は，可換 MU 点で対称化可能であり，
@@ -306,13 +313,16 @@ MU に接続しない成分や，既知の剛的軌道以外の非可換対象�
 第\ref{loc:section}節で MU 点の被約形式二成分とその交わりを決定した．
 full hull は，相対 bivector 束 $E$ からの
 $Q_\mu:\Sym^2E_\mu\to F_\mu$ の14個の二次方程式で記述できるが，
-その全係数と原点の詳細構造は未決定である．
+正規化後の可換方向の次数2,3,4の係数の同値類は未決定である．
 この模型では Poisson 変数に一次の項はなく，
 $\mu^2\pi$ 型の項を必須の未知項として扱う必要はない．
 第\ref{sq:section}節で法方向微分を非零 Cartan 積と同定し，
 原点を除く可換枝の square-zero 構造と非零 Poisson 錐上の滑らかさを証明した．
-nilradical は平方が非零で三乗が零であり，その平方は原点に支持される有限長加群である．残る問題は
-この原点の構造と高次係数の必要性である．
+nilradical は平方が非零で三乗が零であり，その平方の長さは699である．
+Theorem~\ref{jet:finite-determinacy} により，正規化後の相対 ideal は可換方向の4-jetで決まる．
+接錐と全 fiber 次数の Hilbert 関数も決定した．
+残る問題はこの有限個の係数の座標同値類であり，接錐が純 Cartan 模型であることだけから
+full hull 自体の形式同型を結論してはいけない．
 
 \subsection{中心から境界・orbifold へ}
 分数体の中心 $\kk(J)$ だけでは、二十面体商の三つの分岐次数を記録できない。

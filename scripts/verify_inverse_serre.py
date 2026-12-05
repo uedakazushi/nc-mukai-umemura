@@ -5,8 +5,8 @@ The complex computes Ext^q_Lambda(DLambda,
 Lambda), split into its sixteen pairs of indecomposable summands.
 Vanishing for q < 3 is the FIRST 3RI test, not a sufficient all-iterate test.
 Ranks are exact over Q. For the known AS models, finite-field ranks attain
-the characteristic-zero upper bounds supplied by d^2=0 and exactness in
-the first three positions; this certifies the same rational dimensions.
+the characteristic-zero upper bounds supplied by d^2=0 and previously
+certified ranks; this proves exactness in the first three positions.
 """
 import argparse
 import importlib.util
@@ -133,8 +133,14 @@ def check(thread,name,acyclic_certificate=None):
     ext=[sum(r['Ext_dimensions_Q'][q] for r in rows) for q in range(4)]
     dims=[sum(r['cochain_dimensions'][q] for r in rows) for q in range(4)]
     assert dims==[195,2104,4550,3864]
+    terminal=rows[-1]
+    assert (terminal['I'],terminal['P'])==(3,3)
+    assert terminal['cochain_dimensions']==[1,49,98,64]
+    gate=terminal['differential_ranks_Q']==[1,48,50]
+    assert gate==(terminal['Ext_dimensions_Q'][1:3]==[0,0])
     return {'model':name,'cochain_dimensions':dims,'Ext_dimensions_Q':ext,
-            'first_3RI_test':ext[:3]==[0,0,0],'blocks':rows}
+            'first_3RI_test':ext[:3]==[0,0,0],
+            'terminal_recognition_test':gate,'blocks':rows}
 
 
 def main():
@@ -162,7 +168,8 @@ def main():
             print(json.dumps(result),flush=True)
     print(json.dumps({'exact_characteristic_zero_dimensions':True,
                       'Q_complexes_modular_bounds_for_AS_models':True,'models':[
-        {k:r[k] for k in ['model','cochain_dimensions','Ext_dimensions_Q','first_3RI_test']}
+        {k:r[k] for k in ['model','cochain_dimensions','Ext_dimensions_Q',
+                         'first_3RI_test','terminal_recognition_test']}
         for r in results]},indent=2))
 
 

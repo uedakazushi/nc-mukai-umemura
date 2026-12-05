@@ -14,12 +14,13 @@
 | 二次関係の分類空間 | `I8⊂Gr(4,12)×Gr(14,21)` と基底変換群の軌道へ帰着。全 I8 は有限 thread として Koszul・大域次元3だが、AS 延長を持たない具体的な反例がある。第一関係ごとの有限判定段数の存在は証明済み。一様で有効な判定段数は未解決。 |
 | AS 延長を持たない大域成分 | **I8 の92次元既約成分を構成し、全点が非ASと証明**。第一 Grassmann を支配する。MU/Jordanian と同じ第一関係にも遠方の非AS completion がある。 |
 | Completion の Kronecker 表示 | κ=ΣN_b⊗β_b の28×28行列rank20、または次元(4,8)と(7,7)の3-Kronecker表現間のHom次元8として記述。3RIは追加条件。 |
-| 固定第一関係の有限分類 | 最初の逆 Serre 条件から Kronecker 表現の Schur 性と相対剛性が従い、**任意の第一関係で AS completion の同型類は有限個**。候補の相対商は第一 Grassmann 上で非分岐・準有限。 |
-| MU 第一関係の全 AS completion | **同変性を仮定せず、MU の一同型類だけと完全分類**。開軌道から SL2 同変性を強制する。この fiber では最初の逆 Serre 条件が AS 延長の必要十分条件。 |
+| 固定第一関係の有限分類 | 末端の二つの階数条件 (48,50) から Kronecker 表現の Schur 性と相対剛性が従い、**任意の第一関係で AS completion の同型類は有限個**。候補の相対商は第一 Grassmann 上で非分岐・準有限。 |
+| MU 第一関係の全 AS completion | **同変性を仮定せず、MU の一同型類だけと完全分類**。開軌道から SL2 同変性を強制する。この fiber では末端二行列の階数 (48,50) が AS 延長の必要十分条件。 |
+| 非零 Jordanian 第一関係の次段階 | Ga 同変化を強制し、七次元 Jordan 型225組に自己準同型複体の必要条件を課して103組へ絞った。残る組の実現性・W条件・AS性は未判定。 |
 | トーラス chart の明示式 | 指定した13係数の非消滅条件下の正規化 incidence ideal は MU 一点の maximal ideal。上の大域的一意性とは別の具体的計算。 |
 | 古典的 net の境界 | 対称・concise netのapolar二次生成はrank-one quadricなしと同値。対称化可能でも二次生成が破れる例、全skew formがrank6でも等方三様体にnodeを持つ例を明示。 |
 | MU の被約形式局所分類 | hull の被約環は `C[[μ1,…,μ9]] ×_C C[[a,b,c]]/(a²+bc)`。**9次元と2次元のちょうど二成分**が原点で交わる。全結合変形と Poisson pair の比較・代数的スライス・LPT の分類から証明。 |
-| full hull の冪零構造 | 法方向微分は非零 Cartan 積。原点を除く可換枝は長さ4の square-zero thickening、非零 Poisson 錐上は滑らか。**nilradical N は N²≠0, N³=0**。全係数と N² の詳細は未決定。 |
+| full hull の冪零構造 | 法方向微分は非零 Cartan 積。原点を除く可換枝は長さ4の square-zero thickening、非零 Poisson 錐上は滑らか。**N²≠0, N³=0、N²の長さ699**、そのHilbert関数は(108,261,330)。正規化後のfull idealはμ4-jetで決まり、接錐は純Cartan環。残る有限係数の同値類は未決定。 |
 | 第一関係の net と completion | MU では対称化可能、非零 Jordanian では不可能。判別曲線は二重二次曲線から、交点数4を持つ二つの滑らかな二次曲線になる。固定した第一関係の completion は両点の近傍で基底変更を除き一意。MU 近傍の対称化可能な net の29次元 germ は可換枝と対応する。 |
 | MU の Jordanian 量子化の存在 | **既知**。Pym, *Quantum deformations of projective three-space* (2015), §4 Example 4.4 に明記されている。存在だけを新規性に数えない。 |
 | 切断環の代数化と有限性 | UDF、局所冪零性、重み filtration から平坦・有限生成・strong Noether 性を再導出。 |
@@ -34,7 +35,7 @@
 | Hochschild Gerstenhaber 構造 | `HH¹` の生成元は四次元 `HH³` 上で一つの長さ4の冪零 Jordan block として作用。正次数の cup 積は全て零。 |
 | 可換 Fano 三様体による実現の不存在 | 非零 `Perf_l(B_τ)` は、滑らかな可換 Fano 三様体の導来圏とは同値でない。Hochschild homology と cohomology による証明。 |
 
-**未解決の核心：** 第一関係が変わる全 `I8` における AS 条件の有効な有限判定と、全軌道・全成分の網羅。MU 第一関係の全 AS completion は決定し、一般の第一関係でも完成の同型類の有限性まで証明した。MU に接続しない追加対象の有無は未決定である。局所的には nilradical の指数3まで決定し、full hull の全係数と原点の詳細構造が残る。μ4-jetへの還元案は研究ノートで独立監査待ちとした。切断環の射影圏 `qgr(A_τ)` と有限次元模型 `Perf_l(B_τ)` の有限パラメーターでの比較、内在的 Serre 反標準環と Euler 補正模型の同定も未解決。一般の復元・量子化定理と今回の具体的帰結を区別し、新規性の最終確認は未了である。
+**未解決の核心：** 第一関係が変わる全 `I8` における AS 条件の有効な有限判定と、全軌道・全成分の網羅。MU 第一関係の全 AS completion は決定し、一般の第一関係でも完成の同型類の有限性まで証明した。MU に接続しない追加対象の有無は未決定である。局所的にはnilradicalの指数3・平方の長さ699・接錐を決定し、full idealをμ4-jetへ還元した。残るのは次数2,3,4の係数の座標同値類である。切断環の射影圏 `qgr(A_τ)` と有限次元模型 `Perf_l(B_τ)` の有限パラメーターでの比較、内在的 Serre 反標準環と Euler 補正模型の同定も未解決。一般の復元・量子化定理と今回の具体的帰結を区別し、新規性の最終確認は未了である。
 
 ここで「可換 locus」は可換な三様体に由来するという意味であり、その tilting 代数自体の可換性ではない。非零量子化はすべて同型で剛的だが、その開軌道の閉包には可換 MU が入る。これを、二つの異なる点を保つ分離的な粗モジュライの図へそのまま読み替えない。
 
@@ -46,7 +47,10 @@
 - [先行研究と新規性の比較](notes/literature.md)：一次資料の参照箇所・適用範囲・未確認点。
 - [再現手順と検証状態](docs/reproduction.md)：数学、計算、組版、保存を区別した確認範囲。
 - [分類の有限計算](scripts/verify_classification.py)：tensor、overlap、接空間、completion、第一 net の厳密検証。
-- [逆 Serre 検査](scripts/verify_inverse_serre.py)、[MU completion の表現論](scripts/verify_sl2_completions.py)の再現コード。
+- [逆 Serre 検査](scripts/verify_inverse_serre.py)、[MU completion の表現論](scripts/verify_sl2_completions.py)、[defect一の境界例](scripts/verify_defect_one.py)の再現コード。
+- [Jordanian completion の必要条件](notes/jordanian-completions.md)と[Ga 表現型の検算](scripts/verify_ga_completions.py)。
+- [高次係数のgauge障害](notes/quartic-gauge.md)と[共変式の厳密検算](scripts/verify_schouten_quartic.py)。実際のMU係数は未計算。
+- [4-jetの有限階数](scripts/verify_schouten_module.py)と[nilradicalの長さ](scripts/verify_schouten_nilradical.py)の再現コード。
 - [大域 completion の排除](scripts/verify_completion_obstruction.py)、[トーラス部分分類](scripts/verify_torus_completion.py)、[古典的境界](scripts/verify_classical_net_boundaries.py)、[nilradical 指数](scripts/verify_cartan_nilpotence.py)の再現コード。
 - [Hochschild 計算](scripts/compute_hochschild.py) と [小行列式証明書](certificates/hochschild_t1_mod1009.json)。
 
@@ -60,6 +64,12 @@ python3 scripts/verify_completion_obstruction.py
 python3 scripts/verify_torus_completion.py
 python3 scripts/verify_inverse_serre.py
 python3 scripts/verify_sl2_completions.py
+python3 scripts/verify_defect_one.py
+python3 scripts/verify_ga_completions.py --repo-root .
+python3 scripts/verify_torus_boundary.py
+python3 scripts/verify_schouten_module.py
+python3 scripts/verify_schouten_nilradical.py
+python3 scripts/verify_schouten_quartic.py
 python3 scripts/verify_classical_net_boundaries.py
 python3 scripts/verify_cartan_nilpotence.py
 python3 scripts/compute_hochschild.py --check-certificate certificates/hochschild_t1_mod1009.json

@@ -11,30 +11,33 @@ $C\simeq\mathbb C^7$ を固定し，
  \mathcal F_{R_0}=p^{-1}(R_0)\subset\operatorname{Gr}(14,B\otimes C)
 \]
 を有限 incidence の fiber とする．
-前節の最初の逆 Serre 条件を満たす開部分を
-$\mathcal U_1(R_0)\subset\mathcal F_{R_0}$ と書く．
+前節の末端ブロックの二つの消滅条件を満たす開部分を
+$\mathcal W(R_0)\subset\mathcal F_{R_0}$ と書く．
 
 \begin{theorem}[MU 第一関係の全 completion の認識]
 \label{mug:global-uniqueness}
 $S_{\mathrm{MU}}$ を可換 MU の Faenzi thread の第二関係とする．
 このとき
 \[
- \mathcal U_1(R_0)=\operatorname{PGL}(C)\cdot S_{\mathrm{MU}}
+ \mathcal W(R_0)=U_1\cap\mathcal F_{R_0}=\operatorname{PGL}(C)\cdot S_{\mathrm{MU}}
 \]
 である．特に，$R_0$ を固定した completion が本稿の Faenzi 型
 AS-regular $\mathbb Z$ 代数へ延長されるための必要十分条件は，
-最初の逆 Serre 条件を満たすことである．その同型類は MU の一つだけである．
+式\eqref{rec:terminal-gate}の二つの階数条件
+$\rank\delta^1=48$，$\rank\delta^2=50$ を満たすことである．
+最初の逆 Serre 条件全体も，この fiber では必要十分である．
+その同型類は MU の一つだけである．
 \end{theorem}
 
 証明の中心は，開軌道と Schur 性から同変性を強制することにある．
 Theorem~\ref{rec:finite-completions} と
 Proposition~\ref{rec:schur-tangent} により，
-$\mathcal U_1(R_0)$ は有限個の開 $\operatorname{PGL}(C)$ 軌道の和であり，
+$\mathcal W(R_0)$ は有限個の開 $\operatorname{PGL}(C)$ 軌道の和であり，
 各点に対応する Kronecker 表現は Schur である．
 以下でこの入力からの議論をすべて明示する．
 
 \begin{lemma}[開軌道からの同変化]\label{mug:equivariance}
-$S\in\mathcal U_1(R_0)$ と置き，
+$S\in\mathcal W(R_0)$ と置き，
 $F=(B\otimes C)/S$，$\beta:B\otimes C\twoheadrightarrow F$ とする．
 この $C,F$ には $\beta$ を同変にする代数的
 $\operatorname{SL}_2$ 表現の構造が存在する．
@@ -45,8 +48,8 @@ $G=\operatorname{SL}_2$ は $A,B$ の作用によって $R_0$ を保つので，
  S\longmapsto (\rho_B(g)\otimes1_C)S
 \]
 により $\mathcal F_{R_0}$ に作用する．この作用は
-$\operatorname{GL}(C)$ の作用と可換で，$\mathcal U_1(R_0)$ を保つ．
-軌道写像 $G\to\mathcal U_1(R_0)$ における各開
+$\operatorname{GL}(C)$ の作用と可換で，$\mathcal W(R_0)$ を保つ．
+軌道写像 $G\to\mathcal W(R_0)$ における各開
 $\operatorname{PGL}(C)$ 軌道の逆像は開であり，その補集合も開である．
 $G$ は連結なので，像は $S$ の属する一つの軌道に含まれる．
 
@@ -161,7 +164,7 @@ $V_2\otimes V_6=V_8\oplus V_6\oplus V_4$ なので同変写像の空間は一次
 \end{proof}
 
 \begin{proof}[Theorem~\ref{mug:global-uniqueness} の証明]
-任意の $S\in\mathcal U_1(R_0)$ に Lemma~\ref{mug:equivariance} を適用する．
+任意の $S\in\mathcal W(R_0)$ に Lemma~\ref{mug:equivariance} を適用する．
 得られる同変 Kronecker 表現は Proposition~\ref{rec:schur-tangent} により Schur なので，
 Lemma~\ref{mug:schur-sl2} から $C=F=V_6$，$\beta\in\mathbb C^*\mathsf T_1$ となる．
 $C,F$ の同変な基底を取り直すと，これは第\ref{der:section}節で構成した
@@ -169,9 +172,9 @@ MU の積そのものである．$F$ 上の非零スカラーは核を変えな�
 $S$ は $S_{\mathrm{MU}}$ の $\operatorname{PGL}(C)$ 軌道に属する．
 
 逆に MU の completion は既に geometric helix を持ち，AS 延長を持つ．
-従ってその軌道は $\mathcal U_1(R_0)$ に含まれる．
-AS 延長を持つ点が最初の逆 Serre 条件を満たすことと合わせれば，
-この fiber ではその条件が必要十分である．
+従ってその軌道は $\mathcal W(R_0)$ に含まれる．
+一般に $\mathcal I_8^{\mathrm{3RI}}\subset U_1\subset W$ であることと合わせれば，
+この fiber では三つの条件が一致する．
 \end{proof}
 
 \begin{remark}[有限な独立検算と適用範囲]\label{mug:scope}

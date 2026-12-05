@@ -15,9 +15,9 @@
 
 さらに、28×28のκ／3-Kronecker Homによる全completionの表示、92次元の非AS既約成分、MUのトーラス同変開chartの全分類、apolar二次生成判定と古典的境界例を統合した。相対Schouten写像の法方向微分を非零Cartan積と比較し、punctured可換枝の長さ4のsquare-zero構造と、原点のnilradicalの指数3を証明した。flag模型、scheme上のdeterminantal条件、MCの二次係数への非依存性、Nakayamaへの移行を独立に点検した。
 
-最初の逆 Serre 条件の十六ブロックの複体を構成し、末端ブロックのExt1・Ext2をSchur性と固定第一関係の相対接空間に同定した。有限開軌道・準有限非分岐商・各Rごとの有限判定段数の存在を独立監査した。MU第一関係の全AS completion の一意性は、SL2作用の持上げと五つの表現型の手証明による。別の整数fusion225組の計算も一致した。
+最初の逆 Serre 条件の十六ブロックの複体を構成し、末端ブロックのExt1・Ext2をSchur性と固定第一関係の相対接空間に同定した。末端二行列の階数(48,50)だけで定まるWについて、有限開軌道・準有限非分岐商・各Rごとの有限判定段数の存在を独立監査した。MU第一関係の全AS completion の一意性は、SL2作用の持上げと五つの表現型の手証明による。別の整数fusion225組の計算も一致した。
 
-既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の全冪零係数、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
+既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の残るμ次数2,3,4の係数の同値類、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
 
 独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
 
@@ -31,6 +31,12 @@ python3 scripts/verify_completion_obstruction.py
 python3 scripts/verify_torus_completion.py
 python3 scripts/verify_inverse_serre.py
 python3 scripts/verify_sl2_completions.py
+python3 scripts/verify_defect_one.py
+python3 scripts/verify_ga_completions.py --repo-root .
+python3 scripts/verify_torus_boundary.py
+python3 scripts/verify_schouten_module.py
+python3 scripts/verify_schouten_nilradical.py
+python3 scripts/verify_schouten_quartic.py
 python3 scripts/verify_classical_net_boundaries.py
 python3 scripts/verify_cartan_nilpotence.py
 python3 scripts/compute_hochschild.py
@@ -62,11 +68,17 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
 | `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 |
 | `verify_sl2_completions.py` | 7次元SL2表現15種の225組にEuler指標のSchur必要条件を課すと(V6,V6)だけ。整数算術のみ。本文の手証明を独立に検算。 |
+| `verify_defect_one.py` | 整数行列の独立入力から一因子(4,3,7,8)、隣接支持(4,14,4,14)、全三次overlap(8,4,3,7)、四次(1,1,1,5)、末端Ext(0,4,10,20)を確認。四次まで通る反例ではない。 |
+| `verify_ga_completions.py --repo-root .` | 七次元 Jordan 型225組から必要条件で113組、自己準同型複体の Jordan 埋込み条件で103組へ絞る。第一関係R1のtracefree安定化次元1、A=J4・B=J3、生成元 −log(1−E)/2 をQ上で確認。候補の実現性・W・ASの判定ではない。 |
+| `verify_torus_boundary.py` | MU第一関係の別のconcise非AS境界で、指定した非スカラー自己準同型と四次overlap次元4をQ上で確認。他の巡回overlapのmod1009出力だけから標数零の値を主張しない。 |
+| `verify_schouten_module.py` | μ次数1～5・π次数2の整数行列の最大階数、独立minor積96,630,609,284,400 mod1009。任意の高次係数への適用は本文のfiltered証明による。 |
+| `verify_schouten_nilradical.py` | 六つの追加rank。欠損する(μ,π)=(2,3)はQ上で294、他はmod1009の最大階数証明。長さと接錐は本文の証明と組み合わせる。 |
+| `verify_schouten_quartic.py` | 二つのtransvectant恒等式を各225係数の有理数計算で確認し、独立minorの整数行列式4999151930572800を計算。gauge商と形式環非同型はノートの内在的二次関係・完全可約性の証明による。実際のMU係数を計算していない。 |
 | `verify_torus_completion.py` | 正規化の13辺が木であること、定数のcorank-bound minors、八determinantのidealがMU一点のmaximal idealになることをQ上で確認。任意のトーラス型は扱わない。 |
 | `verify_classical_net_boundaries.py` | 対称例のsymmetrizer次元1、apolar cubic rank19。交代例の六例外点でrank6、Jacobian rank8、Hessian det−4をQ上で確認。全非零parameterのrank6は四つのminorと本文の有限ケース分けによる。 |
 | `verify_cartan_nilpotence.py` | 1155×1755整数Cartan行列のrank1155 mod1009、選んだminorの独立determinant再計算411。標数零の全射性と本文のNakayamaからN³=0。N²≠0は225−117の証明による。 |
 
-研究ノートの4-jet還元案には `scripts/verify_schouten_module.py` を付した。重み別の最大階数・minorを作者と統合担当の双方で実行確認した有限計算で、Hilbert関数と高次係数へのfiltered argumentは本文採用前の独立監査対象である。古典的netのBBW復元案もノートだけに保持し、境界例の確定成果と区別する。
+4-jet還元と高次係数を含むfiltered argumentを独立監査して本文へ統合した。`verify_schouten_module.py`、`verify_schouten_nilradical.py`、`verify_cartan_nilpotence.py` の入力階数を再実行した。とくに欠損する315×351行列は全重みblockをQ上で消去しrank294を確定しており、有限体の欠損を標数零へ推測していない。接錐への移行、N²長さ699とH⁰_n(N)長さ779も論理点検した。古典的netのBBW復元案は引き続きノートだけに保持する。
 
 `compute_hochschild.py` は41次元の積を有理数で生成し、二つのファイバーの全84個の非自明な結合律、全1681組の H/E 導分性を確認する。正規化相対 Hochschild 微分を構成し、mod1009 の階数を計算する。可換点では `(3,245,658)`、非零点では `(3,247,668)` が得られる。
 
@@ -90,7 +102,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** v0.5では66頁のPDFとSyncTeXをLuaLaTeX・latexmkで生成し、全頁を確認済み。v0.6の追加節の組版は現在の編集内容に対して再実行する。現行稿の検証完了とはまだ記さない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
+**組版確認の状態：** 2026-12-05に現行v0.6をLuaLaTeX・latexmkで組版し、79頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。全79頁の一覧画像と主要な新規定理・証明のページを拡大して視認した。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
 
 ## 3. 保存と再開可能性
 

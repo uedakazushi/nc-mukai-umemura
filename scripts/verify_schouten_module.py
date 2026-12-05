@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite weight-block checks for the proposed relative Schouten 4-jet bound.
+"""Finite weight-block checks for the relative Schouten 4-jet theorem.
 
 The linear presentation is Phi_1: C[u](-1)^13 -> C[u]^5 with
 (Phi_1)_{b,k}=binom(4,b)*u_{k-b} (out-of-range subscripts mean zero).
@@ -9,8 +9,8 @@ the claimed characteristic-zero ranks. Each selected minor is checked
 independently with the existing minor checker.
 
 The filtered/Nakayama argument connecting these ranks to arbitrary
-higher-coefficient Schouten matrices is in the accompanying research
-note; a rank table alone does not establish that argument.
+higher-coefficient Schouten matrices is proved in papers/sections/schouten.tex;
+a rank table alone does not establish that argument.
 """
 import argparse
 import importlib.util
@@ -93,7 +93,7 @@ def main():
                       'linear_cokernel_Hilbert_function': [5, 32, 108, 240, 330],
                       'linear_cokernel_length': 715,
                       'higher_coefficient_case':
-                      'requires the filtered proof in notes/research_notes.md'}, indent=2))
+                      'proved for arbitrary higher coefficients in papers/sections/schouten.tex (jet:filtered-lemma, jet:finite-determinacy)'}, indent=2))
 
 if __name__ == '__main__':
     main()

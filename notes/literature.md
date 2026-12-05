@@ -239,6 +239,8 @@ Grant–Iyama20 Theorem 2.7 の Koszul 両側解消を一次本文で確認し�
 
 The Stacks project の [Tag 06PH](https://stacks.math.columbia.edu/tag/06PH)（自由な平坦・局所有限表示群作用の fppf 商と torsor）、[Tag 04GA](https://stacks.math.columbia.edu/tag/04GA)（有限型かつ相対微分零と非分岐性）、[Tag 03ZG](https://stacks.math.columbia.edu/tag/03ZG)（非分岐射の局所準有限性）を2026-12-05に一次本文で確認した。商 `U1/PGL7` の存在・非分岐性に使う。MU の同変性強制は商空間の存在に依存せず、開軌道と具体的な Lie algebra の分裂で証明した。
 
+King, *Moduli of representations of finite dimensional algebras*, Quart. J. Math. Oxford (2) **45** (1994), 515–530、[一次本文](https://www.math.uni-bielefeld.de/~sek/sem/stability/king.pdf)：Definition 1.1とProposition 3.1を2026-12-05に確認した。本稿はθ(c,f)=f−cの半安定性を使用する。Schur性からこのθに対する半安定性を無条件に推論しない。defect一の残る三次元組はEuler形式による本文の初等的排除である。
+
 ### 全結合変形と Poisson pair
 
 | 一次資料 | 確認した箇所と適用 |
@@ -329,11 +331,11 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 | Euler 補正後の $E_8$ 中心・明示的 Ore 表示 | 本稿に証明を記載した具体的帰結 | 同じ量子 MU の明示計算の先行性は未確認 |
 | 41 次元同変 End 代数とその量子化 | Faenzi の入力を用いる明示模型 | 幾何学的同定と式・計算を個別に確認する |
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
-| MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hull の全係数・原点の詳細、大域分類、先行性は未確定。指数3は別節で決定 |
+| MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hullの有限係数の同値類、大域分類、先行性は未確定。指数3・N²長さ699・接錐は別節で決定 |
 | 92次元の全点非AS成分・Kronecker表示 | [completion節](../papers/sections/completion-obstruction.tex)にflag構成・接空間計算・排除の証明 | この成分はASモジュライの追加成分ではない。先行性未確認 |
 | 固定第一関係の有限性・MU fiberの全AS分類 | [逆Serre節](../papers/sections/recognition.tex)と[MU completion節](../papers/sections/mu-completion.tex)。有限開軌道から同変性を強制しMU一軌道を証明 | 一般Rの全軌道・一様な有限判定は未解決。具体的分類定理の先行性未確認 |
 | トーラス同変chartの明示計算 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | AS fiber全体は上の大域的一意性で決定。incidenceの非AS点とは区別 |
-| 相対Schouten微分・nilradical指数3 | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・Nakayamaの証明 | full idealの全係数、原点の詳細、先行性は未確定 |
+| 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |
@@ -346,7 +348,7 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 
 非零 Poisson 方向を $x^2\in V_2$ に規格化したとき、現行原稿の新しい到達点は $d_2=c\,x^4\cdot:V_8\to V_{12}$、$c\ne0$ である。$E_2$ 頁で残る $V_8$ に対し、実際の導分 $-\log(1-tE)/t$ が $E$ を持ち上げること、重み、非零ファイバーの $\mathrm{HH}^2=0$ を合わせて示す。これにより $\mu\pi^2$ 型の混合高次障害の非消滅が検出される。スペクトル系列は有限自由複体の局所化を介して用い、通常の $t$ 進 $E_\infty$ と一般ファイバーを無説明に同一視しない。これは特定の形式族に沿う内在的微分の主張であり、最小 $L_\infty$ 模型の全高次積や全変形空間を求めたという主張ではない。
 
-最優先課題は Faenzi 型 AS-regular Z 代数の大域分類である。MU の被約形式二成分とその交わりは決定したが、full hull はnilradical指数3まで決定したが、全係数と原点の詳細は残る。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
+最優先課題は Faenzi 型 AS-regular Z 代数の大域分類である。MU の被約形式二成分とその交わりは決定したが、full hullのnilradical指数3・平方の長さ699・接錐も決定した。残る係数は4-jetへ還元され、その同値類は未決定である。並ぶ比較問題は、Pym の既知の量子切断環、Faenzi の量子 End 代数、内在的な Serre 反標準環の三つである。geometric helix と minifold 性の証明により、第三の環とその $\operatorname{qprf}$ 表示は存在する。同じ UDF から構成したことや Hilbert 関数の一致、helix Z 代数との形式比較を、第一の環との有限パラメーター比較の証明の代用にしない。点対象や Painlevé VI への接続は、既知の提案・ambient の点スキーム・本研究の商の対象を区別した上で進める。
 
 ## 8. 調査の到達範囲
 

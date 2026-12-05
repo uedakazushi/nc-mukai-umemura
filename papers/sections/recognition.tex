@@ -100,6 +100,12 @@ $Y_R=p^{-1}(R)$ と書く．$U_N$ は
 Proposition~\ref{cls:open-approximations} の開集合を
 $\mathcal I_8$ へ引き戻したものとする．
 特に $U_1$ は Proposition~\ref{rec:first-serre} の階数条件で定まる．
+これより少ない検査を課す部分を
+\[
+ W=\{(R,S)\in\mathcal I_8\mid
+       \Ext^1_\Lambda(I_3,P_3)=\Ext^2_\Lambda(I_3,P_3)=0\}
+\]
+と置く．定義から $U_1\subset W$ である．
 $F=(B\otimes C)/S$，$Q=(A\otimes B\otimes C)/(R\otimes C+A\otimes S)$，
 $\beta:B\otimes C\twoheadrightarrow F$ と置く．
 $T_\beta=(C,F;(\beta_b)_{b=0}^2)$ は
@@ -108,8 +114,8 @@ Proposition~\ref{cmp:kronecker} の三本矢印 Kronecker 表現である．
 \begin{proposition}[Schur 性と相対接空間]\label{rec:schur-tangent}
 任意の $(R,S)\in\mathcal I_8$ で，$I_3$ から $P_3$ への Ext 複体は
 \begin{equation}\label{rec:small-complex}
- \kk\longrightarrow\End(C)\longrightarrow\Hom(S,F)
-       \longrightarrow\Hom(K,Q)
+ \kk\xrightarrow{\delta^0}\End(C)\xrightarrow{\delta^1}\Hom(S,F)
+       \xrightarrow{\delta^2}\Hom(K,Q)
 \end{equation}
 となり，その項の次元は $(1,49,98,64)$ である．さらに
 \begin{align*}
@@ -118,8 +124,8 @@ Proposition~\ref{cmp:kronecker} の三本矢印 Kronecker 表現である．
  \Ext^2_\Lambda(I_3,P_3)
    &\simeq T_SY_R\big/T_S\bigl(\PGL(C)\cdot S\bigr).
 \end{align*}
-従って $U_1$ 上では $T_\beta$ は Schur 表現であり，
-$\PGL(C)$ の作用は自由である．各 $S\in U_1\cap Y_R$ において
+従って $W$ 上では $T_\beta$ は Schur 表現であり，
+$\PGL(C)$ の作用は自由である．各 $S\in W\cap Y_R$ において
 $Y_R$ は滑らかで次元 $48$，その $\PGL(C)$ 軌道は $Y_R$ の開集合である．
 \end{proposition}
 \begin{proof}
@@ -143,7 +149,7 @@ $\End_{\mathrm{Kr}_3}(T_\beta)$ と同型である．
 その核は exact-rank incidence fiber $Y_R$ の Zariski 接空間である．
 これで二つの Ext の表示を得る．
 
-$U_1$ 上ではこれらの Ext が零なので，三つの微分の階数は $(1,48,50)$ である．
+$W$ 上ではこれらの Ext が零なので，三つの微分の階数は $(1,48,50)$ である．
 特に $\End_{\mathrm{Kr}_3}(T_\beta)=\kk$ である．
 $\operatorname{GL}(C)$ における $S$ の安定化群は，
 上で記述した線型核の可逆元なのでスカラー群に等しい．
@@ -155,15 +161,25 @@ $\operatorname{GL}(C)$ における $S$ の安定化群は，
 従って軌道全体が $Y_R$ の開集合となる．
 \end{proof}
 
+$\delta^0$ の像は恒等写像が生成するので，常に $\rank\delta^1\le48$ である．
+その階数が $48$ の場所では $\delta^2\delta^1=0$ により $\rank\delta^2\le50$ となる．
+従って
+\begin{equation}\label{rec:terminal-gate}
+ W=\{\rank\delta^1\ge48,\ \rank\delta^2\ge50\}
+  =\{\rank\delta^1=48,\ \rank\delta^2=50\}
+\end{equation}
+は開部分である．検査する行列は $98\times49$ と $64\times98$ の二つだけでよい．
+
 \begin{theorem}[固定第一関係の有限性]\label{rec:finite-completions}
 任意の $R\in\operatorname{Gr}(4,A\otimes B)$ に対し，
-$U_1\cap Y_R$ は有限個の $\PGL(C)$ 軌道の非交和である．
+$W\cap Y_R$ は有限個の $\PGL(C)$ 軌道の非交和である．
 各軌道は滑らかで次元 $48$，安定化群は自明である．
 特に第一関係 $R$ を固定した Faenzi 型 AS-regular completion の
 同型類は有限個である．さらに次が成立する．
 \begin{enumerate}
- \item 有限型の代数空間 $\mathcal Q_1=U_1/\PGL(C)$ が存在し，
- 自然な射 $\mathcal Q_1\to\operatorname{Gr}(4,A\otimes B)$ は非分岐かつ準有限である．
+ \item 有限型の代数空間 $\mathcal Q=W/\PGL(C)$ が存在し，
+ 自然な射 $\mathcal Q\to\operatorname{Gr}(4,A\otimes B)$ は非分岐かつ準有限である．
+ $\mathcal Q_1=U_1/\PGL(C)$ はその開部分である．
  \item 各 $R$ に対して有限の整数 $N(R)$ が存在し，この fiber 内では
  $U_{N(R)}\cap Y_R=\mathcal I_8^{\mathrm{3RI}}\cap Y_R$ となる．
  これは有限判定段数の存在であり，その計算可能な上界や $R$ に依存しない一様な上界ではない．
@@ -173,18 +189,18 @@ $U_1\cap Y_R$ は有限個の $\PGL(C)$ 軌道の非交和である．
 前命題により各軌道は $Y_R$ の開集合である．
 $Y_R$ は有限型なので既約成分は有限個である．異なる二つの開軌道が
 同じ既約成分に稠密ならば交わることになるため，各軌道には異なる既約成分が対応する．
-よって軌道数は有限である．AS completion はすべて $U_1$ に属するので，その有限性も従う．
+よって軌道数は有限である．AS completion はすべて $U_1\subset W$ に属するので，その有限性も従う．
 
 群作用は自由で，$\PGL(C)$ は滑らかな有限型群である．
-従って fppf 商は代数空間で，$U_1\to\mathcal Q_1$ は torsor である
+従って fppf 商は代数空間で，$W\to\mathcal Q$ は torsor である
 \cite[Tag 06PH]{StacksProject}．有限型性はこの被覆から降下する．
-前命題の相対接空間の表示により，$\mathcal Q_1$ の第一関係空間に対する
+前命題の相対接空間の表示により，$\mathcal Q$ の第一関係空間に対する
 相対接空間はすべて零である．従って相対微分層も零となり，有限型性と合わせて
 非分岐性を得る\cite[Tag 04GA]{StacksProject}．
 非分岐射は局所準有限なので，ここでは準有限である
 \cite[Tag 03ZG]{StacksProject}．
 
-最後に $U_N\cap Y_R$ は $U_1\cap Y_R$ の有限個の軌道の部分集合であり，
+最後に $U_N\cap Y_R$ は $W\cap Y_R$ の有限個の軌道の部分集合であり，
 $N$ に関して減少する．この有限集合の減少列はある $N(R)$ で安定する．
 その交叉は Proposition~\ref{cls:open-approximations} により $3$RI locus である．
 \end{proof}
@@ -193,6 +209,182 @@ $N$ に関して減少する．この有限集合の減少列はある $N(R)$ �
 また一般の第一関係における $U_1$ の全点が AS であるとも主張しない．
 分類は，第一関係空間上の準有限な候補空間を求め，その有限の fiber の中で
 すべての逆 Serre 反復を満たす軌道を識別する問題へ進む．
+
+\subsection{Schur 条件と defect 一の残る場合}
+\label{def:section}
+
+$T_\beta=(C,F;\beta_0,\beta_1,\beta_2)$ を次元 $(7,7)$ の
+三矢印 Kronecker 表現とする．本節でいう半安定性は
+\[
+ \dim\beta(B\otimes C')\ge\dim C'\qquad(C'\subset C)
+\]
+という条件である．これは $\theta(c,f)=f-c$ とした
+\cite[Definition 1.1, Proposition 3.1]{King94} の半安定性に等しい．
+その成立をすべての AS 点について証明する問題は残っているが，
+半安定性に反する可能性を三つの部分空間次元へ限定できる．
+
+\begin{lemma}\label{def:endomorphisms-quartic}
+canonical tensor $w$ が $C$ 側で concise であるとする．
+$R_{DA}$ を $w$ の $DA$ 側の支持として，
+\[
+ \operatorname{End}_{\mathrm{Kr}_3}(T_\beta)
+ \longrightarrow
+ (R_{DA}\otimes B\otimes C)
+ \cap(D\otimes R\otimes C)
+ \cap(D\otimes A\otimes S)
+\]
+は単射である．右辺は $DABC$ から始まる四次 overlap である．
+従ってこの overlap が一次元ならば
+$\operatorname{End}_{\mathrm{Kr}_3}(T_\beta)=\kk$ である．
+\end{lemma}
+\begin{proof}
+endomorphism $(f_C,f_F)$ に対し，
+\[
+ (1_D\otimes1_A\otimes1_B\otimes f_C)(\rho^3w)
+\]
+を対応させる．$C$ 因子への作用は $DA$ と $AB$ の関係を保つ．
+また $\beta(1_B\otimes f_C)=f_F\beta$ だから
+$(1_B\otimes f_C)S\subset S$ であり，$BC$ の関係も保つ．
+よって像は表示した交わりに属する．
+像が零なら，$C$ 側の concise 性により $f_C=0$ である．
+$\beta$ は全射なので $f_F=0$ も従う．
+恒等 endomorphism の像は $\rho^3w$ である．
+\end{proof}
+
+AS 点では上の四次 overlap は一次元である．
+また Proposition~\ref{rec:schur-tangent} の $I_3\to P_3$ ブロックからも
+\[
+ \operatorname{Ext}^1_\Lambda(I_3,P_3)
+ \simeq\operatorname{End}_{\mathrm{Kr}_3}(T_\beta)/\kk
+\]
+を得る．従って Schur 条件は，AS 点に必要であるだけでなく，
+最初の逆 Serre 検査を通過するすべての点にも必要である．
+
+\begin{proposition}\label{def:only-three-dimensions}
+$(R,S)\in\mathcal I_8$ について，
+canonical tensor が $C$ 側で concise であり，
+$T_\beta$ が Schur であると仮定する．
+半安定性に反する部分空間 $C'\subset C$ が存在するならば，
+\[
+ (\dim C',\dim\beta(B\otimes C'))
+ \in\{(3,2),(4,3),(5,4)\}
+\]
+である．特にこの三つの場合以外は，AS completion の候補から排除できる．
+\end{proposition}
+\begin{proof}
+Lemma~\ref{cmp:subspace-bound} により，半安定性への違反は
+$f=c-1$ に限られる．
+$F'=\beta(B\otimes C')$ として部分表現
+$U=(C',F')\subset T_\beta$ と商 $V=T_\beta/U$ を取る．
+その次元ベクトルは
+\[
+ \dim U=(c,c-1),\qquad\dim V=(7-c,8-c)
+\]
+である．任意の射 $h:V\to U$ に対し，
+$T_\beta\twoheadrightarrow V\xrightarrow{h}U\hookrightarrow T_\beta$
+は平方零の endomorphism となる．この対応は単射なので，
+Schur 条件から $\Hom(V,U)=0$ である．
+
+三矢印 Kronecker quiver の Euler 形式により，
+\begin{align*}
+ \dim\Hom(V,U)-\dim\Ext^1(V,U)
+ &=c(7-c)+(c-1)(8-c)-3(7-c)(c-1)\\
+ &=c^2-8c+13 .
+\end{align*}
+左辺は非正である．$1\le c\le6$ のうち
+$c^2-8c+13\le0$ を満たすのは $c=3,4,5$ だけである．
+\end{proof}
+
+この命題は残る三つの場合を排除するものではない．
+特に Schur 性だけから半安定性を結論してはいけない．
+次の例は，一因子の非退化性と三次までの cyclic overlap 条件だけでは，
+defect 一を排除できないことを示す．
+
+\subsection{すべての三次 overlap 検査を通る非 AS 例}
+\label{def:example-section}
+
+$x_0,x_1,x_2$ を $B$ の基底に対応する変数とし，
+\[
+ N(x)=
+ \begin{pmatrix}
+  x_0&0&0&x_1\\
+  0&x_1&0&x_2\\
+  0&0&x_2&x_0\\
+  x_1&x_2&x_0&x_0+x_1+x_2
+ \end{pmatrix},\qquad
+ P(x)=
+ \begin{pmatrix}
+  x_2&0&0&x_1\\
+  0&x_0&0&x_2\\
+  0&0&x_1&x_0
+ \end{pmatrix}
+\]
+と置く．$N(x)=\sum_bx_bN_b$，$P(x)=\sum_bx_bP_b$ と書き，
+$N_b:\kk^4\to A$ により $R\subset A\otimes B$ を定める．
+さらに
+\[
+ C=\kk^4\oplus\kk^3,\qquad F=\kk^3\oplus\kk^4,\qquad
+ \beta_b=
+ \begin{pmatrix}
+ P_b&0\\0&P_b^{\mathsf T}
+ \end{pmatrix}
+\]
+とし，$S=\ker\beta$ とする．
+
+\begin{proposition}\label{def:concise-counterexample}
+上の $(R,S)$ は $\mathcal I_8$ に属する．
+その canonical tensor の一因子の階数は $(4,3,7,8)$，
+隣接二因子の flattening の階数は $(4,14,4,14)$，
+四つの三次 overlap の次元は $(8,4,3,7)$ である．
+しかし四次 overlap の次元は
+\[
+ (1,1,1,5)
+\]
+であり，AS 延長を持たない．
+また $C'=\kk^4\oplus0$ の像は三次元なので，この Kronecker 表現は
+defect 一の不安定な表現である．
+\end{proposition}
+\begin{proof}[計算機補助証明]
+再現コード \texttt{scripts/verify\_defect\_one.py} は表示した整数行列だけを
+入力とし，既存の量子化族からこの例の積を借用しない．
+$R$ の包含の階数は $4$，$\beta$ の階数は $7$，
+$\kappa=\sum_bN_b\otimes\beta_b$ の階数は $20$ である．
+従って $(R,S)\in\mathcal I_8$ である．
+$C'$ に制限した $\beta$ の階数が $3$ であることも確認する．
+
+有理数上で求めた八次元の核から canonical tensor を構成し，
+一因子と隣接二因子の階数を有理数上で検査する．
+三次 overlap については，$w$ の残りの一因子による縮約が与える
+独立元と，$\mathbb F_{1009}$ 上の階数による標数零の上界を
+突き合わせる．これにより表示した四つの三次の次元を厳密に得る．
+
+三次 overlap の次元が既に決まったので，四次の交わりは
+$A_i\otimes K_{i+1}^{(3)}$ の中で計算できる．
+その次元は最大でも $8^2=64$ であり，
+有理数上の消去法によって四次の次元 $(1,1,1,5)$ を得る．
+AS 条件が要求する index 四の Frobenius 双対では socle は一次元なので，
+最後の次元 $5$ が AS 延長を排除する．
+
+独立な低次ホモロジーの確認として，同コードは
+$I_3\to P_3$ の逆 Serre 複体
+\[
+ \kk\longrightarrow\kk^{49}\longrightarrow\kk^{98}
+                        \longrightarrow\kk^{64}
+\]
+の微分の階数を有理数上で $(1,44,44)$ と確認する．
+従ってこのブロックの Ext 次元は
+\[
+ (0,4,10,20)
+\]
+であり，末端検査 $W$ にも，最初の逆 Serre 検査にも失敗する．
+特に $\dim\operatorname{End}_{\mathrm{Kr}_3}(T_\beta)=5$ で，
+Lemma~\ref{def:endomorphisms-quartic} とも整合する．
+\end{proof}
+
+この反例は，四次 overlap を含むすべての有限検査を通る非 AS 例ではない．
+残る課題は，四次 overlap と最初の逆 Serre 検査も課した上で
+$(3,2),(4,3),(5,4)$ の defect 一が存在し得るか，
+および AS 条件が Kronecker 半安定性を含意するかを決定することである．
 
 \subsection{表現有限の場合の数値的排除}
 
