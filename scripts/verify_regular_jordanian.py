@@ -540,6 +540,39 @@ def check_rank_three_line_small_quotients():
                 == minimal_subnet.diff(variable)*elementary)
 
 
+
+def check_rank_three_line_four_four_pencils():
+    x, y, z, root = sp.symbols('x y z root')
+    shift = sp.zeros(4)
+    for i in range(3):
+        shift[i+1, i] = 1
+    first = [shift, sp.diag(0, 1, 2, 3), sp.eye(4)]
+    linear = y-root*z
+    finite = sp.Matrix([[x, 0, 0], [linear, x, 0], [0, linear, x], [0, 0, linear]])
+    mixed = finite.copy()
+    mixed[3, 2] = z
+    right_index_two = sp.Matrix([[0, x, 0], [0, 0, x], [z, y, 0], [0, z, y]])
+
+    def contraction(quotient):
+        return sum((sp.kronecker_product(arrow, quotient.diff(variable))
+                    for arrow, variable in zip(first, (x, y, z))), sp.zeros(16, 12))
+
+    assert [contraction(finite.subs(root, i)).rank() for i in range(4)] == [12, 11, 10, 9]
+    assert [contraction(mixed.subs(root, i)).rank() for i in range(4)] == [12, 12, 11, 10]
+    assert contraction(right_index_two).rank() == 11
+
+    for quotient, expected in ((finite.subs(root, 2), 8), (mixed.subs(root, 3), 6)):
+        kappa = contraction(quotient)
+        kernel = sp.Matrix.hstack(*kappa.nullspace())
+        cokernel = sp.Matrix.vstack(*(entry.T for entry in kappa.T.nullspace()))
+        petri_columns = [
+            (cokernel * sp.kronecker_product(arrow, sp.eye(4)[:, i]*sp.eye(3)[j, :])
+             * kernel).reshape(12, 1)
+            for arrow in first for i in range(4) for j in range(3)
+        ]
+        assert sp.Matrix.hstack(*petri_columns).rank() == expected
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -548,6 +581,7 @@ def main(repo_root):
     check_rank_five_purely_singular_pencils()
     check_rank_five_regular_root()
     check_rank_three_line_small_quotients()
+    check_rank_three_line_four_four_pencils()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -661,6 +695,7 @@ def main(repo_root):
         'rank_five_regular_root_off_marked_points_excluded':True,
         'rank_five_regular_root_marked_cases_excluded':4*3*31,
         'rank_three_line_small_quotients_petri_checked':True,
+        'rank_three_line_four_four_pencils_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
