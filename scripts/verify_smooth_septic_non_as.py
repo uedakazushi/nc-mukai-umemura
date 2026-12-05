@@ -1558,6 +1558,28 @@ def check_cubic_mixed_split_obstruction():
     return 4
 
 
+def check_degree_six_pairing_forms():
+    """Check the diagonal-vanishing spaces at the marked point."""
+    x,y,z,r0,r1,r2 = sp.symbols("x y z r0 r1 r2")
+    q = (x,y,z)
+    r = (r0,r1,r2)
+    forms = (
+        (tuple(x**i*y**j*z**(3-i-j) for i in range(4) for j in range(4-i)
+               if i+j >= 2), r, 9),
+        ((x*x,x*y,y*y), (r0*r0,r0*r1,r0*r2,r1*r1,r1*r2,r2*r2), 6),
+    )
+    for left, right, expected in forms:
+        diagonal = sp.Matrix([l*f.subs(dict(zip(r,q))) for l in left for f in right])
+        degree = sp.Poly(diagonal[0],*q).total_degree()
+        monomials = [(i,j,degree-i-j) for i in range(degree+1)
+                     for j in range(degree-i+1)]
+        polynomials = [sp.Poly(f,*q) for f in diagonal]
+        coefficients = sp.Matrix([[p.coeff_monomial(m) for p in polynomials]
+                                  for m in monomials])
+        assert len(diagonal)-rank(coefficients) == expected
+    return [item[-1] for item in forms]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1672,6 +1694,7 @@ def main(rational=False):
         'higher_three_five_residual_conditions_Q': check_higher_three_five_residual(),
         'cubic_rank_one_first_row_coefficients_Q': check_cubic_rank_one_first_row(),
         'cubic_mixed_split_obstruction_coefficients_Q': check_cubic_mixed_split_obstruction(),
+        'degree_six_pairing_form_dimensions_Q': check_degree_six_pairing_forms(),
         'AS': False,
     }, indent=2))
 

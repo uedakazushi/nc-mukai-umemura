@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.72 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.73 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -169,6 +169,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 次数対(2,3)の階数一評価の標準形と第一拡大 | `sep:cubic-minimal-span-rank-one-evaluation`、`sep:two-three-four-four-cubic-evaluation` | 三次核側の階数一点は縮約核テンソル階数2の係数核点。外側評価は二次・三次の順に(2,2),(2,1)だけ。後者の第一拡大二次式は明示三次式の因子。 |
 | 次数対(2,3)の混合指定評価を排除 | `sep:two-three-four-four-mixed-excluded` | 三次核側の階数一で評価連結と縮約連結は独立。第三終点だけに値を持つ分裂代表に第一連結を課すと，非零一次式と非零二次式の積が零になる。外側指定評価は(2,2)のみ。 |
 | 指定点階数4で次数対(2,3)を全排除 | `sep:two-three-rank-four-excluded` | 外側評価(2,2)で評価・縮約の連結零は第二拡大を一次元に限定する。第一連結の残余は縮約連結の倍数となれず，最後の型では原始三次核に反する。 |
+| 次数和6の核基点と双対式 | `sep:rank-four-factorized-pairing-excluded`、`sep:rank-four-degree-six-kernel-base-pairings` | (2,4)では右核が二次式空間全体を張り，指定点の左右消滅位数は(0,2)。一般束の最小指数は(2,2)。(3,3)で左核が二位消えると双対式は指定点を通る直線の式を因子に持つ。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
