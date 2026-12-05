@@ -11112,6 +11112,56 @@ $yI_3$ への唯一の非零矢印は $z$ 方向の $e_1$ である．
 これは末端条件~\eqref{rec:terminal-gate} の五十に達しない．
 \end{proof}
 
+\begin{theorem}[指定双対係数階数二の一次外積では両三次核を排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-two-cubic-excluded}
+指定点階数三・指定双対係数階数二の一次外積で，
+左右の原始核がともに三次となる AS 候補は存在しない．
+\end{theorem}
+\begin{proof}
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-blocks} により
+$r_0=s_0=2$ である．命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-minimal-spans} の
+ブロック形で中間の正則因子はなく，対角は二次正方商 $D_0$，三次交代 $K$，
+二次正方部分 $F_0$ である．転置を許して第一の一次因子を部分とする．
+一般方向 $x$ の外側評価を単位行列に正規化し，両因子を
+$W_i=xI+yM_i+zR_i$（$i=D,F$）と書く．$[M_i,R_i]=0$，
+$\rank R_D+\rank R_F\le1$，第二縮約階数十七，第一連結零である．
+第一拡大行の非零多項式を $f(t)$ とする．
+
+まず指定評価零の外側因子について，$M_i$ は巡回的である．
+実際，その二次行列式は対応する外積因子に比例する．
+その逆行列の分母を消す多項式は，核恒等式と原始性により対応する外積因子で割れる
+（系~\ref{sep:both-zero-marked-rank-three-linear-bezout-saturated} の分母の議論）．
+従って $R_i=0$ のとき最小多項式は二次である．
+
+$R_D=R_F=0$ の場合，縮約階数の加法性から $D_0$ の縮約核は全縮約核から持ち上がる．
+第一連結を $D_0$ の指定余核に射影すると $f(M_D)=0$ を得る．
+$F_0$ の縮約核は全縮約核に含まれ，第一連結への値は $f(M_F)$ である．
+全指定評価の像と $F_0$ の終点との交わりは高々一次元である．
+実際，$K(p)$ への射影の階数が二で，全指定評価の階数は三だからである．
+従って $\rank f(M_F)\le1$ で，$M_F$ は $f$ の根を固有値として持つ．
+$M_D$ は巡回的で $f$ に殺されるので，$f$ はその特性多項式の定数倍である．
+従って $M_D,M_F$ は固有値を共有する．
+
+一方の $R_i$ が階数一の場合は，全指定評価の階数も対角階数の和に等しい．
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-minimal-spans} により
+$\operatorname{im}f(M_i)\subset\operatorname{im}R_i$ が両因子で成り立つ．
+従って指定評価零の側は巡回的で，その特性多項式は $f$ の定数倍である．
+指定評価階数一の側では，$M_i$ の $\operatorname{im}R_i$ による一次元商での固有値 $\mu$ は
+$f$ の根である．$M_i$ の $\ker R_i$ 上の固有値も $\mu$ である．
+実際，$R_i$ が誘導する $W_i/\ker R_i\simeq\operatorname{im}R_i$ は $M_i$ と両立するので，
+二つの短完全列でのトレースの加法性から従う．
+
+いずれの場合も，$D_0$ から $F_0$ への非零の写像 $S$ で
+$SM_D=M_FS$，$SR_D=R_FS$ を満たすものがある．
+両指定評価が零なら共有固有値の左・右固有ベクトルの積を取ればよい．
+$R_D$ が階数一なら左固有ベクトルを $D_0/\operatorname{im}R_D$ から取り，
+$R_F$ が階数一なら右固有ベクトルを $\ker R_F$ から取る．
+外側の $x$ 矢印がともに単位行列であるため，$S$ を始点・終点の双方に使ってよい．
+全 net の始点・終点で $D_0$ の成分を $F_0$ の成分へ $S$ で送る写像は
+三ブロック下三角性から自己準同型になる．
+これは非零冪零であるため，末端 Schur 性に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
