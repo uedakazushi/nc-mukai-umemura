@@ -1,37 +1,30 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.10
+2026-12-05 / v0.11
 
-## 1. 数学・計算の状態
+## 1. 現行証明と今回の検証範囲
 
-主原稿には UDF の結合性、重み filtration、Zhang twist、最高重み環と E8 中心、局所 Ore 表示、四頂点代数の積と bar 解消、Hochschild 剛性、非零 Cartan 微分、Gerstenhaber 構造、geometric helix と非可換 Fano minifold 性の証明を記載した。Faenzi の MU 固有の同変対角解消と自然な合成写像を用いて、計算する有限次元代数を幾何学的に同定した。
+主稿を三部構成に整理した。第I部は全域復元・incidence・逆Serre・有限候補・Petri制限、第II部は固定第一関係の分類と古典幾何、第III部は量子化・剛性・MU局所環・中心である。既存の有効な証明、反例、計算コード、証明書を保持した。詳しい主張索引は [研究ノート](../notes/research_notes.md) に置き、本書には重複させない。
 
-分類について、以下の証明を主稿へ統合した。一次資料の適用仮定と論理を独立に点検した。
+今回、端因子の全3/7 interval型と全係数のminor恒等式、安定代表、κrank7/10、Petri rank4/9を有理数で実行確認した。D3の4×3行列、四三次式、Groebner初期ideal、Hilbert級数、dual number chartも別のsl2基底で検算した。twisted cubicのnetのJacobian minorとのidealの一致を追加検算し、Pan–Russoの既知二重構造と照合した。D3の族上再構成とD4の全体滑らかさは、複数のAI担当が独立に論理点検した。D4の三変数族の定数10-minor、Schur補行列恒等式、軌道24方向と追加3方向の独立性もQ上で実行確認した。これらは不安定W点の存在を認定する計算ではない。
 
-- 全 Faenzi 型 AS-regular Z 代数の同型類と、四頂点3RI代数の同型類の全単射。BP/ELO/HIO の一般理論の適用と、数値型・有限性条件を明記。
-- I8 の scheme/stack 記述、有限 thread の自動 Koszul 解消、四階 tensor、incidence 条件だけでは AS にならない反例。
-- Keller/LVdB/VdB/Yekutieli の高次構造・量子化比較、Hilbert slice、指定した低次同型の持上げ、LPT の分類と excellent completion による MU の被約形式 hull。full hull の非被約性、法則空間と I8 の軌道因子も証明。
-- 第一関係の明示 net、判別式、symmetrizer、固定第一関係の completion の局所一意性、対称化可能な29次元 locus と可換枝の局所同定。
+D6の六変数支配族について、Q(u,v,w,x,y,z)上の三本の核証明書、特化時の全基底・s=t=0、基底変更97次元・核追加100次元・Petri rank47を実行確認した。D2の一点は独立分岐で末端rank(1,48,49)をQ上で確認した。D6の全点への延長を複数のAI担当が論理点検した。D2全体の排除は未証明である。
 
-さらに、28×28のκ／3-Kronecker Homによる全completionの表示、92次元の非AS既約成分、MUのトーラス同変開chartの全分類、apolar二次生成判定と古典的境界例を統合した。相対Schouten写像の法方向微分を非零Cartan積と比較し、punctured可換枝の長さ4のsquare-zero構造と、原点のnilradicalの指数3を証明した。flag模型、scheme上のdeterminantal条件、MCの二次係数への非依存性、Nakayamaへの移行を独立に点検した。
+今回、固定第一関係の有限性と3RI条件の下降開集合表示を読み直し、候補数の一様有界性と「AS locusの構成可能性⇔開性⇔一様有限判定」を追加した。étale atlas、generic point、体拡大、Chevalleyの適用を論理点検し、Stacksの一次資料を確認した。これらは紙上の証明であり数値計算や形式証明器で認定した主張ではない。一様判定の成立自体・有効上界は未証明。
 
-最初の逆 Serre 条件の十六ブロックの複体を構成し、末端ブロックのExt1・Ext2をSchur性と固定第一関係の相対接空間に同定した。末端二行列の階数(48,50)だけで定まるWについて、有限開軌道・準有限非分岐商・各Rごとの有限判定段数の存在を独立監査した。MU第一関係の全AS completion の一意性は、SL2作用の持上げと五つの表現型の手証明による。別の整数fusion225組の計算も一致した。
+既存のMU/Jordanian全fiber分類、射影的MU fiber、束条件からの幾何的thread、Hochschild証明書、full hullの有限階数・nilradicalの証明は現行成果として保持する。これらのすべてを今回独立に再証明したり、全計算を再実行したりしたとは扱わない。下の表は再現資産とそれが保証する範囲を記す。今回の新しい計算と最終実行範囲は同表および組版欄で明示する。
 
-非零Jordanian第一関係の全AS completionも相対逆twistで一軌道と決定した。通常Schur性のtrace分裂、作用素付き接空間の次元49+dim(Q^Ga)、Ga liftの一意性と正則性を独立点検した。一般次元の候補空間同型と量子化直線上のA1×PGL7の自明化も主稿に証明した。さらに古典的netの復元をBKMの一次資料・有限BBW表から点検し、S29の明示的大域座標と幾何的有限認識を記載した。
+全第一関係のAS像と軌道・成分の網羅、一般のAS半安定性、対称側の十分条件を全対象に必要とすること、full hullの残る実際の係数、qgrとtilting模型の比較は未解決。形式証明器、独立した人手の全体確認、査読、新規性の最終確認は未実施である。
 
-対称netの全Betti表をKoszul複体とsymmetrizerから決定し、密度によるℓ2rank上界とcanonical completionの非空開を証明した。determinant lineを残した束条件付き双対同定も独立点検した。Schurで全巡回四次条件を通る非AS例は、別基底・別のTor代表・別の商による独立検算を行った。88次元Frobenius双対の全高次消滅と非Koszul性は本文の証明による。さらに奇数交代netのθ安定性、射影的MU rank locusの全Borel固定点分類を証明・独立点検した。MU点の局所環CとBorel固定点定理から射影的MU fiberはSpec Cである。指定した古典側開集合のcanonical安定AS切断とproper性を合わせ、MUを含む開集合での全半安定completion一意性も得る。全AS半安定性は未証明である。
-
-束の有限判定はpolar cubicと積分条件による手証明を本文へ記載し、独立担当も三つのrank分岐を確認した。P6とrank≤2の二障害の独立例、およびMUの通過を `verify_apolar_bundle_gate.py` でQ上に検算した。Faenzi比較はČech二次extensionとSerre双対性、追加障害はderived Sym²のhypercohomologyで証明し、次数・符号・determinant lineを独立点検した。束条件だけでAS性を認識するものではない。さらにpencil積の階数34からTorの全射性・定階数6を証明し、等方三様体が滑らかな範囲では幾何的threadとの積を保つ同定まで得た。Hilbert–Burchの全点/族への適用、KVとBKMの仮定、Noginの共通I_p^aの解消とPolishchukの一意性、自然なHomとq,βの積の一致を独立監査した。追加BBW/RRは有理数上で再実行した。
-
-既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の残るμ次数2,3,4の係数の同値類、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
-
-独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
-
-Python 3、NumPy、SymPy を使用する。浮動小数点計算は用いない。
+Python 3、NumPy、SymPy を使用する。今回の実行はPython 3.12.16、NumPy 2.3.5、SymPy 1.14.0。新しい関数体証明書の基底順序を再現できるよう、SymPyは `requirements.txt` で1.14.0を固定する。浮動小数点計算は用いない。
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 scripts/verify_structure.py
+python3 scripts/verify_destabilizing_factors.py
+python3 scripts/verify_d3_rank_locus.py
+python3 scripts/verify_symmetric_boundary.py
+python3 scripts/verify_symmetric_boundary.py --d2-example
 python3 scripts/verify_classification.py
 python3 scripts/verify_completion_obstruction.py
 python3 scripts/verify_torus_completion.py
@@ -103,6 +96,9 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_apolar_completion.py` | 30係数のKoszul/symmetrizer恒等式、MU・Schur非AS境界・非二次生成境界・s=3対角netの全Tor表を検算。境界の全一因子・pair・三次・四次をQで消去し(4,3,7,8),(4,14,4,14),(8,4,3,7),(1,1,1,1)を確認。末端rank(1,48,36)、MUは(1,48,50)。Tor netの共通radical3、点wise syzygy rank5、行列Hilbert恒等式と半安定性の14×14minor証明書det=−1984も厳密検算。Frobenius・非Koszul性は本文の証明と合わせる。 |
 | `verify_mu_git_fixed.py` | 小次元のSL2 Schur必要型を整数fusionで列挙。n=2,3,4,5の既約型κはQ上可逆、V2⊕V0型のdetκ=36000000 a^8b^4c^4、MUはrank20。全SL2固定polystable点の分類は本文の幾何・安定性証明と合わせる。Borel固定点や境界全体の検査ではない。 |
 | `verify_extension_obstruction.py` | 既存defect一例の因子でκrank10,10、coboundary rank21、connecting map rank3をQで検査。Hom(V,U)=3から全上三角extensionが非Schurとなる。一般の不安定候補は排除しない。 |
+| `verify_destabilizing_factors.py` | (3,2)/(4,3)の全3/7型、open-orbit witnesses、全係数のminor恒等式、安定性、κrank7/10、Petri rank4/9、接空間重み、D4の三変数族・定数10-minor・多項式恒等式・微分の独立性をQ上で確認。`verify_borel_boundary.py`・`verify_classification.py`の線型代数を利用。 |
+| `verify_symmetric_boundary.py` | D6を支配する六変数族をQ(u,v,w,x,y,z)上で構成し、18列に支持する三本のPetri核と厳密零積を検算。有理特化のgauge97・核追加100・Petri47、全基底とs=t=0を確認。全境界への延長は本文の支配性・既約性・閉条件の証明による。`--d2-example` はD2の一点だけをQ上で検査し、末端rank(1,48,49)、Ext²=1を確認する。 |
+| `verify_d3_rank_locus.py` | 独立な標準sl2基底、安定代表、κrank7、四三次maximal minors、六S-polynomial、初期ideal(b,c)^3、Hilbert級数、C[b,u]/(u²)、古典的Jacobian schemeとのidealの一致をQで確認。scheme同型は本文の族上復元の証明による。 |
 | `verify_classical_bbw.py` | 3×3 boxの20partition、Cauchy–Pieri展開、Bott列を整数で全列挙し、五つのbundle twistの非零cohomology表を確認。Mukai束とnetの復元は一次資料を用いる本文の幾何的証明と合わせる。 |
 | `verify_torus_boundary.py` | MU第一関係の別のconcise非AS境界で、指定した非スカラー自己準同型と四次overlap次元4をQ上で確認。他の巡回overlapのmod1009出力だけから標数零の値を主張しない。 |
 | `verify_schouten_module.py` | μ次数1～5・π次数2の整数行列の最大階数、独立minor積96,630,609,284,400 mod1009。任意の高次係数への適用は本文のfiltered証明による。 |
@@ -136,7 +132,9 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.10をLuaLaTeX・latexmkで組版し、130頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。初稿128頁の全頁一覧と幾何的thread・Borel排除を含む主要18頁を独立担当が視認した。最終130頁では要旨・序論・scopeと最後のBorel排除・射影的fiber・伝播系を含む変更9頁を独立担当が拡大して視認し、親担当も伝播系の頁を確認した。48文献entry、44引用entry、299ラベルについて未解決の引用・参照はなく、Markdownの相対リンク94箇所にも欠落はない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
+**組版確認の状態：** 2026-12-05に現行v0.11をLuaLaTeX・latexmkで組版し、142頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、有限認識、小端因子の行列・D3/D4の新定理・Jacobian比較、Pfaffian境界の定理と階数表を含む8頁を表示して確認した。315ラベル、49文献項目中45引用の整合性とMarkdown相対リンクを検査し、参照切れはない。全頁を拡大して再点検したという意味ではない。
+
+実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 
 ## 3. 保存と再開可能性
 

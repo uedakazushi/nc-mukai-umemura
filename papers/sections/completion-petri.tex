@@ -307,3 +307,448 @@ $W$ の相対接空間の消滅は
 $\mu(e)=0$ から線型写像 $\mu$ 全体の消滅を結論することはできない．
 従って三型の因子に対する上の Brill--Noether 条件と connecting map の同時実現，
 および他の逆 Serre ブロックによる排除は，なお残る問題である．
+
+\subsection{不安定候補の端因子と，空でない低次元 rank locus}
+\label{ep:section}
+
+Theorem~\ref{ptd:rank-reduction} の三型還元を利用すると，不安定 completion の検査に必要な
+\emph{安定な端因子}の数値型をさらに限定できる．ただし，端因子の
+Brill--Noether 条件だけを MU 点で排除する方針は成立しない．
+本節はその障害を具体化し，低次元 rank locus の全 Borel 固定点を決定する．
+これらの主張を，不安定な $W$ 点の存在と読み替えてはいけない．
+
+\begin{proposition}[安定な端因子の四型]\label{ep:four-types}
+$T\in W$ が不安定であるとする．このとき次の少なくとも一つが成立する．
+\begin{enumerate}
+ \item 次元 $(3,2)$ の安定部分表現 $U\subset T$ があり，
+ $\rank\kappa_U=7$ である．
+ \item 次元 $(2,3)$ の安定商表現 $T\twoheadrightarrow V$ があり，
+ $\rank\kappa_V=7$ である．
+ \item 安定な部分表現 $U$ と商表現 $V$ があり，
+ $\dim U=(4,3)$，$\dim V=(3,4)$，
+ $\rank\kappa_U=\rank\kappa_V=10$ である．
+\end{enumerate}
+ここで安定性は各次元ベクトルに対応する slope に関するものである．
+\end{proposition}
+\begin{proof}
+Lemma~\ref{ptd:extremal} の最小・最大の destabilizer を使う．
+$c_-=3$ なら $U_-$ を取り，$c_+=5$ なら $T/U_+$ を取る．
+いずれにも該当しなければ $c_-=c_+=4$ なので $U_-=U_+$ である．
+安定性は同補題，階数は Theorem~\ref{ptd:rank-reduction} から従う．
+特に，この段階で次元 $(5,4)$ の安定因子の分類を独立に行う必要はない．
+\end{proof}
+
+次元 $(n,n-1)$ の Kronecker 表現に対しては
+\[
+ \theta_n(c,f)=nf-(n-1)c
+\]
+を用いる．$\gcd(n,n-1)=1$ なので半安定性と安定性は一致し，その
+モジュライ $M_{n,n-1}$ は射影的である
+\cite[Propositions 3.1--3.2, 4.3]{King94}．MU の第一関係を固定し，
+\[
+ D_3=\{[U]\in M_{3,2}\mid\rank\kappa_U\le7\},\qquad
+ D_4=\{[U]\in M_{4,3}\mid\rank\kappa_U\le10\}
+\]
+に小行列式から定まる閉部分スキーム構造を入れる．
+同じ構成は第一関係を動かした相対的な射影的 rank locus を与える．
+次の定理は，その MU fiber が空ではないことを示す．
+
+\begin{theorem}[低次元端因子の固定点]\label{ep:borel-fixed}
+$D_3,D_4$ はともに非空であり，各々の上三角 Borel
+$\mathsf B\subset\operatorname{SL}_2$ の固定閉点は一つである．
+その代表は次の三つの行列で与えられる．
+\[
+\begin{split}
+ U_3:\quad
+ &\beta_0=\begin{pmatrix}0&0&0\\-1/6&0&0\end{pmatrix},\quad
+ \beta_1=\begin{pmatrix}-1/2&0&0\\0&-1/3&0\end{pmatrix},\quad
+ \beta_2=\begin{pmatrix}0&1&0\\0&0&5/3\end{pmatrix};\\[4pt]
+ U_4:\quad
+ &10\beta_0=\begin{pmatrix}0&0&0&0\\-1&0&0&0\\0&-1&0&0\end{pmatrix},\;
+ 10\beta_1=\begin{pmatrix}-3&0&0&0\\0&-2&0&0\\0&0&-1&0\end{pmatrix},\;
+ 10\beta_2=\begin{pmatrix}0&6&0&0\\0&0&10&0\\0&0&0&12\end{pmatrix}.
+\end{split}
+\]
+これらは安定で，$\rank\kappa_{U_3}=7$，$\rank\kappa_{U_4}=10$ である．
+さらに
+\[
+ \dim T_{[U_3]}D_3=2,\qquad \dim T_{[U_4]}D_4=3.
+\]
+接空間の Borel トーラス重みは，$E$ の重みを $1$ とする規約で，
+それぞれ $(-1,-2)$ と $(-1,-2,-3)$ である．
+\end{theorem}
+
+\begin{proof}[安定性と全固定点の検査]
+まず表示した二点の安定性を直接示す．$U_3$ では全矢印の共通核は零であり，
+像は二次元である．target の非零共変量 $(x,y)$ による三行を並べると
+\[
+ \begin{pmatrix}-y/6&0&0\\-x/2&-y/3&0\\0&x&5y/3\end{pmatrix}
+\]
+を得る．その二次小行列式に $-5y^2/18$ と $-x^2/2$ があるため，
+階数は常に二以上である．従って二次元 source が target の直線へ
+写ることはなく，$\theta_3$ 安定である．
+
+$U_4$ は全体を十倍して考えてよい．全矢印の共通核は零で，像は三次元である．
+共変量 $(x,y,z)$ による三行は
+\[
+ \begin{pmatrix}-y&-z&0&0\\-3x&-2y&-z&0\\0&6x&10y&12z\end{pmatrix}
+\]
+であり，二次小行列式に $-12z^2,-10y^2,-18x^2$ がある．
+従って三次元 source が二次元 target へ写ることはない．
+また二次元の $C'$ が直線へ写るならば，$\beta_1$ の階数が三であることから
+$C'$ は $\ker\beta_1=\kk e_3$ を含む．その像の直線は
+$\beta_2(e_3)\in\kk e_2$ により $\kk e_2$ となる．
+すると $C'=\langle e_2,e_3\rangle$ だが，この空間の $\beta_2$ による
+像は二次元であり矛盾する．これで $\theta_4$ 安定性を得る．
+
+固定点の網羅性には，Lemma~\ref{bfb:interval-bound} の不等次元版を使う．
+同じ中心拡大の分裂により Borel 作用が存在し，重みの幅は
+$\dim C+\dim F-1=2n-2$ 以下である．
+$\End(C)\oplus\End(F)$ の対角スカラーを除いたものから
+$V_2^*\otimes C^*\otimes F$ への単射，すべての interval による Hom 不等式，
+および重み部分空間と双対に対する Hall 型必要条件を課す．
+不等次元の場合の最後の条件は，source の真の非零部分和の次元を $c'$，
+その像の上界を $f'$ として $nf'>(n-1)c'$ である．
+全 source に対しては全射性を課す．
+
+\path{scripts/verify_destabilizing_factors.py} はこの有限列挙を整数演算で行い，
+次の三型と七型を得る．$I_{a,l}=I(a,l)$ と書く．表の $h$ は Borel Hom
+空間の次元であり，括弧内の値は唯一の開軌道の witness における
+$(\dim\End_{\mathrm{Kr}_3},\rank\kappa)$ である．
+\[
+\begin{array}{c|c|c|c|c}
+n&C&F&h&\text{witness}\\\hline
+3&I_{0,3}&I_{0,2}&2&\text{二変数族}\\
+3&I_{0,3}&I_{0,1}\oplus I_{1,1}&2&(1,8)\\
+3&I_{0,2}\oplus I_{2,1}&I_{0,2}&2&(1,8)\\\hline
+4&I_{0,4}&I_{0,3}&2&\text{二変数族}\\
+4&I_{0,4}&I_{1,2}\oplus I_{0,1}&2&(1,12)\\
+4&I_{0,3}\oplus I_{1,1}&I_{0,3}&2&(1,12)\\
+4&I_{0,3}\oplus I_{3,1}&I_{0,3}&2&(1,12)\\
+4&I_{0,3}\oplus I_{1,1}&I_{0,2}\oplus I_{1,1}&4&(3,12)\\
+4&I_{0,3}\oplus I_{2,1}&I_{0,2}\oplus I_{1,1}&5&(1,11)\\
+4&I_{0,2}\oplus I_{2,2}&I_{0,2}\oplus I_{2,1}&3&(1,12)
+\end{array}
+\]
+二変数族以外はすべて
+$h=\dim\End_{\mathsf B}(C)+\dim\End_{\mathsf B}(F)-1$ を満たし，
+witness の不変 End は一次元である．従って
+Lemma~\ref{bfb:open-orbit} が適用できる．表の通常 End が三次元の行には
+Schur 点がなく，その他の行では全 Schur 点の階数が閾値より大きい．
+
+残る二変数族の基底は，第\ref{bfb:section}節と同じ重みと $E$ の方程式から定める．
+$n=3$ では
+\[
+\beta_0=\begin{pmatrix}0&0&0\\-u+v/2&0&0\end{pmatrix},\quad
+\beta_1=\begin{pmatrix}-u/2&0&0\\0&u/2-v/2&0\end{pmatrix},\quad
+\beta_2=\begin{pmatrix}0&u&0\\0&0&v\end{pmatrix}.
+\]
+$\kappa$ の一つの八次小行列式は
+\[
+ -\frac{u^4(u-v)(5u-3v)^2(15u-7v)}{1024}
+\]
+である．$u=0$ なら全矢印の第一行が零であり，不安定である．
+$u=1$ として $v=1,15/7$ では階数八であることを別の八次小行列式で確認する．
+従って安定な階数七以下の点では $v=5/3$ となり，表示した $U_3$ を得る．
+
+$n=4$ の族は
+\[
+\begin{split}
+\beta_0&=\begin{pmatrix}0&0&0&0\\-u/2+v/3&0&0&0\\0&-u/2+v/3&0&0\end{pmatrix},\\
+\beta_1&=\begin{pmatrix}-u/2+v/6&0&0&0\\0&-v/6&0&0\\0&0&u/2-v/2&0\end{pmatrix},\\
+\beta_2&=\begin{pmatrix}0&u-v/3&0&0\\0&0&u&0\\0&0&0&v\end{pmatrix}.
+\end{split}
+\]
+コードに明示した五つの十一次小行列式の最大公約数は，非零定数を除いて
+\[
+ (3u-v)^4(6u-5v)
+\]
+である．二変数の斉次多項式なので，共通の射影的零点はこの二つの比に限られる．
+$v=3u$ では全矢印の第一行が零となる．従って安定な階数十以下の点では
+$u\ne0,v/u=6/5$ であり，表示した $U_4$ になる．
+この小行列式の恒等式を用いるため，一般点の階数から特殊点を排除する
+推論には依存しない．二つの残る点の階数と End は有理数上で直接検査する．
+
+最後に接空間を計算する．$K=\ker\kappa_U$，$Q=\operatorname{coker}\kappa_U$ とすると，
+rank locus の接空間を軌道方向で割ったものは
+\[
+ \ker\bigl(\Ext^1_{\mathrm{Kr}_3}(U,U)\longrightarrow\Hom(K,Q)\bigr)
+\]
+である．写像は $\dot\beta\mapsto[\sum_bN_b\otimes\dot\beta_b]_{K\to Q}$ である．
+始域の次元は $n(n-1)$，有理数上の行列の階数は $n=3,4$ でそれぞれ
+$4,9$ である．従って接空間次元は $6-4=2$，$12-9=3$ となる．
+重みごとの同じ消去により表示したトーラス重みも得る．
+\end{proof}
+
+\begin{corollary}\label{ep:projective-consequences}
+$D_3,D_4$ の各既約成分はそれぞれ $[U_3],[U_4]$ を含む．
+従って両者の台は連結で，
+\[
+ 1\le\dim D_3\le2,\qquad1\le\dim D_4\le3
+\]
+である．各々には閉じた $\operatorname{SL}_2$ 軌道 $\mathbb P^1$ がある．
+\end{corollary}
+\begin{proof}
+連結群は有限個の既約成分をそれぞれ保つ．射影的な各成分は Borel 固定点を持ち，
+それは前定理の一点に限られる．よって全成分が同じ点を含み，次元はそこでの
+接空間次元以下である．一方，その点は $\operatorname{SL}_2$ 全体では固定されない．
+もし固定されれば，Schur 性から真の $\operatorname{SL}_2$ 作用が持ち上がり，
+$E$ の Jordan 型が一つなので $C=V_{n-1}$，$F=V_{n-2}$ となる．
+しかし $V_2\otimes V_{n-1}$ と $V_{n-2}$ の parity は異なり，非零の
+同変写像は存在しない．従って安定化群は Borel であり，軌道は閉じた
+$\operatorname{SL}_2/\mathsf B\simeq\mathbb P^1$ である．
+\end{proof}
+
+以上により，安定な端因子の rank locus が MU 点で空であることを仮定し，
+proper 性だけでその近傍の不安定 completion を排除する方法は使えない．
+次に調べるべき対象は，これらの端因子を同時に持つ拡大と connecting map
+$\mu$ であり，端因子単独の存在と $W$ の相対剛性は別々に検査する必要がある．
+特に，接空間の余分な方向が被約な成分を与えるか，非被約構造を与えるかも
+上の計算だけでは決まらない．
+
+\subsection{四対三の端因子空間の滑らかさ}
+\begin{theorem}[四対三の端因子空間]\label{ep:four-smooth}
+MU 第一関係に対する $D_4$ は，滑らかで既約な射影三様体である．
+その唯一の Borel 固定点は $[U_4]$ であり，ここでの局所環は正則である．
+\end{theorem}
+\begin{proof}
+Theorem~\ref{ep:borel-fixed} により，$[U_4]$ での接空間次元は三である．
+従って，その点を通り，moduli の軌道方向と独立な三次元の代数的な族を
+構成すれば，この点での滑らかさが従う．
+
+$p,t,q$ を独立なパラメーターとして，次の三行列を取る．
+\[
+\begin{split}
+\beta_0&=\begin{pmatrix}
+0&0&p&\frac{25}{16}q^2+15pt\\
+-\frac1{10}&0&0&0\\
+0&-\frac1{10}&0&0
+\end{pmatrix},\\
+\beta_1&=\begin{pmatrix}
+-\frac3{10}&0&-\frac54q&12p\\
+0&-\frac15&t&q\\
+0&0&-\frac1{10}&0
+\end{pmatrix},\qquad
+\beta_2=\begin{pmatrix}
+0&\frac35&-3t&-3q\\
+0&0&1&0\\
+0&0&0&\frac65
+\end{pmatrix}.
+\end{split}
+\]
+これは原点で $U_4$ に一致する．この族は\emph{すべての}パラメーターで安定である．
+実際，$\beta_2$ は全射で核は $\kk e_0$ であり，$\beta_1(e_0)\ne0$ だから
+三矢印の共通核は零である．二次元の source 部分空間が target の直線へ
+写るなら，それは $\ker\beta_2=\kk e_0$ を含み，像の直線は
+$\beta_1(e_0)$ により $\kk e_0$ となる．
+$\beta_2^{-1}(\kk e_0)=\langle e_0,e_1\rangle$ だが，この空間の
+$\beta_1$ による像は二次元なので矛盾する．
+
+三次元の source が target の平面へ写る場合を除くには，
+target の非零共変量 $(x,y,z)$ による三行を調べればよい．
+$x\ne0$ なら，$\beta_1$ による行の第零成分は $-3x/10\ne0$ であり，
+$\beta_2$ による行の第零成分は零，第一成分は $3x/5\ne0$ なので独立である．
+$x=0,y\ne0$ なら，$\beta_0$ の行の第零成分 $-y/10$ と
+$\beta_2$ の行の第二成分 $y$ を使う．
+$x=y=0,z\ne0$ なら，$\beta_0$ の行の第一成分 $-z/10$ と
+$\beta_2$ の行の第三成分 $6z/5$ を使う．
+従っていずれも行階数は二以上であり，求める安定性を得る．
+
+この族の $\kappa$ は全パラメーターで階数十である．
+行 $0,\ldots,9$ と列
+\[
+ 0,1,2,4,5,6,8,9,10,12
+\]
+の十次部分行列 $A$ の行列式は定数 $-81/25000000$ である．
+残る行と列を用いて $\kappa=\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)$
+と分けると，$D-CA^{-1}B=0$ が $\mathbb Q[p,t,q]$ 上の恒等式として成立する．
+従ってこの族は $D_4$ への射 $\mathbb A^3\to D_4$ を与える．
+
+原点での基底変更の微分の階数は二十四であり，この三パラメーターの微分を
+加えた行列の階数は二十七である．これは
+\path{scripts/verify_destabilizing_factors.py} が，有理数上の消去法で確認する．
+従って moduli への射の微分は三次元上で単射である．この射は原点で非分岐，
+従って局所準有限であり，$D_4$ の局所次元は三以上となる．
+接空間次元が三なので，$D_4$ はこの点で滑らかな三次元スキームである．
+
+最後にこの局所的結論を全体へ移す．射影的な $D_4$ の各既約成分は
+連結な $\mathsf B$ に保たれ，Borel 固定点を持つ．唯一の固定点が滑らかなので，
+そこを通る既約成分は一つであり，従って $D_4$ は既約である．
+非滑らかな点の集合は閉じた $\mathsf B$ 不変部分である．
+非空なら射影性により Borel 固定点を持つが，唯一の固定点は滑らかである．
+従って非滑らかな点は存在せず，結論を得る．
+\end{proof}
+
+次元 $(4,3)$ は，Faenzi の階数四・三の束を一点で評価した Kronecker
+表現の数値型と一致する．従ってこの $D_4$ を MU 三様体そのものとして
+幾何的に回復することが自然な次の問題である．上の定理は滑らかな射影三様体
+であることまでを証明するものであり，その同型型，偏極，点評価との同定は含まない．
+Faenzi\cite[\S5.3, Lemmas 5.7--5.8]{Faenzi04} は，双対向きの三矢印
+$(3,4)$ Kronecker moduli 内で一般の $V_{22}$ を記述している．
+その零点方程式と本稿の $\rank\kappa\le10$ の scheme としての一致，
+および MU 特殊化での同定は別に確認する必要がある．
+
+\subsection{MU 第一関係の三対二安定因子の全認識}
+\label{ptd:three-two-locus}
+
+Proposition~\ref{ep:four-types} の $(c,f)=(3,2)$ 型に対する階数条件は，MU 点でも空ではない．
+しかもその全体は次の小さい決定因子スキームで認識できる．
+これは七対七の completion 自体の構成ではなく，その不安定部分表現になり得る
+最小因子に対する条件の分類である．
+
+以下の $D_3$ は第\ref{ep:section}節で定義したスキームである．
+
+\begin{theorem}\label{ptd:three-two-determinantal}
+第\ref{mug:section}節の同変同定 $R_0\simeq A\simeq V_3$ の下で，
+$\kappa$ の第一因子を $\mathfrak{sl}_2$ の $V_3$ 上の作用として正規化する．
+二元三次形式を
+$q=ax^3+3bx^2y+3cxy^2+dy^3$ と書き，
+\[
+ M(q)=
+ \begin{pmatrix}
+ 3b&3a&0\\2c&b&a\\d&-c&2b\\0&-3d&3c
+ \end{pmatrix}
+\]
+と置く．この三列は $Eq,Hq,Fq$ である．このときスキーム同型
+\[
+ D_3\simeq\{[q]\in\PP(V_3)\mid\rank M(q)\le2\}
+\]
+が存在する．右辺は四つの三次式
+\begin{align*}
+ a^2d-3abc+2b^3,&\qquad abd-2ac^2+b^2c,\\
+ acd-2b^2d+bc^2,&\qquad ad^2-3bcd+2c^3
+\end{align*}
+で定義される．その被約部分は純三乗の twisted cubic
+$\{[\ell^3]\mid[\ell]\in\PP^1\}$ であり，全幾何学的点で
+$\rank\kappa_U=7$ である．
+
+三次式の ideal の Hilbert 級数は
+\[
+ \frac{1-4t^3+3t^4}{(1-t)^4}
+ =\frac{1+2t+3t^2}{(1-t)^2}.
+\]
+特にこのスキームは次数 $6$，算術種数 $3$ の非被約曲線である．
+$a=1$ の chart では，$u=c-b^2$ を用いて
+\[
+ \mathcal O(D_3\cap\{a\ne0\})
+ \simeq\mathbb C[b,u]/(u^2),\qquad
+ c=b^2+u,\quad d=b^3+3bu
+\]
+と表せる．
+\end{theorem}
+
+\begin{proof}
+まず二元三次形式の elementary な作用の性質を用いる．非零 $v\in V_3$ について
+$\dim\mathfrak{sl}_2v\ge2$ であり，等号は $v$ が純三乗である場合に限る．
+実際，$\mathfrak{sl}_2v$ の次元が $2$ 以下なら，非零の
+$X\in\mathfrak{sl}_2$ が $v$ を零にする．$X$ が半単純なら，
+$V_3$ 上の重みは $3,1,-1,-3$ であって核はない．
+従って $X$ は冪零であり，その核は対応する最高重みの純三乗の直線である．
+純三乗の軌道の接空間は二次元なので結論を得る．
+同じ主張は $V_3^*$ にも成立する．
+
+$U=(C,F;\beta)$ を $D_3$ の幾何学的点とする．
+$\operatorname{coker}\kappa_U$ の非零線型形式は
+$z\in A^*\otimes F^*$，すなわち写像 $z:F\to A^*$ を与え，
+\[
+ \sum_{j=0}^2 N_j^*z\beta_j=0
+\]
+を満たす．$z$ の階数が $1$ なら $z=v\varphi$ と書ける．
+$\dim\langle N_0^*v,N_1^*v,N_2^*v\rangle\ge2$ より，
+三つの行 $\varphi\beta_j$ が定める写像 $C\to\mathbb C^3$ の階数は高々 $1$ である．
+従って $C$ の二次元部分空間が $\ker\varphi$ の一次元空間へ写り，安定性に反する．
+よって $\rank z=2$ であり，$L=\im z\subset A^*$ は二次元である．
+
+共通核が零であることから，currying した $\beta$ は
+$C\hookrightarrow B^*\otimes F$ という単射である．$F\simeq L$ と同定すると，
+この像は
+\[
+ \psi_L:B^*\otimes L\longrightarrow R_0^*,\qquad
+ (\ell_j)_j\longmapsto\sum_jN_j^*\ell_j
+\]
+の核に含まれる．よって $\rank\psi_L\le3$ である．
+$0\ne q\in R_0$ をその像の annihilator に取れば
+$L\subset\langle N_0q,N_1q,N_2q\rangle^\perp$ なので
+$\dim\mathfrak{sl}_2q\le2$ となる．上の作用の性質により $q=\ell^3$ である．
+annihilator が二次元以上なら，その全非零元が純三乗でなければならないが，
+二つの独立な純三乗の和は純三乗ではない．従って $[q]$ は一意で，
+$\rank\psi_L=3$，$L=(\mathfrak{sl}_2q)^\perp$ である．
+さらに $\dim\ker\psi_L=3$ なので，$C$ と三つの矢印は
+$C=\ker\psi_L\subset B^*\otimes L$ から一意に回復される．
+
+逆に $q=x^3$ に対してこの回復を行うと，基底を選んで
+\[
+ \beta_E=\begin{pmatrix}0&3&0\\1&0&0\end{pmatrix},\quad
+ \beta_H=\begin{pmatrix}0&0&3\\0&1&0\end{pmatrix},\quad
+ \beta_F=\begin{pmatrix}0&0&0\\0&0&1\end{pmatrix}
+\]
+を得る．共通核は零で，像は $F$ 全体を張る．
+$\varphi=(s,t)\ne0$ に対し，行 $\varphi\beta_E,\varphi\beta_H,\varphi\beta_F$ の行列は
+\[
+ \begin{pmatrix}t&3s&0\\0&t&3s\\0&0&t\end{pmatrix}
+\]
+であり，常に階数が $2$ 以上である．従って二次元から一次元への部分表現もなく，安定である．
+この点の $\kappa_U$ は階数 $7$ である．これは表示した三行列と
+$V_3$ 上の $E,H,F$ から直接消去して確認できる．
+$\operatorname{SL}_2$ は純三乗の射影直線上で推移的なので，
+全幾何学的点で同じ結論を得る．特に安定 locus に階数 $6$ 以下の点はない．
+
+この対応が族上でも互いに逆であることを確認する．
+右辺の決定因子スキームでは，三次小行列式は零で，
+すべての幾何学的点で $M(q)$ の階数は $2$ である．
+非零の二次小行列式を局所的な pivot にすれば，その像は階数 $2$ の部分束になる．
+従って $L=(\im M(q))^\perp$ は階数 $2$ の束である．
+$\psi_L$ は $q^\perp\subset R_0^*$ へ入り，全 fiber で階数 $3$ なので全射である．
+その核は階数 $3$ の束となり，上と同じ三つの矢印を与える．
+包含 $z:F=L\hookrightarrow A^*$ は $A\otimes F\to\mathcal O$ の全射を与え，
+その合成 $z\kappa$ は族上で零である．従って $\kappa$ は階数 $7$ の
+核部分束へ因子化し，八次小行列式も族上で零となる．
+各幾何学的 fiber の安定性と合わせ，$D_3$ への族を得る．
+
+反対に $D_3$ 上では，八次小行列式が零で，全幾何学的点で階数が $7$ だから，
+$\operatorname{coker}\kappa$ は直線束である．その双対から得る $z$ は全 fiber で階数 $2$ であり，
+直線束による共通 twist を除いて $F$ を $A^*$ の部分束 $L$ と同定する．
+$C\hookrightarrow B^*\otimes L$ は部分束で，$\psi_L$ はその階数 $3$ の商を通る．
+全 fiber で $\rank\psi_L=3$ なのでその像も部分束となり，
+annihilator は $R_0$ の直線部分束 $\kk q$ を与える．
+$M(q)$ の像が $L^\perp$ に入るため，三次小行列式は族上で零である．
+二つの復元は互いに逆で，基底変更および共通の直線束 twist と両立する．
+安定表現の quotient の局所的な普遍族でこの構成を行って降下すれば，主張したスキーム同型を得る．
+閉点の全単射だけからこの同型を推論してはいない．
+
+最後に四つの小行列式を非零定数で割れば，表示した三次式になる．
+変数順序 $a>b>c>d$ の graded reverse lexicographic 順序では，
+この四式は Gr\"obner 基底であり，初期 ideal は $(b,c)^3$ である．
+六つの標準単項式 $1,b,c,b^2,bc,c^2$ から Hilbert 級数を得る．
+$a=1$ では同じ ideal は
+\[
+ (d-3bc+2b^3,\ (c-b^2)^2)
+\]
+に等しいので，表示した局所環を得る．
+全小行列式，S-polynomial の零への簡約，局所 ideal の等号，
+および上の階数は有限な有理数計算で検査できる．
+\end{proof}
+
+\begin{remark}[既知の Jacobian 二重構造との比較]
+上の二重 twisted cubic 自体は古典的なスキームである．実際，
+twisted cubic の二次式 $(ac-b^2,ad-bc,bd-c^2)$ の Jacobian 行列は
+\[
+ J=\begin{pmatrix}
+ c&-2b&a&0\\d&-c&-b&a\\0&d&-2c&b
+ \end{pmatrix}.
+\]
+その四つの最大小行列式は，列を辞書式に選ぶ順に
+$(f_4,-f_3,-f_2,f_1)$ である．ここで $f_1,\ldots,f_4$ は
+Theorem~\ref{ptd:three-two-determinantal} に表示した四つの三次式である．
+従って $I_3(J)=I_3(M(q))$ であり，$D_3$ はこの net の Jacobian scheme に一致する．
+この二重構造と平面の二重 conic との関係は
+Pan--Russo\cite[\S2, pp.~503--504]{PanRusso05} に記載されている．
+本稿の認識結果は，安定 Kronecker 端因子の rank locus を，族上の復元によって
+この既知スキームに同定することである．二重曲線そのものの存在を新規としない．
+MU の直線 Hilbert scheme との自然な同定は，ここでは証明していない．
+\end{remark}
+
+従って，不安定な $W$ 点を排除する際に最小因子の階数条件だけを使うことはできない．
+次に検査すべきものは，ここで得た因子と商因子を同時に取り，
+connecting map $\mu$ の核と Schur 性，さらに残る逆 Serre 条件を課した拡大である．
+この因子分類だけから不安定な $W$ 点や新しい AS 成分の存在を結論しない．

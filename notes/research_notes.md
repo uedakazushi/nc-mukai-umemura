@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.10
+2026-12-05 / v0.11
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -29,6 +29,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | I8・最小解消・非 AS 反例 | `cla:incidence`, `cla:koszul-thread`, `cla:counterexample` | 本文に証明。有限二次 Koszul と無限 AS を区別 |
 | I8 の92次元非AS成分 | `cmp:non-as-component`、flag模型と有理数上の接空間rank38 | 本文に証明、独立点検、再現計算。全点でC-support≤4。 |
 | 固定第一関係の有限性 | `rec:schur-tangent`, `rec:finite-completions` | 末端Ext複体と接空間を同定。任意のRで有限開軌道、相対商は非分岐・準有限。N(R)は非有効な存在。 |
+| 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
 | Jordanian第一関係の全AS completion | `juc:uniqueness`, `juc:relative-untwist`, `juc:decorated-tangent` | Ga持上げと相対逆twistで通常Schur・相対剛性を保存。全fiber一意性を独立監査、行列恒等式はQで検算。 |
 | 相対逆twistの一般原理 | `juc:general-untwist` | 任意次元のsolvable pairでSchur・相対剛性の候補空間がPGL(C)同変scheme同型。冪零liftの存在・一意性・正則性を独立点検。任意数値型のAS性保存は含めない。 |
@@ -41,9 +42,11 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
 | apolar全Betti表とcanonical開部分 | `apo:betti`, `apo:s29-betti`, `apo:canonical-open` | Koszul/symmetrizer同定と密度による階数上界を証明・独立点検。30記号の恒等式と4つのnetを厳密検算。 |
 | apolar束の有限認識と二境界 | `apo:finite-bundle-gate`, `apo:bundle-boundary-components` | s=t=0上でP6非消滅とrank≤2形式の不存在に同値。証明と独立例を点検・Q上で検算。AS成分数ではない。 |
+| canonical Pfaffian境界の非AS性 | `apo:pfaffian-non-as` | s=t=0・canonical exact-rank locusでD6の全点に末端Ext²≥3。六変数の支配族の関数体でPetri rank47を認証し、閉条件で全点へ延長。D2は一点のExt²=1まで。別completionの排除は含まない。 |
 | Faenzi比較とTor積の自動定階数 | `fex:comparison`, `fex:exactness`, `atr:constant-rank` | 束条件からη全射、全非零Tor form rank6、rankℓ2=14、Faenzi列完全、θ安定を証明・独立点検。pencil積rank≥34が核心。さらに滑らかさからcanonicalなAS性を認識（`geo:canonical-AS`）。全AS分類は未完成。 |
 | 88次元Frobenius・非Koszulの二次双対 | `apo:non-as-boundary`, `apo:frobenius-overlaps`, `apo:frobenius-not-koszul` | 全4次overlap・Schur性を通るが末端Ext²=14。全高次消滅と完全対は本文の証明、基礎階数はQで再現。別のAS completionは未排除。 |
 | 射影的MU fiberと古典側の一般一意性 | `cpp:alternating-stable`, `bfb:projective-mu`, `cpp:classical-open-uniqueness` | 全Borel固定点排除とMU点の局所環から射影的fiberはSpec C。束条件・滑らかさのcanonical AS切断とproper性で、MUを含む開集合の全半安定completionはcanonical。全AS半安定性は未解決。 |
+| 不安定候補の端因子とその幾何 | `ep:four-types`, `ep:borel-fixed`, `ep:four-smooth`, `ptd:three-two-determinantal` | 安定端因子を(3,2),(2,3),(4,3),(3,4)へ還元。D3/D4のBorel固定点を各一つと分類。D3全体は4×3作用行列のmaximal minorsで定まり、次数6・算術種数3の二重twisted cubic。D4は滑らかな既約射影三様体。D3の曲線自体は古典的Jacobian scheme。族上の相互復元・全体滑らかさを独立点検。新しいW点やAS対象を構成した結果ではない。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
@@ -111,6 +114,10 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 主稿 `rec:first-serre` の複体の項の次元は `(195,2104,4550,3864)`、最初の逆 Serre 条件は三つの階数 `(195,1909,2641)` に等しい。末端ブロック `k→End C→Hom(S,F)→Hom(K,Q)` の次元は `(1,49,98,64)`。Ext1=0 が Schur 性、Ext2=0 が固定Rの接空間と軌道方向の一致を与える。有限型 fiber の開軌道は有限個であり、一般の AS completion に適用できる。
 
 各Rの有限判定段数N(R)は有限軌道集合の下降列が安定することによる。**一度 `U_N(R)=U_{N+1}(R)` を観察しても、その後の安定は結論できない。** 段数の計算可能な上界や全R共通の段数はまだない。準有限商の存在は粗い大域モジュライの分離性を意味しない。
+
+有限型の準有限商Qには全第一関係・代数閉体拡大に共通する候補数上界Mがある。しかし段数の一様有界性は別である。Q_N=U_N/PGL7とし、閉点に限らず全幾何学的点でAS集合A=∩|Q_N|を定めると、Aが構成可能、Aが開、あるNでA=|Q_N|となることは同値である。証明はétale affine atlas上で一般化安定な構成可能集合の開性を使い、補集合の有限個のgeneric pointを一つの有限段階で覆う。詳細は `rec:constructibility-equivalence`。これは有限判定が成立したという定理ではない。
+
+この特徴付けにより、**有限表示の代数族による全幾何学的AS点の被覆を先に証明し、一様有限段数を帰結として得る**方針が可能になる。恒等射A1→A1と開集合列A1\{1,…,N}は、各fiberの候補数1・個別の有限停止があっても一様停止は従わない反例である。本研究のAS locusが実際にこの挙動を持つとは主張しない。
 
 末端二行列の階数が(48,50)となる開集合をWとすると、U1⊂Wであり、有限開軌道・非分岐準有限商の議論はW全体で成立する。MU 第一関係の fiber は `W(R0)=U1(R0)=AS(R0)=PGL7·S_MU`。SL2の連結性が各開軌道を保ち、スカラー安定化群の中央拡大をsl2基底の修正で分裂させる。7次元Schur表現の中心parityと五型の排除によりβ=T1になる。係数零境界・別指標・非同変という場合分けは、この AS fiber の分類には不要となった。第二関係だけを変えて新しい AS 点を得ることはできない。
 
@@ -228,6 +235,18 @@ s=t=0とする。p∈P(W*)でH_p={f cubic : ∂u f∈U for u∈ker p}と置く�
 f=x0(x1²+x2²+x3²)+x1³+x1x2x3の三偏微分netはt=s=0で、ℓ2rank14・κrank20、Schurかつθ半安定、全巡回の三次(8,4,3,7)・四次(1,1,1,1)を満たす。しかし末端δ2rank36で相対接空間14次元となり、ASでない。二次双対はHilbert(4,22,36,22,4)の88次元Frobenius代数で全高次は零、しかも非Koszulである。これは全次数の二次双対の次元・Frobenius性を確認しても無限延長のKoszul複体の完全性が残ることを示す。一般の有限AS判定の不存在という主張ではない。
 
 この例の線型syzygy行列は[1:0:0:0]でrank5。Tor積は全射だが交代netの共通radicalは3次元で、等方Grassmannianは6次元Schubert locusを含む。同じ第一関係の別のAS completionは未排除。Tor2,4≅B*の同定は、全点rank6の束条件とdeterminant lineの自明化を付けて証明した。Čech二次extensionによりSym²V→D4の単射性と余核V*⊗Mを得た。Faenzi列の唯一の障害はcokerη≅H0(Sym²E*(2))*⊗detW^-1であり、rankℓ2=11+rankη。束条件単独からη全射と定階数6が従い、このlocus全体で完全列とTor contractionの同定が成立する。核心は二次形式pencilのannihilator Pに対するdim P²≥34である。循環自己共役標準形をt⁴のFrobenius対へ退化し、rank34の固定minorを用いる。詳細は `atr:pencil-product`–`atr:constant-rank`、恒等式の検算は `scripts/verify_pencil_product.py`。さらに等方三様体が滑らかなら、Hilbert–Burch族、Mukai束、Nogin/Polishchukによるfullness、自然な二つの積の比較からcanonical AS性が従う。詳細は `geo:section` と [幾何的認識ノート](apolar_geometry.md)。
+
+### canonical な Pfaffian 境界の必要条件
+
+`s=t=0`、`rankℓ2=14`、`rankκ=20` のcanonical locusでは、D6の全点で末端Ext²(I3,P3)≥3である（主稿 `apo:pfaffian-non-as`）。五つの一般点の二乗から得る六変数族がD6を群作用込みで支配し、Q(u,v,w,x,y,z)上の三本の有理Petri核を、97次元の基底変更方向と独立に構成する。一般Petri rankは47であり、閉条件でD6全体のrank≤47を得る。canonical ASにはP6≠0が必要である。再現は `scripts/verify_symmetric_boundary.py`。有限体の欠損からの推測ではない。
+
+D2上ではP6≠0の厳密例に末端Ext²=1を確認したが、D2全体の排除は未証明。六変数の支配的正規形、具体的入力、固定Z変位がgaugeのみとなる障害、次の核証明書の作り方は [apolar_geometry.md](apolar_geometry.md) に整理した。標準Betti型や滑らかさの必要性、同じ第一関係の非canonical completionは別の問題として残る。
+
+### 小さい端因子の全認識と排除方法の限界
+
+不安定W点に必要な安定端因子の型は(3,2),(2,3)、または(4,3)/(3,4)の組へ縮約できる（`ep:four-types`）。MUでのrank≤7/10 locus D3/D4は実在し、各Borel固定閉点は一つである。D3全schemeは [Eq,Hq,Fq] のrank≤2 locusであり、被約支持はpurecubeのP1、a=1 chartは C[b,u]/(u²)。cokerκから像L、ψ_Lの核とannihilatorを回収する族上の構成により、単なる点集合でなくスキームとして同定する。D4は三変数の全点安定なrank10族を持ち、固定点での微分が軌道方向と独立である。接空間次元3と非滑らか集合のBorel固定点論から、滑らかな既約射影三様体となる（`ep:four-smooth`）。そのMUとの同定と偏極は未証明。
+
+これはproperな端因子moduliのMU fiberを空とする近道への反例である。完全分類へ進むには因子を単独で除外するのでなく、因子対・中央m≤2・connecting map μ・Schur性・残りの逆Serre条件の同時incidenceを扱う。明示代表、方程式、コードと具体的な次の検査は [completion_extensions.md](completion_extensions.md) に置く。
 
 ### properな候補空間と不安定completion
 

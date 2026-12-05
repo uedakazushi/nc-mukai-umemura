@@ -376,6 +376,146 @@ Theorem~\ref{apo:betti} により全 Betti 表は既に固定されている．
 
 \input{sections/apolar-comparison}
 
+\subsection{Pfaffian 境界における canonical completion の排除}
+\label{apo:pfaffian-exclusion}
+
+束条件の二つの境界のうち，Pfaffian 因子 $D_6=\{P_6=0\}$ は，
+canonical completion に対して最初の逆 Serre 条件だけで排除できる．
+ここで canonical という指定は本質的である．同じ第一関係上の別の
+completion の不存在，または一般の第一関係の分類を主張するものではない．
+
+$\mathcal U_0$ を全射・concise・$s=t=0$ の対称 net の開集合とし，
+$\mathcal U_{\mathrm{can}}$ を $\rank\ell_2=14$，$\rank\kappa=20$ となる
+canonical completion の開集合とする．記号は
+Theorem~\ref{apo:betti} と Proposition~\ref{apo:canonical-open} に従う．
+
+\begin{theorem}\label{apo:pfaffian-non-as}
+$q\in D_6\cap\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ の canonical thread
+$\Lambda_q$ について
+\[
+ \rank\delta^2\le47,\qquad
+ \dim\Ext^2_{\Lambda_q}(I_3,P_3)\ge3
+\]
+が成り立つ．一般の $q$ では等号が成り立ち，
+$\operatorname{End}_{\operatorname{Kr}_3}(T_\beta)=\kk$ である．
+特にこの locus 上の canonical completion は AS 延長を持たない．
+従って $\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ 上で canonical completion が
+AS ならば $P_6(q)\ne0$ である．
+\end{theorem}
+
+\begin{proof}
+まず微分を frame 付きで記述する．$C=V=\ker q$，
+$F=(B\otimes V)/\operatorname{im}\ell_2$，$K=Z=\ker(W\otimes V\to D_3)$
+とし，$F$ の frame を一つ選ぶ．三つの $4\times4$ 対称行列を $Q_b$，
+第二の積の三つの $7\times7$ block を $\beta_b$ と書くと
+\[
+ \kappa=\sum_{b=0}^2Q_b\otimes\beta_b:
+ W\otimes V\longrightarrow W^*\otimes F
+\]
+である．$Z$ はその核で次元 $8$ であり，余核も次元 $8$ である．
+余核の行表示 $L$ を選び，$L\kappa=0$ とする．frame 付き Petri 微分は
+\begin{equation}\label{apo:framed-petri}
+ D_\beta:\operatorname{Hom}(B\otimes V,F)
+ \longrightarrow\operatorname{Hom}(Z,\operatorname{coker}\kappa),
+ \qquad
+ \dot\beta\longmapsto L\Bigl(\sum_bQ_b\otimes\dot\beta_b\Bigr)Z.
+\end{equation}
+その行列は $64\times147$ である．$\beta$ の変位から関係空間
+$S=\ker\beta$ の変位 $\operatorname{Hom}(S,F)$ への射は全射で，
+核は $\operatorname{End}(F)\beta$ という $49$ 次元空間である．
+この核は式\eqref{apo:framed-petri}で零へ写る．従って
+\[
+ \operatorname{rank}D_\beta=\operatorname{rank}\delta^2
+\]
+である．$\operatorname{GL}(F)\times\operatorname{GL}(V)$ の基底変換の
+接空間も $D_\beta$ の核に入る．実際，その変位は
+$\dot\beta_b=X\beta_b+\beta_bY$ であり，$L\kappa=\kappa Z=0$ による．
+
+次に $D_6$ の一般点を覆う計算可能な族を取る．$J$ を全成分が $1$ の
+$4\times4$ 行列とし，六つの独立変数を用いて
+\begin{equation}\label{apo:d6-normal-form}
+ \begin{split}
+ Q_0&=\operatorname{diag}(1,0,0,u)+vJ,\\
+ Q_1&=\operatorname{diag}(0,1,0,w)+xJ,\\
+ Q_2&=\operatorname{diag}(0,0,1,y)+zJ
+ \end{split}
+\end{equation}
+と置く．$D_6$ は $\mathcal O(1,2)$ で埋め込んだ
+$\mathbb P^2\times\mathbb P^3$ の第五 secant variety であり，既約な
+超曲面である\cite[\S4, Theorem 4.1 直後の Remark]{Ottaviani07}．
+従って一般の元は五つの二乗 $l_i^2$ の線型結合からなる net として表せる．
+一般の五点 $[l_i]\in\mathbb P^3$ は projective frame なので，
+$\operatorname{PGL}_4$ によって座標四点と $[1:1:1:1]$ に移せる．
+各 $l_i$ のスカラーは係数ベクトルへ吸収する．初めの三つの係数ベクトルは
+一般には独立であり，$B$ の基底変更により標準基底へ移せる．
+残る二つの係数ベクトルが $(u,w,y)$ と $(v,x,z)$ である．
+よって式\eqref{apo:d6-normal-form}は $\operatorname{GL}_4\times
+\operatorname{GL}_3$ の作用と合わせて $D_6$ を支配する．
+
+以下の関数体上の有限計算を明記する．
+$\mathbb Q(u,v,w,x,y,z)$ 上で $V,Z,\ell_2,\beta,\kappa,L$ を，
+その定義通り核・積・余核から再構成する．$\dot\beta_b$ の成分 $(f,c)$ を
+零始まりで $49b+7f+c$ と番号付けする．
+式\eqref{apo:framed-petri}の次の $18$ 列だけを取る．
+\[
+\begin{split}
+73,94,103,109,117,120,122,124,125,\quad
+130,132,134,136,137,138,139,144,145.
+\end{split}
+\]
+この $64\times18$ 行列の核は三次元であり，疎な厳密消去によって
+三本の有理ベクトルを構成する．それらを $147$ 成分へ零で延長した
+$147\times3$ 行列を $M$ とすると，$D_\beta M=0$ は関数体上の恒等式である．
+付属コード \path{scripts/verify_symmetric_boundary.py} は，この核の構成に加えて
+行列積が厳密に零であることを独立に確認する．浮動小数や有限体での
+零判定から恒等式を推測することはない．
+
+特化
+\[
+ (u,v,w,x,y,z)=(2,1,3,2,7,3)
+\]
+では，以上のすべての基底と三本の有理ベクトルが定義される．
+同じコードは有理数上で次を確かめる．
+\[
+\begin{array}{c|ccccc}
+ &\ell_2&\kappa&\text{基底変換の接空間}&
+       \text{同接空間}+\operatorname{im}M&D_\beta\\\hline
+\text{階数または次元}&14&20&97&100&47
+\end{array}
+\]
+さらに concise 性，$s=t=0$ も確認する．基底変換の接空間の次元は
+一般に高々 $97$ である．上の特化における $97$ および $100$ という階数から，
+関数体上では基底変換方向が $97$ 次元で，三本の核ベクトルはそれを法として
+独立である．従って $\dim\ker D_\beta\ge100$，すなわち
+$\rank D_\beta\le47$ である．特化での階数 $47$ は関数体上の階数の
+下界なので，一般点での階数は正確に $47$ となる．
+
+最後に一般点からの延長を行う．
+$D_6\cap\mathcal U_0\cap\mathcal U_{\mathrm{can}}$ は，既約な被約因子 $D_6$ の
+非空開部分である．その上では $V,Z,F,\operatorname{coker}\kappa$ は束で，
+$\delta^2$ は正則な束写像である．階数 $47$ 以下という条件は小行列式で
+定まる閉条件であり，上の支配的族によってその一般点で成立するため，
+この開部分の全点で成立する．基底の有理式の分母が消える点を
+計算の chart から失っても，この閉条件の延長はそれらの点を含む．
+
+末端複体の項の次元は $(1,49,98,64)$ で，最初の微分の階数は $1$ なので
+$\rank\delta^1\le48$ である．従って
+\[
+ \dim\Ext^2_{\Lambda_q}(I_3,P_3)
+ =98-\rank\delta^1-\rank\delta^2\ge3.
+\]
+一般点では基底変換軌道の次元 $97$ から $T_\beta$ が Schur となり，
+$\rank\delta^1=48$ なので等号である．AS completion は最初の逆 Serre
+消滅条件を満たす必要があるため，この非零 Ext により排除される．
+\end{proof}
+
+\paragraph{分類上の位置.}
+この定理は $P_6\ne0$ を，指定した canonical 開集合上の AS 性の必要条件へ
+強める．$D_2$（rank $2$ 以下の quadric を含む因子）の排除，$s=t=0$ の必要性，
+等方三様体の滑らかさの必要性，同じ第一関係上の非canonical completion の排除は
+この結論に含めない．この定理は関数体と有理数上の厳密計算を伴う証明であり，
+形式証明器による検証および新規性の最終確認は未了である．
+
 \subsection{全 Betti 表と四次までの条件を満たす非 AS 例}
 
 \begin{proposition}\label{apo:non-as-boundary}

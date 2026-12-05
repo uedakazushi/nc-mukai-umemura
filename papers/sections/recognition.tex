@@ -210,6 +210,122 @@ $N$ に関して減少する．この有限集合の減少列はある $N(R)$ �
 分類は，第一関係空間上の準有限な候補空間を求め，その有限の fiber の中で
 すべての逆 Serre 反復を満たす軌道を識別する問題へ進む．
 
+\subsection{候補数の一様有界性と有限判定の構成可能性}
+\label{rec:constructible-criterion}
+
+$\mathcal Q=W/\PGL(C)$ とし，$N\ge1$ に対して
+$\mathcal Q_N=U_N/\PGL(C)\subset\mathcal Q$ と書く．
+これらは開部分代数空間であり，$\mathcal Q_{N+1}\subset\mathcal Q_N$ である．
+以下では
+\[
+ \mathcal A=\bigcap_{N\ge1}|\mathcal Q_N|\subset|\mathcal Q|
+\]
+を underlying topological space の部分集合として扱う．
+すなわち閉点だけでなく，任意の点の剰余体を代数閉包へ拡大した
+幾何学的 fiber について $3$RI 条件を課す．
+各有限段階の検査は体の拡大と両立するので，この集合は
+幾何学的 generic point においても定義される．
+まだ $\mathcal A$ が局所閉部分空間であると仮定していない．
+
+\begin{proposition}[候補数の一様有界性]\label{rec:uniform-candidate-count}
+$R$ および基礎体の代数閉拡大に依存しない整数 $M$ が存在し，
+任意の幾何学的第一関係 $R$ について
+\[
+ \#|\mathcal Q_R|\le M
+\]
+である．従って固定第一関係の AS completion の同型類数も一様有界である．
+これは判定段数 $N(R)$ の一様有界性を主張しない．
+\end{proposition}
+\begin{proof}
+Theorem~\ref{rec:finite-completions} により
+$\mathcal Q\to\operatorname{Gr}(4,A\otimes B)$ は有限型かつ準有限である．
+$\mathcal Q$ は準コンパクトなので，有限個の affine scheme の非交和 $V$ からの
+全射 \(\acute{e}\mathrm{tale}\) 射 $V\to\mathcal Q$ を取れる\cite[Tag 03H6]{StacksProject}．
+合成 $V\to\operatorname{Gr}(4,A\otimes B)$ は局所準有限で，$V$ は準コンパクトである．
+従って \cite[Tag 03JA]{StacksProject} により，その幾何学的 fiber の点数には
+一様な上界 $M$ がある．$V_R\to\mathcal Q_R$ は全射なので同じ上界が使える．
+\end{proof}
+
+\begin{theorem}[一様有限判定の構成可能性による特徴付け]
+\label{rec:constructibility-equivalence}
+次の三条件は同値である．
+\begin{enumerate}
+ \item $\mathcal A\subset|\mathcal Q|$ は \(\acute{e}\mathrm{tale}\) 局所構成可能である．
+ \item $\mathcal A$ は $|\mathcal Q|$ の開集合である．
+ \item ある整数 $N_0$ が存在して
+ $\mathcal A=|\mathcal Q_{N_0}|$ となる．
+\end{enumerate}
+同じ主張は，$\mathcal Q$ の任意の有限型局所閉部分空間に制限しても成立する．
+この定理は三条件を特徴付けるものであり，現時点でその成立や
+計算可能な $N_0$ を与えるものではない．
+\end{theorem}
+\begin{proof}
+有限個の affine scheme の非交和からの全射 \(\acute{e}\mathrm{tale}\) 射
+$p:V\to\mathcal Q$ を取る．$V$ は Noetherian であり，
+$V_N=p^{-1}(\mathcal Q_N)$ は下降する開集合列である．
+$E=p^{-1}(\mathcal A)=\bigcap_N V_N$ と置く．
+条件 (1) の下で $E$ は構成可能であり，開集合の交叉なので一般化で閉じている．
+従って \cite[Tag 0903(3)]{StacksProject} により $E$ は開集合である．
+全射 \(\acute{e}\mathrm{tale}\) 射は商位相を与えるので，$\mathcal A$ も開である．
+
+次に (2) を仮定する．$Z=V\setminus E$ は閉集合であり，
+その既約成分は有限個である．それらの generic point を
+$\eta_1,\ldots,\eta_s$ とする．$\eta_i\notin E=\bigcap_N V_N$ より，
+ある $N_i$ に対して $\eta_i\notin V_{N_i}$ である．
+$V\setminus V_{N_i}$ は閉じているので，$\overline{\{\eta_i\}}$ 全体を含む．
+$N_0=\max_iN_i$ とすれば，下降性から
+$V\setminus V_{N_0}=Z$，従って $V_{N_0}=E$ となる．
+$Z=\varnothing$ の場合は全 $V_N=V$ なので $N_0=1$ でよい．
+$p$ の全射性から $\mathcal Q_{N_0}$ と $\mathcal A$ の集合が一致する．
+(3) から (2) および (1) は直ちに従う．
+局所閉部分空間への制限後も有限型性と開条件の記述が保たれるため，同じ証明が使える．
+\end{proof}
+
+\begin{corollary}[有限個の代数族による全被覆が与える有限判定]
+\label{rec:algebraic-cover-criterion}
+有限個の有限型代数空間 $T_i$ と有限表示射 $f_i:T_i\to\mathcal Q$ があり，
+すべての幾何学的点について
+\[
+ \mathcal A=\bigcup_i f_i(|T_i|)
+\]
+が成立すると仮定する．このとき $\mathcal A$ は開であり，
+ある有限の $N_0$ までの逆 Serre 検査で認識できる．
+\end{corollary}
+\begin{proof}
+代数空間の Chevalley の定理
+\cite[Tag 0ECX]{StacksProject} より各像は
+\(\acute{e}\mathrm{tale}\) 局所構成可能であり，その有限和も同様である．
+Theorem~\ref{rec:constructibility-equivalence} を適用する．
+\end{proof}
+
+この帰結は分類の進め方を明確にする．一様判定段数を先に計算することは，
+有限個の代数族による全被覆を証明するための前提ではない．
+候補の構成と網羅性を代数的に証明できれば，非有効な有限判定段数の存在は
+その帰結となる．ただし既知の MU/Jordanian 族と古典的族が全候補を覆うか，
+という未解決点そのものをこの定理で置き換えることはできない．
+
+\begin{remark}[候補数と判定段数は別の有限性]
+\label{rec:bounded-fibres-not-depth}
+恒等射 $\mathbb A^1_{\mathbb C}\to\mathbb A^1_{\mathbb C}$ は有限かつ
+\(\acute{e}\mathrm{tale}\) であり，各幾何学的 fiber は一点だけを持つ．
+その始域で
+\[
+ V_N=\mathbb A^1_{\mathbb C}\setminus\{1,2,\ldots,N\}
+\]
+とすると，各 fiber への制限は有限段階で安定するが，一様な安定化段数は存在しない．
+交叉は generic point と正整数以外の閉点を含み，構成可能ではない．
+従って候補数の上界が $1$ であっても，一様判定段数は帰結しない．
+これは一般の代数幾何的推論に対する反例であり，
+本稿の AS completion に同じ挙動が存在すると主張するものではない．
+
+以上の議論は generic point を含む underlying topological space 上の議論である．
+$\mathbb C$ 値閉点の個別検査や有限個の標本における一致を，
+構成可能な全被覆の証明と取り違えてはいけない．
+また等式 $\mathcal A=|\mathcal Q_{N_0}|$ が得られても，
+粗モジュライの分離性，未検証の無限次数の恒等式，
+または現状の full hull の形式同型型が自動的に決まるわけではない．
+\end{remark}
+
 \subsection{Schur 条件と defect 一の残る場合}
 \label{def:section}
 

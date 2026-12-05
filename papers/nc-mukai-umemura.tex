@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.10}
+\newcommand{\PaperVersion}{0.11}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -55,62 +55,33 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-本稿の中心問題は，種数12の prime Fano 三様体の Faenzi helix と同じ数値型を持つ
-AS-regular $\mathbb Z$ 代数の分類である．
-大域次元と AS index をともに4とし，整数添字を保つ同型類を扱う．
-Bondal--Polishchuk の復元定理と高次表現論を用い，この分類を
-固定 Euler 行列を持つ四頂点 $3$-representation-infinite 代数の分類へ帰着する．
-二つの二次関係を Grassmann incidence 空間で記述し，
-有限 thread の Koszul 性だけでは無限の AS 延長を保証しないことを示す．
-特に第一関係の Grassmann 多様体を支配する九十二次元の既約成分を構成し，
-その全点が AS 延長を持たないことを証明する．
-逆 Serre 検査の末端ブロックから completion の Schur 性と固定第一関係での局所剛性を導き，
-任意の第一関係に対する AS completion の同型類が有限個であることを示す．
-特に MU の第一関係では，開軌道から同変性を強制することで，
-同変性を仮定しないすべての AS completion を MU の一同型類に分類する．
-さらに加法群作用を持つ未知の completion に相対逆 twist を施し，
-通常の Schur 性と相対接空間の消滅が保存されることを証明する．
-これにより非零 Jordanian 第一関係の全 AS completion も既知の一同型類に分類する．
-両 fiber では二つの行列の階数 $48,50$ が AS 延長の必要十分条件となり，
-第一関係の量子化直線に沿う候補空間は $\Aone\times\PGL_7$ と同定される．
-Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を組み合わせ，
-被約形式 hull が滑らかな9次元の可換枝と2次元の nilpotent cone の
-原点での接合であることを示す．full hull は非被約であり，原点を除く可換枝では
-長さ4の square-zero thickening となる．
-原点の nilradical $\mathcal N$ は平方が非零，三乗が零であり，
-$\operatorname{length}\mathcal N^2=699$ と決定する．
-さらに相対方程式を可換方向の4-jetへ還元し，full hull の接錐と Hilbert--Samuel 級数を求める．
-既知の Jordanian 量子化について，非零点の Hochschild 次元
-$(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を非可換枝と同定する．
-対称 net の全 Betti 表を三次生成元と共通 symmetrizer の二つの欠損量から決定し，
-非空開部分上で第二関係を構成する．束の条件は次数 $6$ の Pfaffian の非消滅と
-階数 $2$ 以下の二次形式の不存在に同値であり，その二つの既約な境界を明示する．
-束条件だけから Tor 積の全射性と交代 net の定階数6を導き，
-Faenzi の列の完全性と Kronecker 安定性を得る．
-さらに等方三様体が滑らかなら，その全点を CM twisted cubic として復元し，
-自然な四項例外列の完全性と二つの積の一致を証明する．
-従ってこの範囲の canonical completion は AS-regular な延長を持つ．
-全 Betti 表と全巡回四次条件を満たす Schur 例でも
-逆 Serre 条件が破れることを示し，八十八次元の非 Koszul な Frobenius 二次双対を得る．
-一定階数の奇数サイズ交代 net の Kronecker 安定性を証明し，
-射影的な MU completion 空間の全 $\SL_2$ 固定点を一つに分類する．
-不安定な Schur 候補の部分表現を三つの次元型に限定し，相対 Petri 単射性から
-二つの核・余核の次元と extension の接続写像をさらに決定する．
-Borel 固定の安定因子を重み付き interval に有限化し，
-五・六次元の安定因子で $\kappa$ の階数が少なくとも $16,18$ であることを示す．
-従って射影的 MU 境界の Borel 固定点は安定な七次元表現に限られる．
-七次元の全 $373$ 型を有限な行列恒等式と安定性により排除し，
-Borel 固定閉点は canonical MU だけであると証明する．
-この点の局所環と射影性を合わせ，射影的 MU completion 空間は被約一点となる．
-さらに MU を含む古典側の Zariski 開集合で，半安定 completion の一意性を得る．
-一般 AS completion の半安定性と第一関係の全域の網羅は未解決として区別する．
-第一関係の行列 net の判別曲線と対称化可能性を計算し，
-第一関係を固定した completion の局所一意性も示す．
-MU 型トーラスの開 chart では，incidence ideal の明示的な消去も与える．
-さらに非零 Cartan 型混合障害と，Euler 補正した切断環の二十面体 $E_8$ 中心を記述する．
-一般の helix 復元・量子化定理と本数値型での具体的帰結を区別する．
-全域における AS 条件の一様で有効な有限認識，第一関係の軌道の網羅，full hull の残る有限係数の同値類，
-明示的切断環と導来模型の比較は未解決である．
+種数12の prime Fano 三様体の Faenzi helix と同じ数値型を持つ
+AS-regular $\mathbb Z$ 代数を，整数添字を保つ同型で分類する問題を扱う．
+既知の helix 復元定理を用いて全対象を四頂点の
+$3$-representation-infinite 代数へ移し，二つの二次関係の incidence
+$\mathcal I_8$ と逆 Serre 条件によって記述する．
+末端の二つの階数条件から，第一関係の Grassmann 多様体上で
+準有限かつ非分岐な completion 候補空間を得る．
+候補数は一様有界であり，一様有限判定の存在は AS locus の構成可能性と同値である．
+Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合には，
+同変性を仮定せず，全 AS completion をそれぞれ既知の一同型類に分類する．
+また対称 net の apolar 構成について束条件を有限な階数条件へ移し，
+滑らかな等方三様体上の幾何的 thread と積を同定する．
+射影的な半安定 MU completion 空間は被約一点であり，
+MU を含む古典側の開集合へ半安定 completion の一意性を伝播する．
+不安定候補の小さい端因子も調べ，MU での三対二因子空間を二重 twisted cubic，
+四対三因子空間を滑らかな既約射影三様体として認識する．
+canonical 構成の開集合では，Pfaffian 境界の全点を末端 Ext の非消滅で排除する．
+有限 incidence，全巡回四次条件，Frobenius 二次双対だけでは AS 性を保証しない反例も示す．
+
+量子化と局所変形の構造を，この分類の入力として併せて記述する．
+既知の Jordanian 量子化の非零点は Hochschild 次元 $(1,1,0,4)$ を持つ剛的な
+非可換 Fano minifold である．MU 点の被約形式 hull は滑らかな9次元の可換枝と
+2次元の冪零錐の原点での接合となる．full hull は非被約で，nilradical の
+指数は3，その平方の長さは699であり，相対方程式は可換方向の4-jetへ還元できる．
+Euler 補正した切断環の二十面体 $E_8$ 中心も求める．
+全第一関係の AS 像と軌道の網羅，AS 条件の有効な一様有限認識，
+full hull の残る有限係数，切断環と導来模型の比較は未解決である．
 \end{abstract}
 \tableofcontents
 
@@ -206,6 +177,9 @@ $\mathcal E(2)$ の大域生成性を持つ charge $3$ instanton の関係は
 \cite[Theorem 52]{ManivelMiroRoig23}で既に扱われている．
 これらを AS-regular 代数の既存分類と読み替えず，本稿では第一関係からの
 有限な束の判定と completion への比較を区別する．
+Theorem~\ref{apo:pfaffian-non-as} では，同じ Pfaffian 因子の既約性を用い，
+支配的な六変数族の関数体上で末端 Ext の非消滅を証明する．
+これにより，指定した canonical 開集合では $P_6\ne0$ が AS 性の必要条件となる．
 Faenzi\cite[Theorem 4.5]{Faenzi04}の一般点での階数から，
 第二関係の構成が定義される非空開部分を得る．
 さらに Theorem~\ref{atr:constant-rank} では，束条件だけから Tor 積の全射性と
@@ -221,6 +195,13 @@ MU の射影的 rank locus の全 $\SL_2$ 固定点を決定し，
 その局所環と以下の Borel 固定点分類から境界全体を排除する．
 第\ref{ptd:section}節では，Schur 性から不安定な部分表現を三つの次元型に限定し，
 相対 Petri 写像の単射性を extension の核・余核への数値制限に変換する．
+Theorems~\ref{ep:four-smooth}, \ref{ptd:three-two-determinantal} は，
+MU の小さい安定端因子空間の幾何を決定する．
+これらの因子は実在するため，因子単独の排除を全 AS 半安定性の証明には使えない．
+三対二の場合に現れる二重 twisted cubic は古典的 Jacobian scheme
+\cite[\S2]{PanRusso05} と一致し，曲線そのものの新しい構成とはしない．
+四対三の場合も，一般の $V_{22}$ の Kronecker 実現
+\cite[Lemmas 5.7--5.8]{Faenzi04} と，今回の rank locus の認識を区別する．
 第\ref{bfb:section}節では Borel 固定の安定因子の重みを有限範囲に規格化し，
 六次元以下の因子を階数条件から排除する．七次元では全 interval 列挙，
 多項式自己準同型，小行列式の余次元評価と明示的な基底変更を用いて，
@@ -260,6 +241,23 @@ Euler 次数22の非可換 Fano minifold を構成する。
 この結果を Pym の切断環模型へ移すための比較は別問題である。
 文献比較の確認範囲と未確認の先行性は研究ノートに明記している。
 
+\subsection{構成と分類の残る論点}
+第I部で分類対象・有限 incidence・逆 Serre 検査を定め，
+第II部で固定第一関係の全分類と古典側の幾何的認識を扱う．
+第III部には，分類の入力となる既知量子化の構成，剛性，MU 点の局所環，中心を置く．
+$V_d=\Sym^d\mathbb C^2$ と書く．
+一般論と具体的な模型を相互参照するため，後の節で証明する入力は定理番号で明示する．
+
+全分類には，第一関係の像と全 completion の網羅が必要である．
+Theorem~\ref{rec:constructibility-equivalence} により，
+有限型の候補商上で AS locus が構成可能であることと，一様な有限段階の
+逆 Serre 検査で認識できることは同値である．
+従って一様な段数の探索を終える前でも，有限個の代数族による全被覆を証明する経路を取れる．
+一方，候補数の一様上界だけでは段数の上界は従わない．
+対称 net の束条件と滑らかさは canonical completion の十分条件であり，
+対称化可能性，標準 Betti 型，全 AS completion への必要性をそれぞれ別に証明する必要がある．
+MU の形式局所で既知の二枝を決めたことは，MU に接続しない AS 成分の排除を含まない．
+
 \subsection{二つの模型と主張の確実性}
 次数付き代数の族を $A_t$、例外列の有限次元代数の族を $B_t$ と書く。
 両者は $t=0$ においてそれぞれ $R$ と MU の tilting 代数を与え、
@@ -278,7 +276,7 @@ $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 階数条件 $(48,50)$ を満たす completion は
 有限個の自由な $\PGL_7$ 開軌道に分かれる．その相対商は第一 Grassmann 多様体上で
 非分岐かつ準有限である．各第一関係で AS 条件を判定する有限の段数は存在するが，
-一様で計算可能な段数は未決定である．MU と非零 Jordanian の第一関係では，
+候補数には第一関係に依存しない上界があるが，一様な判定段数は未決定である．MU と非零 Jordanian の第一関係では，
 それぞれの既知の completion が全候補を尽くす．両 fiber では
 この二つの階数条件だけで AS 延長の必要十分条件となる．
 さらに量子化直線上では，$C$ の基底変換だけで割った相対候補空間は直線そのものである．
@@ -329,24 +327,29 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 本稿は初期の公表用研究草稿であり、独立の人手による全体監査と
 新規性の最終確認を終えたものではない。
 
-\input{sections/algebraization}
-\input{sections/derived}
-\input{sections/helix}
-\input{sections/moduli}
+\part{大域分類の枠組みと必要条件}
 \input{sections/classification}
 \input{sections/relations}
+\input{sections/completion-obstruction}
+\input{sections/recognition}
+\input{sections/completion-petri}
+
+\part{第一関係ごとの分類と古典幾何}
 \input{sections/first-net}
+\input{sections/mu-completion}
+\input{sections/jordanian-completion}
+\input{sections/equivariant-completion}
 \input{sections/classical-net}
 \input{sections/apolar-completion}
 \input{sections/classical-recovery}
 \input{sections/apolar-geometric-thread}
-\input{sections/completion-obstruction}
-\input{sections/recognition}
-\input{sections/completion-petri}
-\input{sections/mu-completion}
-\input{sections/jordanian-completion}
-\input{sections/equivariant-completion}
 \input{sections/completion-compactification}
+
+\part{量子化の構造と MU 点の局所変形}
+\input{sections/algebraization}
+\input{sections/derived}
+\input{sections/helix}
+\input{sections/moduli}
 \input{sections/local-poisson}
 \input{sections/mixed-obstruction}
 \input{sections/schouten}
@@ -354,6 +357,18 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 
 \section{残る構造問題}
 \label{sec:questions}
+
+\subsection{大域分類と有限認識}
+最優先課題は $\mathcal I_8^{\mathrm{3RI}}$ の全軌道と全成分を求めることである．
+第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
+$3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
+第\ref{rec:section}節により，第一関係を固定すれば AS completion は有限個で，
+その fiber ごとの有限判定段数は存在する．MU の第一関係では第1段で必要十分となる．
+一般の第一関係に対する有効な上界，準有限な候補空間の像と全軌道，
+第一 net の幾何による必要十分条件が次の課題である．
+Example~\ref{cla:counterexample} は有限 thread の Koszul 性だけでは不十分なことを示す．
+MU に接続しない成分や，既知の剛的軌道以外の非可換対象を排除する証明はまだない．
+
 
 \subsection{切断環と導来模型の比較}
 同変束の量子化\cite[\S4]{Pym15} は、例外列の各束から次数付き加群を作る。
@@ -372,17 +387,6 @@ Calabi--Yau の定理を直接適用することはできない。
 両者の Hilbert 級数は一致するが、環の同型や中心の同定は未証明である。
 有限次元模型の Fano 性は幾何的 helix から証明済みであり、
 中心の $E_8$ 提示だけから推論したものではない。
-
-\subsection{大域分類と有限認識}
-最優先課題は $\mathcal I_8^{\mathrm{3RI}}$ の全軌道と全成分を求めることである．
-第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
-$3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
-第\ref{rec:section}節により，第一関係を固定すれば AS completion は有限個で，
-その fiber ごとの有限判定段数は存在する．MU の第一関係では第1段で必要十分となる．
-一般の第一関係に対する有効な上界，準有限な候補空間の像と全軌道，
-第一 net の幾何による必要十分条件が次の課題である．
-Example~\ref{cla:counterexample} は有限 thread の Koszul 性だけでは不十分なことを示す．
-MU に接続しない成分や，既知の剛的軌道以外の非可換対象を排除する証明はまだない．
 
 \subsection{非被約局所構造と混合障害}
 第\ref{loc:section}節で MU 点の被約形式二成分とその交わりを決定した．

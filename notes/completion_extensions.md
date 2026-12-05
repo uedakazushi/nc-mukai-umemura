@@ -1,6 +1,6 @@
 # 不安定な completion：Petri 制限と extension 問題
 
-2026-12-05 / v0.9
+2026-12-05 / v0.11
 
 ## 範囲と再開先
 
@@ -77,8 +77,33 @@ U_-=U_+の場合、両因子のSchur性とHom(U,V)=0は自動である。上表�
 
 非分裂拡大もすべてHom(V,U)由来の少なくとも3次元の平方零自己準同型を持ち、Schurにならない。元の直和の上右ブロックだけを動かしてもW候補へ到達しない。入力は `scripts/verify_defect_one.py`、再現は [verify_extension_obstruction.py](../scripts/verify_extension_obstruction.py)。
 
-## 5. 次に必要な検査
+## 5. 端因子の空でないrank locusと三対二因子の全認識
 
-三型の安定因子または中央m≤2を持つ因子について、表のBrill–Noether条件とconnecting mapの階数条件を同時に解く。残った候補には他の逆Serreブロックを適用する。準有限性・開軌道性だけでGIT半安定性やpropernessを推論しない。
+最小・最大destabilizerを使うと、不安定なW点は (3,2) の安定部分表現、(2,3) の安定商、または (4,3)/(3,4) の安定な両端を持つ。κ階数は順に7,7,10,10。独立に(5,4)型の安定因子を列挙する必要はない（主稿 `ep:four-types`）。
+
+MU第一関係の安定な(n,n−1) Kronecker moduliに、κrank≤7（n=3）/≤10（n=4）の射影的閉部分スキームD3,D4を置く。**両者は空ではない。** 各Borel固定閉点は一つで、明示代表U3/U4のκrankは7/10、Petri rankは4/9、接空間次元は2/3。必要なBorel interval型は全3/7型で、全パラメーターのminor恒等式と開軌道論により残りを排除する（`ep:borel-fixed`）。全成分がこの固定点を通る。さらにD4では、全点安定かつκrank10の三変数族を構成し、その微分が基底変更方向と独立であることを確認した。接空間次元3と合わせ固定点は滑らかであり、非滑らか集合へのBorel固定点定理から、D4全体が滑らかな既約射影三様体となる（`ep:four-smooth`）。D4の同型型・偏極・MUとの同定は未証明。
+
+D3については、Borel列挙に依存しない全schemeの認識を得た。V3上の標準sl2作用をE,H,Fとすると
+
+D3 = { [q] ∈ P(V3) : rank[Eq,Hq,Fq]≤2 }。
+
+q=ax³+3bx²y+3cxy²+dy³の座標で、idealは四つの三次式
+
+- a²d−3abc+2b³
+- abd−2ac²+b²c
+- acd−2b²d+bc²
+- ad²−3bcd+2c³
+
+により生成される。被約部分は純三乗のtwisted cubic=P1で、全schemeは次数6・算術種数3の二重構造。a=1 chartは C[b,u]/(u²)、c=b²+u、d=b³+3bu である。証明はcokerκの双対からF→V3*の階数2写像を回収し、その像Lとψ_Lの核から矢印を復元する。非被約な族上でも像・核を部分束として構成し、基底変更と共通line twistを除いて相互逆にする（`ptd:three-two-determinantal`）。閉点の全単射からscheme同型を推測したのではない。
+
+したがって、端因子のrank locusがMUで空であることを示してproper性だけで近傍を排除する道は使えない。この結果は、次の拡大問題に入力する端因子を明示するものであり、不安定なW点や新しいAS対象が存在するという結果ではない。D3の二重構造と、MU全体のfull hullのnilradicalを混同しない。二重twisted cubic自体はPan–Russo §2の古典的Jacobian schemeであり、四三次式はそのJacobian minorと一致する。今回の認識は端因子moduliとのscheme同型である。D4についてもFaenzi §5.3の一般V22のKronecker実現との比較を要する。
+
+再現は `scripts/verify_destabilizing_factors.py`（型の全列挙・minor・安定性・接空間・D4の三変数族）と `scripts/verify_d3_rank_locus.py`（独立なsl2基底、四三次式、Groebner、局所環）。
+
+## 6. 次に必要な検査
+
+D3の決定因子表示とD4の三変数族・射影性を使い、安定端因子と中央m≤2を同時に置いたincidenceを構成する。Schur性にはHom(V,U)=0が必要で、拡大のconnecting map μ(e)=0を追加する。最小=最大の場合はdim Ext¹(V,U)=2,3,2とkerμ=Ceが必要。端因子の存在だけからこの同時条件が解けるとは限らない。
+
+残った候補には末端Petriの通常相対剛性と他の逆Serreブロックを適用する。準有限性・開軌道性だけでGIT半安定性やpropernessを推論しない。
 
 [verify_petri_defect.py](../scripts/verify_petri_defect.py) はEuler数、Hom上界、Petri不等式の有限な整数帰結を独立に検算する。候補の存在を認定するコードではない。数学的証明と実行計算、形式証明器による確認は区別し、形式証明器は未使用である。

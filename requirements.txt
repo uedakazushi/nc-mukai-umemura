@@ -1,2 +1,3 @@
 numpy>=1.24
-sympy>=1.12
+# Exact symbolic certificates were checked with this basis/pivot implementation.
+sympy==1.14.0

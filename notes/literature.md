@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.10
+2026-12-05 / v0.11
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -249,6 +249,14 @@ The Stacks project の [Tag 06PH](https://stacks.math.columbia.edu/tag/06PH)（�
 
 King, *Moduli of representations of finite dimensional algebras*, Quart. J. Math. Oxford (2) **45** (1994), 515–530、[一次本文](https://www.math.uni-bielefeld.de/~sek/sem/stability/king.pdf)：Definition 1.1とProposition 3.1を2026-12-05に確認した。本稿はθ(c,f)=f−cの半安定性を使用する。Schur性からこのθに対する半安定性を無条件に推論しない。defect一の残る三次元組はEuler形式による本文の初等的排除である。
 
+### 候補数と有限認識の構成可能性
+
+2026-12-05に Stacks Project [Tag 03H6](https://stacks.math.columbia.edu/tag/03H6)、[Tag 03JA](https://stacks.math.columbia.edu/tag/03JA)、[Tag 0903](https://stacks.math.columbia.edu/tag/0903)、[Tag 0ECX](https://stacks.math.columbia.edu/tag/0ECX) の一次本文を確認した。順に、準コンパクト代数空間のaffine étale全射被覆、準コンパクトな始域を持つ局所準有限射の普遍的fiber上界、構成可能かつ一般化安定な集合の開性、代数空間のChevalley定理を用いる。
+
+主稿 `rec:uniform-candidate-count` はこれらの一般結果をQ=W/PGL7へ適用する。`rec:constructibility-equivalence` はAS集合A=∩|Q_N|について、構成可能性⇔開性⇔一様有限段階での認識を示す。開性から有限段階への移行は、étale atlas上の閉補集合の有限個のgeneric pointを使う直接証明である。候補数上界だけでは段数の上界は従わない。これらは標準的な代数幾何の帰結であり、一般理論自体を新規性として主張しない。
+
+有限表示の代数族で全幾何学的AS点を被覆できればChevalleyにより構成可能性が従う。未知の全被覆やAS開性を既に証明したという意味ではなく、分類研究の論理順序を明確にする帰結として用いる。
+
 ### 全結合変形と Poisson pair
 
 | 一次資料 | 確認した箇所と適用 |
@@ -339,6 +347,8 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 
 本稿 `apo:polar-rank` と `apo:finite-bundle-gate` は、s=t=0下のsyzygyの全点rank6を、P6≠0とrank≤2quadricの不存在へ直接同値変形する。証明はpolar cubicの空間H_pと、12×12行列の核のrank1/2/3の分類による。古典的なpolar解釈を退化点へ無説明に延長して使っていない。二つの障害の独立例をQ上で検算し、rank≤2 locusは三つのaffine chartのGröbner基底で判定した。これらの有限認識公式・境界の記述の独立した先行性は未確認。
 
+本稿 `apo:pfaffian-non-as` では、Ottaviani §4 Theorem 4.1直後のRemarkを2026-12-05に再確認し、n=4の第五secantが既約Pfaffian因子D6となることを使う。一般の五点はP3のprojective frameであり、GL4×GL3で六変数の正規形に移る。この支配族の関数体上でPetri rank47を認証し、canonical exact-rank locusのD6全点で末端Ext²≥3へ延長する。Pfaffian因子の記述は既知の入力で、canonical ASへの非消滅障害の独立した先行性は未確認。rank≤2因子D2は厳密な一点の非AS確認までで、同じ一般定理を証明したとはしない。
+
 ### apolar構成で証明した範囲
 
 Schreyer Lemma4.1は一般netのBetti表を与える。本稿 `apo:betti` はKoszul微分を共通symmetrizerと同定し、任意のconcise netの全Betti表を二欠損t,sで記述した。S29では二次生成から全Betti表が従う。Tor積そのものはSchreyer §5・Faenzi Remark4.1の既知構成である。
@@ -397,3 +407,13 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 2026-12-05 に、MU / Mukai–Umemura / $V_{22}$ と quantum、noncommutative、Jordanian、deformation、Hochschild、rigidity、tilting、center / centre、$E_8$、Cox、icosahedral を組み合わせ、一般的な solvable-pair 文献と幾何学文献を横断して調査した。直接の MU 量子化の先行例は Pym15 まで遡り、Cox 環・二十面体不変式・同変例外列・最新の minifold 文献を比較対象に含めた。
 
 一次本文を読めた範囲、書誌・要旨のみの範囲は各項に明記した。CGG89、MU83、Zhang96、AZ94 の未確認部分を、二次資料や検索要約で確認済みの事実へ置き換えていない。LoginovOrlov26a/b は一次本文を取得し、上記の関連箇所を照合した。BP94 の中央 helix の判定も一次資料で確認した。検索の網羅性を証明したとは言えず、E8 中心、非零量子化の剛性、非零 Cartan 微分、有限次元模型の minifold 性、具体的な被約局所環・net・completion・可換 locus との交わりの優先権は未確定である。新規性評価の次の具体的な作業は、この数値型の AS / 3RI 分類、MU の被約局所変形環、量子化の剛性・net・中心に関する引用追跡である。
+
+
+## 小さい端因子空間と既知幾何
+
+2026-12-05に以下の一次本文を確認した。
+
+- Pan–Russo, *Cremona transformations and special double structures*, Manuscripta Math.117 (2005),491–510, DOI [10.1007/s00229-005-0573-2](https://doi.org/10.1007/s00229-005-0573-2)、§2冒頭pp.503–504。twisted cubicの二次式netのJacobian schemeは次数6・算術種数3の二重構造で、nilpotent idealはO_P1(−4)、抽象的には平面double conicとの同型を記す。出版社metadataで巻117を照合した。本稿D3の四三次式はJacobian(ac−b²,ad−bc,bd−c²)のmaximal minorsと符号・順序を除いて一致し、Q上で検算した。したがって二重曲線自体は既知であり、今回の結果は安定端因子rank locusからのscheme上の同定として位置付ける。
+- Faenzi, *Bundles over Fano threefolds of type V22*, §5.3、Lemmas5.7–5.8（刊行p.12）。三矢印dimension(3,4)のKronecker moduliとHilb6(P2)の開部分の対応、および一般のquarticに対するVSP(6,f)の零点表示を記す。今回の双対方向のD4と数値型は合うが、rankκ≤10の方程式のscheme一致、MU特殊化と偏極の同定は未確認。この既知Kronecker実現そのものを新規性としない。
+
+D3とMUの直線Hilbert schemeの自然な同定、D4とMUの同定、これらの端因子認識および拡大問題への適用の網羅的な先行性は未確認。既知の幾何対象が現れることと、本研究のAS分類の網羅性は別の主張である。
