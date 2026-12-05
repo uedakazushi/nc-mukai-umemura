@@ -3334,3 +3334,117 @@ $m=1,2,3,4,5$ ごとの最大値は $176,173,170,170,170$ である．
 厳密半安定な第一 net は Theorem~\ref{sep:two-two-excluded} と
 それに先立つ結果により両端条件から排除されている．
 \end{proof}
+
+\begin{theorem}[$(2,3)$ 部分 net を持つ一般の滑らかな七次判別曲線の排除]
+\label{sep:generic-two-three-excluded}
+滑らかな七次判別曲線を持つ第二 net の $(2,3)$ 例外集合の
+稠密開部分では，縮約階数二十の安定四次第一 net は存在しない．
+従って AS 対象も存在しない．
+\end{theorem}
+\begin{proof}
+Propositions~\ref{sep:two-three-exceptional-locus}, \ref{sep:three-four-locus} により，
+$(2,3)$ 部分 net の source $D_0$ が一意で，$(3,4)$ 部分 net がない開部分に制限する．
+安定な $N$ の縮約階数が二十だと仮定し，$K=\ker\kappa$ と置く．
+階数二の核テンソルは全て $K_0=K\cap(R\otimes D_0)$ に属し，
+その非零元はすべて階数二である．
+$W_0=\ker(B\otimes D_0\to F_0)$ は三次元で，
+その各テンソルは $A^*\to W_0$ の全射を与える．
+この線型対応は $N$ の共通核が零であるため単射なので，
+$3\times4$ 行列の階数二以下の locus の余次元二により $\dim K_0\le2$ である．
+
+$\dim K_0=2$ の場合，$K_0$ の基底は次元 $(2,3)$ の固定部分 net
+$D_0^*\to W_0^*$ から $N$ への二つの埋め込みを与える．
+source 成分は核テンソルの $D_0^*\to R$，
+target 成分は上の全射の双対であり，矢印との可換性は核テンソルの定義から従う．
+両成分の pencil は係数の射影直線上で全点単射である．
+Proposition~\ref{sep:rank-three-double-embedding} の分裂型の議論により，
+余核は source 側では $\mathcal O(2)\oplus\mathcal O$ または $2\mathcal O(1)$，
+target 側では $\mathcal O(3)$ である．
+
+source 側が $\mathcal O(2)\oplus\mathcal O$ なら，
+$H^0(\mathcal O(2))$ に制限した $N_b$ は一次式 $\lambda_b$ を掛ける写像である．
+一次式の張る空間が二次元未満なら，この三次元 source の全矢印像の和は
+高々三次元であり安定性に反する．従って縮約はこの source 上で
+二つの独立な第二矢印の線型 pencil を掛ける写像になる．
+その pencil の行列式は恒等的に零ではない（判別曲線は直線を含まない）ので，
+多項式ベクトル上の乗法は単射である．よって縮約階数は少なくとも二十一となり矛盾する．
+source 側が $2\mathcal O(1)$ なら，異なる二点での source 像の二平面は
+$R$ を張る．実際，各 $\mathcal O(1)$ の大域切断の評価核は
+異なる点で異なる直線である．従ってどの超平面も二つの異なる source 像を含まない．
+以上から，任意の超平面 $H\subset R$ に対し
+$K_0\cap(H\otimes C_0)$ は高々一次元である．これは $\dim K_0\le1$ の場合も明らかである．
+
+超平面縮約の Chern 類の議論により，ある超平面 $H$ に対し
+$K\cap(H\otimes C_0)$ は二次元以上である．
+従ってそこには階数三のテンソルがあり，その第二側支持 $D$ は
+$(3,5)$ 部分 net $H_D$ の source である（$(3,4)$ はない）．
+対応する反射の双対 $U_D$ は $N|_H$ となり，$\operatorname{rank}\kappa_{U_D,\beta}\le19$ である．
+ここで $D$ は $D_0$ を含まない．もし含めば，
+$W_0\subset W_D$ の次元は $3\subset4$ なので，
+$D_0$ の $D^*$ 内の annihilator 直線は全射影の双対により
+$W_0$ の $W_D^*$ 内の annihilator 直線に送られる．
+これは $U_D$，従って $N$ の $(1,1)$ 部分表現を与え，安定性に反する．
+すると $H_D$ の二次元 source の像は全て四次元以上である
+（唯一の $(2,3)$ 部分 net は含めない）．一次元 source の像も二次元以上なので
+$H_D$ は傾き $5/3$ で安定である．
+
+縮約核と Hom の同定により $H_D$ から $\beta$ への独立な二つの射が存在する．
+第一の射を包含に取る．非零射の像は傾きにより $(3,5)$ または $(2,3)$ のいずれかである．
+実際，source 次元一は両者の傾きから矛盾し，source 次元二なら target は三，
+source 次元三なら $(3,4)$ の不存在により target は五である．
+二つの射の pencil で $(2,3)$ の像が現れるのは高々一点である．
+異なる二点でその像が現れれば，それらは同じ一意な $(2,3)$ 部分 net に入り，
+pencil 全体にもこの性質が成り立って包含と矛盾する．
+
+この二重埋め込みのデータを数える．全点単射の場合は
+Proposition~\ref{sep:rank-three-double-embedding} の通り次元 $178$ 以下である．
+一点 $p$ で退化する場合，source 側の pencil $P$ の余核層は
+四本の非負次数の直線束（型 $k$）と長さ $m$ の巡回 torsion 層，
+target 側の pencil $Q$ は二本の非負次数の直線束（型 $l$）と長さ
+$u\ge v\ge1$ の二つの巡回 torsion 層に分かれる．
+いずれの torsion も $p$ に台を持つ．これは退化点での階数の落ち幅が
+それぞれ一と二であるためであり，$1\le m\le3$，$u+v\le5$，
+$\sum k_i=3-m$，$\sum l_j=5-u-v$ である．
+$h(k,l)$ を Proposition~\ref{sep:rank-three-double-embedding} の式で定めれば，
+\[
+ \begin{aligned}
+ \dim\operatorname{End}(P)&=h(k,k)+5m,\\
+ \dim\operatorname{End}(Q)&=h(l,l)+3u+5v,\\
+ \dim\operatorname{Hom}(P,Q)&=h(k,l)+4(u+v)+\min(m,u)+\min(m,v)
+ \end{aligned}
+\]
+となる．最後の二項は同一点に台を持つ巡回 torsion 間の射である．
+$p$ の一次元を含めたデータ次元は
+\[
+ 133-h(k,k)-h(l,l)+3h(k,l)-5m+9u+7v+3\min(m,u)+3\min(m,v)
+\]
+であり，$m=1,2,3$ に対する最大値はそれぞれ $178,179,180$ となる．
+固定 $\beta$ の fiber に対する基底変更は少なくとも三十七次元なので，
+候補の像の閉包は次元 $143$ 以下となる．
+$(2,3)$ 例外集合は次元 $145$ であり，
+その一般点はこの閉包に入らない．厳密半安定な第一 net も
+Theorem~\ref{sep:two-two-excluded} とそれに先立つ結果により排除される．
+\end{proof}
+
+\begin{corollary}[滑らかな七次判別曲線での AS 候補像の余次元]
+\label{sep:septic-as-codim-four}
+滑らかな七次判別曲線を持つ基底付き第二 net の空間において，
+AS 対象を持つ点の像の閉包は余次元四以上である．
+\end{corollary}
+\begin{proof}
+$(2,3)$ 部分 net を持つ点について，
+Proposition~\ref{sep:two-three-exceptional-locus} と
+Proposition~\ref{sep:three-four-locus} により複数の $(2,3)$ 旗がある locus と
+$(3,4)$ 旗もある locus は次元 $143$ 以下である．
+それらを除いた範囲の候補も Theorem~\ref{sep:generic-two-three-excluded} の
+証明により次元 $143$ 以下の閉包に入る．
+
+$(2,3)$ 部分 net を持たないが $(3,4)$ 部分 net を持つ点では，
+複数の $(3,4)$ 旗がある locus と一意な旗からの候補の像の閉包はいずれも
+次元 $141$ 以下である（Proposition~\ref{sep:three-four-locus} と
+Theorem~\ref{sep:generic-three-four-excluded}）．
+両方とも持たない点では Proposition~\ref{sep:septic-hyperplane-degeneracy} により
+候補の像の閉包は次元 $140$ 以下である．
+全体の次元は $147$ であり，すべての厳密半安定分割は以前の結果により
+両端検査で排除されているので結論を得る．
+\end{proof}
