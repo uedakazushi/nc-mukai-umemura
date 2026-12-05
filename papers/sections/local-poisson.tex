@@ -3464,6 +3464,76 @@ $B$ をスカラー倍する矢印トーラスのうち，第二 net の同型�
 共通支持が四なら左右指数が二以下なので双方の支持条件が自動的に成り立つ．
 \end{proof}
 
+\begin{proposition}[正則 Jordan block の階数補正とスカラー候補数]
+\label{loc:jordanian-boundary-sevenfold-jordan-correction}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-bordered-rank} の記号を用いる．
+第二 pencil の一般階数は六とし，左右の支持条件を同じく仮定する．
+pencil 座標を選び，すべての正則根を有限とする．
+補正の定数項 $T_0=[VL^{-}U]_{\ker\bar U\to\operatorname{coker}\bar V}$ の階数を $q$ とする．
+特異 block の寄与は零であり，根 $\lambda$，大きさ $k$ の正則 Jordan block の寄与は
+\[
+\begin{cases}
+ \max(k-\operatorname{ord}_\lambda h,0), & \lambda\notin\{d_1,d_2,d_3,d_4\},\\
+ k-1, & \lambda=d_j,\quad a_jb_j\ne0,\\
+ \max(k-1-\operatorname{ord}_\lambda h,0), & \lambda=d_j,\quad a_jb_j=0
+\end{cases}
+\]
+である．ここで $h(u)=\sum_i a_i b_i/(d_i-u)$ であり，
+正則で非零な値を持つ点での位数は零とする．$q$ はこれらの寄与の和である．
+
+$B$ の非零スカラー倍 $zB$ のうち，縮約階数が二十で末端条件を満たすものは
+高々 $\min(q,t+1)$ 個である．ただし
+$t=34-\rank L-\rank\bar U-\rank\bar V$ は必要な残余階数である．
+候補が存在すれば $t\ge0$ で，候補スカラーは残余行列の $(t+1)$ 次小行列式の
+最大公約式の単根である．
+\end{proposition}
+\begin{proof}
+特異 block の零性は前命題の計算による．正則 block を $uI-J$，
+$J=\lambda I+N$ と書く．補助入力 $(s,v)$ に対する各行の解を
+$w_i=a_i v+w'_i$ と置くと
+\[
+ (d_iI-J)w'_i=a_i p,\qquad p=s+Jv .
+\]
+$c_i=a_i b_i$ の二つの moment が零なので，$m=\sum_i b_i w'_i$ と書けば
+$Vw=(Jm,-m)$ である．
+
+$\lambda$ が四点に含まれなければ $p$ は任意で $m=h(J)p$ である．
+この block には $\bar V$ の像がなく，従って寄与は $\rank h(J)$ である．
+これは冪零 Jordan block における冪級数の最初の非零項から
+$\max(k-\operatorname{ord}_\lambda h,0)$ に等しい．
+
+$\lambda=d_j$ かつ $c_j\ne0$ なら $p=Np'$ が必要で，$p'$ は任意である．
+第 $j$ 行で $w'_j=-a_j p'$ と取れるので
+\[
+ m=\left(-c_j I+N\sum_{i\ne j}c_i((d_i-d_j)I-N)^{-1}\right)p' .
+\]
+括弧内は可逆である．$\bar V$ による商は $m$ を $\ker N$ で割ることと
+同値なので寄与は $k-1$ である．
+$c_j=0$ の場合，支持の和集合は全座標なので $a_j,b_j$ のちょうど一方が非零である．
+$a_j=0$ なら $p$ は任意で $m=h(J)p$ を $\ker N$ で割る．
+$b_j=0$ なら $p$ は $\im N$ に限られ，$m=h(J)p$ をそのまま取る．
+どちらの階数も $\max(k-1-\operatorname{ord}_\lambda h,0)$ である．
+ここでは $h$ は $d_j$ で正則である．全 block は直和であるから寄与を足せる．
+
+残余行列をスカラー $z$ 倍すると $T_1+zT_0$ となる．ここで
+$T_1=[B^{-1}\oplus B^{-1}]_{\ker\bar U\to\operatorname{coker}\bar V}$ である．
+末端条件を満たす候補で一般階数も $t$ であれば，階数二十は近傍で保たれ，
+前命題の固定第一関係の有限性とトーラスの議論によって矛盾する．
+ゆえにある $(t+1)$ 次小行列式が非零である．その次数は
+高々 $t+1$ かつ高々 $q$ であり，後者は $T_0$ から $q$ より多く列を取った
+行列式が零となることによる．候補はその根に限られる．
+
+すべての $(t+1)$ 次小行列式の微分も候補で零なら，スカラー方向は階数二十の
+接空間に入る．実際，補助行列および階数一定の pivot の消去は
+$z\ne0$ の近傍で可逆に行えるので，残余行列の接空間の条件と同値である．
+このスカラー方向は基底変更の接空間には入らない．
+第二 net の同型類を固定する矢印トーラスの部分群は
+Proposition~\ref{loc:torus-invertible-distinguished-arrow} により真部分群で，
+標数零では有限部分群の Lie 代数は零だからである．
+従って末端 Petri 単射性に反する．ある小行列式の微分は非零であり，
+最大公約式において候補は単根となる．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
