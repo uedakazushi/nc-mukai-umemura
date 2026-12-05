@@ -14047,6 +14047,92 @@ $0\to7\mathcal O_{\mathbb P^2}(-1)\to7\mathcal O_{\mathbb P^2}\to i_*L\to0$
 長さは $2940$ となる．台の個数の上界は各旗の階数低下スキームの長さ六から従う．
 \end{proof}
 
+\begin{proposition}[零次元退化点の八次接行列]
+\label{sep:septic-small-flag-degeneracy-tangent}
+命題~\ref{sep:septic-small-flag-degeneracy-length} の有限旗かつ各支持上の核次元が
+高々一である場合を考える．$z=(p,S)\in Z$ での核を $\mathbb C k$ とし，
+$k:R^*\to C_0$ の像を $D$，$\ell=\ker\beta(p)$ とする．
+$0\ne r_0\in\ker k$ と $r_1\in R^*$ で $k(r_1)=d\in\ell\setminus0$ となるものを選ぶ．
+$\pi:C_0\to C_0/D$ を射影とする．
+$\dot p\in T_pC_\beta$ に対し，核直線上の $d$ の変位を $\dot d$ と書く．
+このとき $T_zZ$ は次の八次正方線型写像の核と同型である．
+\[
+ (K_0/\mathbb C k)\oplus T_pC_\beta\longrightarrow
+ (C_0/D)\oplus(C_0/D),\qquad
+ (\dot k,\dot p)\longmapsto
+ \bigl(\pi\dot k(r_0),\ \pi(\dot k(r_1)-\dot d)\bigr).
+\]
+特にこの写像が可逆であることと，$z$ が被約点であることは同値である．
+
+さらに対応する $(3,4)$ 旗が旗スキームで被約孤立点であり，
+$p$ がその評価階数低下スキームで被約点なら，
+$T_zZ$ の非零方向に沿った $D$ の変位は，$(3,4)$ 旗の階数条件を一次で破る．
+このとき，$k$ が定める単射 $\iota_k:A^*\to\ker(B\otimes D\to F_0)$ の像は
+$p\otimes d$ を含む．特に $p\otimes d\notin\operatorname{im}\iota_k$ なら $z$ は被約である．
+\end{proposition}
+\begin{proof}
+$Z$ の点では束写像の階数は七であるため，
+七次ピボットを消去すれば核直線を添える incidence と $Z$ は局所的に同型である．
+また $k$ を $C_0/\ell$ へ射影したテンソルの階数は二であり，
+その第一側の像は $S$ である．二次ピボットを使うと，
+この射影テンソルの階数が二以下となる incidence から $S$ を
+スキームとして一意に復元できる．
+従って接空間は $C_\beta\times\mathbb P(K_0)$ 上で，
+射影テンソルの階数が二以下に保たれる一次条件で記述できる．
+
+射影後の写像 $R^*\to C_0/\ell$ の核は $r_0,r_1$ の張りであり，
+余核は $C_0/D$ である．
+階数二の行列の接条件は，変位がこの核から余核へ零を誘導することである．
+$r_0$ の像は零なので核直線の移動による補正はなく，
+$r_1$ の像は $d$ なのでその補正は $-\dot d$ となる．
+これで表示した写像を得る．
+$\dot d$ は $\beta(p)\dot d=-\dot\beta(p)d$ から $\ell$ を法として求められ，
+$\pi$ を施せば代表の選択は消える．
+$\dot k$ の代表に $k$ の倍数を加えても同様に値は変わらない．
+両辺は八次元であり，零次元局所スキームでは接空間が零であることが被約性と同値である．
+
+最後に，表示した接条件の第一成分から，
+$\pi\dot k:R^*\to C_0/D$ は $k:R^*\to D$ を通る写像 $a:D\to C_0/D$ となる．
+これは支持の変位である．第二成分は $a(d)=\pi\dot d$ を与える．
+$L=\beta(B\otimes D)$ とおくと，$(3,4)$ 旗の階数条件を保つ一次条件は
+\[
+ \Theta_D(a):\ker\bigl(B\otimes D\to L\bigr)\longrightarrow F_0/L
+\]
+が零となることである．ここで $\Theta_D(a)$ は $a$ を持ち上げて各矢印を作用させる写像である．
+階数四の点では像 $L$ は source $D$ からスキームとして復元されるので，
+$\ker\Theta_D$ は旗スキームの接空間である．
+旗が被約孤立なら $\Theta_D(a)=0$ から $a=0$ となる．
+このとき $\dot k$ は $K_0\cap(R\otimes D)=\mathbb C k$ に入り，その変位は零である．
+また $\pi\dot d=0$ だから，$\dot p$ は固定 $D$ の評価階数低下スキームの接空間に入る．
+実際，$C_\beta$ 上では $\beta$ の六次ピボットを消去すると，
+$\beta(p)|_D$ の階数低下は核直線が $D$ に含まれる条件とスキームとして一致する．
+従って評価階数低下点の被約性から $\dot p=0$ である．
+ゆえに非零方向では $\Theta_D(a)\ne0$ となる．
+
+さらに $k$ が定める $\iota_k$ の像は四次元であり，
+$W_D=\ker(B\otimes D\to F_0)$ の超平面である．
+$\dot k$ を用いた双対数上の変位では，縮約核の方程式により
+$\iota_k$ の像の変位は変位後の $B\otimes D\to F_0$ によって殺される．
+従って $\Theta_D(a)$ は $\operatorname{im}\iota_k$ 上で零である．
+一方，$a(d)=\pi\dot d$ と $\beta(p)\dot d=-\dot\beta(p)d\in L$ から，
+$\Theta_D(a)$ は $p\otimes d$ 上でも零である．
+$\Theta_D(a)\ne0$ なら，その核がちょうど四次元の $\operatorname{im}\iota_k$
+であるため $p\otimes d$ はそこに含まれる．
+
+\end{proof}
+
+\begin{corollary}[有限小旗の例外の非横断性]
+\label{sep:septic-small-flag-degeneracy-nontransverse}
+命題~\ref{sep:septic-small-flag-degeneracy-length} の有限旗の場合で旗が $490$ 個未満なら，
+少なくとも一つの退化点で命題~\ref{sep:septic-small-flag-degeneracy-tangent} の
+八次接行列が特異である．
+旗と評価階数低下点が全て被約なら，そこで旗の階数条件を一次で破る接方向が存在する．
+\end{corollary}
+\begin{proof}
+命題~\ref{sep:septic-small-flag-degeneracy-length} により $Z$ に非被約点がある．
+前命題をその点に適用する．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
