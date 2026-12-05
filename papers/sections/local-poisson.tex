@@ -1812,6 +1812,86 @@ Corollary~\ref{loc:jordanian-boundary-line-rank-three-dual} で
 その直線積は $p$ の双対線の七乗に限られるため，矛盾する．
 \end{proof}
 
+\begin{proposition}[階数三の直線型における第二 pencil]
+\label{loc:jordanian-boundary-line-rank-three-pencil}
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} の階数三の仮定の下で，
+共通交点の双対線上の第二 pencil を $Z+uY$ と書く．第一 net と矢印基底を
+選んで，第一 net を $(J_4,\operatorname{diag}(0,1,2,3),I_4)$，
+第二 net を $(X,Y,Z)$ とできる．このとき
+\[
+                   \sum_{i=0}^3\rank(Z+iY)\le20 .
+\]
+特に第二 net は定階数六ではない．
+さらに第二 net が傾きに関して安定なら，pencil の一般階数は五または六である．
+一般階数が六なら，pencil は相異なる四つの一次正則 block と，
+最小指数一の左右の特異 block 一つずつからなる．
+正則 block の根はちょうど $0,1,2,3$ であり，
+$0\le i<3$ に対して
+\[
+             \ker(Z+iY)\xrightarrow{X}
+                   \operatorname{coker}(Z+(i+1)Y)
+\]
+は零である．さらにこの場合，トーラスの重みを $X$ が一だけ下げるように取ると，
+左特異 block の重みを $p$，右特異 block の重みを $q$ として
+$1\le q-p\le3$ であり，各正則 block の重みは $p+1$ または $q-1$ である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{loc:jordanian-boundary-line-rank-three} の証明で，
+第三矢印は可逆な対角行列で，その逆の対角成分は非零公差の等差数列であった．
+第三矢印を恒等行列に正規化し，第二矢印からその定数項を引いて公差で割り，
+第一矢印の Jordan 鎖の基底を選び直せば表示を得る．ここで $J_4e_i=e_{i+1}$
+（$i=0,1,2$）とする．従って縮約は対角 block が $Z+iY$，
+直下の block が $X$ である下三角 block 行列である．
+対角階数の和は全階数二十以下である．
+
+Corollary~\ref{loc:jordanian-boundary-line-rank-three-singular} により
+第二判別式は恒等的に零なので，pencil の一般階数 $r$ は六以下である．
+Kronecker 標準形の特異 block は常に一定階数であり，
+正則部分の大きさを $m$ とすると，
+相異なる点での階数落ちの和は正則部分の行列式の次数 $m$ 以下である．
+従って $m\ge4r-20$ である．
+pencil の左右の最小指数はそれぞれ $7-r$ 個ある．
+第二 net が安定なら最小指数零はどちらにもない．
+実際，右の指数零は $Y,Z$ の共通核直線を与え，
+その $X$ の像を取れば defect が非負の真部分表現になる．
+左の指数零は双対で同じ矛盾を与える．
+特異 block の一般階数は最小指数に等しいので
+$r\ge2(7-r)+m$ となり，$r\ge5$ である．
+$r=6$ の場合は $m=4$ で，左右の最小指数はいずれも一である．
+四点での階数落ちの和は四以上だが，$m=4$ なので，
+各点に一次の行列式の根が必要で，それぞれ階数は五である．
+このとき全階数は対角階数の和に等しい．
+隣接する二つの block の階数が対角の和を超えれば，
+残りの対角 block を加えた全階数も和を超える．
+よって各二段の block 消去で表示した誘導写像は零となる．
+
+最後にトーラスと冪単生成元を用いる．第一側の重みは $(1,0,0)$ なので，
+第二側では $Y,Z$ は次数零，$X$ は次数 $-1$ となるように
+頂点の重みを取れる．この正規化が整数重みを与えるのは，
+第一のトーラスの像が $\operatorname{diag}(t,1,1)$ のトーラス全体であり，
+頂点の射影トーラスは一般線形群へ持ち上がるためである．
+第二の両頂点における冪単生成元の持上げを $(P,Q)$ とすると，
+これらは次数一で，$PY=YQ$，$PZ=ZQ$，および符号を選んで
+$PX-XQ=Y$ を満たす．従って $(P,Q)$ は pencil の次数一の自己準同型である．
+Kronecker 標準形は各重みごとに取り，左特異 block と右特異 block の重みを
+それぞれ $p,q$ とする．相異なる根の正則 block 同士に非零射はない．
+また正則 block から左特異 block への射と右特異 block から
+正則 block への射は零である（最小指数一の二矢印の可換条件）．
+正則 block 上で $Y$ は非零であるから $PX-XQ=Y$ のその対角成分には，
+左特異 block からの $P$ または右特異 block への $Q$ が必要となる．
+従って正則 block の重みは $p+1$ または $q-1$ である．
+
+低い重みを順に加えた部分空間は三矢印の部分表現になる．
+左特異 block は次元 $(1,2)$，右特異 block は $(2,1)$ で，
+他の各 block の defect は零である．
+安定性により非自明で真の重みの切断では defect は負であるから，
+$p<q$ で，正則 block の重みは $[p,q]$ にある．
+全重みが一つだけなら $X=0$ となり $PX-XQ=Y$ に反するので，
+ここでは少なくとも二重みが存在する．
+もし $q-p>3$ なら，可能な重み $p,p+1,q-1,q$ の間に空隙があり，
+三矢印がその両側をつなげないので直和分解となり，Schur 性に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

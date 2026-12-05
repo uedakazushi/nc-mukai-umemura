@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.43 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.44 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -45,6 +45,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | Jordanian 境界の三本以上の直線因子 | `loc:jordanian-boundary-many-lines` | 両判別式が非零直線積で、一方が三本以上の異なる直線を持てば、反対側は第一でM⁴またはM³M′、第二でM⁷またはM⁶M′。Mは多数側の共通交点の双対線。 |
 | Jordanian 境界の階数三中心矢印 | `loc:jordanian-boundary-line-rank-three`, `loc:jordanian-boundary-line-rank-three-dual` | 第一側に三本以上あり中心矢印が階数三なら、単位成分はアフィン群で、第一四根は冪単群の固定方向を無限遠とする等差形。第二の非零直線積は七重直線。 |
 | トーラスの可逆矢印と Jordanian 七重直線 | `loc:torus-invertible-distinguished-arrow`, `loc:jordanian-boundary-line-rank-three-singular` | 異なる重みの唯一の矢印が可逆なら、重み分解から非スカラー自己準同型が出る。第一に三本以上あり中心矢印が階数三なら第二detは恒等的に零。第二が共通交点の双対七重直線なら単位成分は二次元冪単群。 |
+| 階数三の直線型の第二 pencil | `loc:jordanian-boundary-line-rank-three-pencil` | 第一の四根に対応する第二pencilの階数和は高々20。安定な第二netではpencil一般階数5または6。6なら左右最小指数一、四点で階数5、隣接連結写像は零。特異二因子の重み差1–3で正則因子の重みは二択。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
