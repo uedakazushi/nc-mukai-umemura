@@ -1030,6 +1030,39 @@ def check_quadratic_kernel_pairing():
     return (*ranks, rank(contraction), rank(contraction.col_join(extra)))
 
 
+def check_mixed_quadratic_connection():
+    """Verify the quotient lift and central residual in the transverse chart."""
+    d, e, r, s = sp.symbols("d e r s")
+    b = sp.Matrix([[0, 0], [0, 0], [0, 1]])
+    x = sp.eye(3)[:, :2]
+    y = sp.Matrix([[0, d], [1, e], [r, s]])
+    w, v0 = sp.eye(2)[:, 0], sp.eye(2)[:, 1]
+    v1 = sp.Matrix([s, -r])
+    v2 = sp.Matrix([-d*r, s-e*r])
+    assert (y*v1-x*v2).is_zero_matrix
+    assert (-y*v0+b*v2+d*x*w+e*y*w).is_zero_matrix
+    assert (x*v0-b*v1-y*w).is_zero_matrix
+    p = sp.Matrix(2, 2, sp.symbols("p:4"))
+    q = sp.Matrix(2, 2, sp.symbols("q:4"))
+    beta, gamma, alpha = sp.symbols("beta gamma alpha")
+    b_m = sp.Matrix([[0, beta], [0, gamma]])
+    a_m = alpha*sp.eye(2) + b_m
+    first, third = p*v2-q*v1, q*w-p*v0
+    second = -d*p*w-e*q*w+q*v0
+    u0, u2 = third, -first
+    remaining = second - (-a_m*u0+b_m*u2)
+    expected = b_m*(p*v2-q*v1)-d*p*w-e*q*w+q*v0+a_m*(q*w-p*v0)
+    assert (remaining-expected).applyfunc(sp.expand).is_zero_matrix
+    identity = sp.eye(2)
+    coefficients = (-d*(identity+r*b_m), (s-e*r)*b_m-a_m,
+                    a_m-e*identity-s*b_m, identity+r*b_m)
+    columns = (p[:, 0], p[:, 1], q[:, 0], q[:, 1])
+    expanded = sum((matrix*column for matrix, column in zip(coefficients, columns)),
+                   sp.zeros(2, 1))
+    assert (expanded-expected).applyfunc(sp.expand).is_zero_matrix
+    return len(v0)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1127,6 +1160,7 @@ def main(rational=False):
         'both_linear_middle_evaluation_residual_size_Q': check_both_linear_middle_evaluation_pivots(),
         'both_linear_final_extension_obstruction_cases_Q': check_both_linear_final_extension_obstruction(),
         'quadratic_kernel_pairing_ranks_Q': check_quadratic_kernel_pairing(),
+        'mixed_quadratic_connection_target_dimension_Q': check_mixed_quadratic_connection(),
         'AS': False,
     }, indent=2))
 
