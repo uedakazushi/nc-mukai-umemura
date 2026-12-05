@@ -13925,6 +13925,60 @@ $38$ 次元以上となる locus は次元 $178-2=176$ 以下である．
 従ってその第二 net の像の閉包は次元 $176-38=138$ 以下である．
 \end{proof}
 
+\begin{theorem}[滑らかな七次判別曲線の候補は小さい旗を持つ]
+\label{sep:septic-small-flag-necessary}
+滑らかな七次判別曲線を持つ第二 net $\beta$ に対し，
+安定四次第一 net $N$ が $\rank\kappa_{N,\beta}=20$ を満たすなら，
+$\beta$ は $(2,3)$ または $(3,4)$ の部分 net を持つ．
+\end{theorem}
+\begin{proof}
+いずれの部分 net もないと仮定する．
+$K_0=\ker\kappa_{N,\beta}\subset R\otimes C_0$ は八次元である．
+命題~\ref{sep:rank-three-reconstruction} により，非零テンソルの階数は三以上で，
+階数三のテンソルの第二側支持 $D$ は $(3,5)$ 部分 net $H_D$ を与える．
+まず，このような $D$ は判別曲線上のどの核直線とも交わらないことを示す．
+
+$p\in C_\beta$ と $0\ne d\in D\cap\ker\beta(p)$ が存在すると仮定する．
+$H_D(p)$ は階数を落とすので，
+命題~\ref{sep:rank-three-hom-bound} により復元部分の縮約は階数二十である．
+系~\ref{sep:rank-three-extension-at-drop} により，$w=p\otimes d\in W_D$ に対し，
+追加列を与える写像 $e^\sharp$ は $e^\sharp(w)=\lambda p$ を満たす．
+第一 net の source を $D^*\oplus\mathbb C$，target を $W_D^*$ として表示すれば，
+その双対の三矢印は $w$ をそれぞれ $p_b(d,\lambda)$ に送る．
+従って双対の第一 net は source の $\mathbb C w$ から
+target の $\mathbb C(d,\lambda)$ への $(1,1)$ 部分 net を持つ．
+安定な正方 net の双対も安定なので矛盾する．
+
+判別曲線上の核直線束を $\mathcal L\subset C_0\otimes\mathcal O_{C_\beta}$ とし，
+$\mathcal U=(C_0\otimes\mathcal O_{C_\beta})/\mathcal L$ と置く．
+任意の $p$ について $K_0$ の非零テンソルを $R\otimes\mathcal U_p$ へ射影した階数は
+三以上である．実際，階数が二以下になるには，もとのテンソルが階数三で，
+その第二側支持が $\mathcal L_p$ を含まなければならず，先の結論に反する．
+従って $C_\beta\times\operatorname{Gr}(2,R)$ 上で，
+$\mathcal Q$ を $R$ の普遍二次元商束とすると，自然な写像
+\[
+ K_0\otimes\mathcal O\longrightarrow \mathcal Q\boxtimes\mathcal U
+\]
+は各点で単射である．実際，さらに $R$ を二次元部分空間で割って零になるなら，
+$R\otimes\mathcal U_p$ でのテンソルの階数は二以下である．
+従って右辺の階数十二の束は階数四の商束を持ち，その第五 Chern 類は零である．
+
+一方，$d_\mathcal U=\deg\mathcal U$ とすると $d_\mathcal U>0$ である．
+核直線写像が定数なら，$C_\beta$ が平面を張るので三矢印に共通核ができる．
+従ってその $\mathcal O(1)$ の引き戻しの次数 $d_\mathcal U$ は正である．
+$\mathcal Q$ の Chern 根を $q_1,q_2$ とする．曲線上の正次数類の積は零なので，
+$c_5(\mathcal Q\boxtimes\mathcal U)$ を積分するには，$c_1(\mathcal U)$ と
+\[
+ \left[(1+q_1)^5(1+q_2)^6+(1+q_1)^6(1+q_2)^5\right]_4
+ =20c_1(\mathcal Q)^4+80c_1(\mathcal Q)^2c_2(\mathcal Q)+20c_2(\mathcal Q)^2
+\]
+の積を取ればよい．左辺はテンソル積の Chern 類で $c_1(\mathcal U)$ の係数を
+拾ったもので，添字四は四次成分を表す．
+$\operatorname{Gr}(2,4)$ で右辺の三つの単項式の次数はそれぞれ $2,1,1$ なので，
+第五 Chern 数は $140d_\mathcal U>0$ となる．
+これは第五 Chern 類の消滅に反する．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
