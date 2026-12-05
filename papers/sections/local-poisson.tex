@@ -4205,6 +4205,75 @@ $n=6,r=5$ では指数は二以下で，支持条件が成り立てば $m\le3$ �
 末端 Schur 性に反する．残る分割は表示した四つである．
 \end{proof}
 
+\begin{proposition}[階数を保つ拡大の次元下界]
+\label{loc:jordanian-boundary-sevenfold-extension-dimension}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-stable-constituents} の四分割で，
+非一次安定因子を $A$，その次元を $n$，一次因子の個数を $m=7-n$ とする．
+同時転置を許せば，第二 net $T$ は
+$0\to A\to T\to M\to0$ で表され，$M$ の因子はすべて一次因子 $x$ である．
+$r=\rank\kappa_A$，$s=\rank\kappa_M$ とすると，
+\[
+ nm-(4m+r-20)(4n+s-20)\le\dim\End(M).
+\]
+また $M\simeq x^{\oplus m}$ なら $m\le n$ が必要である．
+\end{proposition}
+\begin{proof}
+傾き零の半安定圏で，同型な一次因子 $x$ が $T$ の部分と商にともにあれば，
+非零の非スカラー自己準同型を得る．従って同時転置を許して $x$ を部分に持たないとできる．
+このとき単純部分は $A$ で，$A$ の重複度が一だからその部分は一意に復元される．
+$\Hom(M,A)=\Hom(A,M)=0$ であり，
+三矢印 Kronecker の Euler 形式から $\dim\Ext^1(M,A)=nm$ である．
+
+固定した両端 $A,M$ の拡大で，縮約階数は
+$r+s+\rank D_\xi$ である．ここで $\xi\in\Ext^1(M,A)$ とし，
+$D_\xi:\ker\kappa_M\to\operatorname{coker}\kappa_A$
+は包摂と射影で得られる connecting map である．
+これは block 消去による．拡大成分に線型であり，拡大を表す成分を
+基底変更で変えたときは核から余核への写像が変わらない．
+$e=20-r-s$ とすると候補点で $\rank D_\xi=e$ である．
+その近傍では $e$ 個の pivot を消去すると階数条件は
+$(4m-s-e)(4n-r-e)$ 個の成分の消滅で定まる．
+従ってこの階数層の局所次元は少なくとも
+$nm-(4m+r-20)(4n+s-20)$ である．
+
+末端条件は階数層で開で，固定第一関係に対し末端条件を満たす第二 net は
+有限個の同型類に限られる．一方，$A$ が一意に復元されるので，
+両端を固定した拡大で中間項の同型類が同じであることは
+$\operatorname{Aut}(A)\times\operatorname{Aut}(M)$ の同じ軌道にあることと同値である．
+$A$ は Schur で対角スカラーは拡大空間に自明に作用するから，
+各軌道の次元は高々 $\dim\End(M)$ である．これで不等式が従う．
+
+$M\simeq x^{\oplus m}$ なら，$\Hom(x,T)=0$ により境界写像
+$\Hom(x,M)\to\Ext^1(x,A)$ は単射である．
+始域は $m$ 次元，終域は Euler 形式により $n$ 次元だから $m\le n$ である．
+\end{proof}
+
+\begin{corollary}[小さい縮約階数を持つ拡大の排除]
+\label{loc:jordanian-boundary-sevenfold-extension-low-ranks}
+上の記号において次が成り立つ．
+\begin{enumerate}
+ \item 分割 $3+1+1+1+1$ では $s=9$，$\dim\End(M)\ge5$ である．
+ \item 分割 $6+1$ では $r\in\{17,18\}$ である．
+ \item 分割 $4+1+1+1$ で $r=11,s=6$ なら $M\simeq x^{\oplus3}$ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$M$ の組成因子は $x$ なので $s\ge2m$ である．
+また可逆矢印を恒等とすれば，残りの二矢印は同時上三角の冪零行列である．
+$M$ が非分裂ならこのうち一つは非零で，その中心化代数の次元は
+高々 $(m-1)^2+1$ である．実際，冪零の Jordan 分割の共役分割の
+平方和が中心化代数の次元であり，最大は $(m-1,1)$ で実現する．
+
+$n=3,m=4$ では $r=11$ により $s=8$ または $9$ である．
+$s=8$ なら命題の不等式は $\dim\End(M)\ge12$ を要求するが，
+非分裂なら十以下であり，分裂なら $m>n$ で矛盾する．
+$s=9$ では同じ不等式が $\dim\End(M)\ge5$ を与える．
+$n=6,m=1$ なら $s=2$，$r\ge16$，$r+s\le20$ である．
+$r=16$ なら不等式は $\dim\End(M)\ge6$ を要求し，一次因子では不可能である．
+最後に $n=4,m=3,r=11,s=6$ なら End の次元は少なくとも六である．
+非分裂の場合は五以下なので分裂する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
