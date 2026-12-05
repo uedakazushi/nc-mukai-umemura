@@ -6905,6 +6905,233 @@ $\dim\End M\ge12-(12+12-20)(16+6-20)=4$ を要求する．
 $\dim\End M=\dim\operatorname{Cent}(Z_M)=3$ であり矛盾する．
 \end{proof}
 
+\begin{lemma}[根零の正則部と左評価条件]
+\label{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded}
+左右指数一の安定 net の正則部が二次元または三次元で，
+根零の一次 block のみ，または長さ二の block 一つと残りは根零の一次 block からなるとする．
+二方向の交換する冪単持上げを持つなら，
+$B(\ker Y\cap Z^{-1}(\im Y))\subset\im(Y-Z)$ は成立しない．
+\end{lemma}
+\begin{proof}
+正則部の次元を $m$ と置く．
+順序を右特異，正則，左特異とし，特異 block の $Y,Z$ は右で
+$(1,0),(0,1)$，左でその転置，正則で $(-J,I_m)$ とする．
+可逆矢印の成分を
+\[
+ K=B_{LR}=\begin{pmatrix}k_{11}&k_{12}\\k_{21}&k_{22}\end{pmatrix},
+ \qquad S=B_{WR}=(s_1,s_2),\qquad H=B_{LW}=(h_1,h_2)^{\mathsf T},
+ \qquad T_0=B_{WW}
+\]
+と書く．右特異部の $Y$ の核は拡大条件の $K_0$ に含まれるため，
+その $B$ 像は $\im L_-$ に入り，左特異部で $k_{12}+k_{22}=0$ である．
+
+各方向 $M=\alpha Y+\beta Z$ の持上げを $(P,Q)$ とし，
+$p=P_{RW}$，$g=Q_{WL}$，$C=P_{WW}=Q_{WW}$，
+$w=Q_{RL}$ と書く．特異 block 上の誘導作用は零であり，
+intertwining 方程式は
+$Q_{RW}=(-pJ,p)^{\mathsf T}$，$P_{WL}=(-Jg,g)$，$P_{RL}=w^{\mathsf T}$ を与える．
+従って $PB-BQ=M$ の成分は
+\[
+ \begin{split}
+ CS&=-(-Jg,g)K,\qquad HC=-K\binom{-pJ}{p},\\
+ M_W&=[C,T_0]+(-Jg,g)H-S\binom{-pJ}{p},\\
+ (\alpha,\beta)&=pS+w^{\mathsf T}K,\qquad
+ (\alpha,\beta)^{\mathsf T}=-Hg-Kw .
+ \end{split}
+\]
+以下で方向を明示するときは $C_Y,C_Z,p_Y,p_Z,g_Y,g_Z$ と書く．
+
+まず $J=0$ とする．$\sigma=k_{22}\ne0$ なら
+$Cs_2=-\sigma g$，$h_2 C=-\sigma p$ であり，
+正則方程式は $\beta I_m=[C,T_0-s_2h_2/\sigma]$ となる．
+$M=Z$ で跡が矛盾するので $\sigma=0$，従って $K$ の第二列は零である．
+このとき $HC=0$，$ps_2=\beta$ で，正則方程式の跡は $h_2g=(m+1)\beta$ を与える．
+もし $k_{21}\ne0$ なら $Cs_1=-k_{21}g$ より $Hg=0$ となり，$M=Z$ に反する．
+従って $K$ の第二行も零となるが，このとき左特異の方程式は $h_2g=-\beta$ を与え，矛盾する．
+
+次に $J$ は階数一で $J^2=0$ とする．
+$C$ は $J$ と可換な冪零行列なので，$CJ=JC=0$ である
+（$C$ は一次元の $\im J$ に零で作用する）．
+もし $\sigma=k_{22}\ne0$ なら，$HC$ の式を右から $J$ 倍して $pJ=0$ を得る．
+また $CS$ の第二列は $Cs_2=-\sigma(I+J)g$ なので，左から $J$ を掛ければ $Jg=0$ となる．
+これらと $Cs_2=-\sigma g$，$h_2 C=-\sigma p$ により，
+$M=Z$ の正則方程式は再び交換子が恒等写像に等しくなる．
+従って $\sigma=0$ であり，$K$ の第二列は零である．
+もし $k_{21}\ne0$ なら $JCs_1=-k_{21}Jg=0$ より $Jg=0$ となり，
+$Cs_1=-k_{21}g$，$h_2 C=k_{21}pJ$ から $h_2g=-pJs_1$ となる．
+従って正則方程式の跡は $m\beta=-ps_2=-\beta$ となる．
+ゆえに $k_{21}=0$ である．
+このとき $Cs_1=k_{11}Jg$，$h_1C=k_{11}pJ$ なので
+$k_{11}(pJs_1-h_1Jg)=0$ である．
+しかし $h_2g=-\beta$，$ps_2=\beta$ より正則方程式の跡は
+$pJs_1-h_1Jg=(m+2)\beta$ であり，$k_{11}=0$ が従う．
+従って $K=0$ である．
+
+これで $S$ は単射，$H$ は全射で，$CS=HC=0$ がすべての方向で成り立つ．
+$m=2$ なら $S$ は同型なので $C_Y=0$ である．
+$m=3$ なら $C$ の線型包は $\Hom(W/\im S,\ker H)$ の一次元以下の空間に入る．
+非零方向で $C=0$ なら，正則矢印の階数は高々二なので
+（Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の計算），
+$C_Z\ne0$ で，零作用方向は $Y$ である．
+$C_Y=0$ とし，$\gamma=p_Yg_Y$ と置けば，同じ方程式から
+$2p_YJ=-\gamma h_2$，$2Jg_Y=\gamma s_2$ である．
+$\gamma\ne0$ なら $s_2$ が $\im J$ を張るため $p_Ys_2=0$ から $p_YJ=0$ となるが，
+$h_2\ne0$ なので矛盾する．従って $\gamma=0$，
+$J=s_2p_Y-g_Y h_2$ である．
+$m=2$ なら $Jg_Y=0$ により $g_Y\in\im J$ である．
+$m=3$ では持上げの交換関係から $C_Zg_Y=0$ であり，$\ker C_Z=\im S$ なので $g_Y\in\im S$ である．
+さらに $p_Yg_Y=0$ と $p_YS=(1,0)$ により $g_Y$ は $s_2$ の倍数である．
+この場合も $\im J=\mathbb C s_2=\mathbb C g_Y$ である．
+しかし $\im J\subset K_0$ なので，$Bg_Y\in\im L_-$ により
+左特異部分で $(h_1+h_2)g_Y=0$ が必要となり，$Hg_Y=(-1,0)^{\mathsf T}$ に反する．
+\end{proof}
+
+\begin{theorem}[Jordan 型 $(3,1)$ における分割 $6+1$ の排除]
+\label{loc:jordanian-boundary-three-lines-j31-six-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の状況で，
+第二 net の安定因子の次元分割は $4+1+1+1$ または $5+1+1$ に限られる．
+\end{theorem}
+\begin{proof}
+命題~\ref{loc:jordanian-boundary-three-lines-j31-six-extension} の二形は，
+前補題の条件によりともに排除される．
+\end{proof}
+
+\begin{proposition}[分割 $5+1+1$ の一次因子部分と拡大次元]
+\label{loc:jordanian-boundary-three-lines-j31-five-extension}
+分割 $5+1+1$ を考え，$0\to M\to T\to A\to0$ とする．
+$M=x^{\oplus 2}$，$\rank\kappa_A=16$ が必要である．
+連結写像 $\Gamma_x:\Ext^1(A,x)\to\Hom(\ker\kappa_A,\operatorname{coker}X)$
+について $d=\dim\ker\Gamma_x$ と置くと，$d=2$ であり，
+$A$ の正則部は根零の長さ二の block 一つ，または長さ一の block 二つに限られる．
+\end{proposition}
+\begin{proof}
+$A$ が一意な安定商なので，$M$ は中間項から復元され，
+同型な中間項は $\operatorname{Aut}(M)\times\operatorname{Aut}(A)$ の同じ拡大軌道に属する．
+非分裂の $M$ は二次元で $\dim\End M=2$ だから，この軌道の次元は高々二である．
+$M$ が非分裂の場合，$x\subset M$ を通る拡大類
+$\Ext^1(A,x)\to\Ext^1(A,M)$ の像に実際の拡大類は属さない．
+実際，その像にあれば $M\to x$ による押出しが分裂し，
+$T$ から $x$ への非零商が生じて Schur 性に反する．
+また $\Hom(A,x)=0$ によりこの写像は単射である．
+
+$Y_M\ne0$ と仮定する．$Y_M$ を二次元の非零冪零行列に取ると $Z_M=\lambda Y_M$ で，
+$\kappa_M$ の対角は二つの $X$，拡大成分は $I+\lambda D$ である．
+$\ker X=\langle e_1,e_2-e_3\rangle$，$\im X=\langle e_1,e_2\rangle$ であり，
+$D(\ker X)\subset\im X$ である．
+従って $\operatorname{coker}X\to\operatorname{coker}\kappa_M$ の
+socle からの写像は第三座標の直線を殺す．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-six-extension} の拡大行 $(0,z)$ は
+$\Gamma_x$ で第三座標にしか値を持たないので，
+$M$ への拡大の連結写像は全て零となる．
+自明な方向は $tY=0$ のときの $z=tZ$ である．
+共通左核が零なので，この部分空間の拡大類での次元は $\rank Y$ である．
+五次元安定商は一般階数四，指数 $(1,1)$，正則部二次元なので
+$\rank Y\ge2$ である．従ってこれらの方向と実際の拡大類を張ると
+三次元以上の空間が得られる．実際の拡大類の近傍で，
+この空間のうちその方向の係数を非零に保てば
+連結写像の階数と全縮約階数は変わらない．
+末端条件の開性と同型軌道の次元上界二に反する．
+よって $Y_M=0$ である．
+
+$M$ が非分裂なら，今度は $\ker\Gamma_x$ からの拡大類が連結写像を変えない．
+前段と同様に $d+1\le2$ が必要である．
+一方命題~\ref{loc:jordanian-boundary-three-lines-j31-six-extension} と同じ次元計算で
+$d\ge 2r_0+h_0-5$ となる．ここで $r_0=\rank Y$，
+$h_0$ は $A$ の根零の正則一次 block の個数である．
+正則部二次元では右辺は常に一以上で，
+一にできるのは根零の長さ二の block 一つ，または根零の長さ一の block 二つだけである．
+
+最後に $M=x^{\oplus2}$ とする．拡大を $(\xi_1,\xi_2)\in\Ext^1(A,x)^2$ で書く．
+両成分は一次独立である．従属なら $M\to x$ のある非零行による押出しが分裂し，
+上と同様に Schur 性に反する．
+$\rank\kappa_A=16$ なら $\rank\kappa_M=4$ と合わせて連結写像は零なので，
+$d\ge2$ である．$d>2$ なら $\ker\Gamma_x^2$ 内での
+独立な組の近傍は次元 $2d>4$ であり，$\operatorname{Aut}(M)$ の次元四と有限性に反する．
+従って $d=2$，特に $2r_0+h_0-5\le2$ から $r_0\le3$ である．
+$\rank\kappa_A=15$ なら連結写像は階数一である．
+二成分をそれぞれ $\ker\Gamma_x$ の方向へ変位させても連結写像自体は一定で，
+その変位空間の次元は $2d$ である．
+この写像を固定する $G\in\operatorname{GL}_2$ は，
+$\operatorname{coker}X\otimes\mathbb C^2$ にある非零の像を点ごとに固定する．
+従って $\mathbb C^2$ の少なくとも一つの非零ベクトルを固定し，
+そのような $G$ の空間は次元高々二である．
+同型軌道と末端の有限性から $2d\le2$ を得る．
+先の下界と合わせて $d=1$ となる．
+
+これら $d=1$ の場合は $2r_0+h_0-5=1$ で，
+正則部は根零の長さ二の block 一つ，または根零の長さ一の block 二つである．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-six-extension} で用いた
+階数保存の行 $(0,z)$ の空間とその商の計算は五次元にも適用できる．
+$\operatorname{row}Y$ 由来の類だけで $\ker\Gamma_x$ を張るため，
+$z\in\ker_{\mathrm{left}}L_-$ からの類はそれ以上の方向を与えない．
+従って $B(K_0)\subset\im L_-$ が必要である．
+これは補題~\ref{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded} に反する．
+
+残る $d=2$ で，$A$ の正則部が根零と根 $\lambda\ne0$ の一次 block に
+分かれると仮定する．このとき $2r_0+h_0-5=2$ だから，
+同じ拡大行の議論により $B(K_0)\subset\im L_-$ が必要となる．
+補題~\ref{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded}
+の block の記号を使う．$K$ の第二列 $v$ は $(-\sigma,\sigma)^{\mathsf T}$ である．
+$J=\operatorname{diag}(0,\lambda)$ と可換な冪零作用は零なので $C=0$ である．
+もし $v\ne0$ なら $(L,W)$ 方程式 $KQ_{RW}=0$ の根零の列から $p_0=0$，
+$(W,R)$ 方程式 $P_{WL}K=0$ の根零の行から $g_0=0$ が従う．
+このとき $Z$ の正則方程式の根零の対角成分は零となり，矛盾する．
+従って $v=0$ である．
+
+$k_{21}\ne0$ なら $P_{WL}K=0$ から $g_0=0$ となり，
+$Z$ の根零の対角成分は $-s_{2,0}p_0=1$ を与える．
+一方 $ps_2=1$ なので $p_\lambda s_{2,\lambda}=2$ である．
+しかし $KQ_{RW}=0$ の根 $\lambda$ の列は
+$-\lambda K_1 p_\lambda=0$（$K_1$ は $K$ の第一列）となり矛盾する．
+よって $k_{21}=0$ である．$k_{11}\ne0$ なら同じ列から $p_\lambda=0$，
+$P_{WL}K=0$ から $g_\lambda=0$ となり，$Z$ の根 $\lambda$ の対角成分が矛盾する．
+従って $K=0$ である．
+$Y$ の零作用方程式から $\gamma=p_Yg_Y\ne0$（零なら $J^3=0$）かつ
+$2Jg_Y=\gamma s_2,\ 2p_YJ=-\gamma h_2$ なので，
+$s_2,h_2$ はともに根 $\lambda$ にのみ成分を持つ．
+すると $Z$ の正則方程式の根零の対角成分は零であり，矛盾する．
+\end{proof}
+
+\begin{corollary}[分割 $5+1+1$ における中間項の pencil]
+\label{loc:jordanian-boundary-three-lines-j31-five-middle-pencil}
+前命題の状況で第二 net $T$ の pencil の一般階数は五，右最小指数は $(0,0)$ で，
+正則根は零のみである．安定商の正則部が一次 block 二つなら，
+左最小指数は $(1,1)$ で，中間項の正則部は一次 block 三つである．
+安定商の正則部が長さ二の block 一つなら，
+左最小指数と中間項の正則部はそれぞれ $(1,1)$ と長さ二・一，
+または $(1,2)$ と長さ一・一のいずれかである．
+\end{corollary}
+\begin{proof}
+前命題の二形では $2r_0+h_0-5=1$ なので，
+$\operatorname{row}Y$ 由来の拡大行 $(0,z_1)$ は一次元の部分を張る．
+左評価条件の補題~\ref{loc:jordanian-boundary-three-lines-j31-left-evaluation-excluded}
+により，$\ker_{\rm left}L_-$ の非零行 $\ell_-$ について
+$\ell_- B K_0\ne0$ である．従って $(0,\ell_- B)$ はその一次元と独立である．
+実際，これが $\operatorname{row}Y+(\ker_{\rm left}Y)Z$ に入ることは
+$K_0$ を殺すことと同値である．
+$d=2$ なのでこれらを用いて拡大の二行を選べる．
+
+系~\ref{loc:jordanian-boundary-three-lines-j31-six-middle-pencil} の同じ coboundary 計算で，
+$z_1$ は右指数一の block 上の $(1,0)$ に取れる．
+従って二つの一次因子終点のうち $z_1$ に対応する方を残し，他方の行を削除すると，
+もとの右特異 block は根零の長さ二の正則 block へ変わる．
+この行削除後の pencil は，もとの安定商の正則部と左特異 block も持つので，
+一般階数は五で，零以外の根はない．元の pencil は五本の有効な始点列しかないため，
+一般階数は五であり，零以外で階数は落ちない．
+二つの一次因子始点が右の共通核を張るので，右最小指数は $(0,0)$ である．
+
+左共通核があると仮定し，二つの一次因子終点における係数を $\alpha_1,\alpha_2$，
+商終点における残りの行を $t$ と書く．
+両矢印を殺す条件は $tY=0$ と
+$\alpha_1 z_1+\alpha_2\ell_- B+tZ=0$ である．
+拡大類の独立性により $\alpha_1=\alpha_2=0$ となり，
+商は安定なので $t$ も零である．従って左指数は二つとも正である．
+$Y$ 矢印の階数は商の階数 $r_0$ に等しいので，根零の正則 block は $5-r_0$ 個である．
+$r_0=2$ なら三つであり，二つの正の左指数と合わせて一般階数五を使い切る．
+$r_0=3$ なら二 block であり，正則部の大きさは二または三である．
+これが表示の組合せを与える．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

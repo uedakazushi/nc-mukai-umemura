@@ -596,6 +596,38 @@ def check_extension_rows_and_small_primary():
     print(f"{count} exact extension-row tests and 64 small primary contractions checked")
 
 
+def check_left_evaluation_equations():
+    for size in (2, 3):
+        for jordan in (sp.zeros(size), sp.eye(size)[:, 0] * sp.eye(size)[1, :]):
+            k11, k21, sigma = sp.symbols("k11 k21 sigma")
+            cross = sp.Matrix([[k11, -sigma], [k21, sigma]])
+            p = sp.Matrix(1, size, sp.symbols(f"p:{size}"))
+            g = sp.Matrix(size, 1, sp.symbols(f"g:{size}"))
+            s = sp.Matrix(size, 2, sp.symbols(f"s:{2 * size}"))
+            h = sp.Matrix(2, size, sp.symbols(f"h:{2 * size}"))
+            p_wl = (-jordan * g).row_join(g)
+            q_rw = (-p * jordan).col_join(p)
+            wr = -p_wl * cross
+            lw = -cross * q_rw
+            assert (wr[:, 1] + sigma * (sp.eye(size) + jordan) * g).expand().is_zero_matrix
+            assert (lw * jordan + cross[:, 1] * p * jordan).expand().is_zero_matrix
+            term = p_wl * h - s * q_rw
+            assert sp.expand(sp.trace(term) + (h * jordan * g)[0] - (h * g)[1]
+                             - (p * jordan * s)[0] + (p * s)[1]) == 0
+
+    x = sp.zeros(4)
+    x[0, 1] = x[0, 2] = x[1, 3] = 1
+    d = sp.diag(1, -1, 0, 0)
+    d[2, 3] = 1
+    parameter = sp.Symbol("parameter")
+    contraction = x.row_join(sp.eye(4) + parameter * d).col_join(sp.zeros(4).row_join(x))
+    e3 = sp.eye(8)[:, 2]
+    e4 = sp.eye(8)[:, 3]
+    assert contraction.row_join(e3).rank() == contraction.rank()
+    assert contraction.row_join(e4).rank() == contraction.rank() + 1
+    print("Exact left-evaluation block identities and primary socle map checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -611,3 +643,4 @@ if __name__ == "__main__":
     check_rank_five_singular_blocks()
     check_zero_root_and_j31_constituent()
     check_extension_rows_and_small_primary()
+    check_left_evaluation_equations()
