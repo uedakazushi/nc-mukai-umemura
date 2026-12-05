@@ -1,10 +1,12 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.58
+2026-12-05 / v0.59
 
 ## 1. 現行証明と今回の検証範囲
 
 以下は現行結果の検証状態であり、保持する全計算を今回再実行したという意味ではない。
+
+v0.59では定理19.56を追加した。verify_regular_jordanian.pyのcheck_four_lines_two_lines_two_generator_weightsを対象実行し、縮約階数20と両立する全43配分で重み1のPetri単射性が破れることを整数演算で検算した。LuaLaTeX・latexmkで239頁とSyncTeXを生成し、最終ログと217–218頁の組版を確認した。形式証明器は未実施。
 
 v0.58では系19.55を追加した。verify_regular_jordanian.pyのcheck_four_lines_two_lines_one_generatorを対象実行し、全600候補を有理数と有理函数体上で検算した。144候補の縮約階数21、他456候補の末端Petri階数の上限38を確認した。LuaLaTeX・latexmkで238頁とSyncTeXを生成し、最終ログと216–217頁の組版を確認した。形式証明器は未実施。
 

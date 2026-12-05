@@ -2996,6 +2996,72 @@ $2,2$ で一辺欠くなら二頂点の選択六通りと欠く辺の選択四�
 必要な階数五十に反する．
 \end{proof}
 
+\begin{theorem}[第一が四直線で第二が二直線の Jordanian AS 境界の排除]
+\label{loc:jordanian-boundary-four-lines-two-lines-excluded}
+第一判別式が相異なる四直線の積で，第二判別式が非零かつ一つの直線の冪でない
+Jordanian AS 境界点は存在しない．
+\end{theorem}
+\begin{proof}
+Corollary~\ref{loc:jordanian-boundary-four-lines-two-lines-monogenic-excluded} により，
+六次元の正則加群を与える代数の次数一部分は二次元である．
+この代数は次数一で生成され，次数零は一次元なので，
+Hilbert 函数は $(1,2,3)$，$(1,2,2,1)$，$(1,2,1,1,1)$ に限られる．
+実際，次数二は非零で次元高々三である．次数二が一次元で $ab$ がその生成元なら，
+$a,b$ を次数一として $(ab)c=a(bc)$ により次数三も高々一次元である．
+また途中で零となった次数以降は全て零なので，表示のほかに可能性はない．
+
+Hilbert 函数を $h=(h_0,h_1,\ldots)$ とし，
+第一の両頂点の重みを昇順に並べた列を $w$ とする．
+第二の六次元部分では source の重みを $i+1$ に $h_i$ 個，
+target の重みを $i$ に $h_i$ 個とし，残る一次因子 $z$ は両頂点で重み零とする．
+この選び方は Proposition~\ref{loc:jordanian-boundary-four-lines-two-lines-cyclic}
+で $u$ が巡回生成元であることから従い，縮約は重みを保つ．
+縮約の source と target の重み $j$ の次元をそれぞれ $c_j,f_j$，
+その重み部分の階数を $r_j$ と書く．
+第一で $X$ が重み $i$ から $i+1$ へ送る成分の階数を $b_i$，
+重み $j$ の重複度を $m_j$ とする．このとき
+\[
+ m_j+\sum_i b_i h_{j-i-1}\ \,\le r_j\le\min(c_j,f_j),
+                 \qquad \sum_j r_j=20
+\]
+である．範囲外の $h$ の成分は零とする．
+左の不等式は，$z$ の一次因子の階数 $m_j$ に，
+六次元部分における $X\otimes I_6$ の各重みの階数を加えたものである．
+実際，六次元部分の source を第一側の重み $i$ の順に並べ，
+target ではそれに対応する重み $i+1$ の部分から $X$ の pivot を選ぶと，
+$D\otimes Y$ と $I\otimes Z$ はより低い第一重みへ入るため，
+選んだ小行列は block 三角となる．
+
+Schur 性の下で
+$\Ext^1_{\mathrm{Kr}_3}(T,T)$ の重み一の次元 $a_1$ は，
+三矢印の重み一変位の次元から両頂点の重み一の基底変更の次元を引いたものである．
+重み一にスカラー自己準同型はない．
+ここで矢印の変位の重みは，第二の target 重みから source 重みを引き，
+$x$ 矢印だけ一を加えた値である．
+従って $a_1$ は上の三 Hilbert 函数の順に $1,3,5$ となる．
+Lemma~\ref{ptd:petri} の単射性は重み一でも成立するので，
+\[
+                    a_1\le\sum_j(c_j-r_j)(f_{j+1}-r_{j+1})
+\]
+が必要である．
+
+第一の標準形から，$(w;b)$ の候補は表の五列だけである．
+先の階数不等式を満たす配分 $r_j$ の個数と，
+その配分上での右辺の最大値を順に対として記すと，次の表を得る．
+空集合は横線で表す．
+\[
+\begin{array}{c|ccccc}
+ h & (0111;1)&(0001;1)&(0011;1)&(0011;2)&(0112;1,1)\\ \hline
+ (1,2,3)     & -&-&-&-&(1,0)\\
+ (1,2,2,1)   & (1,0)&(1,0)&(1,0)&(1,0)&(3,0)\\
+ (1,2,1,1,1) & (4,3)&(4,2)&(13,4)&(6,4)&(8,3)
+\end{array}
+\]
+表は重みごとの整数範囲の有限列挙であり，
+\texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
+最大値は各行で $a_1$ 未満なので，いずれも単射性に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

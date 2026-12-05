@@ -913,6 +913,49 @@ def check_four_lines_two_lines_one_generator():
         assert results == expected, (ratio, results)
 
 
+
+def check_four_lines_two_lines_two_generator_weights():
+    """Compare the weight-one Petri dimensions for every possible block rank."""
+    first_types = [
+        ((0, 1, 1, 1), (1,)),
+        ((0, 0, 0, 1), (1,)),
+        ((0, 0, 1, 1), (1,)),
+        ((0, 0, 1, 1), (2,)),
+        ((0, 1, 1, 2), (1, 1)),
+    ]
+    expected = {
+        (1, 2, 3): (1, [(0, None)]*4+[(1, 0)]),
+        (1, 2, 2, 1): (3, [(1, 0)]*4+[(3, 0)]),
+        (1, 2, 1, 1, 1): (5, [(4, 3), (4, 2), (13, 4), (6, 4), (8, 3)]),
+    }
+    for hilbert, (expected_ext, expected_rows) in expected.items():
+        graded = [i for i, dimension in enumerate(hilbert) for _ in range(dimension)]
+        source, target = [i+1 for i in graded]+[0], graded+[0]
+        arrows = sum(f-c+d == 1 for f, c, d in product(target, source, (1, 0, 0)))
+        gauge = sum(a-b == 1 for a, b in product(source, repeat=2))
+        gauge += sum(a-b == 1 for a, b in product(target, repeat=2))
+        ext = arrows-gauge
+        assert ext == expected_ext
+
+        for (weights, shift_ranks), expected_row in zip(first_types, expected_rows):
+            c = Counter(i+j for i, j in product(source, weights))
+            f = Counter(i+j for i, j in product(target, weights))
+            lower = Counter(weights)  # The contraction of the scalar z quotient.
+            for i, rank in enumerate(shift_ranks):
+                for j, dimension in enumerate(hilbert):
+                    lower[i+j+1] += rank*dimension
+            grades = sorted(c.keys() | f.keys())
+            dimensions = []
+            for ranks in product(*(range(lower[w], min(c[w], f[w])+1) for w in grades)):
+                if sum(ranks) != 20:
+                    continue
+                kernel = {w: c[w]-rank for w, rank in zip(grades, ranks)}
+                cokernel = {w: f[w]-rank for w, rank in zip(grades, ranks)}
+                dimensions.append(sum(k*cokernel.get(w+1, 0) for w, k in kernel.items()))
+            assert (len(dimensions), max(dimensions, default=None)) == expected_row
+            assert all(dimension < ext for dimension in dimensions)
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -927,6 +970,7 @@ def main(repo_root):
     check_rank_three_line_repeated_three_factor()
     check_rank_three_line_last_partition()
     check_four_lines_two_lines_one_generator()
+    check_four_lines_two_lines_two_generator_weights()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -1046,6 +1090,7 @@ def main(repo_root):
         'rank_three_line_repeated_three_factor_excluded':True,
         'rank_three_line_last_partition_excluded':True,
         'four_lines_two_lines_one_generator_cases_excluded':600,
+        'four_lines_two_lines_two_generator_weight_distributions_excluded':43,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

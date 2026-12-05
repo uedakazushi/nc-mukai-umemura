@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.58 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.59 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -61,6 +61,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四直線と二直線のJordanian境界 | `loc:jordanian-boundary-four-lines-two-lines-normal-form`, `loc:jordanian-boundary-four-lines-two-lines-second-weights` | 第一は固有値±1,±ρ（ρ=7,2,13/11）、中心矢印は連結な二群間または(1,2,1)型。第二の階数6矢印の核・余核は同重み、全重みは高々七。 |
 | 四直線と二直線の第二netの巡回性 | `loc:jordanian-boundary-four-lines-two-lines-cyclic` | 転置を許せば第二は六次元次数付き代数の左正則加群と商zの拡大。六次部分の縮約階数16。次数一が一次元ならY=J₆、Z=−dᵢJ₆の四比。 |
 | 四直線と二直線の一生成元型の排除 | `loc:jordanian-boundary-four-lines-two-lines-monogenic-excluded` | 600候補のうち144は縮約階数21、他は末端Petri階数≤38。完全支持の一変数族では有理函数体から全階数20特殊値に上界が及ぶ。 |
+| 四直線と二直線のJordanian AS境界の全排除 | `loc:jordanian-boundary-four-lines-two-lines-excluded` | 二生成元型のHilbert函数は三種。縮約階数20の重み別配分43通りは全て重み一のPetri単射性に反する。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
