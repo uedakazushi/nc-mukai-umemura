@@ -1374,6 +1374,26 @@ def check_three_span_fixed_first_row():
     return 2
 
 
+def check_three_four_middle_extension():
+    """Check the gauge image and the first-row functional on the middle extension."""
+    u, d, v, e, r, s = sp.symbols("u d v e r s")
+    j = sp.Matrix([[u,d],[v,e]])
+    xi = sp.Matrix([[1,0]])
+    a, b = j.det(), -j.trace()
+    h0 = -j[:,0].T
+    eta = b*xi-h0
+    assert eta == sp.Matrix([[-e,v]])
+    assert (eta*j.T).applyfunc(sp.expand) == sp.Matrix([[-a,0]])
+    k = sp.Matrix(sp.symbols("k:2"))
+    gauge_y = sp.Matrix([[u,v,0],[d,e,0]])*k.col_join(sp.zeros(1,1))
+    assert gauge_y == j.T*k
+    q = sp.Matrix(sp.symbols("q:2"))
+    h = sp.Matrix.hstack(h0,sp.Matrix([[-s,r]]),(j*sp.Matrix([-s,r])).T)
+    actual = b*xi*q-h*q.col_join(sp.zeros(4,1))
+    assert (actual-eta*q).applyfunc(sp.expand).is_zero_matrix
+    return eta.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1481,6 +1501,7 @@ def main(rational=False):
         'four_four_mixed_obstruction_cases_Q': check_four_four_mixed_obstruction(),
         'four_four_double_rank_two_cases_Q': check_four_four_double_rank_two(),
         'three_span_fixed_first_row_conditions_Q': check_three_span_fixed_first_row(),
+        'three_four_middle_extension_target_dimension_Q': check_three_four_middle_extension(),
         'AS': False,
     }, indent=2))
 

@@ -6510,6 +6510,86 @@ $M\to U$ が $3+2$，$W\to M$ が $3+4$，$W\to U$ が $9+8$ で，計二十九�
 これに第一拡大行を適用すると，$M=(0,s,t)$ 上の値 $as^2+bst+ct^2$ が零になる．
 \end{proof}
 
+\begin{proposition}[張り $(3,4)$ の残余で中央直前の拡大は非分裂]
+\label{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle}
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-maximal-quotient} の状況で，
+$M=(0,1,0)$，第一拡大行を $(a,b,c)=(0,b,1)$ に取る．
+補題~\ref{sep:quadratic-three-span-fixed-first-row} の部分標準形の $J$ は
+\[
+ J=\begin{pmatrix}-b&d\\0&0\end{pmatrix}\ne0,\qquad r\ne0
+\]
+に限られる．さらに $M$ の $U$ による拡大は非分裂である．
+指定評価連結が零のこの拡大空間は一次元であり，
+指定矢印及び $x_*$ 矢印の非対角成分を零として，
+$y_*$ 矢印の非対角列を $\mathbb C^2/\im J^{\mathsf T}$ の非零類で表せる．
+\end{proposition}
+\begin{proof}
+係数 $y_*$ を $M$ の零直線上で $p$ と独立に取り，
+$x_*$ を一般に選ぶと，$M(x_*)\ne0$ かつ $U(x_*)^{\mathsf T}$ の誘導二次評価は可逆である．
+この選択で $c\ne0$ にできることも補題の証明と同じである．
+$M$ と第一拡大行を規格化すると $M=(0,1,0)$，$a=0,c=1$ である．
+$J$ のトレースは $-b$，行列式は零である．
+$J=0$ なら $U$ の全二次小行列式は係数 $x$ で割れるので矛盾する．
+従って $J$ の階数は一である．
+同補題の記号で
+\[
+ \xi=e_1^*,\qquad
+ h_0=-(Je_1)^{\mathsf T},\qquad
+ h_1=(-s,r),\qquad h_2=(J(-s,r)^{\mathsf T})^{\mathsf T}
+\]
+と置く．このとき $h\kappa_{T,U}=\xi r_U$ であり，
+$r_U(z)=bY_Uz_1+Y_Uz_2$ である．$\eta=b\xi-h_0$ と書く．
+
+まず $M$ の $U$ による拡大が分裂すると仮定する．
+この場合 $\beta$ は $W$ の $U\oplus M$ による拡大であり，
+$W$ から $U$ への非対角成分を $(0,P,Q)$ と規格化できる．
+指定矢印でのこの規格化が可能なのは $W(p)$ が単射だからである．
+$W$ の $M$ による拡大の指定非対角成分も同時に零にできる．
+$\Ext^1(W,U)$ は $\chi(W,U)=-1$ と $\Hom(W,U)=0$ により一次元であり，
+候補のこの成分は非零である．零なら $U$ は $\beta$ の直和因子になるからである．
+
+$v=(v_0,v_1,v_2)$ を $\ker\kappa_{T,W}$ の生成元とする．
+縮約連結が零なので $v$ は全体へ持ち上がる．
+$U\oplus M$ が分裂しているため，持ち上げの $U$ 成分と
+第一連結条件の $U$ への射影は $W$ の $U$ による拡大だけで決まる．
+定理~\ref{sep:both-zero-rank-four-quadratic-three-five-excluded} と同じ消去により
+\[
+ h_0Pv_2-h_2Pv_0+\eta Qv_1+\xi Qv_2+h_1Qv_0=0
+\]
+となる．この式は分裂代表で零なので一次元の拡大空間へ降りる．
+非零拡大がこの式を満たせば，任意の $P,Q$ で零になる．
+
+ここで $v_0,v_1,v_2$ の張る空間は少なくとも二次元である．
+この次元は係数基底に依らず，命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の標準形で確認できる．
+例えば定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded} の
+被約型の第一チャートで $t=0$，接ベクトル型の各チャートで $t=0$ とすれば，
+縮約核の三成分は順に $(-e_2,e_1,e_3)$，
+$(-e_1-me_2,0,e_2)$，$(-e_2,0,e_1)$ に取れる．
+ここでは核テンソルの階数を計算するため係数基底だけを選び直している．
+
+上の残余式で $P=0$ とすると，$v_0=0$ なら $v_1,v_2$ は独立なので
+$\xi=0$ となり矛盾する．よって $v_0\ne0$ である．
+$\eta=0$ なら $J$ の第二行が零であり，$r\ne0$ なので $\xi,h_1$ は独立である．
+従って $P=0$ の式から $v_0=v_2=0$ となり矛盾する．
+$\eta\ne0,\ h_0\ne0$ なら $Q=0$ の式から $v_2$ は $v_0$ の倍数である．
+よって $v_1$ は $v_0$ と独立であり，$P=0$ の式は $\eta=0$ を要求して矛盾する．
+残る $\eta\ne0,\ h_0=0$ では $Je_1=0$ なので $r\ne0$，
+かつ $b\ne0$ なので $Je_2\ne0$ である．
+よって $h_2^{\mathsf T}=rJe_2\ne0$ であり，$Q=0$ の式から $v_0=0$ となり矛盾する．
+これで分裂は排除された．
+
+実際の非分裂な $M$ の $U$ による拡大 では，評価連結が零なので
+非対角成分を $(0,0,q)$ と規格化できる．
+指定係数を零にした後，終点分裂変更で $x_*$ の成分を消せばよい．
+残る分裂変更の始点成分は $\ker U(p)$ にあり，$q$ の変化は $\im J^{\mathsf T}$ に一致する．
+よって主張の拡大空間を得る．
+$M$ の縮約核 $(0,1,0)$ を持ち上げたときの $U$ 側残余は $\eta q$ である．
+$\eta=(-e,v)$ は $J^{\mathsf T}$ の像を殺す．実際，$\operatorname{tr}J=-b$ と $\det J=0$ なので
+$\eta J^{\mathsf T}=0$ である．
+$q$ はこの像を法として非零で，商は一次元なので $\eta q=0$ なら $\eta=0$ である．
+従って $J$ の第二行は零となり，原始性から $r\ne0$ となる．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
