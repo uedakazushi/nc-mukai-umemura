@@ -1436,6 +1436,40 @@ def check_linear_side_deformation():
     return len(v0)
 
 
+def check_two_three_pairing_jordan_types():
+    """Check the contraction certificates for the three non-rank-one types."""
+    q = sp.Matrix(sp.symbols("q:3"))
+    r = sp.Matrix(sp.symbols("r:3"))
+    t = sp.Symbol("t")
+    cubic = [(i,j,3-i-j) for i in range(4) for j in range(4-i)]
+    quadratic = [(i,j,2-i-j) for i in range(3) for j in range(3-i)]
+    operators = (
+        sp.diag(0,1,t),
+        sp.Matrix([[0,1,0],[0,0,0],[0,0,1]]),
+        sp.Matrix([[0,1,0],[0,0,1],[0,0,0]]),
+    )
+    rows = [1,2,4,5,6,7,8,12,14,15,16,17,18,21,24,25,26,28]
+    ranks = []
+    for index, operator in enumerate(operators):
+        dual = sp.Matrix.hstack(q,r,operator*q).det()
+        coefficients = []
+        for i,j in ((1,2), (2,0), (0,1)):
+            pairing = sp.Poly(dual*(q[i]*r[j]-q[j]*r[i]), *q, *r)
+            coefficients.append(sp.Matrix(10,6,lambda u,w:
+                pairing.coeff_monomial(cubic[u]+quadratic[w])))
+        a,b,c = coefficients
+        zero = sp.zeros(10,6)
+        contraction = sp.BlockMatrix([[zero,-c,b],[c,zero,-a],[-b,a,zero]]).as_explicit()
+        if index == 0:
+            minor = contraction[rows,:].det(method="domain-ge")
+            assert sp.expand(minor-27*t**6*(t-1)**5) == 0
+            ranks.append(contraction.cols)
+        else:
+            ranks.append(rank(contraction))
+    assert ranks == [18,18,18]
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1546,6 +1580,7 @@ def main(rational=False):
         'three_four_middle_extension_target_dimension_Q': check_three_four_middle_extension(),
         'three_four_final_deformation_coefficients_Q': check_three_four_final_deformation(),
         'linear_side_deformation_coefficient_dimension_Q': check_linear_side_deformation(),
+        'two_three_pairing_jordan_contraction_ranks_Q': check_two_three_pairing_jordan_types(),
         'AS': False,
     }, indent=2))
 

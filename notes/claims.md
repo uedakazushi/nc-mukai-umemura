@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.67 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.68 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -164,6 +164,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 両二次核の張り(3,4)で中央直前の拡大は非分裂 | `sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle` | 分裂なら商縮約核のテンソル階数が二以上となることと残余式が矛盾する。非分裂なら部分の誘導行列Jの第二行が零で，評価を保つ中央拡大は一次元。 |
 | 指定点階数4の両二次核を全排除 | `sep:both-zero-rank-four-both-quadratic-excluded` | 最後の張り(3,4)では中間と商を固定し，部分の不変量 dr+bs を動かす。非対角列で第一連結を補正でき，固定第一関係の有限性に反する。 |
 | 指定点階数4の片側一次核を全排除 | `sep:both-zero-rank-four-linear-side-excluded` | 一次核の部分を変形し，第二拡大の一行を補正すれば第一関係と連結条件を保つ。部分の同型不変量が動き末端有限性に反する。残りは両次数≥2・一方≥3，少なくとも一方の核が指定点で消える。 |
+| 指定点階数4・次数対(2,3)の双対式は零 | `sep:both-zero-rank-four-two-three-pairing-zero` | 非零双対式を det(q,r,Lq) で表す。三 Jordan 型は係数縮約階数18，残る階数一の作用素型も外側ブロックから全縮約階数16または共通核消滅と矛盾する。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
