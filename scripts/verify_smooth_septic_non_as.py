@@ -2503,6 +2503,49 @@ def check_rank_three_triangular_terminal():
     return 37
 
 
+def check_linear_bezout_scalar_six_span_terminal():
+    """Compute the terminal obstruction for the scalar outer three-space."""
+    from sympy.polys.matrices import DomainMatrix
+
+    m = sp.Symbol('m')
+    skew = (
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    )
+    e1, e2, e3 = (sp.eye(3)[:, index] for index in range(3))
+    zero = sp.zeros(3)
+    zero_column = sp.zeros(3, 1)
+    first = [
+        arrow.row_join(zero_column).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, -m, 1, 0)))
+    ]
+    second = [
+        sp.BlockMatrix([
+            [sp.Matrix([[scalar]]), sp.zeros(1, 3), sp.zeros(1, 3)],
+            [column, middle, zero],
+            [corner, extension, lower],
+        ]).as_explicit().T
+        for scalar, column, middle, corner, extension, lower in zip(
+            (0, 1, m), (zero_column, zero_column, m*e3), skew,
+            (e1, zero_column, zero_column), (-e2*e3.T-e1*e1.T, zero, e3*e3.T),
+            (zero, sp.eye(3), zero))
+    ]
+    total = sum((sp.kronecker_product(a, b) for a, b in zip(first, second)), sp.zeros(28))
+    source = sp.Matrix.hstack(*total.nullspace())
+    target = sp.Matrix.vstack(*(v.T for v in total.T.nullspace()))
+    assert source.shape == (28, 8) and target.shape == (8, 28)
+    petri = []
+    for arrow in first:
+        for i in range(7):
+            for j in range(7):
+                variation = sp.eye(7)[:, i]*sp.eye(7)[j, :]
+                petri.append((target*sp.kronecker_product(arrow, variation)*source).reshape(64, 1))
+    rank = DomainMatrix.from_Matrix(sp.Matrix.hstack(*petri)).to_field().rank()
+    assert rank == 39
+    return rank
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2638,6 +2681,7 @@ def main(rational=False):
         'rank_three_five_row_invertible_corner_Q': check_rank_three_five_row_invertible_corner(),
         'rank_three_five_row_rank_thirteen_outer_Q': check_rank_three_five_row_rank_thirteen_outer(),
         'rank_three_triangular_terminal_petri_Q': check_rank_three_triangular_terminal(),
+        'linear_bezout_scalar_six_span_terminal_Q_m': check_linear_bezout_scalar_six_span_terminal(),
         'AS': False,
     }, indent=2))
 
