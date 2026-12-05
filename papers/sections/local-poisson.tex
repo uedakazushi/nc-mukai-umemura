@@ -3833,6 +3833,60 @@ $Cg=0$ と $Hg=(-1,0)^{\mathsf T}$ により
 支持の和集合が四座標全体なので二重根は四点の外にある．
 \end{proof}
 
+\begin{corollary}[零作用方向の階数と重複度 $(2,1,1)$ の排除]
+\label{loc:jordanian-boundary-sevenfold-zero-action-rank}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-vanishing-double-root} の状況で，
+正則部分への作用が零となる非零の冪単生成元を考える．
+対応する pencil 矢印の正則部分での階数は高々二である．
+相異なる正則根が二つ以上なら，この方向の根の一般固有空間で
+その矢印は非零である．従ってその根の代数的重複度は三以上である．
+
+特に重複度 $(2,1,1)$ は全排除される．また重複度 $(2,2)$ なら
+正則部分への作用は忠実であり，重複度 $(3,1)$ で作用の像が一次元なら
+三重根の Jordan 分割は $(2,1)$ に限られる．
+\end{corollary}
+\begin{proof}
+作用の消える方向を $Y$ とし，前二系と同じく
+正則部分で $Y=-J$，$Z=I_4$ と書く．
+$Z$ に対応する正則部分の持上げを $C$，
+$Y$ の右上 block を $P_{RW}=f$，$Q_{WL}=g$ とする．
+さらに $S=B_{WR}=(s_1,s_2)$，$H=B_{LW}=(h_1,h_2)^{\mathsf T}$ とする．
+Corollary~\ref{loc:jordanian-boundary-sevenfold-semisimple-double-excluded} の
+block 方程式のうち，正則部分における $C$ の Jordan 型に依存しないものは
+\[
+ fS=(1,0),\qquad Hg=(-1,0)^{\mathsf T},\qquad
+ -J=(-Jg,g)H-S\binom{-fJ}{f}
+\]
+である．$\gamma=fg$ とすれば，これらから
+$2fJ=-\gamma h_2$，$2Jg=\gamma s_2$ を得る．
+$\gamma=0$ なら $J=s_2 f-g h_2$ なので $\rank J\le2$ であり，
+$fJ=0$ と $Jg=0$ から $J^3=0$ でもある．
+$\gamma\ne0$ なら
+\[
+ J=Jg\left(h_1+2f/\gamma\right)+\left(2g/\gamma-s_1\right)fJ
+\]
+となり，再び $\rank J\le2$ である．
+
+正則根が二つ以上なら $J$ は冪零でないので $\gamma\ne0$ とする．
+$J$ の一般零固有空間を $E$ とし，$J|_E=0$ と仮定する．
+$h_2|_E=0$ と $(s_2)_E=0$ が上の式から従う．
+$Z$ に対応する持上げを $\widetilde P,\widetilde Q$ とすると，
+$\widetilde P B-B\widetilde Q=Z$ の $(W,W)$ 成分は
+$I_4=[C,B_{WW}]+\widetilde P_{WL}H-S\widetilde Q_{RW}$ である．
+pencil との交換条件より，
+$\widetilde P_{WL}$ の第一列と $\widetilde Q_{RW}$ の第一行は
+それぞれ左または右の $J$ を因子に持つ．
+従って $E$ から $E$ への成分では後二項が零となり，
+$I_E=[C|_E,(B_{WW})_{EE}]$ を得る．これは跡の矛盾である．
+よって $J|_E\ne0$ であり，$\dim\ker J\ge2$ と合わせて $\dim E\ge3$ となる．
+
+重複度 $(2,1,1)$ では前系により零作用方向が存在するが，
+重複度三以上の根がないので矛盾する．重複度 $(2,2)$ でも零作用方向は存在できず，
+従って作用は忠実である．重複度 $(3,1)$ で零作用方向があれば，
+それは三重根で，その一般固有空間の冪零部分は非零かつ核が二次元以上だから
+Jordan 分割は $(2,1)$ である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
