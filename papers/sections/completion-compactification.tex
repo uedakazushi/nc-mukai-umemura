@@ -4423,6 +4423,94 @@ $M$ の最小多項式は二次であり，$aM^2+bM+cI=0$ を満たす第一拡�
 しかし計算した接空間は $48-8=40$ 次元なので，両組とも始点条件に反する．
 \end{proof}
 
+\begin{corollary}[右最小指数三における商縮約の二分岐]
+\label{sep:both-zero-rank-six-pencil-index-three-quotient}
+系~\ref{sep:both-zero-rank-six-pencil-index-two-excluded} の状況にする．
+$S$ を $\kappa_{T,V}$ の第一，第二成分の同時核とする．
+\begin{enumerate}
+ \item $Y_V$ が単射なら $S=\ker\kappa_{T,V}$ は一次元であり，
+ \[
+ B_V=\binom{0}{l},\quad X_V=\binom{M}{m},\quad Y_V=\binom{I_3}{0},
+ \qquad lM=\rho l+\sigma m,\quad l,m\text{ は独立}
+ \]
+ と書ける．第一拡大の係数について $a\ne0$ であり，
+ \[
+ (aM^2+bM+cI)|_{\ker l}=0,\qquad
+ \bigl(a mM+(b+a\rho)m\bigr)|_{\ker l}=0
+ \]
+ が必要である．
+ \item $Y_V$ が単射でなければ $\ker Y_V=\langle w\rangle$ は一次元で
+ $S=\langle(w,0,0),(0,w,0)\rangle$ である．
+ $\dim\ker\kappa_{T,V}=2-\dim\langle B_Vw,X_Vw\rangle$ である．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$V$ の次元は $(3,4)$，$\rank B_V=1$ である．
+$B_U$ は全射なので $B$ の非対角成分を零とした第二拡大を取る．
+$S$ の元 $z=(z_0,z_1,z_2)$ に対する二成分の持ち上げ障害は
+\[
+ L_z(E)=[(E_Yz_1-E_Xz_2,E_Yz_0)]\in Q_U
+\]
+である．これは系~\ref{sep:both-zero-rank-six-pencil-index-two-nonzero-a} と同じ分裂変更の式により
+三次元の $\Ext^1(V,U)$ 上に定義される．
+$Q_U$ は二次元であり，系~\ref{sep:both-zero-rank-six-at-p-five-index-two} と同じ座標では
+$L_z$ の二行を $G_z(t)=(-z_2,z_1)+t(0,-z_0)$，$tG_z(t)$ と表せる．
+従って $G=\{G_z:z\in S\}$ と $tG$ の和は三次元以下である．
+$G$ は非零であり，有限次元多項式空間は $t$ で閉じないので $\dim G\le2$ である．
+$\dim G=2$ なら $G\cap tG$ は非零で，次数制約から $G$ は
+一つの定数ベクトルとその $t$ 倍で張られる．
+$t$ の係数の形からこの定数ベクトルは $(0,w)$ である．
+従って $S=\langle(w,0,0),(0,w,0)\rangle$ で $Y_Vw=0$ である．
+逆に $Y_V$ に非零核があればこの二つのベクトルが $S$ に属するので，第二項を得る．
+この場合，第三成分の $S$ 上の像は $\langle X_Vw,B_Vw\rangle$ である．
+
+残る場合は $\dim S=1$ であり，最初の二成分への射影は全射である．
+特に $\im Y_V+\im B_V=F_V$ なので，第一項の分解を取れる．
+$z_0=0$ の元 $(0,Mz_2,z_2)$，$z_2\in\ker l\cap\ker m$ は
+少なくとも一次元あるので $S$ を尽くす．従って $l,m$ は独立である．
+$k=\dim\ker\kappa_{T,V}\le1$ とし，第二連結写像の階数を $d$ とすると，
+第二 net の交代縮約階数は $16-k+d$ である．
+
+$k=0$ なら第一連結写像は零である．$Q_U$ は全体の余核に単射で入るため，
+$\ker B_U$ 上の値を調べると $a=0$ が必要である
+（命題~\ref{sep:both-zero-rank-six-at-p-five-minimal} と同じ二直線の比較）．
+このとき，第一連結写像を商に移し，$\kappa_{T,V}(-bz,0,0)$ を引くと，
+$z\in\ker l$ 上で第三成分の $(bX_V+cY_V)z$ が残る．
+これが縮約像に入るなら $S$ の第三成分の像である $\im B_V$ に入るので，
+$(bM+cI)|_{\ker l}=0$ である．$b=0$ は $c=0$ を強制するので $b\ne0$ であり，
+$lM$ は $l$ の倍数となる．しかしこのとき $S$ の第三成分は零となり，$k=0$ に反する．
+従って $k=1$ で $S=\ker\kappa_{T,V}$，$lM=\rho l+\sigma m$ である．
+
+$a=0$ なら上と同じく連結写像は第三成分の $(bX+cY)z$ の類で与えられる．
+$U$ の第三成分は $B_U$ により消せる．
+また $S$ の第三成分は零なので，商へ移した写像の階数は
+$(bX_V+cY_V)|_{\ker l}$ の階数であり，これは全体での階数にも等しい．
+実際，商に移して零なら残る第三成分は $U$ 上で消せる．
+$l,m$ の独立性と $(b,c)\ne(0,0)$ によりその階数は正である．
+必要な補正階数は $1-d$ だから $d=0$ かつ階数一である．
+$b=0$ なら $cY_V|_{\ker l}$ は階数二なので $b\ne0$ である．
+$\ker l\cap\ker m$ を張る $z$ を取る．下段 $bm|_{\ker l}$ が非零であるため，
+階数一条件は $Mz=-(c/b)z$ を強制する．
+逆に $l,m$ と第一 net を固定してこの線型条件を満たす六次元のアフィン空間で
+$M$ を動かせば，階数一と商縮約核一次元を保つ．
+この核が張る $f$ の連結写像 $L_f:\Ext^1(V,U)\to Q_U$ は全射なので，
+もとの非零第二拡大を通る一次元の核の局所代表により $d=0$ を保てる．
+すると縮約階数は二十のままで，両端条件も開近傍で保たれる．
+商の同型では $Y_V,B_V$ を保ち，$lT=sl,mT=sm$ となる始点変換 $T$ と
+終点の下段スカラー $s$ だけが可能である．
+共通スカラーを除くとこの群は三次元なので，六次元の開近傍に無限個の非同型な商が現れ，
+固定第一関係の有限性に反する．従って $a\ne0$ である．
+
+このとき $d=1$ では第一連結写像は零である．$d=0$ では補正階数は一で，
+$\ker B_U$ 上の値が単射な $Q_U$ 内で非零なので，やはり商への射影は零である．
+商の縮約像の第三成分は第一，第二成分の線型関数 $(u,v)\mapsto Pu+Qv$ であり，
+$PY_V=-B_V$，$QY_V=-X_V$，$PX_V=QB_V$ を満たす．
+$\im B_V$ の生成元を $i$ とすると，最後の式と $l,m$ の独立性から
+$Pi=\sigma i$，$Qi=-\rho i$ である．
+$z\in\ker l$ に対して $cY_Vz-Q(aX_V+bY_V)z=0$ を上段と下段に分けると，
+第一項の二式が得られる．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

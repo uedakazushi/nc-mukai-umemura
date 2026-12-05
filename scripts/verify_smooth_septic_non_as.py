@@ -826,6 +826,23 @@ def check_index_two_rank_three_initial_petri():
     return results
 
 
+def check_index_three_quotient_graph_equations():
+    """Expand the top and bottom conditions of the quotient graph."""
+    rho, sigma, a, b, c = sp.symbols("rho sigma a b c")
+    matrix = sp.Matrix([[rho, sigma, 0], list(sp.symbols("u:3")),
+                        list(sp.symbols("v:3"))])
+    row = sp.Matrix([[0, 1, 0]])
+    x_arrow = matrix.col_join(row)
+    y_arrow = sp.eye(3).col_join(sp.zeros(1, 3))
+    q = (-x_arrow).row_join(sp.Matrix([0, 0, 0, -rho]))
+    residual = (c*y_arrow-q*(a*x_arrow+b*y_arrow))[:, 1:]
+    top = a*matrix**2+b*matrix+c*sp.eye(3)
+    bottom = a*row*matrix+(b+a*rho)*row
+    difference = residual-top.col_join(bottom)[:, 1:]
+    assert difference.applyfunc(sp.expand).is_zero_matrix
+    return residual.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -913,6 +930,7 @@ def main(rational=False):
         'rank_three_operator_polynomial_domain_dimension_Q': check_rank_three_operator_polynomial(),
         'rank_three_scalar_invariant_Q': check_rank_three_scalar_invariant(),
         'index_two_rank_three_initial_petri_ranks_Q': check_index_two_rank_three_initial_petri(),
+        'index_three_quotient_graph_domain_dimension_Q': check_index_three_quotient_graph_equations(),
         'AS': False,
     }, indent=2))
 

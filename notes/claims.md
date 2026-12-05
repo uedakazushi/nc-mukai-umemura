@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.39 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.40 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -136,6 +136,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 指数2・指定点階数3の作用素表示 | `sep:both-zero-rank-six-pencil-two-rank-three-graph` | 指数2・指定点階数3・商縮約核2では P は階数1で Q と可換。Q の商核上の三次元成分 A と対角係数 α の固有値は第一拡大の二次式 F の根で，rank F(A)=1。 |
 | 指数2・指定点階数3で商縮約核は一次元 | `sep:both-zero-rank-six-pencil-two-rank-three-kernel-one` | 指数2・指定点階数3では商縮約核は一次元。核二次元の作用素表示で第一関係を固定した変形が商の同型不変量を変え，末端有限性に反する。 |
 | 一般右核像一次元で指数2を全排除 | `sep:both-zero-rank-six-pencil-index-two-excluded` | 指数2・指定点階数3の商は第一拡大の二次式に応じ二標準形，第二拡大も一意。両標準形の縮約階数20で始点Petri階数8のため全排除。一般右核像一次元なら指数3・指定点階数4のみ。 |
+| 右最小指数3の商縮約の二分岐 | `sep:both-zero-rank-six-pencil-index-three-quotient` | 指数3・指定点階数4の商では，中心矢印 Y が単射なら商縮約核は一次元で a≠0，第一拡大の必要条件は三次元行列 M 上の二式。Y が単射でなければ核は一次元で，縮約の第一・第二成分の同時核はそのベクトルから来る二次元。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
