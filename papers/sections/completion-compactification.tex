@@ -9412,6 +9412,54 @@ $P$ が $QV$ の各成分を割り，原始性から $P\mid Q$ となる．
 従って $\alpha+\gamma\mu+\delta\mu^2=0$ となり，$x+\mu y$ は $f_h$ を割る．
 \end{proof}
 
+\begin{corollary}[一次外積の四次核側の正則因子]
+\label{sep:both-zero-marked-rank-three-linear-bezout-quartic-forms}
+前系で選ばれた側の原始核次数が四であるとする．$P$ は $\det W$ の定数倍であり，
+$M+zR$ は $\mathbb C(z)$ 上で巡回的である．$p$ で反対側の外側矢印は零である．
+$W=xI+yM+zR$ の組は，$L=\operatorname{im}R$ 上のスカラーを $\mu,\rho$ として
+次のいずれかである．
+\begin{enumerate}
+\item $\rho\ne0$：$M=(\mu)\oplus M_2$，$R=(\rho)\oplus0$ で，
+      $M_2$ は巡回的な二次行列である．
+\item $\rho=0$ で固有値が二つ：$M=(\mu I_2+cJ_2)\oplus(\nu)$，
+      $R=J_2\oplus0$，$\nu\ne\mu$ である．
+\item $\rho=0$ で固有値が一つ：$M=\mu I_3+J_3$，$R=\eta J_3^2$，$\eta\ne0$ である．
+\end{enumerate}
+ここで $J_k$ は冪零 Jordan block である．第一拡大行の二次式 $f_h$ は
+$\det(xI+y\overline M)$ の定数倍である（$\overline M$ は $L$ を法とした作用）．
+特に二つ目の型では $f_h\propto(x+\mu y)(x+\nu y)$，
+三つ目の型では $f_h\propto(x+\mu y)^2$ となる．
+$P=B$ の場合は後二型に限られる．
+\end{corollary}
+\begin{proof}
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-blocks} の次数下界から，
+選ばれた外側因子のサイズは三，反対側のサイズは一である．
+同命題の小行列式の割り切りから $P\propto\det W$ を得る．
+逆行列の分母を消す多項式はすべて $P$ で割れるので，随伴行列の全成分と
+$\det W$ に共通の非定数因子はない．実際，共通因子で $\det W$ を割れば
+逆行列の分母を消すより低次数の式になる．
+$y=1$ とおき $\mathbb C(z)[x]$ で考えても同じである．
+この環で共通因子があれば，分母を払い原始部分を取り，斉次化することで
+元の多項式環で共通因子を得る（行列式は $x$ についてモニック）．
+従って Smith 形の最後の不変因子は特性多項式に等しく，$M+zR$ は巡回的である．
+前系により $\rank R=1$ であり，指定点での外側階数和の上界一から反対側の指定評価は零となる．
+
+$L$ は $M,R$ で不変であり，商には $\overline M$ が作用する．
+巡回加群の商は巡回的なので $\overline M$ の最小多項式は次数二である．
+前系による第一拡大行の条件から $f_h\propto\det(xI+y\overline M)$ を得る．
+$\rho\ne0$ の場合は $L\oplus\ker R$ に分ければ第一の型となる．
+
+$\rho=0$ では $R$ が商から $L$ への全射を誘導するので，
+$\mu$ は商の固有値であり，$M$ では重複度が二以上である．
+別の固有値 $\nu$ があるなら，$R$ は二次元の $\mu$ 一般固有空間上の
+非零冪零行列で，その中心化環での $M$ は第二の表示に限られる．
+単一固有値なら $N=M-\mu I$ とおくと $NR=RN=R^2=0$ である．
+もし $N^2=0$ なら $(N+zR)^2=0$ となって巡回性に反する．
+従って $N$ は長さ三の Jordan block で，その中心化環内で $NR=0$ を満たす
+非零行列 $R$ は $N^2$ の非零倍である．
+最後の主張は前系の $P=B$ に対する条件から従う．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
