@@ -373,6 +373,50 @@ def check_two_two_equations():
     print("Five symbolic block equations checked for minimal indices (2,2)")
 
 
+def check_quotient_commutator():
+    partitions = ((1,), (2,), (1, 1), (3,), (2, 1), (1, 1, 1))
+    count = 0
+    for partition in partitions:
+        size = sum(partition)
+        blocks = []
+        for length in partition:
+            block = sp.zeros(length)
+            for i in range(length - 1):
+                block[i, i + 1] = 1
+            blocks.append(block)
+        action = sp.diag(*blocks)
+        kernel = action.nullspace()
+        variables = sp.symbols(f"s:{size**2}")
+        change = sp.Matrix(size, size, variables)
+        for coefficients in product((0, 1), repeat=len(kernel)):
+            if not any(coefficients):
+                continue
+            line = sum(
+                (coefficient * vector for coefficient, vector in zip(coefficients, kernel)),
+                sp.zeros(size, 1),
+            )
+            quotient = sp.Matrix.hstack(*line.T.nullspace()).T if size > 1 else sp.zeros(0, size)
+            residual = quotient * (action * change - change * action - sp.eye(size))
+            matrix, rhs = sp.linear_eq_to_matrix(list(residual), variables)
+            assert (matrix.rank() == matrix.row_join(rhs).rank()) == (len(partition) == 1)
+            count += 1
+        if len(partition) == 1:
+            for exponent in range(1, size):
+                polynomial = action**exponent
+                assert quotient * (
+                    polynomial * change - change * polynomial
+                    - sum(
+                        (
+                            action**power * (action * change - change * action)
+                            * action**(exponent - 1 - power)
+                            for power in range(exponent)
+                        ),
+                        sp.zeros(size),
+                    )
+                ) == sp.zeros(size - 1, size)
+    print(f"{count} exact quotient commutator systems checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -382,3 +426,4 @@ if __name__ == "__main__":
     check_confluent_symmetry()
     check_j31_contraction()
     check_two_two_equations()
+    check_quotient_commutator()

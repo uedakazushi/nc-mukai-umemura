@@ -5997,6 +5997,165 @@ $\bar Z^{-1}\bar B=S$ とおくと，これらの式は
 根零に長さ二の block がなければならない．
 \end{proof}
 
+\begin{proposition}[根零の一般固有空間と左特異成分]
+\label{loc:jordanian-boundary-three-lines-j31-zero-root-quotient}
+系~\ref{loc:jordanian-boundary-three-lines-j31-nonsemisimple-root} の状況とする．
+Kronecker 分解で右特異，正則，左特異の順に取り，
+可逆矢印を $B$，正則部の pencil を $(-J,I)$ とする．
+$J_0=J|_{W_0}$，$G=W_0/\ker J_0$，$\pi:V_{\rm target}\to\operatorname{coker} L_+$ とし，
+$H_0:G\to\operatorname{coker}L_+$ を $\pi B|_{W_0}$ から誘導する．
+また $M_0:G\to G$ を
+\[
+ [t]\ \longmapsto\ \bigl[\operatorname{pr}_{W_0}B J_0t\bigr]
+\]
+とする（正則部の両頂点を $Z$ で同一視した）．このとき
+\[
+ H_0\ne0,\qquad H_0(M_0+I)=0,\qquad B_{LR}=0 .
+\]
+さらに $\operatorname{coker}L_+$ 上で $Z$ 方向の持上げは正則冪零であり，
+$Y+Z$ 方向の持上げは零である．
+\end{proposition}
+\begin{proof}
+$E$ を右特異始点，$W_-$ を正則部の根 $-1$ の始点，$U=E\oplus W_-\oplus W_0$
+とする．前系により $\pi Z$ の核は $U$ で，$\bar Z:V_{\rm source}/U\to
+\operatorname{coker}L_+$ は同型である．また $H_0$ は定義でき，非零である．
+
+$t\in W_0$ に対して $w=-J_0t$ と置く．このとき $Yt=Zw$，
+$w\in\ker Y$ かつ $Zw\in\im Y$ なので，命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded}
+の二つの包含から $Bw\in\im L_+\cap\im L_-$ である．
+$L_-v=Bw$ を満たす $v$ を取る．$\pi L_-=-2\pi Z$ より $v\in U$ である．
+可逆矢印を恒等にするため左から $B^{-1}$ を掛けた行列にチルダを付けると，
+$v\in\ker(\tilde Y\tilde L_-)$ である．前命題の等号では非対角残余の像から
+$\operatorname{coker}\tilde Y$ への射影が単射であり，
+この $v$ での残余は
+\[
+ \tilde Yv+\tilde Z\tilde L_-v
+ =\tilde Yv+\tilde Zw=\tilde Y(v+t)
+\]
+である．従って $v+t\in\im\tilde L_+$ となり，$\pi B(v+t)=0$ となる．
+一方 $L_-|_{W_0}=-J_0-I$ は $G$ 上で $-I$ なので，
+方程式 $L_-v=-BJ_0t$ を $G$ に射影すると
+$[\operatorname{pr}_{W_0}v]=M_0[t]$ である．
+また $\pi B$ は $E,W_-$ を殺すので $H_0(M_0+I)=0$ である．
+
+$V'=\operatorname{coker}L_+$ とし，$Z$ と $Y+Z$ に対応する持上げの
+$V'$ への誘導をそれぞれ $P',A'$ とする．$\bar Z$ を使い
+$V_{\rm source}/U=V'$ と同一視する．各方向で $Q$ は $U$ を保ち，この商で
+対応する $P$ と同じ作用をする．従って $\pi B$ の $U$ 上の像
+$H'=\im H_0$ は $P',A'$ の両方で保たれる．また $U$ での $\pi B$ は
+$G$ を経由し，そこへ誘導される $Q$ の作用は冪零である．
+$G$ が二次元なら正則部は根零の長さ二の block 二つで，$V'$ は一次元である．
+それ以外では $G$ は一次元である．いずれの場合も
+$H'$ は一次元で，$P',A'$ に殺される．
+
+$V_{\rm source}\to V'$ の線型切断を取り，
+その上の $\pi B$ を $S:V'\to V'$ とする．冪単方程式から
+\[
+ \im([P',S]-I)\subset H',\qquad \im[A',S]\subset H'
+\]
+を得る．第一式により $P'$ は正則冪零である．
+実際，もし複数の Jordan block があれば，$H'\subset\ker P'$ は
+$P'$ と可換な基底変更によって一つの block に含められる．
+これには $H'$ が非零の成分を持つ最短の鎖を選び，
+その鎖から同じ長さ以上の鎖への射で他の固有直線成分を消せばよい．
+他の block への射影を第一式に掛けてトレースを取ると矛盾する．
+$A'$ は $P'$ と可換な冪零行列なので $A'=f(P')$，
+$f(0)=0$，$\deg f<\dim V'$ と書ける．第一式を使うと
+$[f(P'),S]\equiv f'(P')\bmod H'$ である．
+第二式により $f'(P')$ の像は $H'=\ker P'$ に入るが，
+次数が $\dim V'-2$ 以下の非零多項式は巡回ベクトルを
+$\ker P'$ に送れない．従って $A'=0$ となる．
+
+最後に $K=B_{LR}$，$S_R=B_{WR}$ と置く．
+$B(E)\subset\im L_+$ なので $K$ の像は左特異部の $L_+$ の像直線に入る．
+また右特異部の零における核直線は
+$\ker Y\cap Z^{-1}(\im Y)$ に含まれ，その $B$ 像は $\im L_+\cap\im L_-$ に入る．
+左特異部での二つの像の交わりは零である．
+従って $Y_R=(1,0),Z_R=(0,1)$，左はその転置の基底では
+$K=k(1,1)^{\mathsf T}(1,0)$ である．
+$Z$ の持上げの $Q_{WL}$ を列 $g$，正則作用を $C$ とすると
+$P_{WL}=(-Jg,g)$ であり，$(W,R)$ 方程式は
+$CS_R=-P_{WL}K$ である．第一列を $G$ に射影して $H_0$ を合成すると
+$k H_0[g]=0$ となる．ここで $H_0$ は $G$ 上の $C$ と $P'$ を
+intertwine し，$P'H'=0$ であることを用いた．
+
+$H_0[g]\ne0$ である．実際，切断の像を $W_+$ と左特異始点の直和に取れる
+（$W_+$ は根 $1$ の正則始点）．$Q$ は $W_+$ を $E+W_+$ に送るため，
+その切断における $Q$ の非対角成分の $\pi B$ 像は，左特異始点における $H_0[g]$
+からのみ生じる．これが零なら $[P',S]=I$ となってトレースが矛盾する．
+従って $k=0$ であり，$K=0$ を得る．
+\end{proof}
+
+\begin{corollary}[安定・一般階数六で残る正則部]
+\label{loc:jordanian-boundary-three-lines-j31-regular-residual}
+前命題の状況で，正則部は根零の長さ二の block 一つと
+長さ一の block 二つからなる．長さ一の二 block は，
+ともに根零にあるか，一方が根零で他方が根 $1$ または $-1$ にある．
+\end{corollary}
+\begin{proof}
+$S=B_{WR}, H=B_{LW}, T=B_{WW}$ とし，各 $M=\alpha Y+\beta Z$ に対する
+$P_{RW},Q_{WL},P_{WW}=Q_{WW}$ を $p_M,g_M,C_M$ と書く．
+前命題の $B_{LR}=0$ により，冪単方程式の各成分は
+\[
+ \begin{split}
+ p_M S&=(\alpha,\beta),\qquad Hg_M=-(\alpha,\beta)^{\mathsf T},
+ \qquad C_M S=HC_M=0,\\
+ M_W&=[C_M,T]+(-Jg_M,g_M)H-S\binom{-p_MJ}{p_M}.
+ \end{split}
+\]
+持上げの交換関係は $p_Y C_Z=p_Z C_Y$，$C_Yg_Z=C_Zg_Y$ を与える．
+特に $S$ は単射，$H$ は全射である．
+Corollary~\ref{loc:jordanian-boundary-sevenfold-zero-action-rank} の
+零作用方向と重複度に関する議論は上の方程式だけを使うので適用できる．
+よって代数的重複度 $(2,1,1)$ は排除され，
+$(2,2)$ なら二次元冪単 Lie 代数の正則部への作用は忠実である．
+
+重複度 $(2,2)$ を仮定する．二つの二次元一般固有空間での
+作用はそれぞれ非零で，$C_M|_{W_\lambda}=c_{M,\lambda}N_\lambda$ と書ける．
+ここで $N_\lambda$ は非零冪零である．
+$K_\lambda=\ker N_\lambda=\im N_\lambda$，$K_*=K_{\lambda_1}\oplus K_{\lambda_2}$ とすると，
+$C_M S=HC_M=0$ から $\im S=\ker H=K_*$ である．
+持上げの交換関係により，$p_M|_{K_\lambda}$ と
+$g_M$ の $W_\lambda/K_\lambda$ への成分は $c_{M,\lambda}$ に比例する．
+正則方程式の $W_\lambda$ 対角成分の跡を取ると，
+左辺は $2(-\alpha\lambda+\beta)$，右辺は $c_{M,\lambda}$ に比例する．
+後者は $S$ の像と $H$ の核が $K_*$ であるためである．
+従って
+\[
+ p_Y|_{K_*}=-p_ZJ|_{K_*},\qquad g_Y\equiv-Jg_Z\pmod{K_*}.
+\]
+$S=(s_1,s_2)$，$H=(h_1,h_2)^{\mathsf T}$ と書けば
+$p_ZJs_1=-p_Ys_1=-1$，$h_1Jg_Z=-h_1g_Y=1$ である．
+従って $M=Z$ の正則方程式の跡は
+\[
+ 4=-h_1Jg_Z+h_2g_Z+p_ZJs_1-p_Zs_2=-4
+\]
+となり矛盾する．
+
+最後に，根零に長さ二の block が二つあると仮定する．
+$K_*=\im J=\ker J$ は二次元で，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} によれば
+$B(K_*)\subset\im L_+\cap\im L_-$ である．
+左特異部の二つの像の交わりは零なので，$H$ は $K_*$ を殺し，
+$\ker H=K_*$ である．$HC_Z=0$ と $[C_Z,J]=0$ から，
+$\im C_Z\subset K_*$ かつ $C_Z|_{K_*}=0$ である．
+$Z$ の正則方程式を $K_*$ に制限すると
+\[
+ C_ZT|_{K_*}=I_{K_*}+s_2p_Z|_{K_*}
+\]
+を得る．もし $s_2\notin K_*$ なら $p_Z|_{K_*}=0$ となり，
+$C_Z:W/K_*\to K_*$ は同型である．
+しかし $C_Zs_2=0$ なのでこれは $s_2\notin K_*$ に反する．
+従って $s_2\in K_*$ であり，$p_Zs_2=1$ なので右辺は可逆である．
+再び $C_Z:W/K_*\to K_*$ は同型となり，$C_ZS=0$ から $\im S=K_*$ を得る．
+このとき $HJ=0$，$JS=0$ なので $Z$ の正則方程式の跡は
+$4=h_2g_Z-p_Zs_2=-2$ となり矛盾する．
+
+系~\ref{loc:jordanian-boundary-three-lines-j31-nonsemisimple-root} の長さ二の
+block の存在と，命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} の
+根と長さの制限を合わせると，残る組合せは表示の二種類だけである．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
