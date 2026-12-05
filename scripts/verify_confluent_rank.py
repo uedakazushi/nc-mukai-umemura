@@ -504,6 +504,45 @@ def check_rank_five_singular_blocks():
     print("Exact minimal-block morphisms and evaluation maps checked for generic rank five")
 
 
+def check_zero_root_and_j31_constituent():
+    def blocks(rows):
+        return sp.Matrix.vstack(*(sp.Matrix.hstack(*row) for row in rows))
+
+    right = sp.Matrix(2, 2, sp.symbols("r:4"))
+    left = sp.Matrix(2, 2, sp.symbols("l:4"))
+    f = sp.Matrix(2, 1, sp.symbols("f:2"))
+    g = sp.Matrix(1, 2, sp.symbols("g:2"))
+    p = blocks([
+        [right, f, sp.zeros(2, 4)],
+        [sp.zeros(1, 2), sp.zeros(1), sp.zeros(1, 2).row_join(g)],
+        [sp.zeros(4, 2), sp.zeros(4, 1), sp.diag(left, left)],
+    ])
+    change = sp.Matrix(7, 7, sp.symbols("B:49"))
+    q_on_kernel = sp.Matrix.vstack(sp.zeros(2), right, sp.zeros(3, 2))
+    difference = p * change[:, 2:4] - change * q_on_kernel
+    stripped = difference[:2, :]
+    corner = change[:2, 2:4]
+    s = change[2, 2:4]
+    assert (stripped - (right * corner - corner * right + f * s)).expand().is_zero_matrix
+    assert sp.expand(sp.trace(stripped) - (s * f)[0]) == 0
+
+    x = sp.zeros(4)
+    x[0, 1] = x[0, 2] = x[1, 3] = 1
+    d = sp.diag(1, -1, 0, 0)
+    d[2, 3] = 1
+    scale = sp.Symbol("scale", nonzero=True)
+    factor_b = sp.Matrix([[0, 0, scale], [0, 1, 0], [-1, 0, 0]])
+    factor_y = sp.Matrix([[1, 0, 0], [0, 0, 1], [0, 0, 0]])
+    factor_z = sp.Matrix([[0, 1, 0], [0, 0, 0], [0, 0, 1]])
+    contraction = (
+        sp.kronecker_product(factor_b, x)
+        + sp.kronecker_product(factor_y, sp.eye(4))
+        + sp.kronecker_product(factor_z, d)
+    )
+    assert (d * x - x * d).rank() == 2 and contraction.rank() == 10
+    print("Exact zero-root multiplicity trace and three-dimensional constituent rank checked")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -517,3 +556,4 @@ if __name__ == "__main__":
     check_regular_root_trace_equations()
     check_negative_root_trace_equations()
     check_rank_five_singular_blocks()
+    check_zero_root_and_j31_constituent()

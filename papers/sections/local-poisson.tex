@@ -6465,6 +6465,140 @@ $B$ を恒等にした表示では $j=0$ により，残余の値 $Y(v+t)$ は $
 非零空間での跡が矛盾する．
 \end{proof}
 
+\begin{theorem}[三直線・七重直線の境界における安定第二 net の全排除]
+\label{loc:jordanian-boundary-three-lines-j31-stable-excluded}
+第一判別式が相異なる三直線を持ち，第二判別式が共通交点の双対な七重直線である
+Jordanian AS 境界点では，第二 net は厳密半安定である．
+\end{theorem}
+\begin{proof}
+階数一の持上げは定理~\ref{loc:jordanian-boundary-three-lines-rank-one-excluded} により排除済みである．
+従って Jordan 型 $(3,1)$ とする．安定であると仮定すると，
+定理~\ref{loc:jordanian-boundary-three-lines-j31-stable-six-excluded} と
+系~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-zero-root} により，
+左右それぞれに指数一の特異 block が二つずつあり，正則部 $W$ は根零で一次元である．
+右・左の始点終点を独立に選び，右の二矢印を $(I_2,0),(0,I_2)$，
+左をその転置，正則を $(0,1)$ に取る．
+$E$ を右特異始点，$F$ を右特異終点，$K_R=\ker(Y|_E)$，
+$K=\ker Y=K_R\oplus W$ とする．可逆矢印を $B$，
+$\pi:V_{\rm target}\to V'=\operatorname{coker}L_+$ とし，
+$U=\ker(\pi Z)=E\oplus W=K+\ker L_-$，$H'=\pi B U$ と置く．
+$V'$ は左特異の評価余核で二次元である．
+
+命題~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-roots} の階数式から
+$\delta_++\delta_-+j=2$ である．また $\dim H'\le\delta_++j$ である．
+$H'=0$ なら $\pi Z$ による商の同一視のもとで
+冪単方程式 $PB-BQ=Z$ が交換子と恒等写像の等式になるので矛盾する．
+従って $\delta_-\le1$ である．
+$\dim H'=1$ のときには同命題と同じ跡の議論が使え，
+$V'$ 上で $Z$ 方向の作用は正則冪零，$Y+Z$ 方向の作用は零となる．
+また $\phi:K\to\operatorname{coker}Y$ を $Z$ が誘導する写像とすれば，
+$\ker\phi=K_R$，$\rank\phi=1$ である．
+$K_-=\{w\in K:Bw\in\im L_-\}$ と置く．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} の証明と同じ
+射影により，非対角残余の像の $\operatorname{coker}Y$ への射影は
+$\phi(K_-)$ に対応する．
+
+まず $\delta_+=1$ で $j=\rank(\phi|_{K_-})$ となる場合を考える．
+$v\in\ker L_-$ での残余は $\operatorname{coker}Y$ への射影で零なので，
+前命題と同じ積の消去から $\pi Bv\in\pi BK$ となる．
+従って $H'=\pi BK$ は一次元である．
+この場合 $K_R\subset K_-$ である．実際，$\delta_-=0$ なら自明であり，
+$\delta_-=1$ なら $j=0$ なので $K_-\subset K_R$ となり，次元から等しい．
+$w\in K_R$ に対し $L_-v=Bw$ と $Yt=Zw$ を解き，$t\in E$ と取る．
+$B$ を恒等にした表示で非対角残余は $Y(v+t)$ となり，
+$\operatorname{coker}Y$ への射影で零なので残余自体が零となる．
+従って $\pi B(v+t)\in\pi BK=H'$，ゆえに $\pi Bv\in H'$ である．
+一方 $\pi Zv=-\pi Bw/2$ である．
+もし $\pi B K_R\ne0$ なら，$\pi Z$ の切断における $\pi B$ の作用が
+$H'$ を保つことになる．系~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-zero-root}
+と同じく，評価余核をさらに $H'$ で割ると交換子が恒等写像に等しくなり矛盾する．
+従って $\pi B K_R=0$ で，$B K_R\subset\im L_+\cap\im L_-=F\oplus W$ である．
+
+残りの階数配分を確認する．$\delta_-=1,\delta_+=0$ なら $j=1$ である．
+$\rank(\phi|_{K_-})=1$ なら残余の射影が単射となり，
+前段と同様に $B\ker L_-\subset\im L_+$ が従う．
+$\delta_+=0$ と合わせて $H'=0$ となるため矛盾する．
+よって $K_-=K_R$ であり，再び $B K_R\subset F\oplus W$ となる．
+この場合も $\dim H'=1$ である．
+$\delta_-=0,\delta_+=0$ の場合は $B K\subset F\oplus W$ であり，
+特に $H=B_{LW}=0$ である．
+これらと前段の条件は，$\delta_++\delta_-+j=2$，
+$j\ge 1-\delta_-$ の全配分を尽くす．
+結局 $B K_R\subset F\oplus W$ で，$\dim H'=1$ または $H=0$ である．
+
+$M=\alpha Y+\beta Z$ の両持上げを $P,Q$ とする．
+右特異部の二つのコピーに対する作用を $A_M$，左特異部の二つのコピーに対する作用を
+$D_M$ とする．正則部の誘導作用は零である．
+$P_{RW}=f_M$，$Q_{WL}=g_M$ と書けば，pencil との交換から
+$Q_{RW}=(0,f_M)^{\mathsf T}$，$P_{WL}=(0,g_M)$ である．
+$B|_{K_R}$ の $F,W$ 成分をそれぞれ $T,s$ とし，
+$H=(h_1,h_2)^{\mathsf T}$ と書く．
+$Z:K_R\to F$ で同一視すると，$PB-BQ=M$ の $K_R\to F$ と $(W,W)$ 成分は
+\[
+ [A_M,T]+f_Ms=\beta I_2,\qquad g_M h_2-s f_M=\beta
+\]
+である．$M=Z$ の第一式の跡から $s f_Z=2$ なので，第二式から $g_Z h_2=3$ である．
+従って $H=0$ は不可能である．
+また $A_Z=0$ なら第一式は階数一以下の行列が $I_2$ に等しいことを要求するので，
+$A_Z$ は非零冪零である．$A_Y$ はこれと可換な冪零行列なので $A_Y=cA_Z$ である．
+第一式を $M=Y-cZ$ に適用すると $f_Ms=-cI_2$ となり，
+$c=0$，$f_Ys=0$ を得る．$s\ne0$ より $f_Y=0$ である．
+従って $g_Y h_2=0$ である．
+
+残る $\dim H'=1$ の場合，商での作用より $D_Z$ は正則冪零，
+$D_Y=-D_Z$ である（$V'$ は左特異部の評価余核だけである）．
+$B_{LR}$ は第二右列 $K_R$ を殺すので，
+$Z$ の $(L,W)$ 方程式から $D_Z h_2=0$ である．
+$h_2\ne0$ だから $h_2$ は $\ker D_Z=\im D_Z$ を張る．
+両終点持上げの交換子の $(W,L)$ 成分から
+$g_Y D_Z=g_Z D_Y=-g_Z D_Z$ を得る．
+従って $g_Yh_2=-g_Zh_2$ であるが，左辺は零，右辺は $-3$ となり矛盾する．
+
+最後に，可逆な第二矢印があるので第二 net は半安定である．
+以上の排除により厳密半安定となる．
+\end{proof}
+
+\begin{corollary}[Jordan 型 $(3,1)$ で残る第二 net の組成分割]
+\label{loc:jordanian-boundary-three-lines-j31-constituent-sizes}
+前定理の状況で第二 net の Jordan--H\"older 因子の次元分割は
+\[
+ 6+1,\qquad 5+1+1,\qquad 4+1+1+1,\qquad 3+1+1+1+1
+\]
+に限られる．三次元の安定因子の縮約階数は十である．
+\end{corollary}
+\begin{proof}
+階数一の持上げは排除済みであるから，
+命題~\ref{loc:jordanian-boundary-three-lines-j31-normal-form} の標準形を用いる．
+同時転置は各因子の縮約階数に影響しない．
+各因子の両頂点の次元は等しく，可逆矢印を持ち，判別式は定数倍の $x^n$ である．
+安定性により最小指数はすべて正なので，
+一般階数 $r$ に対し $r\ge2(n-r)$ であり，$n=2$ は除かれる．
+$n=1$ の因子は $x$ で縮約階数は二である．
+
+$n=3$ なら $r=2$ で，二つの特異指数は一である．
+因子には，連結な冪単群が因子の同型類を個別に固定することから，
+冪単持上げがある．従って
+命題~\ref{loc:jordanian-boundary-sevenfold-three-factor-quotient} の
+三次元因子の矢印の標準形と左核の消去が使える．
+その消去は $X^3=0$ だけを用いて，左核を $[D,X]$ の左核から復元する．
+ここでは $[D,X]=2E_{12}+E_{13}-E_{24}-E_{14}$ は階数二なので，
+十二次の縮約行列の左核は二次元，縮約階数は十である．
+
+一般の因子について，系~\ref{loc:jordanian-boundary-three-lines-j31-contraction} の
+消去は $14$ を $2n$ に置き換えてそのまま適用できる．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-mixed-excluded} での残余の射影から
+$\delta_-+j\ge h_0$ である．
+従って因子の縮約階数は
+\[
+ 4r-(2g_0-h_0+g_++g_-)+\delta_+\ \ge\ 4r-m
+\]
+となる．ここで $m$ は正則部の大きさで，括弧内は $m$ 以下である．
+$n=4$ では $r=3,m=1$ なので縮約階数は十一以上である．
+従って $4+3$ と $3+3+1$ は，因子の縮約階数の和が二十を超えるため排除される．
+また $1^7$ では同型な一次因子が部分と商にあるため Schur 性に反する．
+これで四分割を得る．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
