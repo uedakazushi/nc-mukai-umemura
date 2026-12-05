@@ -12016,6 +12016,69 @@ $H_3$ は $x=0$ 上で $y^2$ の倍数である．
 その係数が零なら $V_3=-xH_3$ が $x^2$ で割れ，やはり六次元張りに反する．
 \end{proof}
 
+\begin{corollary}[四・六張りの平方因子型で非零指定矢印を排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-excluded}
+残る商向きでは三次核側の外側部分の指定評価は零である．
+\end{corollary}
+\begin{proof}
+前系の非零指定矢印を持つ二次元束
+$R=e_1e_3^{\mathsf T}$，$M=e_2e_3^{\mathsf T}$，$\ell=x+y$ を考える．
+元の向きで $H=E(t)t$ の第三成分は $x=0$ 上で $y^2$ の非零定数倍である．
+$F$ の共通スカラー基底変更で係数を一とし，$F$ の作用する一次ベクトルを $H$ に加える分裂変更で
+第三成分を $y^2$ とする．次いで同じ変更のうち第三成分が零のものを用い，
+初めの二成分の $x$ の倍数も除ける．
+指定階数の加法性から $E_z e_1\in\mathbb C e_1$ なので，第二成分に $z^2$ 項はない．
+$M,R$ と可換な基底変更で第三成分を初めの二成分に加え，それらの $y^2$ 項を消せる．
+残る表示の差は $K$ の行の一次 syzygy である．
+従って $E_x=0$，$E_y=e_3e_3^{\mathsf T}$ および
+\[
+ E_z=\begin{pmatrix}A&0&B\\0&0&D\\0&0&0\end{pmatrix}
+\]
+とできる．
+
+また指定評価の階数加法から $C_z\in\operatorname{im}B_K$ である．
+分裂変更で $C_z=C_x=0$ とし，$C_y=(u,v,w)^{\mathsf T}$ と書く．
+このとき $G_z\in\operatorname{im}R$ である．
+$x$ 矢印を零に保つ直接の分裂変更は $G_y$ に $(M-I)s$ を加えるので，
+$G_x=G_y=0$ とでき，なお $G_z=g e_1$ である．
+
+転置後の最上段 $F^{\mathsf T}$ の縮約核の元を $(R^{\mathsf T}a,a,M^{\mathsf T}a)$，
+$a=(a_1,a_2,a_3)^{\mathsf T}$ とする．
+中央への持ち上げ $(T_0,T_1,T_2)$ は，標準交代の縮約により
+\[
+ \kappa_K(T_0,T_1,T_2)
+ =(E_y^{\mathsf T}a,-E_y^{\mathsf T}R^{\mathsf T}a+E_z^{\mathsf T}M^{\mathsf T}a,
+       -E_z^{\mathsf T}a)
+\]
+を満たす．第一拡大行 $(0,-1,1)$ の最上段の値は $-M^{\mathsf T}a$ である．
+指定評価でこれを生じる最上段の始点ベクトルの第一成分は $-a_2$ である．
+その指定評価寄与を引いた第一拡大行の中央第一成分は
+\[
+ -(1+B/2)a_1+(A-D/2)a_2
+\]
+となる．残りの指定像はこの成分を持たないので，$B=-2$，$D=2A$ である．
+同じ縮約方程式から
+\[
+ T_0=(a_1-Aa_2,0,Aa_1)^{\mathsf T},\qquad
+ T_2=(-a_3,a_1,Aa_2-a_1)^{\mathsf T}
+\]
+を得る．
+
+最下段への持ち上げを $(b_0,b_1,b_2)$ とすると，
+縮約方程式の第一成分から $b_1-b_2+C_y^{\mathsf T}T_1=0$ となる．
+従って第一拡大行の最下段の値は
+$-b_1+b_2+C_y^{\mathsf T}(T_2-T_1)=C_y^{\mathsf T}T_2$ である．
+指定評価で最上段の値を生じた際の最下段への寄与は $-g a_2$ で，
+それ以外の指定評価寄与は最下段に入らない．
+従って第一連結により全ての $a$ に対して
+\[
+ 0=C_y^{\mathsf T}T_2+g a_2=(v-w)a_1+(Aw+g)a_2-u a_3
+\]
+となる．特に $u=0$，$v=w$ である．
+しかしこのとき元の向きで $t^{\mathsf T}C(t)=w y(x+y)$ が $\ell=x+y$ で割れるため，
+左核は原始二次にならない．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

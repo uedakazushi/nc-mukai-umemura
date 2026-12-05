@@ -949,3 +949,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.161. 張り (4,6) の平方因子型で非零指定矢印は二次元束に属する
 
 `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-pencil`。転置後の商で Rᵀ、Mᵀ の共通核上の第一連結から H の対応成分の z²,zy 項が消える。一次元束なら二成分が外積因子を法として従属し排除。二次元束では共通核に対応する H₃ が x=0 上で y² の非零倍。
+
+### 11.162. 張り (4,6) の平方因子型で非零指定矢印を排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-excluded`。二次元束で H₃=y²、E_x=0 とし、転置の第一連結の中央第一成分から E_z の B=−2、D=2A を得る。最下段成分から u=0、v=w となり、左核の外側成分は y(x+y) の倍数。左核が原始二次であることに反する。指定評価零のみが残る。
