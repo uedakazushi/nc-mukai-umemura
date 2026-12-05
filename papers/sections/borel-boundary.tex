@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\subsection{Borel 固定境界の有限候補化と小次元因子の排除}
+\subsection{Borel 固定点の全分類と射影的 MU 境界の排除}
 \label{bfb:section}
 
 $\mathsf B\subset\operatorname{SL}_2$ を上三角 Borel とする．
@@ -7,8 +7,10 @@ $\mathsf B\subset\operatorname{SL}_2$ を上三角 Borel とする．
 $\theta(c,f)=f-c$ を用いる．
 $\overline{\mathcal Z}_{R_0}$ の残余部分が非空ならば $\mathsf B$ 固定点を持つので，
 その stable 因子を具体的に制限する．
-以下の小次元排除は有限列挙と有理数上の証明書に依存する．
-残る次元 $5,6,7$ の rank locus の分類は未完成である．
+以下の排除は有限列挙と有理数上の証明書に依存する．
+六次元以下の因子と七次元の非 canonical な全型を排除し，
+Borel 固定閉点が canonical MU だけであることを証明する．
+この点の既知の局所環と射影性を合わせ，fiber 全体が被約な一点であると結論する．
 
 \begin{lemma}[重み付き interval への還元]\label{bfb:interval-bound}
 次元 $(n,n)$ の安定 Kronecker 表現 $T=(C,F;\beta)$ の同型類が
@@ -220,13 +222,6 @@ $\dim\ker\kappa\le\#\{j\}\le7$ となり，$\rank\kappa\le20$ に反する．
 最後の主張は Lemma~\ref{bfb:single-interval} による．
 \end{proof}
 
-\begin{remark}[実行済みの有限候補化と未解決範囲]\label{bfb:scope}
-同じ必要条件の全列挙を次元 $5,6$ まで実行すると，
-残る interval 型はそれぞれ $17,55$ 組である．
-これらを stable 表現の存在する型と認定したわけではなく，
-上の rank 閾値を通る locus の排除もまだ行っていない．
-次元 $7$ では $\mathbb G_a$ の Jordan 型の組は既存の必要条件により
-$103$ 組となり，重みの範囲は $0,\ldots,13$ に限られる．
-その全 interval 列挙および rank locus の分類は未実行である．
-射影的 MU fiber の有限性または境界不存在は，本節でも結論しない．
-\end{remark}
+\input{sections/borel-small-factors}
+
+\input{sections/borel-seven-factors}

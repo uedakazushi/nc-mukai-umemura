@@ -1,0 +1,118 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\subsubsection{束条件からの Tor net の定階数性}
+
+Tor 積の全射性と定階数 $6$ という条件は，束条件の下では自動である．
+そのために二次形式の pencil の積について，次の補題を用いる．
+
+\begin{lemma}[pencil の消去空間の積]\label{atr:pencil-product}
+$\dim W=4$ とし，$N\subset\Sym^2W^*$ を二次元部分空間とする．
+$N$ のすべての非零形式の階数が $3$ 以上であると仮定する．
+$P=N^\perp\subset\Sym^2W$ と置くと，$\dim P=8$ であり，
+通常の積により
+\[
+ \dim\im(\Sym^2P\longrightarrow\Sym^4W)\ge34
+\]
+が成り立つ．
+\end{lemma}
+\begin{proof}
+まず pencil は非退化形式を含む．そうでなければ
+$\PP(N)=\PP^1$ 上で全ての形式の階数が $3$ となる．
+普遍形式の radical を $W\otimes\OO$ から割った rank $3$ の束 $Q$ は，
+非退化な $\OO(1)$ 値の対称形式を持つため
+$Q\simeq Q^*(1)$ を満たす．しかし次数を取ると
+$2\deg Q=3$ となり矛盾する．
+
+非退化な $Q_0\in N$ と独立な $Q_1\in N$ を選び，
+$T=Q_0^{-1}Q_1$ と置く．$T$ は $Q_0$ に関して自己共役である．
+各固有値 $\lambda$ に対し
+$\dim\ker(T-\lambda)=\operatorname{corank}(Q_1-\lambda Q_0)\le1$
+なので，$T$ は cyclic である．従って，ある monic 四次多項式 $p(t)$ により
+$W\simeq A=\kk[t]/(p)$ と同定でき，$T$ は $t$ の乗法となる．
+自己共役性により $Q_0$ は
+\[
+ (f,g)\longmapsto\ell(fg),\qquad \ell\in A^*
+\]
+の形を持つ．$\lambda_p:A\to\kk$ を，次数 $3$ 以下の代表の
+$t^3$ の係数を取る汎関数とする．$\lambda_p(fg)$ は非退化なので，
+一意な $u\in A$ により $\ell(f)=\lambda_p(uf)$ と書ける．
+$Q_0$ の非退化性は $u$ が単元であることを意味する．
+複素数上の有限 Artin 代数の単元は平方根を持つため，cyclic vector を
+$u^{-1/2}$ 倍することで $\ell=\lambda_p$ と規格化できる．
+
+基底 $1,t,t^2,t^3$ では pencil は
+\[
+ H(p)_{ij}=\lambda_p(t^{i+j}),\qquad
+ H_1(p)_{ij}=\lambda_p(t^{i+j+1})\quad(0\le i,j\le3)
+\]
+で表される．$p_\epsilon(t)=\epsilon^4p(t/\epsilon)$ と置けば，
+$H(p_\epsilon),H_1(p_\epsilon)$ は $\epsilon$ の多項式行列である．
+$D_\epsilon=\operatorname{diag}(1,\epsilon,\epsilon^2,\epsilon^3)$ に対し
+\[
+ H(p_\epsilon)=\epsilon^{-3}D_\epsilon H(p)D_\epsilon,
+ \qquad
+ H_1(p_\epsilon)=\epsilon^{-2}D_\epsilon H_1(p)D_\epsilon
+ \quad(\epsilon\ne0).
+\]
+従って $\epsilon\ne0$ では元の pencil と同じ基底変更軌道に属する．
+$\epsilon=0$ の極限は
+\[
+ H(t^4)_{ij}=\delta_{i+j,3},\qquad
+ H_1(t^4)_{ij}=\delta_{i+j,2}
+\]
+である．二つの行列は全 $\epsilon$ で独立なので，消去空間も
+rank $8$ の部分束として族をなし，その積の階数は特殊化で増加しない．
+
+極限 pencil の消去空間は，$x_0=a,x_1=b,x_2=c,x_3=d$ と書くと
+\[
+ a^2,\ ab,\ b^2-ac,\ bc-ad,\ bd,\ c^2,\ cd,\ d^2
+\]
+を基底に持つ．この八式の積の階数は $34$ である．
+厳密な整数証明書を明記すると，四次単項式を
+$0\le i\le j\le k\le l\le3$ の辞書式順序，積を上の基底の
+$0\le i\le j\le7$ の辞書式順序で並べた $35\times36$ 行列について，
+零始まりで第 $10$ 行と第 $27,33$ 列を除いた小行列式は $-1$ となる．
+また第 $3,5,10$ 行の和は零なので階数は正確に $34$ である．
+\texttt{scripts/verify\_pencil\_product.py} はこの整数小行列式と
+上の普遍的な多項式恒等式を独立に再構成する．
+特殊化の階数不等式により結論を得る．
+\end{proof}
+
+\begin{theorem}[束条件上の Tor net]\label{atr:constant-rank}
+本節の束条件の下で，Tor 積
+$\eta:\bigwedge^2V\to B^*\otimes M$ は全射であり，その双対 net の
+全ての非零交代形式は階数 $6$ を持つ．従って
+\[
+ \rank\ell_2=14,\qquad
+ H^0\bigl((\Sym^2\mathcal E)(2)\bigr)=0,
+\]
+式\eqref{fex:complex}は全ての項で完全である．
+canonical 第二の積は Tor net の交代 contraction に一致し，
+その次元 $(7,7)$ の Kronecker 表現は $\theta$ 安定である．
+\end{theorem}
+\begin{proof}
+定数直線 $M$ を自明化する．$0\ne b\in B$ を選び，
+$q(f)=b$ となる $f\in D_2$ を取る．$P=V+\kk f$ は八次元であり，
+その消去 pencil $P^\perp$ は $\im q^*$ に含まれる．
+本節で仮定した二次生成性と束条件から $s=t=0$ となり，Theorem~\ref{apo:finite-bundle-gate} により
+この pencil の全非零形式の階数は $3$ 以上である．
+Lemma~\ref{atr:pencil-product} から $\dim P^2\ge34$ となる．
+
+一方，Proposition~\ref{fex:symmetric-product} により $\dim V^2=28$ であり，
+式\eqref{fex:tor-contraction}によって
+$\gamma_b:V\to V^*$，$v\mapsto[fv]$ は交代形式である．
+その階数を $r_b$ とすると
+\[
+ P^2=V^2+fV+\kk f^2,\qquad
+ 34\le\dim P^2\le28+r_b+1.
+\]
+従って $r_b\ge5$ である．七次元の交代形式の階数は偶数で高々 $6$ だから，
+$r_b=6$ に限られる．特に非零 $b$ が $\eta$ の像を消すことはなく，
+$\eta$ は全射である．完全性・消滅は
+Propositions~\ref{fex:exactness}, \ref{fex:eta-obstruction} に従う．
+安定性は Theorem~\ref{cpp:alternating-stable} による．
+\end{proof}
+
+この結論は Tor 積の全射性と定階数の追加仮定を除く．一方，等方三様体の滑らかさ，
+第一関係の全 completion の一意性は別の問題である．
+滑らかな等方三様体上での canonical な AS 性は第\ref{geo:section}節で証明する．
+この具体的な認識補題と帰結の独立した先行性は未確認である．

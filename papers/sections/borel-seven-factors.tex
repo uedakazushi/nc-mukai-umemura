@@ -1,0 +1,337 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\subsubsection{七次元因子と全 Borel 固定点の分類}
+
+七次元についても重みの全列挙を完了した．
+Lemma~\ref{bfb:interval-bound} の規格化と
+式\eqref{bfb:hom-inequalities}，\eqref{bfb:strong-hall}を通過する
+interval 型は $373$ 組である．次の補題は，その多くを
+特殊化した一点の階数によらずに排除するために用いる．
+
+\begin{lemma}[多項式自己準同型による全域排除]\label{bfb:polynomial-end}
+$H=\Hom_{\mathsf B}(V_2\otimes C,F)$ を固定した interval 型の Hom 空間とする．
+$H$ の座標 $t$ に関して多項式である二つの行列 $g_C(t),g_F(t)$ が
+\[
+ \beta_b(t)g_C(t)=g_F(t)\beta_b(t)\qquad(b=0,1,2)
+\]
+を恒等的に満たし，対が零多項式ではなく，正の共通トーラス重みを持つとする．
+このとき $H$ のどの点も通常の Kronecker 表現として Schur ではない．
+\end{lemma}
+\begin{proof}
+対が非零となる非空開集合では，正の重みの自己準同型は恒等写像から独立である．
+従って通常の End 次元はこの非空開集合上で $2$ 以上である．
+$H$ は既約であり，End 次元は上半連続だから，全点で $2$ 以上となる．
+この結論は多項式対が消える特殊点にも適用される．
+\end{proof}
+
+\begin{theorem}[七次元の残存型]\label{bfb:seven-types}
+$T$ を次元 $(7,7)$ の $\mathsf B$ 固定安定 Kronecker 表現とし，
+$\rank\kappa_T\le20$ と仮定する．
+$T$ が canonical MU と同型でなければ，共通 character による twist を除き
+\[
+ C=I_{0,4}\oplus C',\qquad F=I_{0,4}\oplus F'
+\]
+であり，$(C',F')$ は次の十一型のいずれかである．
+表の $d$ は
+$\dim H-\dim\End_{\mathsf B}(C)-\dim\End_{\mathsf B}(F)+1$ とする．
+\[
+\begin{array}{c|c|c|c}
+ &C'&F'&d\\\hline
+1&I_{1,3}&I_{1,2}\oplus I_{1,1}&2\\
+2&I_{1,3}&I_{1,2}\oplus I_{2,1}&1\\
+3&I_{1,2}\oplus I_{1,1}&I_{0,3}&1\\
+4&I_{1,2}\oplus I_{2,1}&I_{0,3}&2\\
+5&I_{1,2}\oplus I_{1,1}&I_{0,2}\oplus I_{0,1}&1\\
+6&I_{1,2}\oplus I_{1,1}&I_{0,2}\oplus I_{1,1}&1\\
+7&I_{1,2}\oplus I_{2,1}&I_{1,2}\oplus I_{0,1}&1\\
+8&I_{1,2}\oplus I_{2,1}&I_{1,2}\oplus I_{1,1}&2\\
+9&I_{1,2}\oplus I_{3,1}&I_{1,2}\oplus I_{1,1}&1\\
+10&I_{2,2}\oplus I_{2,1}&I_{1,2}\oplus I_{2,1}&1\\
+11&I_{2,2}\oplus I_{3,1}&I_{1,2}\oplus I_{2,1}&1
+\end{array}
+\]
+この表は必要な型の一覧であり，各型で安定性と $\rank\kappa\le20$ が
+同時に成立する点の存在は主張しない．
+\end{theorem}
+\begin{proof}
+$373$ 型の各 Hom 空間において，全係数にわたる行列の非零位置を調べる．
+source の任意の基底部分集合 $J$ について，その像が常に入る target の座標部分空間の
+次元が $|J|$ 以下なら安定性に反する．全 source の場合は全射性を使う．
+双対にも同じ検査を行うと，$59$ 型だけが残る．
+これは個々の係数を選ばず，Hom 空間の全行列の支持を用いる排除である．
+
+このうち $14$ 型では Lemma~\ref{bfb:open-orbit} の次元等式と
+不変 End 次元 $1$ の有理数 witness が得られる．一つは canonical MU である．
+他の $13$ 型では通常 End 次元が $1$ より大きいか，
+全 Schur 点の $\kappa$ 階数が $20$ より大きいので排除される．
+残る型のうち $29$ 型は，Lemma~\ref{bfb:polynomial-end} の
+次数 $2,3,4$ の多項式対を $16$ 型で与え，双対性を合わせることで排除できる．
+これらの行列恒等式と有理数 witness は計算証明書に保持する．
+
+最大 Jordan block が $5$ の残る型は
+\[
+\begin{array}{c|c}
+C&F\\\hline
+I_{0,5}\oplus I_{2,2}&I_{0,5}\oplus I_{1,2}\\
+I_{0,5}\oplus I_{2,2}&I_{0,5}\oplus I_{1,1}\oplus I_{2,1}\\
+I_{0,5}\oplus I_{2,1}\oplus I_{3,1}&I_{0,5}\oplus I_{1,2}
+\end{array}
+\]
+の三つだけである．各 Hom 空間は五次元である．証明書の基底で，
+$I_{0,5}$ 内部の係数を $t_1$，小さい source 因子から大きい target 因子への係数を
+$t_0$ と書く．$t_1=0$ なら五次元の source が二次元の target に写り，
+$t_0=0$ なら二次元の source 因子の像が二次元の target 因子に入るので，
+いずれも安定性に反する．従って diagonal block の基底変更で $t_0=t_1=1$ とできる．
+
+$\kappa$ の $I_{0,5}$ に対応する $20\times20$ block $A$ は可逆で，
+証明書の規約で $\det A=729/8589934592$ である．
+その $8\times8$ Schur complement を $S$ とすると
+$\rank\kappa=20+\rank S$ となる．三型すべてで $S$ の成分は
+残りの三座標 $t_2,t_3,t_4$ の一次式であり，その係数行列の階数は $3$ である．
+従って $\rank\kappa\le20$ は $t_2=t_3=t_4=0$ を強制する．
+しかしこのとき二次元の小さい target 因子への写像が零となり，全射性に反する．
+
+さらに次の二型を排除する．
+\[
+\begin{array}{c|c}
+C&F\\\hline
+I_{0,3}\oplus I_{1,3}\oplus I_{2,1}
+ &I_{0,3}\oplus I_{1,3}\oplus I_{1,1}\\
+I_{0,3}\oplus I_{2,3}\oplus I_{3,1}
+ &I_{0,3}\oplus I_{2,3}\oplus I_{1,1}
+\end{array}
+\]
+最初の長さ $3$ の source から二番目の長さ $3$ の target への block は恒等的に零である．
+二つの長さ $3$ の対角 block の係数はともに非零でなければならない．
+最初の係数が零なら三次元の source は一次元の target に写り，
+二番目が零なら双対において三次元の source が一次元の target に写るからである．
+従って $\kappa$ の対応する $24\times24$ block は block 上三角で，
+対角に可逆な二つの $12\times12$ block を持つ．
+よって $\rank\kappa\ge24$ となり，仮定に反する．
+
+以上の互いに区別した排除の後，canonical MU と表の十一型だけが残る．
+\path{scripts/verify_borel_seven.py} は，全列挙から支持検査，
+開軌道 witness，多項式 End 恒等式，三型の Schur complement，
+二型の上三角 block までを再生成して検査する．
+\end{proof}
+
+\begin{theorem}[三つの残存型と Borel 固定点の有限性]\label{bfb:three-final-types}
+Theorem~\ref{bfb:seven-types} の十一型のうち，$d=1$ の八型には
+$\rank\kappa\le20$ を満たす安定表現は存在しない．従って非 canonical な
+$\mathsf B$ 固定安定表現の可能性は，次の三型に限られる．
+\[
+\begin{array}{c|c}
+C&F\\\hline
+I_{0,4}\oplus I_{1,3}&I_{0,4}\oplus I_{1,2}\oplus I_{1,1}\\
+I_{0,4}\oplus I_{1,2}\oplus I_{2,1}&I_{0,4}\oplus I_{0,3}\\
+I_{0,4}\oplus I_{1,2}\oplus I_{2,1}
+ &I_{0,4}\oplus I_{1,2}\oplus I_{1,1}
+\end{array}
+\]
+各型から生じる安定同型類は高々有限個である．
+五・六次元因子の排除と合わせると，
+$\overline{\mathcal Z}_{R_0}$ の $\mathsf B$ 固定閉点集合は有限である．
+以下の二つの命題で三型すべてを排除する．
+\end{theorem}
+\begin{proof}
+十一型すべてで $C=I_{0,4}\oplus C'$，$F=I_{0,4}\oplus F'$，
+$\dim C'=\dim F'=3$ である．$I_{0,4}$ 間の内部写像は
+第一 transvectant のスカラー倍であり，その係数を $a$ と書く．
+$a=0$ なら四次元の source が三次元の target に写るので，安定点では $a\ne0$ である．
+全体のスカラー倍により $a=1$ と正規化し，Hom 空間のこの affine hyperplane を $H_1$ とする．
+$\dim H=h$ なら $\dim H_1=h-1$ である．
+
+$\kappa$ の $I_{0,4}$ に対応する $16\times16$ block は可逆である．
+その $12\times12$ Schur complement を $S$ とすると
+\[
+ \rank\kappa=16+\rank S.
+\]
+証明書には，各型の $S$ の五次小行列式を三個から五個指定している．
+それらの最大公約多項式が $1$ であることを有理数上で検算した．
+従ってそれらは共通の既約因子を持たず，$H_1$ の多項式環が UFD であることから
+その共通零点集合の余次元は少なくとも $2$ である．
+この余次元は $\mathbb Q$ から $\mathbb C$ への体拡大で保たれる．
+特に $\rank S\le4$ の locus $Z_1$ は
+\[
+ \dim Z_1\le h-3
+\]
+を満たす．ここでは最大公約多項式が $1$ であることだけを使い，
+小行列式の ideal が単位 ideal であるとは主張していない．
+
+安定点の Borel gauge 軌道の次元は
+\[
+ g=\dim\End_{\mathsf B}(C)+\dim\End_{\mathsf B}(F)-1=h-d
+\]
+である．この軌道は写像全体の非零スカラー倍で保たれるので，
+$a\ne0$ の部分は $\mathbb G_m$ と $H_1$ との交わりの積である．
+従って各軌道と $H_1$ との交わりの次元は $g-1$ である．
+安定 Kronecker moduli への射の各 fiber はこの交わりを含むから，
+$Z_1$ の安定部分の像の次元は
+\[
+ (h-3)-(g-1)=d-2
+\]
+以下となる．$d=1$ なら安定点は存在できず，$d=2$ なら像は
+次元零の構成可能集合なので有限である．表の三型はちょうど $d=2$ の三行である．
+
+五・六次元因子の階数下界により，$\overline{\mathcal Z}_{R_0}$ の
+$\mathsf B$ 固定 polystable 点は七次元の一つの安定因子からなる．
+よって上記の三つの有限集合と canonical MU を合わせれば，固定閉点集合の有限性を得る．
+\end{proof}
+
+\begin{proposition}[二つの双対型の排除]\label{bfb:two-dual-types}
+Theorem~\ref{bfb:three-final-types} の最初の二型には，
+$\rank\kappa\le20$ を満たす安定表現は存在しない．
+従って非 canonical な Borel 固定点の可能性は最後の一型に限られる．
+\end{proposition}
+\begin{proof}
+最初の型の Hom 空間の基底を証明書の順序で取り，座標を $t_0,\ldots,t_7$ とする．
+$I_{0,4}$ 内部の係数は $t_1$ であり，安定性から非零なので $t_1=1$ と正規化する．
+$C$ 上で $M_{1,4}=M_{2,5}=M_{3,6}=1$，他の成分を零とする行列 $M$ を取る
+（添字は $0$ 始まり）．$M^2=0$ であり，$M$ は Borel 自己準同型である．
+source の基底変更 $\beta\mapsto\beta(1+uM)$ は座標を
+\[
+\begin{aligned}
+ t_0&\mapsto t_0+4u/3,& t_2&\mapsto t_2+u,\\
+ t_3&\mapsto t_3+ut_4/3,&t_5&\mapsto t_5+ut_4,
+ &t_7&\mapsto t_7+ut_6
+\end{aligned}
+\]
+と変え，$t_4,t_6$ は変えない．$u=-t_2$ により $t_2=0$ とできる．
+このとき新しい $t_0$ が零なら，三次元の小さい source の像が三次元の小さい target に入り，
+安定性に反する．従って小さい source のスカラー変更により $t_0=1$ と正規化できる．
+
+$F$ 上で $P_{6,4}=1$，他を零とする $P$ を取ると，
+$P^2=0$ であり，これも Borel 自己準同型である．
+$\beta\mapsto(1+vP)\beta$ は
+\[
+ t_6\mapsto t_6+vt_4/3,\qquad t_7\mapsto t_7+vt_3
+\]
+と変え，他の座標を変えない．
+
+まず $t_4\ne0$ とする．長さ $2$ の target のスカラー変更で $t_4=1$，
+この unipotent 変換で $t_6=0$ とできる．この後 $t_7=0$ なら
+長さ $1$ の target への写像が零となり，全射性に反する．
+従ってその target のスカラー変更で $t_7=1$ とできる．
+残る座標を $x=t_3,y=t_5$ と書けば
+\[
+(t_0,t_1,t_2,t_3,t_4,t_5,t_6,t_7)=(1,1,0,x,1,y,0,1).
+\]
+この正規形における Schur 補行列 $S_{12}$ の行番号
+$(0,2,3,5,11)$，列番号 $(0,4,3,7,9)$ の小行列式は
+\[
+ \det (S_{12})_{(0,2,3,5,11),(0,4,3,7,9)}=-\frac{675}{484}
+\]
+であり，$x,y$ に依存せず非零である．従って $\rank S_{12}\ge5$，
+すなわち $\rank\kappa\ge21$ となり仮定に反する．
+
+次に $t_4=0$ とする．$t_6=0$ なら大きい四次元の source は大きい四次元の target に写るので，
+安定性から $t_6\ne0$ である．$t_3=0$ なら長さ $2$ の target の最初の行が零となるので，
+全射性から $t_3\ne0$ である．最初の五次小行列式はこの場合
+\[
+ \frac{45}{22}t_3^4t_6
+\]
+となり，非零である．従ってこの場合も $\rank\kappa>20$ である．
+
+二番目の型は最初の型の双対である．Kronecker の双対は
+$(C,F;\beta_b)\mapsto(F^*,C^*;\beta_b^{\mathsf T})$ とし，安定性を保つ．
+MU の行列 $N_b$ について，証明書の基底では
+\[
+ S=\begin{pmatrix}
+ 0&0&0&-1\\0&0&2&0\\0&-1&0&0\\1&0&0&0
+ \end{pmatrix},\qquad \det S=2,
+ \qquad N_bS=(N_bS)^{\mathsf T}
+\]
+が全 $b$ に対して成り立つ．よって双対の $\kappa$ は元の $\kappa$ の転置と
+可逆な定数行列による基底変更で結ばれ，階数を保つ．
+Borel 加群の双対を共通 character で正規化すると二つの型が交換されるので，
+二番目の型も排除される．
+\end{proof}
+
+\begin{proposition}[最後の型の排除]\label{bfb:last-type}
+Theorem~\ref{bfb:three-final-types} の最後の型
+\[
+ C=I_{0,4}\oplus I_{1,2}\oplus I_{2,1},\qquad
+ F=I_{0,4}\oplus I_{1,2}\oplus I_{1,1}
+\]
+にも，$\rank\kappa\le20$ を満たす安定表現は存在しない．
+\end{proposition}
+\begin{proof}
+Hom 空間の基底を証明書の順序で取り，座標を $t_0,\ldots,t_8$ とする．
+大きい区間 $I_{0,4}$ の内部係数は $t_2$ であり，
+安定性により非零なので $t_2=1$ と正規化する．
+小さい長さ $2$ の区間の内部係数は $t_3$ である．
+
+まず $t_0=0$ とする．このとき $I_{1,2}\subset C$ から大きい target への写像は零である．
+さらに $t_3=0$ なら，この二次元 source の像は一次元 target に入るため安定性に反する．
+従って $t_3\ne0$ である．$\kappa$ の source と target の双方で
+$I_{0,4}\oplus I_{1,2}$ に対応する $24\times24$ 小行列を取ると，
+二つの区間についてブロック下三角となる．対角ブロックはそれぞれ
+階数 $16$ と $8$ の可逆な行列であるため，$\rank\kappa\ge24$ となる．
+
+$t_5=0$ の場合も同様である．$t_3=0$ なら二次元の $I_{1,2}\subset F$ は
+一次元の $I_{2,1}\subset C$ からしか写像を受けず，双対の安定性に反する．
+よって $t_3\ne0$ であり，同じ $24\times24$ 小行列が今度はブロック上三角となるので，
+やはり $\rank\kappa\ge24$ である．この議論は $t_0=t_5=0$ も含む．
+
+残る $t_0t_5\ne0$ の場合を考える．$C$ 上の $M_{5,6}=1$，
+$F$ 上の $P_{6,4}=1$（他の成分は零）を取る．
+いずれも平方が零の Borel 自己準同型である．
+$\beta\mapsto\beta(1+uM)$ は
+\[
+ t_1\mapsto t_1+ut_0,\qquad
+ t_4\mapsto t_4+ut_3,\qquad
+ t_8\mapsto t_8+ut_7
+\]
+と変え，$\beta\mapsto(1+vP)\beta$ は
+\[
+ t_6\mapsto t_6+vt_5/3,\qquad
+ t_7\mapsto t_7+vt_3,\qquad
+ t_8\mapsto t_8+vt_4
+\]
+と変える．従って $t_1=t_6=0$ とできる．
+このとき $t_4=0$ なら一次元の $I_{2,1}\subset C$ の像が
+一次元の $I_{1,1}\subset F$ に入り，安定性に反する．
+同様に $t_7=0$ なら双対で一次元から一次元への部分表現が生じる．
+よって $t_4t_7\ne0$ である．
+
+各区間のスカラー変更により
+\[
+ t_0=t_2=t_4=t_5=t_7=1,\qquad t_1=t_6=0
+\]
+と正規化できる．実際，五つの非零係数が結ぶ六つの区間の二部グラフは木なので，
+共通スカラーを除きこの正規化が可能である．
+自由な座標は $t_3,t_8$ となるが，この正規形における Schur 補行列 $S_{12}$ は
+\[
+ \det (S_{12})_{(0,2,3,5,11),(0,4,3,7,9)}=-\frac{675}{484}
+\]
+を満たす．従って $\rank S_{12}\ge5$，すなわち $\rank\kappa\ge21$ であり，
+この場合も仮定に反する．
+\end{proof}
+
+\begin{corollary}[Borel 固定閉点の分類]\label{bfb:unique-fixed-point}
+MU の射影的完備化の $\mathsf B$ 固定閉点は canonical MU 点だけである．
+\end{corollary}
+\begin{proof}
+小因子の排除により，そのような点は次元 $(7,7)$ の安定表現である．
+全列挙と Theorem~\ref{bfb:three-final-types}，
+Propositions~\ref{bfb:two-dual-types} および~\ref{bfb:last-type}
+により非 canonical な全ての可能性が排除される．
+canonical MU 点は実際に固定され，$\rank\kappa=20$ を満たす．
+\end{proof}
+
+\begin{corollary}[射影的 MU completion 空間]\label{bfb:projective-mu}
+MU の第一関係 $R_0$ 上の射影的半安定 completion 空間は
+\[
+ \overline{\mathcal Z}_{R_0}\simeq\operatorname{Spec}\mathbb C
+\]
+である．すなわち，階数低下や strictly semistable な点を含めた完備化にも，
+被約な canonical MU 点以外の点は存在しない．
+\end{corollary}
+\begin{proof}
+Proposition~\ref{cpp:mu-fixed} により canonical MU 点の局所環は $\mathbb C$ であり，
+この点は $\overline{\mathcal Z}_{R_0}$ の開かつ閉な部分である．
+その補集合が非空なら，それは射影的かつ $\mathsf B$ 不変である．
+Corollary~\ref{cpp:mu-boundary} の証明の固定点論をこの補集合に適用すると，
+canonical MU と異なる $\mathsf B$ 固定閉点を得る．
+これは Corollary~\ref{bfb:unique-fixed-point} に反する．
+従って台は MU 点だけであり，その局所環が $\mathbb C$ であることから主張の同型を得る．
+\end{proof}

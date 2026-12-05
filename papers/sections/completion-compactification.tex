@@ -1,11 +1,12 @@
 % !TeX root = ../nc-mukai-umemura.tex
-\section{交代 net の安定性と proper な completion 判定への還元}
+\section{射影的 MU completion 空間と古典側の一般一意性}
 \label{cpp:section}
 
-本節では，既知の一つの fiber の一意性を一般の第一関係へ拡張するために
-何が必要かを整理する．以下の安定性補題と固定点の分類には証明を与える．
-一方，最後の proper fiber の有限性および任意の AS completion の半安定性は
-追加仮定であり，ここでは証明しない．これらの初等的整理の新規性は未確認である．
+本節では，一定階数の交代 net の安定性を証明し，射影的な MU completion 空間の
+全 Borel 固定点と境界を排除する．さらに proper 性を用いて，
+MU を含む古典側の Zariski 開集合で半安定 completion の一意性を導く．
+任意の AS completion の半安定性は未証明であり，全 AS 分類とは区別する．
+これらの具体的帰結の独立した先行性は未確認である．
 
 \subsection{一定階数の交代 net は Kronecker 安定である}
 
@@ -227,7 +228,9 @@ $z$ の安定化群は Borel である．従って軌道は
 $\operatorname{SL}_2/B\simeq\mathbb P^1$ であり，射影的なので閉じている．
 \end{proof}
 
-\subsection{一般一意性へ進むために残る条件}
+\input{sections/borel-boundary}
+
+\subsection{古典側の開集合への一意性の伝播}
 
 \begin{proposition}[proper な判定空間による伝播]\label{cpp:proper-propagation}
 $T$ を MU 第一関係を含む対称第一関係のパラメーター空間とし，
@@ -244,7 +247,7 @@ completion は canonical な一つだけである．
 全 AS completion の一意性も従う．
 \end{proposition}
 \begin{proof}
-前系により MU fiber は一点だけである．その点は安定かつ階数 $20$ で，
+Corollary~\ref{bfb:projective-mu} により MU fiber は一点だけである．その点は安定かつ階数 $20$ で，
 $W/\operatorname{PGL}_7$ に入る．従って射影はその点で非分岐である．
 安定かつ階数 $20$ の非分岐な開近傍を取り，必要なら $T$ を縮めると切断の像がその開近傍に入る．
 非分岐射の切断は開埋込みであり，proper 射の切断は閉埋込みなので，
@@ -254,13 +257,40 @@ canonical 代表が stable であるため，それと S 同値な半安定表�
 canonical 代表自身と同型である．最後の主張は追加の半安定性の仮定を適用するだけである．
 \end{proof}
 
-\begin{remark}[この還元で未解決のこと]\label{cpp:scope}
-射影的な MU fiber の有限性は，$W$ 内の有限性と異なる．
-前者には rank drop，非 Schur，および相対変形を持つ境界点が含まれる．
-また，任意の AS completion の $\theta$ 半安定性は本稿では未証明である．
-従って前命題から無条件の一般一意性を主張してはいけない．
-固定点の分類は，残る境界があれば必ず $\mathbb P^1$ の閉軌道を持つことを与えるが，
-そのような軌道の不存在は証明しない．
+\begin{corollary}[古典側の半安定 completion の一般一意性]\label{cpp:classical-open-uniqueness}
+$T\subset S_{29}$ を，束条件と Tor 等方三様体の滑らかさを満たす対称第一関係の
+開集合とする．MU の第一関係 $R_0$ を含む Zariski 開集合 $T^\circ\subset T$ が存在して
+\[
+ \overline{\mathcal Z}_{T^\circ}\simeq T^\circ
+\]
+となる．従って $T^\circ$ 上の $\theta$ 半安定かつ $\rank\kappa\le20$ の
+completion は，元の apolar データから得られる canonical AS completion だけである．
+\end{corollary}
+\begin{proof}
+束条件は Theorem~\ref{apo:finite-bundle-gate} の有限な開条件であり，
+等方三様体の滑らかさも開条件である．MU の束条件は第\ref{apo:section}節の明示的な判定を満たす．
+また Faenzi\cite[Section 8.2]{Faenzi04} の同変模型では $V=V_6$ であり，
+$\Lambda^2V_6=V_{10}\oplus V_6\oplus V_2$ の三次元 summand は一意である．
+従って canonical Tor net は MU の Mukai Grassmann 模型の net と一致し，
+その等方三様体は滑らかな MU 自身である．よって $R_0\in T$ となる．
+Corollary~\ref{geo:canonical-AS} によって $T$ 上の canonical completion は AS 延長を持ち，
+Theorem~\ref{atr:constant-rank} と Proposition~\ref{cpp:alternating-stable} により安定である．
+この構成は $T$ 上の正則な切断を与える．実際，$V=\ker q$ と
+$Z=\ker(W\otimes V\to D_3)$ は核束であり，$\rank\ell_2=14$ により
+$S=\operatorname{im}\ell_2$ と $F=(B\otimes V)/S$ も束となる．
+$q$ の局所代表を単元倍しても $S$ は変わらず，$V,F$ の基底変更は
+$\beta$ に対する $\operatorname{GL}(V)\times\operatorname{GL}(F)$ の作用となる．
+従って局所的な安定 GIT 商への射は貼り合わさる．
+Corollary~\ref{bfb:projective-mu} が MU fiber の有限性を与えるので，
+Proposition~\ref{cpp:proper-propagation} を適用すればよい．
+\end{proof}
+
+\begin{remark}[全 AS 分類に残る条件]\label{cpp:scope}
+射影的 MU fiber の境界排除と，指定した古典側開集合での半安定 completion の一意性は
+上で証明した．一方，任意の AS completion の $\theta$ 半安定性は本稿では未証明である．
+従って前系を $T^\circ$ 上の全 AS completion の分類と読み替えるには，
+この追加条件を証明する必要がある．また，第一関係の全軌道を $T$ と
+既知の Jordanian 族で覆えるという主張も含まない．
 
 準有限性・非分岐性・分離性と一つの fiber の一意性だけでは不十分である．
 実際，既約な基底 $T$ と閉点 $t_0$ に対し
@@ -271,4 +301,3 @@ canonical 代表自身と同型である．最後の主張は追加の半安定�
 一般点上では二つの点を持つ．この例が示す欠落は proper 性または適切な境界排除である．
 \end{remark}
 
-\input{sections/borel-boundary}

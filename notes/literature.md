@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.9
+2026-12-05 / v0.10
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -343,9 +343,21 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 
 Schreyer Lemma4.1は一般netのBetti表を与える。本稿 `apo:betti` はKoszul微分を共通symmetrizerと同定し、任意のconcise netの全Betti表を二欠損t,sで記述した。S29では二次生成から全Betti表が従う。Tor積そのものはSchreyer §5・Faenzi Remark4.1の既知構成である。
 
-Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と密度で全二次生成concise locusへrank≤14として延長した。これは同定B*や束の条件を全域へ拡張する議論ではない。全点rank6のsyzygy条件の下では、Schreyer Prop4.2・Cor4.3の完全列とSerre双対性を直接適用し、Tor2,4≅B*⊗detZ⊗(detV)^−1⊗(detW)^−1を証明した。比較写像は二次extensionのČech代表からq*と同定でき、Sym²V→D4の単射性と余核V*⊗Mを証明した。Faenzi列の唯一の障害はcokerηで、rankℓ2=11+rankη、さらにcokerη≅H0(Sym²E*(2))*⊗detW^-1をderived Sym²で示した。従ってU_canと束条件の交わりで全列が成立する。束条件だけからη全射を結論する部分、全点の幾何的threadとの比較、AS性は未完である。
+Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と密度で全二次生成concise locusへrank≤14として延長した。これは同定B*や束の条件を全域へ拡張する議論ではない。全点rank6のsyzygy条件の下では、Schreyer Prop4.2・Cor4.3の完全列とSerre双対性を直接適用し、Tor2,4≅B*⊗detZ⊗(detV)^−1⊗(detW)^−1を証明した。比較写像は二次extensionのČech代表からq*と同定でき、Sym²V→D4の単射性と余核V*⊗Mを証明した。Faenzi列の唯一の障害はcokerηで、rankℓ2=11+rankη、さらにcokerη≅H0(Sym²E*(2))*⊗detW^-1をderived Sym²で示した。さらに本稿 `atr:pencil-product`–`atr:constant-rank` は、rank≥3の二次形式pencilのannihilator積rank≥34を証明し、束条件だけからη全射・Tor net定階数6・全列の完全性を導く。Frobenius対の重み付き退化と有理数上の34次minorにより、定階数の主張を一般点からの単なる半連続性で代用しない。この直接証明の独立した先行性は未確認であり、その後の `geo:section` は、束条件と滑らかさから元のq,βを幾何的threadの積と同定し、canonical AS性を認識する。同じ第一関係上の他のcompletionの排除とは区別する。
 
-三偏微分netのSchur非AS例、88次元Frobenius非Koszul双対、奇数交代netのθ安定性、MU射影的rank locusのSL2固定点分類は本稿に証明を置いた。初等的帰結・具体例としての先行性は未確認である。King94 Proposition4.3（p.523）のprojectivity、Propositions3.1–3.2の安定性・polystableの対応を一次PDFで再確認し、`cpp:section`に使用した。条件付き一意性への伝播を無条件の一般分類とはしない。
+三偏微分netのSchur非AS例、88次元Frobenius非Koszul双対、奇数交代netのθ安定性、MU射影的rank locusのSL2固定点分類は本稿に証明を置いた。初等的帰結・具体例としての先行性は未確認である。King94 Proposition4.3（p.523）のprojectivity、Propositions3.1–3.2の安定性・polystableの対応を一次PDFで再確認し、`cpp:section`に使用した。全Borel固定点の排除と孤立被約なMU点から射影的fiber全体を決定し、指定した古典側開集合の半安定completion一意性へ伝播する。全AS半安定性は未証明なので、全ASの一般分類とはしない。
+
+### 束条件からの幾何的 thread の比較に用いる一次資料
+
+2026-12-05に次の本文の該当箇所を確認した。
+
+- Schreyer, [arXiv:math/9911044](https://arxiv.org/pdf/math/9911044), Theorem5.1、pp.13–14。元の定理は一般netを仮定する。本稿 `geo:hb`–`geo:family` は明示した束条件から全等方UのHilbert–Burch表示と族の同定を直接証明し、一般性を外して引用することはしない。
+- Bayer–Kuznetsov–Macrì, *Mukai bundles on Fano threefolds*, [arXiv:2402.07154](https://arxiv.org/abs/2402.07154), Definition5.1、Lemma5.2、Theorem5.3、Corollary5.9。Mukai sheafの定義はrank/c1・acyclic性・双対の大域生成性とh0/higher cohomologyであり、例外性を仮定に含めない。E_Xについて各条件を証明してから一意性・例外性を適用する。
+- Esnault–Viehweg, *Lectures on Vanishing Theorems* (1992), [著者公開本文](https://page.mi.fu-berlin.de/esnault/books/esvibuch.pdf), Lemma5.8(a), p.47、およびCorollary5.12(c), p.49。P(E_X*)上のξはnef、ξ⁴=8でbig、K_Y=−2ξなので、3ξに対するKV消滅からH>0(E_X*)=0を得る。Kawamataの1982年原論文は出版社書誌のみ確認し、この適用の本文確認には著者による再証明を備えた上記文献を用いる。
+- Nogin, *Helices on some Fano threefolds: constructivity of semiorthogonal bases of K0*, Ann. Sci. ÉNS(4)27(1994),129–172, [DOI](https://doi.org/10.24033/asens.1691)、[本文](https://www.numdam.org/article/ASENS_1994_4_27_2_129_0.pdf)。Theorem8.3, p.163はcanonical rank/c1への還元を与える。Lemma4.1, p.148の共通I_p^aの曖昧さは、本稿の逆順双対列の先頭がOであることからa=0として除く。任意のK0基底を同じ類へ移せるとは仮定しない。
+- Polishchuk, [arXiv:0710.4195](https://arxiv.org/pdf/0710.4195), §1、式(1.1)、Theorem1.2とTheorem1.1の証明。既知full束列の存在、変異で束にとどまる性質、幾何的helix延長を確認。Theorem1.2の追加Ext¹消滅は比較する第一の束だけに要求されるため、既知full列側へ適用することで循環を避ける。
+
+`geo:relations` の自然なHom同型と元の二つの積の一致は本稿の直接証明による。この条件付き認識の独立した先行性は未確認である。
 
 ## 7. 現在の成果の分類と残る比較
 
@@ -362,10 +374,10 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 | 固定第一関係の有限性・MU/Jordanian両fiberの全AS分類 | [逆Serre節](../papers/sections/recognition.tex)、[MU completion節](../papers/sections/mu-completion.tex)、[Jordanian completion節](../papers/sections/jordanian-completion.tex)。有限軌道からの群作用持上げ・相対逆twistで両fiberを一軌道と決定。一般次元のSchur相対剛性候補空間も同型 | 一般Rの全軌道・一様な有限判定は未解決。具体的分類定理の先行性未確認 |
 | トーラス同変chartの明示計算 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | AS fiber全体は上の大域的一意性で決定。incidenceの非AS点とは区別 |
 | 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
-| 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。一般第一関係との橋と全AS completionの一意性は未解決 |
-| apolar全Betti表・束の有限判定・Faenzi比較・88次元反例 | [apolar節](../papers/sections/apolar-completion.tex)にKoszul/symmetrizer公式と厳密計算付き反例 | 束条件下の比較とU_can上の完全列は証明。η自動全射、全AS認識、別AS completionの排除は未解決。先行性未確認 |
-| 交代net安定性とMU射影的固定点 | [射影的境界節](../papers/sections/completion-compactification.tex)に直接証明と条件付き還元 | 射影的fiber有限性・全AS半安定性は未証明。先行性未確認 |
-| 不安定候補のPetri制限とBorel固定境界の有限還元 | [Petri節](../papers/sections/completion-petri.tex)・[Borel節](../papers/sections/borel-boundary.tex)に証明と厳密な有限列挙 | 三つの欠損組と四つの残存分割を決定。17/55は必要型数、存在・大因子のrank locusは未決。具体的整理の先行性未確認 |
+| 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。束条件・滑らかさ下のcanonical AS比較は証明。全AS completionへの網羅は未解決 |
+| apolar全Betti表・束の有限判定・Faenzi比較・88次元反例 | [apolar節](../papers/sections/apolar-completion.tex)にKoszul/symmetrizer公式と厳密計算付き反例 | 束条件下の比較・η自動全射・Tor定階数6・全列は証明。滑らかさの下でcanonical AS認識も証明。全ASの網羅と別AS completionの排除は未解決。直接証明の先行性未確認 |
+| 射影的MU fiberと古典側の半安定completion | [射影的境界節](../papers/sections/completion-compactification.tex)。Borel固定点の全分類とMU局所環からfiberはSpec C、proper性で古典側の開集合へ一意性が伝播 | 全AS半安定性と全第一関係の網羅は未証明。具体的帰結の先行性未確認 |
+| 不安定候補のPetri制限とBorel固定点の全分類 | [Petri節](../papers/sections/completion-petri.tex)・[Borel節](../papers/sections/borel-boundary.tex)に証明と厳密な有限列挙 | 三つの欠損組を決定。17/55型から五・六次元因子を排除し、七次元の全373型のうち非canonicalな全型を排除。数値的Petri制限だけでは全AS半安定性は未決。先行性未確認 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |

@@ -4,9 +4,10 @@
 
 この節では，線型 syzygy 行列が射影三空間の全点で階数 $6$ を持つ
 という明示的条件から，Faenzi~\cite[Theorem 4.5]{Faenzi04} の証明に現れる
-比較写像と対称積の単射性を導く．Tor 積の全射性は独立の階数条件として残す．
-従って以下は，一般性の仮定を除いた AS 分類定理ではなく，
-canonical completion の認識に必要な有限条件を分離する補題である．
+比較写像と対称積の単射性を導く．さらに二次形式の pencil の積を調べ，
+Tor 積の全射性とその交代 net の定階数性が束条件から自動的に従うことを証明する．
+これにより canonical な第二の積の認識を束条件へ還元する．
+AS 分類には幾何的 thread の比較と第一関係上の他の候補の排除が別に必要である．
 具体的な整理の独立した新規性は未確認である．
 
 \subsubsection{束と二次 extension の記法}
@@ -176,7 +177,7 @@ $v\wedge w\mapsto v\otimes w-w\otimes v\in J$
 が定まる．$f$ の lift を変えた差は $V^2$ に入るので well-defined であり，
 $D_2V=D_4$ より全射である．
 
-\begin{proposition}[Faenzi の列の明示的な追加条件]\label{fex:exactness}
+\begin{proposition}[Faenzi の列と Tor 積の余核]\label{fex:exactness}
 束の条件の下で，複体
 \begin{equation}\label{fex:complex}
 0\longrightarrow\ker\eta\longrightarrow W\otimes Z
@@ -273,22 +274,12 @@ cohomology の同型，Serre 双対性はこの開集合上で基底変更に両
 式の両辺は同じ Hom 束の正則切断を定める．一般点での一致は従って
 全体での一致を与える．ここでは非零小行列式の延長を使っていない．
 
-従って $\rank\eta=3$ を加えれば，canonical quotient
-$\operatorname{coker}\ell_2$ と $V^*\otimes M$ が同定され，
-canonical 第二の積は Tor net の交代 contraction に一致する．
-束の条件だけから $\rank\eta=3$ が従うかは，この節では未解決として残す．
-この条件は有限な行列の階数条件であり，一般 net と既知の MU 模型では成立する．
+\input{sections/apolar-tor-rank}
 
-特に，既存の canonical open $\mathcal U_{\mathrm{can}}$ では
-$\rank\ell_2=14$ が定義の一部であるため，
-$\mathcal U_{\mathrm{can}}$ と束の条件の交わりでは追加条件は自動である．
-この交わり上では Faenzi の完全列と Tor contraction による第二の積の同定が成立する．
-
-\paragraph{AS 認識への残る橋.}
-$\rank\eta=3$，すべての非零 Tor 交代形式の階数 $6$，等方 Grassmannian の
-滑らかさを確認すれば，既存の古典復元定理から smooth prime $V_{22}$ を得る．
-一方，この三様体の幾何的 thread と現在の canonical thread の一致を，
-全てのそのような入力で証明するには，twisted-cubic モデルとその束の比較を
-さらに追う必要がある．Faenzi の一般点の対角解消を無条件に全 locus へ
-拡張したとは扱わない．現時点の有限 incidence 条件には
-$\rank\kappa=20$ を明示的に残し，AS 性には既存の inverse-Serre 条件を用いる．
+\paragraph{幾何的 thread への移行.}
+束条件の下では Tor net の全非零形式の階数は $6$ である．
+等方 Grassmannian の滑らかさも確認すれば，既存の古典復元定理から
+smooth prime $V_{22}$ を得る．第\ref{geo:section}節では，その全点を
+CM twisted cubic として表し，自然な束の完全列から幾何的 thread を構成する．
+同節の比較によって，この範囲では $\rank\kappa=20$ と canonical な AS 性も従う．
+一般の completion の一意性と，束条件・滑らかさの必要性は別の課題として残る．

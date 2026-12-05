@@ -2,8 +2,9 @@
 """Exact Borel fixed-point candidate reduction for the MU rank locus.
 
 Default: exhaustive dimensions <=4 plus open-orbit witnesses.
---max-dim 6 also reproduces the 17 and 55 necessary interval types.
-Surviving types in dimensions 5/6 are NOT asserted stable or incident.
+--max-dim 7 reproduces all 17, 55, 373 necessary types in dimensions 5,6,7.
+Necessary interval types alone are NOT asserted stable or incident.
+The separate small-factor/seven-factor checkers apply further exclusions.
 """
 from pathlib import Path
 from collections import Counter
@@ -86,41 +87,53 @@ def connected(c,f):
     return seen==vertices
 
 def enumerate_types(n):
-    pairs=ga_pairs(n); cache={p:[(i,weights(i)) for i in intervals(p,n)] for pair in pairs for p in pair}
-    records=[];counts=Counter()
-    for cp,fp in pairs:
-        for ci,c in cache[cp]:
-            for fi,f in cache[fp]:
-                if min(min(c),min(f))!=0:continue
-                counts['normalized_ga_types']+=1
-                if abs(min(c)-min(f))>1 or abs(max(c)-max(f))>1:continue
-                cm=sum(1<<w for w in c);fm=sum(1<<w for w in f);um=cm|fm
-                if um&(um+1):continue
-                cross=(cm&(fm>>1))|(fm&(cm>>1));cut=(1<<(um.bit_length()-1))-1
-                if cross&cut!=cut:continue
-                if not connected(c,f):continue
-                if not schur_weight(c,f):continue
-                counts['Schur_weight']+=1
-                if not stable_hall(c,f) or not stable_hall(f,c):continue
-                counts['stable_weight_Hall']+=1
-                bci=tensor_int(((-1,3),),ci)
-                hc=hom_b(ci,ci);hf=hom_b(fi,fi);hb=hom_b(bci,fi)
-                if hc+hf-hb>1:continue
-                counts['Borel_End_dimension']+=1
-                # Every map U/C -> V of B-modules gives Hom(I,-) inequalities.
-                u=tensor_int(dual_int(ci),ci)+tensor_int(dual_int(fi),fi)
-                v=tensor_int(((-1,3),),tensor_int(dual_int(ci),fi))
-                lo=min(a for a,l in u+v);hi=max(a+l-1 for a,l in u+v)
-                ok=True
-                for a in range(lo,hi+1):
-                    for end in range(a,hi+1):
-                        z=((a,end-a+1),)
-                        if hom_b(z,u)-hom_b(z,((0,1),))>hom_b(z,v):ok=False;break
-                    if not ok:break
-                if not ok:continue
-                counts['all_interval_Hom_tests']+=1
-                records.append({'C':ci,'F':fi,'Hom_beta':hb,'EndC_B':hc,'EndF_B':hf})
-    return {'n':n,'Ga_partition_pairs':len(pairs),'counts':dict(counts),'survivors':records}
+ from collections import defaultdict
+ pairs=ga_pairs(n);ps={p for pair in pairs for p in pair};cache={};indexes={}
+ for p in ps:
+  cache[p]=[];index=defaultdict(list)
+  for ii in intervals(p,n):
+   w=weights(ii);lo=min(w);hi=max(w)
+   if lo>1:continue
+   record=(ii,w,lo,hi,sum(1<<x for x in w))
+   cache[p].append(record);index[(lo,hi)].append(record)
+  indexes[p]=index
+ counts=Counter();records=[]
+ for pi,(cp,fp) in enumerate(pairs):
+  for ci,c,clo,chi,cm in cache[cp]:
+   flo_values=[0,1] if clo==0 else [0]
+   for flo in flo_values:
+    for fhi in range(chi-1,chi+2):
+     for fi,f,_,_,fm in indexes[fp].get((flo,fhi),[]):
+      counts['endpoint_filtered']+=1
+      um=cm|fm
+      if um&(um+1):continue
+      cross=(cm&(fm>>1))|(fm&(cm>>1));cut=(1<<(um.bit_length()-1))-1
+      if cross&cut!=cut:continue
+      if not connected(c,f):continue
+      if not schur_weight(c,f):continue
+      counts['Schur_weight']+=1
+      if not stable_hall(c,f) or not stable_hall(f,c):continue
+      counts['stable_weight_Hall']+=1
+      bci=tensor_int(((-1,3),),ci)
+      hc=hom_b(ci,ci);hf=hom_b(fi,fi);hb=hom_b(bci,fi)
+      if hc+hf-hb>1:continue
+      counts['Borel_End_dimension']+=1
+      u=tensor_int(dual_int(ci),ci)+tensor_int(dual_int(fi),fi)
+      v=tensor_int(((-1,3),),tensor_int(dual_int(ci),fi))
+      lo=min(a for a,l in u+v);hi=max(a+l-1 for a,l in u+v)
+      ok=True
+      for a in range(lo,hi+1):
+       for end in range(a,hi+1):
+        z=((a,end-a+1),)
+        if hom_b(z,u)-hom_b(z,((0,1),))>hom_b(z,v):ok=False;break
+       if not ok:break
+      if not ok:continue
+      counts['all_interval_Hom_tests']+=1
+      records.append({'C':ci,'F':fi,'Hom_beta':hb,'EndC_B':hc,'EndF_B':hf})
+ # Restore the lexicographic interval order used by the previous enumerator.
+ pair_order={(cp,fp):j for j,(cp,fp) in enumerate(pairs)}
+ records.sort(key=lambda x:(pair_order[(tuple(l for a,l in x['C']),tuple(l for a,l in x['F']))],x['C'],x['F']))
+ return {'n':n,'Ga_partition_pairs':len(pairs),'counts':dict(counts),'survivors':records}
 
 def module(intervals):
     weights=[];n=sum(l for a,l in intervals);e=sp.zeros(n);offset=0
@@ -240,4 +253,4 @@ for dimension in range(1,_args.max_dim+1):
                       'necessary_interval_types':len(data['survivors']),
                       'small_dimension_open_orbits_certified':dimension<=4}),flush=True)
 if _args.output:_args.output.write_text(json.dumps(result,indent=2)+'\n')
-print('All requested exact checks passed. No rank-locus classification is claimed in dimensions 5,6,7.')
+print('All requested enumeration checks passed. Further rank-locus exclusions are in the dedicated checkers.')

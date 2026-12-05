@@ -1,0 +1,465 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\subsection{束条件から幾何的 thread への比較}
+\label{geo:section}
+
+以下は $\kk=\mathbb C$ 上で考える．前節の記法
+$q:\Sym^2W\twoheadrightarrow B$, $V=\ker q$, $Z=\ker(W\otimes V\to D_3)$,
+$D=\Sym W$ を用い，$\dim W=4$, $\dim B=3$, $\dim V=7$, $\dim Z=8$ とする．
+$q$ は concise，その apolar ideal は二次生成，syzygy 行列は
+$\mathbb P(W^*)$ の全点で階数 $6$ を持つと仮定する．
+前節で証明した結論，すなわち
+\[
+ W\otimes Z\hookrightarrow D_2\otimes V,\qquad
+ \Sym^2V\hookrightarrow D_4,\qquad
+ H^0(\mathbb P(W^*),\mathcal E_{\mathbb P}(1))=0
+\]
+および Tor contraction の恒等式と Tor net の定階数 $6$ を用いる．
+ここで $\mathcal E_{\mathbb P}$ は射影三空間上の rank $2$ bundle で，
+この節で構成する三様体上の束 $\mathcal E_X$ と区別する．
+定数直線 $M$ の非零元を一つ固定し，$M\simeq\kk$ として記す．
+この選択を変更しても，以下の関係空間および代数の同型類は変わらない．
+入力をパラメーター空間上で動かす場合は，前節の定数直線を
+基底上の直線束として保持する．
+
+$N\subset\bigwedge^2V^*$ を Tor net とし，
+\[
+ X=\operatorname{Gr}(3,V,N)
+\]
+が滑らかであると仮定する．既存の古典復元定理により，$X$ は滑らかな
+prime Fano 三様体で，$\operatorname{Pic}(X)=\mathbb Z H$, $-K_X=H$,
+$H^3=22$ である．$\mathcal U\subset V\otimes\mathcal O_X$ と
+$\mathcal Q$ はそれぞれ tautological rank $3$ bundle と rank $4$ quotient である．
+
+\subsubsection{すべての等方三次元空間の Hilbert--Burch 表示}
+
+この節では arithmetically Cohen--Macaulay を CM と略す．
+
+\begin{lemma}\label{geo:hb}
+各閉点 $U\in X$ は，ある $2\times3$ 一次式行列の極大小行列式が張る
+三次元空間である．その三つの二次式が生成する飽和 ideal は，
+$\mathbb P(W^*)$ 上の arithmetically Cohen--Macaulay な twisted cubic を定める．
+その次数 $3$ の syzygy の空間は二次元である．
+\end{lemma}
+\begin{proof}
+$U$ の基底を $p=(p_1,p_2,p_3)^{\mathsf T}$ とし，$V$ の基底へ延長する．
+$p_i$ の Koszul syzygy を列とする $7\times3$ 二次式行列を $K(p)$ とする．
+上の三行を通常の $3\times3$ 交代行列と取り，符号を $K(p)p=0$ に合わせる．
+$U$ の等方性は，その三列が $W\otimes Z$ に属することと同値である．
+従って，線型 syzygy 行列を $L$ とすると
+\[
+ K(p)=L\Psi
+\]
+を満たす $8\times3$ 一次式行列 $\Psi$ が一意に存在する．
+$L\Psi p=0$ であり，$\Psi p$ は
+$H^0(\mathcal E_{\mathbb P}(1))$ の元を定めるから $\Psi p=0$ である．
+$D$ の分数体上では $K(p)$ の階数は $2$ なので $\operatorname{rank}\Psi\ge2$，
+一方 $\Psi p=0$ と $p\ne0$ から $\operatorname{rank}\Psi\le2$ である．
+従って $\Psi$ の階数は $2$ である．
+その中から一次独立な二行を選び，$2\times3$ 行列 $A$ とする．
+
+$p_1,p_2,p_3$ は共通因子を持たない．実際，共通因子が存在すれば
+次数の理由により $p_i=\ell l_i$ と書け，$l_i\in W$ は一次独立である．
+三つの一次 syzygy
+\[
+ z_{ij}=l_i\otimes p_j-l_j\otimes p_i\in Z\qquad(i<j)
+\]
+は一次独立である．ところが
+\[
+ l_1\otimes z_{23}-l_2\otimes z_{13}+l_3\otimes z_{12}
+\]
+は $W\otimes Z$ の非零元であり，$D_2\otimes V$ への像は零である．
+これは上の単射性に反する．
+
+$A$ の二行の外積を $r=(r_1,r_2,r_3)$ とする．分数体上で
+$\ker A$ は $p$ が張る一次元空間だから $r=fp$ と書ける．
+$f=a/b$ を既約表示すると $b$ はすべての $p_i$ を割る．従って $b$ は単元で，
+$r_i,p_i$ が同じ次数 $2$ であるため $f$ は非零定数である．
+よって $p_i$ は $A$ の極大小行列式である．
+共通因子がないことから ideal $J=(p_1,p_2,p_3)$ の height は少なくとも $2$，
+極大小行列式の height bound から高々 $2$ である．Hilbert--Burch により
+\[
+ 0\longrightarrow D(-3)^2\xrightarrow{A^{\mathsf T}}
+ D(-2)^3\longrightarrow J\longrightarrow0
+\]
+は完全である．これから $J$ の飽和性，Cohen--Macaulay 性，
+Hilbert 多項式 $3t+1$，および二次元の一次 syzygy 空間を得る．
+height $2$ を持つ $2\times3$ 一次式行列の開集合は既約であり，
+一般の行列は滑らかな twisted cubic を与える．上の解消はその上で平坦なので，
+得られた曲線は twisted-cubic component の Cohen--Macaulay locus に属する．
+\end{proof}
+
+この補題は Schreyer~\cite[Theorem 5.1, pp.~13--14]{Schreyer01} の
+一般の net に対する構成を，ここで仮定した束条件の全点で行うものである．
+引用した定理の ``general'' という仮定を除いたものとして用いているのではない．
+上の証明で使った二つの消滅と対称積の単射性は，それぞれ前節に証明がある．
+
+\begin{proposition}\label{geo:family}
+$\mathcal H_{\mathrm{CM}}(q)$ を，$\mathbb P(W^*)$ の Cohen--Macaulay twisted cubic
+の Hilbert locus の中で，その三次元の二次生成空間が $V$ に含まれる閉部分とする．
+Lemma~\ref{geo:hb} の対応はスキーム同型
+\[
+ X\simeq\mathcal H_{\mathrm{CM}}(q)
+\]
+を与える．その上で
+\[
+ \mathcal E_X=\ker(W\otimes\mathcal U\longrightarrow D_3\otimes\mathcal O_X)
+\]
+は rank $2$ の部分束であり，$\mathcal E_X\subset Z\otimes\mathcal O_X$ である．
+\end{proposition}
+\begin{proof}
+Lemma~\ref{geo:hb} により，$W\otimes\mathcal U\to D_3\otimes\mathcal O_X$ は
+すべての閉点で階数 $10$ である．$X$ は被約なので，その $11$ 次小行列式は
+スキーム上で零である．$10$ 次小行列式の開集合が $X$ を覆うから，核と像は
+部分束になり，核の階数は $2$ である．通常の乗法の可換図式から核は $Z$ に入る．
+
+$X\times\mathbb P(W^*)$ 上の複体
+\[
+ 0\longrightarrow\mathcal E_X\boxtimes\mathcal O(-3)
+ \longrightarrow\mathcal U\boxtimes\mathcal O(-2)
+ \longrightarrow\mathcal O\longrightarrow\mathcal O_{\mathcal C}\longrightarrow0
+\]
+は，各 fiber で Hilbert--Burch 解消である．局所自由項からなるこの有限複体に
+fiberwise exactness と局所平坦性判定を適用すると，複体は完全で
+$\mathcal O_{\mathcal C}$ は $X$ 上平坦である．従って Hilbert スキームへの射を得る．
+
+逆に，任意の基底スキーム上の Cohen--Macaulay twisted cubic の平坦族で，
+二次生成空間が $V$ に含まれるものを取る．二次生成空間と一次 syzygy 空間は
+cohomology と base change により rank $3,2$ の束となり，相対 Hilbert--Burch
+表示を持つ．$2\times3$ 行列の minors の Koszul syzygy は，
+その二行の syzygy の一次式倍として恒等的に書ける．従って
+$\eta(\bigwedge^2\mathcal U)=0$ は非被約な基底上でも成立し，$X$ への射を定める．
+二つの構成は二次生成空間を保つ．曲線の ideal はこの空間で生成されるから，
+両合成は基底変更と両立して恒等射である．
+\end{proof}
+
+この命題では Cohen--Macaulay locus を指定した．非 Cohen--Macaulay な
+Hilbert 境界まで含む別の compactification との同一視は用いない．
+
+\subsubsection{基本完全列と rank $2$ Mukai bundle}
+
+\begin{lemma}\label{geo:fundamental}
+三様体 $X$ 上に自然な完全列
+\begin{equation}\label{geo:fundamental-sequence}
+ 0\longrightarrow\bigwedge^2\mathcal U\longrightarrow
+ W\otimes\mathcal E_X\xrightarrow{q\otimes1}
+ B\otimes\mathcal U\xrightarrow{\beta}\mathcal Q^*\longrightarrow0
+\end{equation}
+がある．最後の射は，Tor net の形式を $\mathcal U$ の元で contraction
+した写像である．$\mathcal K=\ker\beta$ は rank $5$ の束である．
+\end{lemma}
+\begin{proof}
+まず $V$ に，すべての $N$ の元に対して等方な四次元空間 $H_4$ は存在しない．
+存在すれば，定階数 $6$ のため $\mathbb P(N)\simeq\mathbb P^2$ 上で
+\[
+ 0\longrightarrow(V/H_4)\otimes\mathcal O(-1)
+ \longrightarrow H_4^*\otimes\mathcal O\longrightarrow\mathcal L\longrightarrow0
+\]
+が完全で，$\mathcal L$ は直線束となる．しかし Chern 類の式は
+$c(\mathcal L)=(1-h)^{-3}=1+3h+6h^2$ となり，$c_2(\mathcal L)=0$ に反する．
+$\beta:B\otimes U\to(V/U)^*$ が全射でなければ，その双対の核の非零元 $v$
+を $U$ に加えることで共通等方四次元空間を得る．従って $\beta$ は全射である．
+
+Hilbert--Burch 解消の次数 $4$ 部分により
+\[
+ W\otimes E_U=\ker(D_2\otimes U\longrightarrow D_4)
+\]
+である．この空間に $q\otimes1$ を制限した核は
+\[
+ \ker(V\otimes U\to D_4)
+ =\bigwedge^2V\cap(V\otimes U)=\bigwedge^2U
+\]
+である．ここで $\Sym^2V\to D_4$ の単射性を用いた．
+$\beta(q\otimes1)=0$ は前節の Tor contraction の恒等式そのものである．
+$W\otimes E_U$ の次元は $8$，核の次元は $3$，$\ker\beta$ の次元は $5$
+なので中間でも完全となる．すべての写像は束の自然な射であり，各 fiber の
+階数は一定だから，この完全列は $X$ 全体で成立する．
+\end{proof}
+
+\begin{lemma}\label{geo:mukai2}
+$\mathcal E_X$ は $X$ 上の type $(2,6)$ の一意な Mukai bundle である．
+特に例外束であり，
+\[
+ \det\mathcal E_X\simeq\mathcal O_X(-1),\quad
+ H^\bullet(X,\mathcal E_X)=0,\quad
+ h^0(X,\mathcal E_X^*)=8,\quad H^{>0}(X,\mathcal E_X^*)=0.
+\]
+\end{lemma}
+\begin{proof}
+既存の BBW 表から $\mathcal U$ は acyclic，
+$H^\bullet(\mathcal U^*)=V^*$ は次数零に集中する．
+評価完全列から $\mathcal Q^*$ も acyclic である．
+また $\bigwedge^2\mathcal U=\mathcal U^*(-1)$ は Serre 双対性により acyclic である．
+式\eqref{geo:fundamental-sequence}を二つに分けると，$\mathcal K$，次いで
+$\mathcal E_X$ が acyclic であることが従う．
+
+$H\cdot\ell=1$ として数値 Chow 群に $\ell$ を取る．既存の rank $3$ Mukai
+bundle の同定と，K3 切断上の Mukai vector $(3,-H,4)$
+\cite[Lemma 5.2]{BKMBundles26}，および $\chi(\mathcal U)=0$ から
+\[
+ \operatorname{ch}(\mathcal U)=3-H+\ell+\tfrac13[\mathrm{pt}],\quad
+ \operatorname{ch}(\mathcal Q^*)=4-H-\ell+\tfrac13[\mathrm{pt}],
+\]
+\[
+ \operatorname{ch}(\bigwedge^2\mathcal U)
+ =3-2H+12\ell-\tfrac43[\mathrm{pt}]
+\]
+を得る．従って基本完全列により
+\[
+ \operatorname{ch}(\mathcal E_X)=2-H+4\ell-\tfrac16[\mathrm{pt}],
+ \qquad c_2(\mathcal E_X)=7\ell.
+\]
+$\operatorname{Pic}(X)=\mathbb Z H$ なので $\det\mathcal E_X=\mathcal O_X(-1)$，
+従って $\mathcal E_X^*\simeq\mathcal E_X(1)$ である．
+
+$\mathcal E_X$ は $Z\otimes\mathcal O_X$ の部分束だから，その双対は大域生成される．
+ここで $Z^*\to H^0(\mathcal E_X^*)$ が同型だとはまだ結論しない．
+$Y=\mathbb P_X(\mathcal E_X^*)$ を一次元商の射影化とし，
+$\xi=\mathcal O_Y(1)$ と書く．大域生成性により $\xi$ は nef で，
+\[
+ \int_Y\xi^4=\int_X(c_1(\mathcal E_X^*)^3
+                  -2c_1(\mathcal E_X^*)c_2(\mathcal E_X^*))
+ =22-14=8>0
+\]
+なので big でもある．射影束の標準束公式は
+$K_Y=-2\xi+\pi^*(K_X+\det\mathcal E_X^*)=-2\xi$ を与える．
+Kawamata--Viehweg の消滅定理\cite[Corollary 5.12(c)]{EsnaultViehweg92} を
+nef and big な $3\xi$ に適用して
+\[
+ H^i(Y,\xi)=H^i(Y,K_Y+3\xi)=0\qquad(i>0)
+\]
+を得る．射影束の公式から $H^{>0}(X,\mathcal E_X^*)=0$ であり，
+Riemann--Roch は $\chi(\mathcal E_X^*)=8$ を与える．
+以上は Mukai sheaf の Definition 5.1 のすべての条件である．
+\cite[Theorem 5.3, Corollary 5.9]{BKMBundles26} により，一意性と例外性が従う．
+\end{proof}
+
+\subsubsection{例外列と完全性}
+
+\begin{lemma}\label{geo:extra-bbw}
+次が成立する．
+\[
+ H^\bullet(X,\mathcal U^*\otimes\mathcal U^*(-1))=0,
+ \qquad
+ H^\bullet(X,\mathcal U^*\otimes\mathcal U^*)
+ =(V^*\otimes V^*)/N
+\]
+ただし第二式の右辺は次数零に置き，$N$ は $\bigwedge^2V^*$ を経由して入る．
+\end{lemma}
+\begin{proof}
+既存の有限 BBW 列挙で $\mathcal F=\mathcal U^*\otimes\mathcal U^*$ を取る．
+$\lambda\subset3\times3$ の $20$ 個の partition について，一個の box の Pieri
+操作を二回行い，twist $-j$ を加える．残る項は，$(j,q)=(0,0)$ の
+$\Sym^2V^*\oplus\bigwedge^2V^*$ と，$(j,q)=(1,0)$ の $N$ だけである．
+後者から前者への微分は，零点を定めた切断の包含
+$N\hookrightarrow\bigwedge^2V^*$ であり単射である．
+さらに $-1$ twist すると，すべての Bott 列に重複があるため全項が零である．
+有限列挙と本節の Riemann--Roch の算術は付属コード
+\path{scripts/verify_geometric_thread_bbw.py} で独立に確認できる．
+\end{proof}
+
+\begin{proposition}\label{geo:exceptional}
+$(\mathcal E_X,\mathcal U,\mathcal Q^*,\mathcal O_X)$ は例外ベクトル束列である．
+\end{proposition}
+\begin{proof}
+$\mathcal U$ は既存の BBW 計算から例外的である．
+$(\mathcal O_X,\mathcal U^*)$ は例外対で，評価射は全射だから，
+その左変異 $\mathcal Q^*$ も例外的である．
+$\mathcal E_X$ の例外性は Lemma~\ref{geo:mukai2} による．
+
+$\mathcal U$ と $\mathcal Q^*$ は acyclic である．
+また Lemma~\ref{geo:extra-bbw} と Serre 双対性により
+$H^\bullet(\mathcal U\otimes\mathcal U)=0$ である．
+$0\to\mathcal U\to V\mathcal O_X\to\mathcal Q\to0$ を $\mathcal U$ で tensor
+すると，$\operatorname{RHom}(\mathcal Q^*,\mathcal U)=0$ が従う．
+
+一方，$0\to\mathcal Q^*\to V^*\mathcal O_X\to\mathcal U^*\to0$ を
+$\mathcal U^*$ で tensor し，Lemma~\ref{geo:extra-bbw} を用いると
+\[
+ \operatorname{RHom}(\mathcal U,\mathcal Q^*)=N=B
+\]
+を得る．この同型は Tor 形式の contraction による $B$ の写像と一致する．
+従って $\mathcal K$ は，例外対 $(\mathcal U,\mathcal Q^*)$ の評価射の核であり，
+$\operatorname{RHom}(\mathcal U,\mathcal K)=0$ である．また
+\[
+ \operatorname{RHom}(\mathcal U,\bigwedge^2\mathcal U)
+ =H^\bullet(\mathcal U^*\otimes\mathcal U^*(-1))=0.
+\]
+基本完全列の左半分に $\operatorname{RHom}(\mathcal U,-)$ を適用して
+$\operatorname{RHom}(\mathcal U,\mathcal E_X)=0$ を得る．
+Serre 双対性と $\mathcal E_X^*=\mathcal E_X(1)$ から
+$H^\bullet(\mathcal U\otimes\mathcal E_X)=0$ でもある．
+上の tautological 完全列を $\mathcal E_X$ で tensor すると
+$H^\bullet(\mathcal Q\otimes\mathcal E_X)=0$，すなわち
+$\operatorname{RHom}(\mathcal Q^*,\mathcal E_X)=0$ が従う．
+最後に $\mathcal E_X$ 自身は acyclic なので，必要な全ての後向き消滅が成立する．
+\end{proof}
+
+\begin{lemma}[構成した例外束列の完全性]\label{geo:fullness}
+Proposition~\ref{geo:exceptional} の例外列は完全であり，反標準 twist による
+延長は幾何的 helix である．
+\end{lemma}
+\begin{proof}
+逆順に双対を取った例外列
+\[
+ (T_0,T_1,T_2,T_3)
+ =(\mathcal O_X,\mathcal Q,\mathcal U^*,\mathcal E_X^*)
+\]
+を考える．その rank と $c_1/H$ はそれぞれ $(1,4,3,2)$ と $(0,1,1,1)$ である．
+
+$V_{22}$ には完全例外ベクトル束列が存在し，その長さは $4$ である
+\cite[\S1]{Polishchuk11}．従って $K_0(X)$ は自由な rank $4$ の群で，
+Euler pairing は unimodular である．$T_i$ の Euler Gram 行列は対角成分 $1$ の
+上三角行列だから，その行列式は $1$ である．従って $[T_i]$ は $K_0(X)$ の
+整数基底をなす．
+
+Nogin の定理~\cite[Theorem 8.3, p.~163]{Nogin94} により，既知の完全例外束列の
+$K_0$ 基底を，個々の符号を除いて rank $(1,4,3,2)$，$c_1/H=(0,1,1,1)$ の
+canonical 形へ変異で移せる．同じ数値変異語をその完全例外束列に実行する．
+長さが $\dim X+1$ の完全例外束列の変異は再び束列である
+\cite[\S1]{Polishchuk11}．数値変異と束の変異は符号を除いて一致し
+\cite[p.~132]{Nogin94}，個々の符号変更で割った基底上の作用が定まる．
+従って得られた完全束列 $(F_0,F_1,F_2,F_3)$ は上の rank と第一 Chern 類を持つ．
+実際，個別の符号の曖昧さは各束の rank が正であることによって除ける．
+ここでは cone の shift を純粋な束となるよう正規化する，束の変異の規約を用いる．
+特に $F_0$ は rank $1$ かつ $c_1=0$ だから $F_0\simeq\mathcal O_X$ である．
+
+ここで rank と $c_1$ の一致から直ちに $K_0$ の類の一致を結論してはならない．
+Nogin~\cite[Lemma 4.1, p.~148]{Nogin94} により，二つの semiorthogonal basis
+$([F_i])$ と $([T_i])$ の間には，ある共通の整数 $a$ を用いて
+\[
+ [F_i]=[T_i]-a\,\operatorname{rank}(T_i)[\mathcal O_p]
+\]
+という関係がある．第一項はともに $[\mathcal O_X]$ であり，
+$[\mathcal O_p]$ は Euler characteristic $1$ を持つので，$a=0$ である．
+従って $[F_i]=[T_i]$ は $K_0(X)$ における等式である．
+
+完全例外束列 $(F_i)$ は幾何的 helix に延長されるので
+$\operatorname{Ext}^1(F_i,F_i(-K_X))=0$ である
+\cite[\S1, (1.1)]{Polishchuk11}．Polishchuk の一意性定理
+\cite[Theorem 1.2]{Polishchuk11} を $E_1=F_i$，$E_2=T_i$ に適用する．
+その追加消滅は $E_1$ だけについて要求されるため，目的の列の完全性を
+先に仮定する循環はない．$-K_X$ は very ample で，$b_2(X)=1$ であるから
+$F_i\simeq T_i$ を得る．従って $(T_i)$ は完全である．
+双対化は完全対象の圏の反同値だから，元の列も完全となる．
+再び \cite[\S1, (1.1)]{Polishchuk11} により，その反標準 twist 延長は幾何的である．
+\end{proof}
+
+\begin{theorem}\label{geo:full-geometric}
+束条件と $X$ の滑らかさの下で，
+$(\mathcal E_X,\mathcal U,\mathcal Q^*,\mathcal O_X)$ は完全 very strong 例外列である．
+その Euler 行列は
+\[
+ \begin{pmatrix}
+ 1&4&8&8\\0&1&3&7\\0&0&1&7\\0&0&0&1
+ \end{pmatrix}
+\]
+である．
+\end{theorem}
+\begin{proof}
+Proposition~\ref{geo:exceptional} と Lemma~\ref{geo:fullness} による．
+行列は前に計算した Chern character と
+$\int_X Hc_2(X)=24$ を用いる Riemann--Roch から得る．
+具体的に $\operatorname{ch}(F)=r+aH+b\ell+c[\mathrm{pt}]$ に対して
+$\chi(F)=r+23a/6+b/2+c$ である．付属コードはこの有理数計算も検査する．
+\end{proof}
+
+\subsubsection{自然な Hom 空間と二つの積の同定}
+
+\begin{lemma}\label{geo:natural-W}
+自然な写像
+\[
+ W^*\longrightarrow\operatorname{Hom}(\mathcal E_X,\mathcal U)
+\]
+は同型である．
+\end{lemma}
+\begin{proof}
+両辺の次元は Theorem~\ref{geo:full-geometric} により $4$ なので単射性を示せばよい．
+非零 $a\in W^*$ がこの射で零になるとし，$W_0=\ker a$ と置く．
+すべての $x\in X$ で $E_x\subset W_0\otimes U_x$ となるから，
+その Hilbert--Burch 行列のすべての成分は $W_0$ に属する．
+その minors により $U_x\subset\Sym^2W_0$ となる．
+一方，$U_x$ たちの張る空間は $V$ 全体である．実際，その消滅空間は
+$\ker(V^*\to H^0(\mathcal U^*))=H^0(\mathcal Q^*)=0$ である．
+従って $V\subset\Sym^2W_0$ となるが，左辺は次元 $7$，右辺は次元 $6$ で矛盾する．
+\end{proof}
+
+\begin{proposition}\label{geo:relations}
+自然な Hom 空間の同定の下で，この幾何的 thread の隣接する射は
+\[
+ A=W^*,\qquad B=\operatorname{Hom}(\mathcal U,\mathcal Q^*),\qquad
+ C=V=\operatorname{Hom}(\mathcal Q^*,\mathcal O_X)
+\]
+である．第一関係空間は $q$ の contraction
+$W\to W^*\otimes B$ の像であり，第二の積
+$B\otimes V\to V^*$ は元の Tor contraction $\beta$ である．
+さらに $Z^*\to H^0(\mathcal E_X^*)$ は自然な同型である．
+\end{proposition}
+\begin{proof}
+$A$ の同定は Lemma~\ref{geo:natural-W}，$B$ の同定は
+Proposition~\ref{geo:exceptional} の中で証明した自然な同定である．
+$0\to\mathcal U\to V\mathcal O_X\to\mathcal Q\to0$ と $H^\bullet(\mathcal U)=0$
+から $C=H^0(\mathcal Q)=V$ である．
+$\operatorname{Hom}(\mathcal U,\mathcal O_X)=H^0(\mathcal U^*)=V^*$ であり，
+$B$ の元が定める $\mathcal U\to\mathcal Q^*\hookrightarrow V^*\mathcal O_X$ は
+もともとの交代形式の contraction である．従って第二の積は $\beta$ そのものである．
+
+基本完全列の左半分に $\operatorname{RHom}(\mathcal E_X,-)$ を適用する．
+$\mathcal E_X^*=\mathcal E_X(1)$ と
+$\bigwedge^2\mathcal U=\mathcal U^*(-1)$ から
+\[
+ \operatorname{RHom}(\mathcal E_X,\bigwedge^2\mathcal U)
+ =\operatorname{RHom}(\mathcal U,\mathcal E_X)=0.
+\]
+$\mathcal E_X$ の例外性により
+$\operatorname{RHom}(\mathcal E_X,\mathcal K)=W$ は次数零に集中する．
+次に基本完全列の右半分へ同じ関手を適用すると
+\[
+ 0\longrightarrow W\longrightarrow W^*\otimes B
+ \longrightarrow\operatorname{Hom}(\mathcal E_X,\mathcal Q^*)\longrightarrow0
+\]
+を得る．その最初の射を確認する．
+$W\otimes\mathcal E_X\to B\otimes\mathcal U$ は，
+$\mathcal E_X\hookrightarrow W\otimes\mathcal U$ を用いて
+$W\otimes W\otimes\mathcal U\xrightarrow{q\otimes1}B\otimes\mathcal U$
+と定義されていた．従って上の射は正確に
+$w\mapsto(w'\mapsto q(ww'))$ という $q$ の contraction である．
+
+最後に，全幾何的 helix の Hom 代数は Koszul，従って次数一生成である
+\cite[Theorem 4.2]{BP94}, \cite[Theorem 8.11]{ELO11}．
+これを最初と最後の項に適用し，隣接 Hom の合成を途中で括ることで
+\[
+ W^*\otimes H^0(\mathcal U^*)\twoheadrightarrow H^0(\mathcal E_X^*)
+\]
+を得る．この射は $\mathcal E_X\hookrightarrow W\otimes\mathcal U
+\hookrightarrow W\otimes V\otimes\mathcal O_X$ の双対から来る．
+従って元の $Z^*$ を経由する．$\dim Z^*=h^0(\mathcal E_X^*)=8$ なので
+$Z^*\to H^0(\mathcal E_X^*)$ は同型である．
+単に八次元の生成系を持つことだけから同型を結論したのではない．
+\end{proof}
+
+\begin{corollary}\label{geo:canonical-AS}
+束条件と Tor 等方 Grassmannian の滑らかさの下で，canonical completion は
+この幾何的 thread と一致する．従ってその二次関係の overlap は次元 $8$，
+$\operatorname{rank}\kappa=20$ であり，その canonical 延長は Faenzi 型の
+AS-regular $\mathbb Z$ 代数である．
+\end{corollary}
+\begin{proof}
+Proposition~\ref{geo:relations} により両隣接二次関係は元の $q,\beta$ から得る
+関係空間と一致する．幾何的 helix の Hom 代数は quadratic なので，
+その四頂点部分はこれら二つの関係だけで提示される．
+最初と最後の Hom 次元は $8$ である．従って
+\[
+ \dim((R\otimes V)\cap(W^*\otimes S))
+ = 8-\bigl(4\cdot3\cdot7-4\cdot7-4\cdot14\bigr)=8.
+\]
+この overlap は $R\simeq W$ の下で $\ker\kappa$ に等しいから，
+$\operatorname{rank}\kappa=28-8=20$ である．
+AS 性，大域次元 $4$ と index $4$，多項式成長は，既存の幾何的 helix からの
+AS 復元定理とこの Euler 行列に対する成長計算を適用して得る．
+\end{proof}
+
+\paragraph{範囲.}
+この結果は，指定した対称第一関係上の canonical completion の十分な認識条件を与える．
+同じ第一関係上のほかの AS completion の排除，AS 性から束条件が必要になること，
+非対称化可能な第一関係の分類は主張しない．新規性の独立した文献比較は未完了である．
+

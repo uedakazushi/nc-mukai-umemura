@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.9}
+\newcommand{\PaperVersion}{0.10}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -85,6 +85,11 @@ $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を�
 対称 net の全 Betti 表を三次生成元と共通 symmetrizer の二つの欠損量から決定し，
 非空開部分上で第二関係を構成する．束の条件は次数 $6$ の Pfaffian の非消滅と
 階数 $2$ 以下の二次形式の不存在に同値であり，その二つの既約な境界を明示する．
+束条件だけから Tor 積の全射性と交代 net の定階数6を導き，
+Faenzi の列の完全性と Kronecker 安定性を得る．
+さらに等方三様体が滑らかなら，その全点を CM twisted cubic として復元し，
+自然な四項例外列の完全性と二つの積の一致を証明する．
+従ってこの範囲の canonical completion は AS-regular な延長を持つ．
 全 Betti 表と全巡回四次条件を満たす Schur 例でも
 逆 Serre 条件が破れることを示し，八十八次元の非 Koszul な Frobenius 二次双対を得る．
 一定階数の奇数サイズ交代 net の Kronecker 安定性を証明し，
@@ -92,8 +97,13 @@ $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を�
 不安定な Schur 候補の部分表現を三つの次元型に限定し，相対 Petri 単射性から
 二つの核・余核の次元と extension の接続写像をさらに決定する．
 Borel 固定の安定因子を重み付き interval に有限化し，
-射影的 MU 境界で可能な因子分割を四つに限定する．
-この空間全体の有限性と，一般 AS completion の半安定性は未解決として区別する．
+五・六次元の安定因子で $\kappa$ の階数が少なくとも $16,18$ であることを示す．
+従って射影的 MU 境界の Borel 固定点は安定な七次元表現に限られる．
+七次元の全 $373$ 型を有限な行列恒等式と安定性により排除し，
+Borel 固定閉点は canonical MU だけであると証明する．
+この点の局所環と射影性を合わせ，射影的 MU completion 空間は被約一点となる．
+さらに MU を含む古典側の Zariski 開集合で，半安定 completion の一意性を得る．
+一般 AS completion の半安定性と第一関係の全域の網羅は未解決として区別する．
 第一関係の行列 net の判別曲線と対称化可能性を計算し，
 第一関係を固定した completion の局所一意性も示す．
 MU 型トーラスの開 chart では，incidence ideal の明示的な消去も与える．
@@ -198,16 +208,26 @@ $\mathcal E(2)$ の大域生成性を持つ charge $3$ instanton の関係は
 有限な束の判定と completion への比較を区別する．
 Faenzi\cite[Theorem 4.5]{Faenzi04}の一般点での階数から，
 第二関係の構成が定義される非空開部分を得る．
+さらに Theorem~\ref{atr:constant-rank} では，束条件だけから Tor 積の全射性と
+定階数を証明する．その直接証明は二次形式 pencil の積の次元を下から評価する．
+第\ref{geo:section}節では，束条件と滑らかさから元の二つの積を幾何的 thread と同定する．
+この比較では Nogin\cite[Theorem 8.3, Lemma 4.1]{Nogin94} の数値基底の還元と
+Polishchuk\cite[Theorem 1.2]{Polishchuk11} の束の一意性を組み合わせ，
+一般点での完全性の特殊化だけに依存しない．
 その開部分の非 AS 境界は，Frobenius 二次双対から Koszul 性を推論できないことを示す．
 第\ref{cpp:section}節では，King\cite[Propositions 3.1--3.2, 4.3]{King94}の射影的 GIT を用いるため，
 一定階数の交代 net の安定性を直接証明する．
-MU の射影的 rank locus の全 $\SL_2$ 固定点は決定するが，
-Borel 固定点の全分類や，境界全体の不存在は含めない．
+MU の射影的 rank locus の全 $\SL_2$ 固定点を決定し，
+その局所環と以下の Borel 固定点分類から境界全体を排除する．
 第\ref{ptd:section}節では，Schur 性から不安定な部分表現を三つの次元型に限定し，
 相対 Petri 写像の単射性を extension の核・余核への数値制限に変換する．
 第\ref{bfb:section}節では Borel 固定の安定因子の重みを有限範囲に規格化し，
-四次元以下の因子を分類して，未解決の境界を五・六・七次元の因子へ還元する．
-五・六次元では必要条件を通る型の数を決定するが，その全型の実現性・階数条件は未決定である．
+六次元以下の因子を階数条件から排除する．七次元では全 interval 列挙，
+多項式自己準同型，小行列式の余次元評価と明示的な基底変更を用いて，
+非 canonical な全型を排除する．従って射影的 MU fiber は被約一点である．
+Corollary~\ref{cpp:classical-open-uniqueness} は，これと古典側の canonical AS 切断を合わせ，
+MU を含む Zariski 開集合で半安定 completion の一意性を与える．
+全 AS completion が半安定であるかは別の未解決問題である．
 
 局所構造には Keller\cite{Keller03} と Lowen--Van den Bergh\cite{LVdB05}
 による Hochschild complex の高次構造の比較，Van den Bergh\cite{VdB07}
@@ -319,6 +339,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/classical-net}
 \input{sections/apolar-completion}
 \input{sections/classical-recovery}
+\input{sections/apolar-geometric-thread}
 \input{sections/completion-obstruction}
 \input{sections/recognition}
 \input{sections/completion-petri}
