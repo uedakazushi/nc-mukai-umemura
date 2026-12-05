@@ -4662,6 +4662,83 @@ $\im W\cap L$ 上で両定義は一致するので，終点全体に延長でき
 全体の階数二十から等号と連結写像の零条件を得る．
 \end{proof}
 
+\begin{proposition}[左右核像が二次元の場合の交代縮約の残余行列]
+\label{sep:both-zero-rank-six-five-dimensional-reduction}
+定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で一般評価 $q$ を取り，
+係数基底を $(q,x_*,y_*)$ とする．頂点基底を選んで
+\[
+ B=\begin{pmatrix}I_6&0\\0&0\end{pmatrix},\qquad
+ X=\begin{pmatrix}X_0&x\\ \xi&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}Y_0&y\\ \eta&0\end{pmatrix}
+\]
+と置く．$K=\ker\xi\cap\ker\eta$，$L=\langle x,y\rangle$ とし，
+$\pi:\mathbb C^6\to\mathbb C^6/L$ を商写像とする．このとき
+\[
+ \rank\kappa_{T,\beta}=16+\rank
+ \begin{pmatrix}
+  \pi[Y_0,X_0]|_K & \pi(Y_0x-X_0y)\\
+  (\eta X_0-\xi Y_0)|_K & \eta x-\xi y
+ \end{pmatrix}.
+\]
+右辺の残余行列は五次正方である．
+特に指定点階数が四なら残余行列は零であり，$L\subset K$ である．
+\end{proposition}
+\begin{proof}
+$X,Y$ の右下成分の零は，$\det(B+tX)$ と $\det(B+tY)$ の一次係数から従う．
+$x,y$ と $\xi,\eta$ はそれぞれ独立である．
+入力を $(u_i,t_i)$（$u_i\in\mathbb C^6$）と書くと，
+交代縮約の第二，第三成分の大きい行を使い十二の pivot を消去できる．
+対応する方程式は $u_1=X_0u_0+xt_0$，$u_2=Y_0u_0+yt_0$ である．
+残りは
+\[
+ \begin{aligned}
+ &[Y_0,X_0]u_0+(Y_0x-X_0y)t_0+yt_1-xt_2,\\
+ &(\eta X_0-\xi Y_0)u_0+(\eta x-\xi y)t_0,\qquad
+ -\eta u_0,\quad \xi u_0 .
+ \end{aligned}
+\]
+$t_1,t_2$ による最初の行の二 pivot と，最後の二行の二 pivot を消すと，
+$u_0$ を $K$ に制限し最初の行を $\mathbb C^6/L$ で取る残余行列となる．
+指定点階数四では系~\ref{sep:both-zero-rank-six-contraction-at-least-sixteen} によりこれが零である．
+また $\det(B+sX+tY)$ の二次項から
+$\xi x=\eta y=0$，$\xi y+\eta x=0$ である．
+残余行列の右下成分 $\eta x-\xi y$ も零なので，$L\subset K$ となる．
+\end{proof}
+
+\begin{corollary}[指定点階数四での多項式的核の双対関係]
+\label{sep:both-zero-rank-six-polynomial-kernel-pairing}
+前命題の状況で，$v(q)$ と $\lambda(q)$ を一般右核と一般左核の原始な斉次多項式生成元とし，
+次数をそれぞれ $a,b$ とする．$a,b\ge1$，$a+b\le6$ であり，
+双斉次式 $h(q,r)$ があって
+\[
+  \lambda(q)\beta(z)v(r)=h(q,r)\det(q,r,z),\qquad
+  \operatorname{bideg}(h)=(b-1,a-1)
+\]
+である．指定点階数が四なら $h(q,q)=0$ である．
+特に $a=1$ または $b=1$ の場合，指定点階数四なら
+$\lambda(q)\beta(z)v(r)$ は恒等的に零である．
+\end{corollary}
+\begin{proof}
+余因子行列の非零列・行をそれぞれ最大公約因子で割って原始生成元を取る．
+余因子行列は一般点で階数一であり，原始性により
+$v(q)\lambda(q)$ と多項式の積になる．実際，両生成元の積の成分に共通因子がないため，
+比例係数は多項式である．余因子行列は六次なので $a+b\le6$ であり，
+共通核と共通左核がないことから $a,b\ge1$ である．
+
+左辺は $z$ の線型式で，$z=q,r$ で零となる．
+従って有理関数体上で $\det(q,r,z)$ の倍数である．
+この行列式の $z$ の三係数は共通因子を持たないため，比例係数は多項式であり，
+次数を比較して所望の双次数を得る．
+$r=q$ で $r$ を $x_*$ 方向に微分し $z=y_*$ と取る．
+$\beta(r)v(r)=0$ を微分すると，
+$B\,\partial_{x_*}v(q)=-Xv(q)$ である．
+前命題の座標では微分した左辺は $\eta x$ の非零スカラー倍である
+（最後の成分は $Y$ の右下成分が零なので寄与しない）．
+一方，微分した右辺は $h(q,q)\det(q,x_*,y_*)$ である．
+指定点階数四なら前命題により $\eta x=0$ なので，一般の $q$ で，従って恒等的に $h(q,q)=0$ となる．
+$a=1$ または $b=1$ なら $h$ は一方の変数に依存しないので，対角での消滅は $h=0$ を意味する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

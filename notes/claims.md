@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.42 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.43 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -139,6 +139,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 右最小指数3の商縮約の二分岐 | `sep:both-zero-rank-six-pencil-index-three-quotient` | 指数3・指定点階数4の商では，中心矢印 Y が単射なら商縮約核は一次元で a≠0，第一拡大の必要条件は三次元行列 M 上の二式。Y が単射でなければ核は一次元で，縮約の第一・第二成分の同時核はそのベクトルから来る二次元。 |
 | 右最小指数3の商の中心矢印は非単射 | `sep:both-zero-rank-six-pencil-index-three-center-noninjective` | 指数3・指定点階数4では商の中心矢印が非単射で，核は一次元。単射なら第一連結条件が第二拡大を分裂させる。非単射では第二拡大空間は E_Yw により三次元終点と同型。a≠0 なら (2,3) 安定商の縮約単射性に反するので a=0。 |
 | 第一恒等零では一般左右核像ともに二次元 | `sep:both-zero-rank-six-kernel-images-at-least-two`, `sep:both-zero-rank-six-contraction-at-least-sixteen` | 第一恒等零なら第二の一般左右核の全矢印像の和はともに二次元。最後の指数3では第二拡大への自己準同型の作用がスカラーなので商は Schur。第一連結条件から独立な自己準同型が得られて矛盾。交代縮約階数≥16で，指定点階数4なら等号かつ第一連結写像零。 |
+| 両核像二次元の五次余項と多項式ペアリング | `sep:both-zero-rank-six-five-dimensional-reduction`, `sep:both-zero-rank-six-polynomial-kernel-pairing` | 両核像二次元では交代縮約階数は16に五次正方余項の階数を加えた値。指定点階数4では余項が零で，二核の像のペアリングも零。多項式核のペアリングは係数行列式と対角で消える双斉次式の積となる。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

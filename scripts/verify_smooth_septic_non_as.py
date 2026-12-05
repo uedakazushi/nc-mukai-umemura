@@ -855,6 +855,38 @@ def check_index_three_two_row_obstructions():
     return quotient.rows
 
 
+def check_rank_six_five_dimensional_residual():
+    """Compare the contraction rank with the residual after sixteen pivots."""
+    base = sp.eye(6)
+    x, y = base[:, 0], base[:, 1]
+    xi, eta = base[2, :], base[3, :]
+    kernel = base.extract(range(6), [0, 1, 4, 5])
+    quotient = base[2:, :]
+    b_arrow = sp.diag(base, 0)
+    zero7 = sp.zeros(7)
+    generator = Random(132)
+    pairs = [(sp.zeros(6), sp.zeros(6))]
+    for _ in range(3):
+        pairs.append(tuple(sp.Matrix(6, 6, [generator.randint(-2, 2) for _ in range(36)])
+                           for _ in range(2)))
+    ranks = []
+    for x_matrix, y_matrix in pairs:
+        x_arrow = x_matrix.row_join(x).col_join(xi.row_join(sp.zeros(1)))
+        y_arrow = y_matrix.row_join(y).col_join(eta.row_join(sp.zeros(1)))
+        contraction = sp.BlockMatrix([[zero7, y_arrow, -x_arrow],
+                                       [-y_arrow, zero7, b_arrow],
+                                       [x_arrow, -b_arrow, zero7]]).as_explicit()
+        residual = sp.BlockMatrix([
+            [quotient*(y_matrix*x_matrix-x_matrix*y_matrix)*kernel,
+             quotient*(y_matrix*x-x_matrix*y)],
+            [(eta*x_matrix-xi*y_matrix)*kernel, eta*x-xi*y],
+        ]).as_explicit()
+        contraction_rank = rank(contraction)
+        assert contraction_rank == 16+rank(residual)
+        ranks.append(contraction_rank)
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -944,6 +976,7 @@ def main(rational=False):
         'index_two_rank_three_initial_petri_ranks_Q': check_index_two_rank_three_initial_petri(),
         'index_three_quotient_graph_domain_dimension_Q': check_index_three_quotient_graph_equations(),
         'index_three_two_row_obstruction_dimension_Q': check_index_three_two_row_obstructions(),
+        'rank_six_five_dimensional_residual_ranks_Q': check_rank_six_five_dimensional_residual(),
         'AS': False,
     }, indent=2))
 
