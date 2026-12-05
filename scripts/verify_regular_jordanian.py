@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Exact normal form for the regular (J7,J7) Jordanian completion chart.
+
+All calculations are over Q or Q[b0,...,b6].  The rank-20 ideal is
+certified by a constant invertible pivot and six triangular identities,
+not by random samples.  The final check identifies the representative
+with the existing Jordanian product.  No arbitrary Jordan type is claimed.
+"""
+import argparse
+from math import factorial
+from pathlib import Path
+import sys
+import json
+import sympy as sp
+
+
+def sl2_operators():
+    e, f = sp.zeros(7), sp.zeros(7)
+    h = sp.diag(*[3-i for i in range(7)])
+    for i in range(1,7):
+        e[i-1,i], f[i,i-1] = i, 7-i
+    assert e*f-f*e == 2*h
+    return e,h,f
+
+
+def polynomial_coefficients(matrix,e):
+    coefficients = [matrix[0,i]/sp.Integer(factorial(i)) for i in range(7)]
+    assert matrix == sum((coefficients[i]*e**i for i in range(7)),sp.zeros(7))
+    return coefficients
+
+
+def normalise(beta,e,h,f):
+    # The caller has conjugated both Ga actions to e.
+    p = polynomial_coefficients(beta[0],e)
+    assert p[0] == 0 and p[1] != 0
+    unit = sum((p[i+1]*e**i for i in range(6)),sp.zeros(7))
+    beta = [unit.inv()*x for x in beta]
+    assert beta[0] == e
+    a = polynomial_coefficients(beta[1]+h/2,e)
+    assert a[0] == 0
+    z = -2*sum((a[i]*e**i/sp.Integer(i) for i in range(1,7)),sp.zeros(7))
+    g = sum((z**i/sp.Integer(factorial(i)) for i in range(7)),sp.zeros(7))
+    beta = [g*x*g.inv() for x in beta]
+    assert beta[0] == e and beta[1] == -h/2
+    b = polynomial_coefficients(beta[2]+f/4+h/2,e)
+    return beta,b
+
+
+def main(repo_root):
+    e,h,f = sl2_operators()
+    b = sp.symbols('b0:7')
+    beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
+    ad = lambda x:e*x-x*e
+    assert ad(beta[0]) == sp.zeros(7)
+    assert ad(beta[1]) == beta[0]/2
+    assert ad(beta[2]) == beta[0]/2+beta[1]
+    # Explicit net M_1 from Proposition net:jordanian, independent input.
+    q=sp.Rational
+    net=[sp.Matrix([[q(3,2),-q(3,4),-q(3,8),0],[1,0,0,0],[0,1,0,0],[0,0,1,0]]),
+         sp.Matrix([[-1,q(7,4),-q(3,8),q(15,8)],[0,-q(1,2),q(9,4),-q(15,4)],
+                    [0,0,1,-q(5,2)],[0,0,0,1]]),
+         sp.Matrix([[0,-q(1,2),q(1,4),-q(3,4)],[0,0,-2,3],[0,0,0,-1],[0,0,0,0]])]
+    kappa=sum((sp.kronecker_product(net[i],beta[i]) for i in range(3)),sp.zeros(28))
+    pivot=[0,1,2,3,4,5,6,8,9,10,11,12,13,15,16,17,18,19,20,27]
+    rest=[i for i in range(28) if i not in pivot]
+    p=kappa[pivot,pivot]
+    determinant=sp.factor(p.det(method='domain-ge'))
+    assert determinant == q(820125,256)
+    obstruction=kappa[rest,rest]-kappa[rest,pivot]*p.inv(method='DM')*kappa[pivot,rest]
+    obstruction=obstruction.applyfunc(sp.expand)
+    # These six triangular reductions prove J is contained in the
+    # determinantal ideal.  Substitution below proves the reverse inclusion.
+    expected=[6,-5,2,-q(1,5),-q(2,15)]
+    factors=[-q(5,4),-3,-3,-5,-9]
+    substitution={}
+    for j in range(5):
+        remainder=sp.expand(obstruction[0,j+1].subs(substitution))
+        assert remainder == factors[j]*(b[j]-expected[j])
+        substitution[b[j]]=expected[j]
+    last=sp.expand(obstruction[0,7].subs(substitution))
+    assert last == 1920*(b[5]+b[6]/8-q(1,30))
+    substitution[b[5]]=q(1,30)-b[6]/8
+    assert obstruction.subs(substitution).applyfunc(sp.expand) == sp.zeros(8)
+    # The same unipotent matrix acts on the left and the right.
+    t=sp.symbols('t')
+    g=sp.eye(7)+t*e**6
+    assert g*beta[0]*g == beta[0] and g*beta[1]*g == beta[1]
+    change=(g*beta[2]*g-beta[2]).applyfunc(sp.expand)
+    assert change == -q(3,2)*t*e**5+2*b[0]*t*e**6
+    representative={**dict(zip(b[:5],expected)),b[5]:q(1,30),b[6]:0}
+    beta_star=[m.subs(representative) for m in beta]
+    # Check the existing Jordanian model has this exact normal form.
+    sys.path.insert(0,str(repo_root/'scripts'))
+    import verify_classification as vc
+    hh=vc.load_model(repo_root)
+    old=vc.build_fiber(hh,1)
+    old_net=[sp.Matrix(4,4,lambda a,r:old['R'][3*a+i,r]) for i in range(3)]
+    assert old_net == net
+    n=sum((e**j/sp.Integer(2*j) for j in range(1,7)),sp.zeros(7))
+    conjugator=sp.zeros(7)
+    conjugator[6,6]=1
+    for j in range(6,0,-1):conjugator[:,j-1]=n*conjugator[:,j]/j
+    assert n*conjugator == conjugator*e and conjugator.det()!=0
+    old_beta=[conjugator.inv()*old['bc'][:,7*i:7*(i+1)]*conjugator for i in range(3)]
+    normal, old_b=normalise(old_beta,e,h,f)
+    assert old_b[:5] == expected
+    assert old_b[5]+old_b[6]/8 == q(1,30)
+    final_g=sp.eye(7)-old_b[6]/12*e**6
+    assert [final_g*x*final_g for x in normal] == beta_star
+    print(json.dumps({
+        'arithmetic':'exact Q and polynomial identities over Q',
+        'pivot_size':20,'pivot_determinant':str(determinant),
+        'rank20_ideal':['b0-6','b1+5','b2-2','b3+1/5','b4+2/15','b5+b6/8-1/30'],
+        'triangular_pivot_factors':[str(x) for x in factors]+['1920'],
+        'residual_gauge':'b5 -> b5-3*t/2, b6 -> b6+12*t',
+        'canonical_b':[str(representative[x]) for x in b],
+        'known_Jordanian_product_exactly_identified':True,
+        'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
+    },indent=2))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--repo-root',type=Path,default=Path(__file__).resolve().parents[1])
+    main(parser.parse_args().repo_root)

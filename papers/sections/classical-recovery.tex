@@ -1,0 +1,280 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{古典的 net の大域座標と幾何的復元}
+\label{clr:section}
+
+一般の第一関係を分類するためには，良い可換幾何を与える入力を
+具体的に認識することと，同じ第一関係上のすべての AS completion を
+決定することを分ける必要がある．本節では前者に使える二つの大域的な表示を整理する．
+対称第一関係には射影空間の開集合という座標を与え，
+交代 net からは滑らかな prime $V_{22}$ とその入力 net を復元する．
+後者は Mukai の幾何的分類と Bayer--Kuznetsov--Macr\`i の
+束の一意性の具体化であり，既知の分類自体を新規成果としない．
+また本節では集合としての同型類を扱い，moduli stack の同値を主張しない．
+
+\subsection{対称第一関係の射影座標}
+
+$\dim A=4$，$\dim B=3$ とし，
+Proposition~\ref{cla:symmetrizable-smooth} の局所閉部分
+$\mathcal S_{29}\subset\operatorname{Gr}(4,A\otimes B)$ を用いる．
+$B$ の基底に沿って，
+$q\in\Sym^2A\otimes B$ を対称写像 $q_b:A^*\to A$ の組とみなす．
+その contraction を同じ記号で
+\[
+ q:A^*\longrightarrow A\otimes B
+\]
+と書く．$\mathcal U_{\mathrm{sym}}\subset\PP(\Sym^2A\otimes B)$ を，
+この contraction が単射で，その像の共通 symmetrizer が一次元である部分とする．
+
+\begin{proposition}\label{clr:symmetric-projective-chart}
+$\mathcal U_{\mathrm{sym}}$ は $\PP^{29}$ の非空開部分であり，
+\[
+ \mathcal U_{\mathrm{sym}}\longrightarrow\mathcal S_{29},
+ \qquad [q]\longmapsto\im(q)
+\]
+はスキーム同型である．
+\end{proposition}
+\begin{proof}
+$q$ が対称なため，$F=A^*$ と同定した contraction の表示では
+$1_A:A\to F^*$ が共通可逆 symmetrizer である．
+従って symmetrizer の線型写像 $L_q$ の階数は常に $15$ 以下であり，
+その階数が $15$ という条件は開である．contraction の階数 $4$ という条件も開なので，
+$\mathcal U_{\mathrm{sym}}$ は射影空間の開部分である．
+像の関係空間は $\mathcal S_{29}$ に属し，Grassmann 多様体への写像は代数的である．
+
+逆写像を構成する．$R\in\mathcal S_{29}$ の frame を
+$N:F\xrightarrow{\sim}R\hookrightarrow A\otimes B$ とし，
+$M:A\to F^*$ をその共通 symmetrizer の非零元とする．
+定義により $M$ は可逆で，$MN_b$ はすべて対称である．そこで
+\begin{equation}\label{clr:symmetric-inverse}
+ q_b=N_bM^{-\mathsf T}:A^*\longrightarrow A
+\end{equation}
+と置く．$MN_b=N_b^{\mathsf T}M^{\mathsf T}$ から
+$q_b^{\mathsf T}=q_b$ が従う．その contraction は単射で，像は $R$ である．
+frame を $N\mapsto Ng$ と変えると symmetrizer は
+$M\mapsto g^{\mathsf T}M$ と変わるので，式\eqref{clr:symmetric-inverse}は不変である．
+また $M$ の非零スカラー倍は $q$ 全体のスカラー倍になるので，$[q]$ は選択によらない．
+
+この逆写像はスキーム上でも定義される．実際，frame 主束上では
+定階数 $15$ の写像 $L_N$ の核は直線束であり，局所的にその生成元 $M$ を選べる．
+その行列式は可逆なので式\eqref{clr:symmetric-inverse}は正則であり，
+生成元と frame の変更に対する上の不変性から射影値の写像として貼り合わさる．
+二つの構成が逆であることは式から従う．
+最後に MU の $R_0$ は $\mathcal S_{29}$ に属するので，この開部分は非空である．
+\end{proof}
+
+この命題は第一関係の座標を与える．
+Example~\ref{cnb:symmetric-boundary} が示すように，
+その全域で apolar ideal が二次生成になるわけではない．
+以下の交代 net の空間との対応も，この命題だけからは得られない．
+
+\subsection{滑らかな交代 net の復元}
+
+$V=\kk^7$，$G=\operatorname{Gr}(3,V)$ とし，
+$\mathcal U$ を $G$ 上の tautological rank $3$ bundle とする．
+\[
+ \Omega_{\mathrm{nd}}
+ =\{N\in\operatorname{Gr}(3,\textstyle\bigwedge^2V^*)
+           \mid \rank\sigma=6\text{ for every }0\ne\sigma\in N\}
+\]
+と置く．これは Bayer--Kuznetsov--Macr\`i の非退化性の条件である
+\cite[Definition 4.1]{BKMModels26}．
+$N$ の共通等方部分空間のスキームを
+\[
+ X_N=\{U_3\in G\mid\sigma|_{U_3}=0\text{ for every }\sigma\in N\}
+\]
+とし，$X_N$ が滑らかな点の部分を $\Omega_{\mathrm{sm}}$ と書く．
+
+\begin{lemma}\label{clr:smooth-prime-image}
+$\Omega_{\mathrm{sm}}$ は非空開集合であり，そのすべての $X_N$ は
+滑らかな prime Fano 三様体で，種数は $12$ である．
+\end{lemma}
+\begin{proof}
+射影化された universal net の中で階数 $4$ 以下の形式の部分は閉集合である．
+その基底への射影は proper なので，$\Omega_{\mathrm{nd}}$ は Grassmann 多様体の開集合である．
+Proposition B.6 of \cite{BKMModels26} により，その上のすべての $X_N$ は
+純次元 $3$ の局所完全交叉であり，
+\[
+ \omega_{X_N}\simeq\OO_{X_N}(-1),\qquad
+ \deg X_N=22,\qquad H^\bullet(X_N,\OO_{X_N})=\kk
+\]
+を満たす．ただしこの結果だけでは滑らかさを得ない．
+
+$G\times\Omega_{\mathrm{nd}}$ の universal zero locus で，
+式\eqref{cnb:jacobian}の縦方向微分の階数が $9$ 未満となる部分は閉である．
+$G$ が射影的なので，その基底への像も閉である．
+各 fiber が純次元 $3$ の正則切断の零点であることから，
+この像の補集合がちょうど $\Omega_{\mathrm{sm}}$ になる．
+滑らかな prime $V_{22}$ は存在し，
+\cite[Theorem 1.1]{BKMModels26} によってその一つがこの表示を持つので，
+$\Omega_{\mathrm{sm}}$ は非空である．
+
+従って $\Omega_{\mathrm{sm}}$ は既約な Grassmann 多様体の非空開集合であり，
+複素解析的にも連結である．その上では縦方向微分が至る所全射なので，
+universal family は相対 Jacobian criterion によって smooth であり，
+射影性により proper でもある．この議論に $\Omega_{\mathrm{nd}}$ 全体の flat 性を
+別の仮定として加える必要はない．
+
+smooth proper family の fiber の整数コホモロジーは局所定数である．
+一つの既知の prime fiber で $\operatorname{Pic}(X)\simeq\mathbb Z$ であり，
+$H^1(X,\OO_X)=H^2(X,\OO_X)=0$ と指数完全列から
+$H^2(X,\mathbb Z)\simeq\mathbb Z$ である．
+従って連結な基底上のすべての fiber で同じことが成立し，再び指数完全列により
+$\operatorname{Pic}(X_N)\simeq\mathbb Z$ となる．
+正の生成元を $D$ として $\OO_{X_N}(1)=mD$ と書くと，
+$22=m^3D^3$ であるから $m=1$ である．
+よって $-K_{X_N}=\OO_{X_N}(1)$ は Picard 群の生成元であり，
+$X_N$ は smooth prime Fano 三様体で種数 $12$ となる．
+\end{proof}
+
+\begin{lemma}[復元に必要な有限 BBW 表]\label{clr:bbw-table}
+$N\in\Omega_{\mathrm{nd}}$ とし，
+$\mathcal E=(\bigwedge^2\mathcal U^*)\otimes N^*$ と置く．
+次の表に挙げる項を除き，
+$H^q(G,\mathcal F\otimes\bigwedge^j\mathcal E^*)$ はすべて零である．
+\[
+\begin{array}{c|c|c}
+ \mathcal F&(j,q)&\text{非零コホモロジー}\\\hline
+ \OO&(0,0)&\kk\\
+ \mathcal U&\text{なし}&0\\
+ \mathcal U^*&(0,0)&V^*\\
+ \End(\mathcal U)&(0,0)&\kk\\
+ \bigwedge^2\mathcal U^*&(0,0)&\bigwedge^2V^*\\
+ \bigwedge^2\mathcal U^*&(1,0)&N
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+計算の有限仕様を明記する．
+$\bigwedge^2\mathcal U\simeq\mathcal U^*\otimes\OO_G(-1)$ と Cauchy 公式から
+\[
+ \bigwedge^j\mathcal E^*
+ =\bigoplus_{\substack{\lambda\subset3\times3\\|\lambda|=j}}
+   \mathbf S_\lambda\mathcal U^*\otimes\OO_G(-j)
+       \otimes\mathbf S_{\lambda^{\mathsf T}}N.
+\]
+$3\times3$ の box 内の partition は全部で $20$ 個である．
+$\mathcal F=\mathcal U$ の場合は
+$\mathcal U\simeq\bigwedge^2\mathcal U^*\otimes\OO_G(-1)$ を用い，
+$2$ 個の box の vertical strip を加えて twist をさらに $-1$ とする．
+$\mathcal F=\mathcal U^*$ では $1$ 個の box の strip を加える．
+$\mathcal F=\End(\mathcal U)$ では $2$ 個，$1$ 個の順に加え，
+twist をさらに $-1$ とする．
+$\mathcal F=\bigwedge^2\mathcal U^*$ では $2$ 個の vertical strip を加える．
+いずれも行数が $3$ を超える項は零であり，同じ partition が複数回出ればその重複度を保つ．
+
+得られた $\mathbf S_\mu\mathcal U^*\otimes\OO_G(t)$ に対し，Bott の列は
+\[
+ (\mu_1+t+6,\ \mu_2+t+5,\ \mu_3+t+4,\ 3,2,1,0)
+\]
+である．重複があれば全コホモロジーは零，なければ列を降順に並べるための
+転倒数が唯一の非零次数となり，並べ替えた列から
+$(6,5,4,3,2,1,0)$ を引いて表現を得る．
+この $20$ 個の入力と上記の Pieri 展開について，残るのは表に挙げた項だけである．
+整数の有限列挙による独立した検査は
+\path{scripts/verify_classical_bbw.py} に収めている．
+\end{proof}
+
+\begin{theorem}[滑らかな交代 net の集合的な復元]\label{clr:classical-bijection}
+写像 $N\mapsto X_N$ は全単射
+\[
+ \Omega_{\mathrm{sm}}(\kk)/\PGL(V)
+ \xrightarrow{\sim}
+ \{\text{smooth prime }V_{22}\text{ の同型類}\}
+\]
+を与える．さらに $X_N$ の一意な rank $3$ Mukai bundle $\mathcal U_3$ から
+\begin{equation}\label{clr:intrinsic-net-kernel}
+ 0\longrightarrow N\longrightarrow
+ \bigwedge^2H^0(X_N,\mathcal U_3^*)
+ \longrightarrow H^0(X_N,\bigwedge^2\mathcal U_3^*)
+ \longrightarrow0
+\end{equation}
+によって net を内在的に復元できる．
+\end{theorem}
+\begin{proof}
+Lemma~\ref{clr:smooth-prime-image} により写像は定義される．
+$X_N$ は $\mathcal E$ の正則切断の零点なので，その Koszul 解消に
+Lemma~\ref{clr:bbw-table} を適用する．
+$\mathcal U_X=\mathcal U|_{X_N}$ は
+\[
+ \rank\mathcal U_X=3,\quad c_1(\mathcal U_X)=K_{X_N},\quad
+ H^\bullet(X_N,\mathcal U_X)=0,\quad
+ \Ext^\bullet(\mathcal U_X,\mathcal U_X)=\kk
+\]
+を満たす．さらに $H^0(X_N,\mathcal U_X^*)=V^*$，
+$H^{>0}(X_N,\mathcal U_X^*)=0$ であり，$\mathcal U_X^*$ は
+Grassmann 多様体の大域生成束の制限なので大域生成される．
+
+ここで genus $12=3\cdot4$ に対する Mukai bundle の一意性
+\cite[Theorem 1.1]{BKMBundles26} を用いる．
+この定理は smooth prime Fano 三様体上で，上の rank，第一 Chern 類，
+cohomology の消滅，例外性，大域生成性と $h^0=3+4=7$ を満たす束の一意性を与える．
+従って $\mathcal U_X$ は $X_N$ から内在的に決まる $\mathcal U_3$ である．
+また評価写像
+$H^0(X_N,\mathcal U_3^*)\otimes\OO_{X_N}\to\mathcal U_3^*$
+に対応する Grassmann 写像は，もともとの包含 $X_N\hookrightarrow G$ に一致する．
+
+$\bigwedge^2\mathcal U^*$ で twist した Koszul 解消では，
+上の BBW 表により大域切断の二項だけが残る．
+その微分は切断を定めた包含 $N\hookrightarrow\bigwedge^2V^*$ そのものであり，
+式\eqref{clr:intrinsic-net-kernel}を得る．
+従って抽象同型 $X_N\simeq X_{N'}$ は，一意な $\mathcal U_3$ を保ち，
+その双対の大域切断の同型を通じて $\PGL(V)$ の元へ持ち上がる．
+評価写像との両立からこの元は Grassmann 多様体上で与えられた同型を実現し，
+式\eqref{clr:intrinsic-net-kernel}から $N$ を $N'$ に送る．これが単射性である．
+全射性は smooth prime $V_{22}$ の Mukai 表示
+\cite[Theorem 1.1]{BKMModels26} による．
+\end{proof}
+
+\subsection{有限な幾何的認識と AS 分類に残る橋}
+
+\begin{proposition}[交代 net の有限認識]\label{clr:finite-geometric-gate}
+三つの $7\times7$ 交代行列 $\Omega_0,\Omega_1,\Omega_2$ が張る net $N$ に対し，
+$N\in\Omega_{\mathrm{sm}}$ は次の有限な二段階の条件で認識できる．
+\begin{enumerate}
+ \item $\Omega(x)=\sum_{b=0}^2x_b\Omega_b$ の七つの
+ $6\times6$ 主 Pfaffian が $\PP^2_x$ 上に共通零点を持たない．
+ \item $\operatorname{Gr}(3,7)$ の $\binom73=35$ 個の標準 affine chart のそれぞれで，
+ 等方性の九式と，その $9\times12$ Jacobian の
+ $\binom{12}{9}=220$ 個の極大小行列式が共通零点を持たない．
+\end{enumerate}
+これらを満たす入力は smooth prime $V_{22}$ を与え，
+Theorem~\ref{clr:classical-bijection} によってその幾何から入力 net が復元される．
+\end{proposition}
+\begin{proof}
+奇数次の交代行列は偶数の階数を持つ．七つの $6\times6$ 主 Pfaffian が
+すべて零となることは階数が $4$ 以下となることと同値なので，第一条件は
+全非零形式の階数が $6$ という条件そのものである．
+
+三つの pivot 行を固定した Grassmann chart では，部分空間を
+pivot 行が $I_3$，その他の行が $4\times3$ 行列 $Z$ となる
+$7\times3$ 行列 $W(Z)$ の像で表す．九式は
+\[
+ \bigl(W(Z)^{\mathsf T}\Omega_bW(Z)\bigr)_{ij}=0
+ \qquad(0\le b\le2,\ 1\le i<j\le3)
+\]
+であり，いずれも $Z$ の成分に関して高々二次である．
+第一条件の下では $X_N$ は rank $9$ の束の正則切断の零点で純次元 $3$ なので，
+この九式の Jacobian の階数が全点で $9$ となることが滑らかさと同値である．
+全 chart を用いることで見落とす点はない．
+
+各 affine chart の条件は，九式と $220$ 個の minor が生成する ideal が
+単位 ideal となることと同値である．第一条件も $\PP^2$ の三つの標準 chart，
+または irrelevant ideal による saturation を用いて判定できる．
+従ってこれは有限な多項式 ideal の認識条件である．
+\end{proof}
+
+本節で確定したのは，良い古典的入力の有限認識と，その幾何からの net の復元である．
+これを第一関係の全 AS 分類へ用いるには，なお次の点が残る．
+\begin{enumerate}
+ \item Proposition~\ref{clr:symmetric-projective-chart} の対称第一関係と，
+ 良い交代 net の構成的な対応を定め，その適用範囲を明示すること．
+ apolar 二次生成だけでは，必要な Betti 表や syzygy bundle の局所自由性までは保証しない．
+ \item 良い第一関係に canonical な幾何的 completion が存在することと，
+ 同じ第一関係を持つすべての $W$ または AS completion がそれに一致することを区別し，
+ 後者を証明すること．MU と Jordanian の二つの fiber の一意性を，
+ 一般の第一関係へそのまま拡張することはできない．
+ \item 対称化可能でない一般の第一関係と，その上の準有限な候補空間の像を記述すること．
+ 古典的 net の分類だけではこの部分を覆わない．
+\end{enumerate}
+従って Proposition~\ref{clr:finite-geometric-gate} は幾何的な滑らかさの有限認識であり，
+一般の有限 thread の $3$RI 性に対する有限認識の代用ではない．

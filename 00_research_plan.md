@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：現行研究方針
 
-2026-12-05 / v0.6
+2026-12-05 / v0.7
 
 ## 1. 目標と達成基準
 
@@ -64,13 +64,19 @@ HH1(X)=V2、HH2(X)=V8⊕V2、HH3(X)=V12⊕V0（Vd=Sym^d C2）を出発点とす�
 
 第一関係 R の net N_b と第二の積 β_b:C7→F7 を用いると、completion は `κ=ΣN_b⊗β_b` の階数20条件であり、3-Kronecker 表現 X_R（次元(4,8)）と T_β（次元(7,7)）の Hom 次元8に等しい。**I8 には第一 Grassmann を支配する92次元の既約成分 C_bad があり、その全点が非AS**である。C=V3⊕V2、F=V1⊕V4、β=T2⊕T0 により MU/Jordanian の同じ第一関係を持つ遠方 completion も構成した。K の C-support≤4 が排除理由。したがって有限 incidence 全体の成分を AS 成分と読み替えない（`cmp:kronecker`, `cmp:non-as-component`）。
 
-### E. 固定第一関係の有限性と MU fiber の完全分類
+### E. 固定第一関係の有限性と MU・Jordanian fiber の完全分類
 
 最初の逆 Serre 条件 `Ext^q(DΛ,Λ)=0 (q=0,1,2)` を次元 `(195,2104,4550,3864)` の複体、階数条件 `(195,1909,2641)` で具体化した。その末端ブロックは `k→End(C)→Hom(S,F)→Hom(K,Q)`、次元 `(1,49,98,64)`。Ext1 は Kronecker 表現 Tβ の自己準同型をスカラーで割ったもの、Ext2 は固定第一関係の接空間を PGL7 軌道方向で割ったものである（`rec:first-serre`, `rec:schur-tangent`）。
 
 **任意の第一関係 R を固定すると、末端ブロックの二つの階数が (48,50) となる開部分 W は有限個の自由な PGL7 軌道に分かれる。** 最初の逆 Serre 条件 U1 は W に含まれる。 従って AS completion の同型類は有限個であり、各 R に対する有限判定段数 N(R) が存在する。相対商 W/PGL7 は第一 Grassmann 上の非分岐・準有限な代数空間である。一様な段数・有効な停止判定・商の分離性は含めない（`rec:finite-completions`）。
 
-**MU の第一関係 R0 に対する全 AS completion は、同変性を仮定せず MU の一同型類だけである。** 有限個の開軌道から SL2 同変性を強制し、中央拡大を Lie algebra 上で具体的に分裂させる。Schur 性と7次元の表現論から C=F=V6、β=T1 だけが残る。従ってこの fiber では末端の二つの階数 (48,50) だけが AS 延長の必要十分条件であり、W=U1=AS locus となる（`mug:global-uniqueness`）。手証明に加え、15×15組の整数 fusion 計算でも独立確認した。第一関係が変わる全 AS 型の分類は残る。
+**MU の第一関係 R0 に対する全 AS completion は、同変性を仮定せず MU の一同型類だけである。** 有限個の開軌道から SL2 同変性を強制し、中央拡大を Lie algebra 上で具体的に分裂させる。Schur 性と7次元の表現論から C=F=V6、β=T1 だけが残る。従ってこの fiber では末端の二つの階数 (48,50) だけが AS 延長の必要十分条件であり、W=U1=AS locus となる（`mug:global-uniqueness`）。手証明に加え、15×15組の整数 fusion 計算でも独立確認した。
+
+**非零 Jordanian 第一関係 R1 の全 AS completion も、同変性・Jordan型・既知族への特殊化を仮定せず、既知の一同型類だけである。** 有限開軌道から Ga 作用を持ち上げ、E_C=1−exp(−2N_C)、S0=exp(2H_B⊗N_C)S1 による相対逆twistを構成した。三重tensorの可逆写像でincidenceを保ち、trace分裂から通常のSchur性、作用素も動かす接空間の次元49+dim(Q^Ga)から通常の相対剛性を保つ。MU側の一意性へ帰着するため、103組の型別消去は不要となる。第一関係の量子化直線への引戻しは、商がA1、候補空間がA1×PGL7となる（`juc:uniqueness`, `juc:line-trivialization`）。すべての基底変換を忘れた粗モジュライをA1とする主張ではない。
+
+この相対逆twistは任意次元にも一般化できる。第一関係が指定したsolvable pairに不変なら、通常Schur・相対剛性で定義した候補空間の間にPGL(C)同変なスキーム同型を与える。冪零Ga liftは一意で正則に依存し、一般の接空間公式はn²+dim(Q^Ga)となる（`juc:general-untwist`）。任意数値型のAS性の保存を自動的に結論する命題ではない。
+
+正則Jordan型では独立に19変数を七変数へ正規化し、rank20のidealが被約直線、その直線が残余gaugeの一軌道であることをQ上の定数minorと逐次一次式で証明した（`jor:regular-normal-form`, `jor:regular-incidence`）。第一関係がこの二つの基底変換軌道に入らない全 AS 型の分類は残る。
 
 ### F. MU の被約形式局所分類と非被約構造
 
@@ -83,16 +89,18 @@ HH1(X)=V2、HH2(X)=V8⊕V2、HH3(X)=V12⊕V0（Vd=Sym^d C2）を出発点とす�
 
 R を4×4行列の net とみると、MU では共通可逆 symmetrizer が一次元、非零 Jordanian 点では零である。族の判別式は `q_t(q_t+12t²x0²)/2`, `q_t=x0x2−x1²−tx0x1`。可換 MU で二重二次曲線、非零点で一点に交点数4を持つ二つの滑らかな二次曲線となる。
 
-両点で第一関係を固定した completion の fiber は滑らかな48次元で、PGL7 の開軌道である。従って completion は基底変更を除き局所的に一意。共通 symmetrizer が一次元かつ可逆な第一 net の locus は滑らかな29次元。MU 近傍では PGL7 方向を除いた可換枝と étale 局所同型で、対称化可能な net の Artin 変形は局所一意な可換 completion を持つ（`net:classical-germ`）。これらは主稿 `cla:relative-rigidity`, `net:jordanian`, `cla:symmetrizable-smooth` と厳密計算 `scripts/verify_classification.py` による。MU の固定第一関係の遠方も含む AS completion は上の大域的一意性で決定した。非零 Jordanian 第一関係の全 fiber、一般 net の AS 判定、全軌道の網羅は未解決である。
+両点で第一関係を固定した completion の fiber は滑らかな48次元で、PGL7 の開軌道である。従って completion は基底変更を除き局所的に一意。共通 symmetrizer が一次元かつ可逆な第一 net の locus は滑らかな29次元。MU 近傍では PGL7 方向を除いた可換枝と étale 局所同型で、対称化可能な net の Artin 変形は局所一意な可換 completion を持つ（`net:classical-germ`）。これらは主稿 `cla:relative-rigidity`, `net:jordanian`, `cla:symmetrizable-smooth` と厳密計算 `scripts/verify_classification.py` による。MU と非零 Jordanian の固定第一関係の遠方も含む全 AS completion は上の大域的一意性で決定した。一般 net の AS 判定、全第一関係の軌道の網羅は未解決である。
 
 トーラス同変で C,F の指標を V6 と同じに固定し、13個の係数の非消滅を課した開 chart では、固定第一関係 R0 の completion は **全域で MU の一同型類のみ**と証明した。六変数の正規化後の incidence ideal は被約一点の maximal ideal になる。これは incidence ideal の明示的な計算であり、全 AS completion の一意性は同変性を強制する別の証明で得た（`tor:chart-classification`, `mug:global-uniqueness`）。
 
 古典的認識では、concise な対称 net の apolar ideal の二次生成性と rank-one quadric を含まないことを同値とした。S29 内で二次生成が破れる例、および全非零形式がrank6でも等方三様体が通常二重点を持つ交代 net を与えた。対称化・apolar性・滑らかさ・3RIを別々に確認する（`cnb:apolar`, `cnb:node`）。
 
+さらに、S29をP(Sym²A⊗B)=P29の明示的な非空開集合と同定し、滑らかなrank6交代netのPGL7軌道とsmooth prime V22の同型類との全単射を、既知のMukai分類・Mukai束の一意性・独立検算したBBW表から具体化した。netはΛ²H0(U3*)→H0(Λ²U3*)の核で復元される。七つの6-Pfaffianと35 Grassmann chartの等方9式・Jacobian 9-minorが有限な幾何的認識条件を与える（`clr:section`）。これは古典的幾何の認識であり、一般の対称第一関係のAS完成一意性を含まない。
+
 ## 5. 次の課題と具体的な着手順
 
 1. **第一関係上の準有限な候補空間と全 AS 軌道。** `W/PGL7→Gr(4,12)` の像と fiber を記述する。まず第1逆 Serre 条件で Schur でない候補と相対変形を排除し、通過点の残る反復を検査する。N(R) の存在は確定したが、実効的な上界または全域共通の段数は未決定。隣接支持だけで代用しない。
-2. **非零 Jordanian 第一関係と一般の第一 net。** MU 第一関係の全 AS completion は決定したため、次は R1 の全 completion を求める。R1 の連結安定化群から Ga 同変性を導き、C,F の Jordan 型の必要条件を225組から103組へ絞った。まずこの103組に Schur 実現性・κ rank20・末端二行列の階数条件を課す。生成元 −log(1−E)/2 を用いた逆 twist の定義と W の保存も検討する。証明・入力は [Jordanian completion ノート](notes/jordanian-completions.md) にまとめた。一般の対称 net では apolar cubic rank20、古典的模型のJacobian rank9を独立に検査し、可換完成の存在と AS 認識を比較する。全体が可換族と既知の非可換軌道で尽くされるかは未証明。
+2. **一般の第一 net と可換幾何の認識。** MU/Jordanian の両第一関係は全fiberで決定した。古典的交代netの認識・復元とS29のP29座標は確定した。次は良い交代netと対称第一関係の構成的な対応を、Faenzi/Schreyerのapolar syzygyから記述する。apolar cubic rank20、必要なBetti表、syzygy bundleの局所自由性を分けて確認し、canonical AS completionの存在と、それ以外の有限W/AS候補の排除を別々に証明する。非対称netについては `W/PGL7` の像が既知Jordanian軌道以外にも現れるかを調べる。全体が可換族と既知の非可換軌道で尽くされるかは未証明。Ga表現型の必要条件とSchur反例は [Jordanian completion ノート](notes/jordanian-completions.md) に方法上の障害として保持する。
 3. **full hull の残る有限係数。** 4-jet還元、純Cartan接錐、N²の長さ699は確定した。残るμ次数2,3,4の係数と座標同値類を計算する。同変なμ二次項のgauge商は一次元で、κ=77h12−3536h16≠0なら純Cartan環と同型でない抽象例を証明した（[quartic gauge ノート](notes/quartic-gauge.md)）。次は実際のMU相対Schouten族のκを求め、残る三次・四次係数を扱う。Cartan初期項・SL2同変性・Jacobiだけではfull hull全体を決定できない。
 4. **幾何的復元と比較。** 分類に寄与する範囲で Pym の qgr 模型・量子 tilting 模型・内在的 Serre 反標準環、中心・境界・点対象を比較する。E8 中心の有効な証明は保持する。
 5. **先行性と証明の監査。** 一般の復元・高次 preprojective・量子化の既知定理と、本数値型での incidence、局所環、net の具体的帰結を区別して引用追跡する。新規性の最終確認、人手の全体監査、形式証明器による確認は未了。

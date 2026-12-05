@@ -1,0 +1,468 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{Jordanian 第一関係の相対逆 twist と全 completion}
+\label{juc:section}
+
+前節の MU fiber の分類を，非零 Jordanian 第一関係の全 fiber へ移す．
+このために必要なのは，未知の completion 上の Borel 作用ではなく，
+第一関係の加法群作用の持上げである．
+$R_0,R_1$ をそれぞれ第\ref{der:section}節の $t=0,1$ の第一関係とし，
+$S_{\mathrm J}$ を既知の $t=1$ の第二関係とする．
+
+\begin{theorem}[非零 Jordanian 第一関係の完全分類]
+\label{juc:uniqueness}
+$Y_{R_1}$ を第一関係を $R_1$ に固定した incidence fiber とする．このとき
+\[
+ W\cap Y_{R_1}=U_1\cap Y_{R_1}
+   =\PGL(C)\cdot S_{\mathrm J}.
+\]
+従ってこの fiber の Faenzi 型 AS-regular completion は，
+同変性や既知の族への特殊化を仮定せず，Jordanian の一同型類だけである．
+式\eqref{rec:terminal-gate}の二つの階数条件 $48,50$ は必要十分である．
+\end{theorem}
+
+\subsection{加法群作用と相対逆 twist}
+
+既知の $A=V_3,B=V_2$ 上の作用素を $H_A,E_A,H_B,E_B$ とし，
+$[H_A,E_A]=E_A$，$[H_B,E_B]=E_B$ と規格化する．
+\[
+ N_A=-\tfrac12\log(1-E_A),\qquad
+ N_B=-\tfrac12\log(1-E_B)
+\]
+と置く．これらは冪零であり，$N_A\otimes1+1\otimes N_B$ は $R_1$ を保つ．
+実際，$F_{AB}=\exp(2H_A\otimes N_B)$ とすると，既知の UDF の式から
+$F_{AB}R_1=R_0$ であり，$[H_A,E_A]=E_A$ により
+\[
+ F_{AB}\bigl(1-\exp(-2(N_A\otimes1+1\otimes N_B))\bigr)F_{AB}^{-1}
+ =E_A\otimes1+1\otimes E_B.
+\]
+$R_0$ は右辺に不変なので，冪零作用素の $\exp/\log$ 対応から主張が従う．
+
+\begin{lemma}[加法群の持上げ]\label{juc:ga-lift}
+任意の $S_1\in W\cap Y_{R_1}$ に対し，冪零作用素 $N_C\in\End(C)$ で
+\[
+ (N_B\otimes1+1\otimes N_C)S_1\subset S_1
+\]
+を満たすものが存在する．
+\end{lemma}
+\begin{proof}
+Theorem~\ref{rec:finite-completions} により $W\cap Y_{R_1}$ は
+有限個の開 $\PGL(C)$ 軌道の和である．$\Ga$ の連結性から，
+$B$ 上の $\exp(tN_B)$ が定める作用は各軌道を保つ．
+従って $\Ga\times\operatorname{GL}(C)$ における $S_1$ の安定化群は
+$\Ga$ へ全射し，核はスカラー群である．Lie algebra 上で
+$(N_B,X_C)$ の lift を取る．
+$N_B\otimes1+1\otimes X_C$ の半単純部分は $1\otimes(X_C)_{\mathrm s}$ である．
+不変部分空間は作用素の多項式である半単純部分にも不変なので，
+$(X_C)_{\mathrm s}$ は $S_1$ の Kronecker 自己準同型を定める．
+Schur 性からこれはスカラーである．これを除けば所要の冪零 lift を得る．
+\end{proof}
+
+任意のこのような $(S_1,N_C)$ に対して
+\begin{equation}\label{juc:untwist-formula}
+ E_C=1-\exp(-2N_C),\qquad
+ F_{BC}=\exp(2H_B\otimes N_C),\qquad
+ S_0=F_{BC}S_1
+\end{equation}
+と定める．右辺は有限和である．$C$ 上の $H$ 作用は選ばない．
+
+\begin{lemma}[相対逆 twist]\label{juc:relative-untwist}
+式\eqref{juc:untwist-formula}は $S_0\in Y_{R_0}$ を与え，
+$S_0$ は $E_B\otimes1+1\otimes E_C$ に不変である．
+また作用素を含めた，Jordan 型を固定しない Artin 形式変形函手の同型を与える．
+この同型は $\operatorname{GL}(C)$ の作用と可換である．
+\end{lemma}
+\begin{proof}
+$D_1=N_B\otimes1+1\otimes N_C$，$D_0=E_B\otimes1+1\otimes E_C$ と置く．
+$F=F_{BC}$ とすると，$[H_B,E_B]=E_B$ から
+\[
+ F(E_B\otimes1)F^{-1}=E_B\otimes\exp(2N_C).
+\]
+従って
+\[
+ F\exp(-2D_1)F^{-1}
+ =F\bigl((1-E_B)\otimes(1-E_C)\bigr)F^{-1}
+ =1-D_0.
+\]
+冪零作用素について $\exp$ と $\log$ は逆の多項式である．
+よって $S_1$ の $D_1$ 不変性と $S_0$ の $D_0$ 不変性は同値である．
+
+incidence の保存には，三重テンソル積上の作用素
+\[
+ F_{AB}=\exp(2H_A\otimes N_B),\qquad
+ F_{AC}=\exp(2H_A\otimes N_C)
+\]
+を用い，作用しない因子には恒等作用素を補う．
+既知の積の定義から $F_{AB}R_1=R_0$ である．さらに
+\begin{align*}
+ T&=F_{AC}F_{BC}F_{AB}\\
+  &=F_{BC}F_{AB}F_{AC}
+   =F_{BC}\exp\bigl(2H_A\otimes(N_B+N_C)\bigr).
+\end{align*}
+ここでは $F_{AC}$ が他の二つの因子と可換なことを使った．
+最初の表示で $F_{AC}F_{BC}=\exp(2(H_A+H_B)\otimes N_C)$ は
+$R_0\otimes C$ を保ち，最後の表示では右端が $A\otimes S_1$ を保つ．従って
+\[
+ T(R_1\otimes C)=R_0\otimes C,\qquad
+ T(A\otimes S_1)=A\otimes S_0.
+\]
+交わりの次元と和の余核の次元が等しくなるので，incidence 条件が保存される．
+
+Artin 局所基底では，residue が冪零な行列は十分大きい冪で零になる．
+従って同じ有限和と恒等式が成立し，
+$N_C=-\frac12\log(1-E_C)$ が逆写像を与える．
+exact-rank 条件も上の可逆な $T$ によって保存される．
+残余作用素には任意の冪零 Jordan 型を許し，その変形に固定の冪零指数を課さない．
+すべての式が行列の共役と可換なので，最後の同変性も従う．
+\end{proof}
+
+\subsection{通常の Schur 性と相対剛性の保存}
+
+\begin{lemma}[Schur 性の保存]\label{juc:schur}
+Lemma~\ref{juc:relative-untwist}で対応する $S_1,S_0$ において，
+一方の通常の Kronecker 表現が Schur であることと，他方が Schur であることは同値である．
+\end{lemma}
+\begin{proof}
+商 $F=(B\otimes C)/S_1$ と商写像 $\beta_1$ を取り，
+$\beta_0=\beta_1F_{BC}^{-1}$ により $S_0$ の商も同じ $F$ に同定する．
+$N_F$ を $D_1$ の商作用とすると，$E_F=1-\exp(-2N_F)$ が $D_0$ の商作用である．
+
+各 $\End_{\mathrm{Kr}_3}(T_{\beta_i})$ は，$C,F$ 上の共役作用によって
+有限次元 $\Ga$ 加群となる．スカラー自己準同型は
+$(g_C,g_F)\mapsto\Tr(g_C)/7$ により直和因子である．
+非零の有限次元 $\Ga$ 加群には非零の不変ベクトルがあるので，
+通常の自己準同型空間が一次元であることと，その $\Ga$ 不変部分が一次元であることは同値である．
+
+$N_C$ と可換な写像は $E_C$ と可換であり，その逆も成立する．$F$ 側も同様である．
+このような $g_C$ は $F_{BC}$ と可換なので，
+$\beta_1$ と $\beta_0$ の同変自己準同型の空間は同一となる．
+これで通常の Schur 性の同値を得る．
+\end{proof}
+
+\begin{lemma}[作用素を含む接空間]\label{juc:decorated-tangent}
+上の対応は通常の $W$ 条件を保存する．
+\end{lemma}
+\begin{proof}
+前補題により両側を Schur 点としてよい．
+$O_i\subset T_{S_i}Y_{R_i}$ を $\PGL(C)$ 軌道の接空間と置き，
+$Q_i=T_{S_i}Y_{R_i}/O_i$ とする．$\dim O_i=48$ である．
+$S_i$ を固定する $\Ga$ 作用は $Q_i$ にも作用する．これは有限次元の代数的 $\Ga$ 表現なので，その無限小作用 $L_i$ は冪零である．
+
+作用素も動かした一次変形の接空間を $Z_i$ とする．
+その元は $v\in T_{S_i}Y_{R_i}$，$n\in\End(C)$ の組であり，
+不変性の線形化
+\[
+ \widetilde L_i v+\delta_i(n)=0
+\]
+を満たす．ここで $\delta_i:\End(C)\to O_i$ は軌道写像の微分，
+$\ker\delta_i=\mathbb C1_C$ である．
+$Q_i$ の不変ベクトルを lift すれば上式の $n$ を選べる．
+その核は軌道方向とスカラー作用素方向からなり，次元 $48+1=49$ である．
+実際，$v=\delta_i(g)$ の場合は
+$n=-[N_C,g]+\lambda1_C$ と書ける；$i=0$ では $N_C$ を $E_C$ に置き換える．従って
+\[
+ \dim Z_i=49+\dim\ker(L_i:Q_i\to Q_i).
+\]
+Lemma~\ref{juc:relative-untwist}から $\dim Z_0=\dim Z_1$ である．
+冪零作用素の核が零であることとその作用する有限次元空間が零であることは同値なので，
+$Q_0=0$ と $Q_1=0$ は同値である．
+Proposition~\ref{rec:schur-tangent}と前補題を合わせれば $W$ 条件の保存を得る．
+\end{proof}
+
+\begin{remark}[作用素の変形に課さない条件]\label{juc:operator-scope}
+上の接空間では Jordan 型や冪零指数を固定してはいけない．
+双対数上では residue の冪零指数が $r$ でも lift の指数は $2r$ になり得る．
+また $N_C\mapsto1-\exp(-2N_C)$ は，作用素の一次変位の tracefree 性を一般には保たない．
+証明ではスカラー作用素方向を両側に一次元ずつ残している．
+従って tracefree な slice の保存を仮定していない．
+\end{remark}
+
+\begin{proof}[Theorem~\ref{juc:uniqueness}の証明]
+任意の $S_1\in W\cap Y_{R_1}$ に対して
+Lemma~\ref{juc:ga-lift}で $N_C$ を取り，逆 twist により
+$S_0\in W\cap Y_{R_0}$ を得る．
+Theorem~\ref{mug:global-uniqueness}から，$C$ の基底変換によって
+$S_0=S_{\mathrm{MU}}$ としてよい．
+標準の $V_6$ 上の raising operator $E_6$ と，得られた $E_C$ はともに
+$E_B\otimes1+1\otimes E$ が $S_{\mathrm{MU}}$ を保つ条件を満たす．
+従って差 $E_C-E_6$ は Kronecker 自己準同型を定め，Schur 性からスカラーである．
+両作用素の冪零性から trace は零なので，このスカラーは零となる．
+よって $E_C=E_6$，$N_C=-\frac12\log(1-E_6)$ であり，
+$S_1=F_{BC}^{-1}S_{\mathrm{MU}}$ は既知の Jordanian completion である．
+
+逆に既知の completion は geometric helix により AS 延長を持つ．
+一般の包含 $\mathcal I_8^{\mathrm{3RI}}\subset U_1\subset W$ と合わせれば結論を得る．
+\end{proof}
+
+\begin{proposition}[相対逆 twist の一般形]\label{juc:general-untwist}
+$A,B,C$ を有限次元複素ベクトル空間とし，$n=\dim C>0$ とする．
+$A,B$ 上に $[H_A,E_A]=E_A$，$[H_B,E_B]=E_B$ を満たす作用素があり，
+$E_A,E_B$ は冪零とする．$R_0\subset A\otimes B$ が
+$H_A\otimes1+1\otimes H_B$ と $E_A\otimes1+1\otimes E_B$ に不変であると仮定し，
+\[
+ N_B=-\tfrac12\log(1-E_B),\qquad
+ R_1=\exp(-2H_A\otimes N_B)R_0
+\]
+と定める．第二関係の次元と三次 overlap の次元を固定し，
+対応する exact-rank incidence fiber を $Y_{R_i}$ とする．
+ここで Schur 性は $\dim B$ 本の矢印を持つ Kronecker 表現についての条件とする．
+その Schur 点で，固定第一関係の接空間が $\PGL(C)$ 軌道方向だけからなる
+開部分を $W_{R_i}$ と書く．このとき相対逆 twist は
+\[
+ W_{R_1}\xrightarrow{\sim}W_{R_0}
+\]
+という $\PGL(C)$ 同変なスキーム同型を与える．
+従ってその軌道の集合にも全単射を与える．
+\end{proposition}
+\begin{proof}
+前の証明で使った次元の条件は $n>0$ だけである．
+$F=(B\otimes C)/S$ の次元，第二関係と overlap の次元に追加の制限はない．
+三重テンソルの恒等式は任意の次元で成立する．
+Schur 性の証明では射影 $(g_C,g_F)\mapsto\Tr(g_C)/n$ を使い，
+作用素を含む接空間の公式は
+\[
+ \dim Z=n^2+\dim Q^{\Ga}
+\]
+となる．ここで $Q$ は軌道方向を除いた通常の接空間である．
+
+Schur locus では軌道次元 $n^2-1$ が接空間次元の下界となるので，
+接空間次元の上半連続性により $W_{R_i}$ は開部分である．
+各 $W_{R_i}$ では軌道次元，局所次元，接空間次元がすべて $n^2-1$ なので，
+$W_{R_i}$ は滑らかで，有限個の自由な $\PGL(C)$ 開軌道の和である．
+$R_0$ の加法群作用は仮定から従い，$R_1$ の加法群作用は
+相対逆 twist の作用素恒等式を $A\otimes B$ に適用して得られる．
+従って各点に加法群作用を持ち上げられる．
+冪零な lift は一意である：二つの lift の差は Schur 性からスカラーで，
+trace を取ればそのスカラーが零になる．
+前の証明は，これらの一意な lift を用いた相対逆 twist が $W$ を双方向に保ち，
+互いに逆の写像を与えることを示す．
+
+写像の正則性も確認する．$W_{R_1}$ 上の普遍関係を $S$，商写像を $\beta$ とすると，
+$N_C$ は線型方程式
+\[
+ \beta(1\otimes N_C)|_S=-\beta(N_B\otimes1)|_S,
+ \qquad \Tr(N_C)=0
+\]
+の一意な解である．Schur 性から左辺の線型写像
+\[
+ \End(C)\longrightarrow\Hom(S,F)\oplus\mathbb C
+\]
+は単射で，一定の階数 $n^2$ を持つ．可逆な小行列を選ぶ開集合上で解は正則に依存する．
+$W_{R_1}$ は被約であり，全閉点で解が存在するので，得られた局所解は全方程式を満たして貼り合う．
+さらに各点で $N_C$ は冪零だから $N_C^n=0$ が普遍的にも成立する．
+従って式\eqref{juc:untwist-formula}は正則写像を与える．逆向きも同様である．
+一意性からすべての構成は $C$ の基底変換と可換になる．
+\end{proof}
+
+\begin{remark}
+この一般命題が保存するのは Schur 性と固定第一関係での相対剛性である．
+任意の数値型における AS-regular 性の保存は結論に含めない．
+MU 型への適用では，$W_{R_0}$ の分類と既知の Jordanian completion の AS 性を
+別の入力として用いることで，全 AS completion の分類を得た．
+\end{remark}
+
+\subsection{量子化直線上の族としての一意性}
+
+既存の代数的量子化族から得られる第一関係の射を
+\[
+ r:\Aone\longrightarrow\operatorname{Gr}(4,A\otimes B),
+ \qquad t\longmapsto R_t
+\]
+とする．Theorem~\ref{rec:finite-completions}の商を
+$\mathcal Q=W/\PGL(C)$ と書く．
+
+\begin{corollary}[量子化直線への引戻し]\label{juc:line-trivialization}
+$W_{\Aone}=W\times_{\operatorname{Gr}(4,A\otimes B)}\Aone$ と置くと，
+\[
+ \mathcal Q\times_{\operatorname{Gr}(4,A\otimes B)}\Aone\simeq\Aone,
+ \qquad W_{\Aone}\simeq\Aone\times\PGL(C).
+\]
+第二の同型は既知の $S_t$ の族による torsor の自明化である．
+\end{corollary}
+\begin{proof}
+$\mathcal Q_{\Aone}\to\Aone$ は非分岐かつ有限型であり，
+既知の $S_t$ はその section $\sigma$ を与える．
+非分岐射の対角は開埋込みである
+\cite[Tag 05W1]{StacksProject}．section はこの対角の基底変換なので，
+$\sigma$ も開埋込みとなる．
+
+$t=0$ の fiber は Theorem~\ref{mug:global-uniqueness}，
+$t\ne0$ の fiber は Theorem~\ref{juc:uniqueness}と
+Remark~\ref{der:isotrivial}のトーラス作用により，一点だけである．
+$\sigma$ の像の補集合が非空なら，その有限型の \'etale atlas から
+$\mathbb C$ 値点を取れる．この点はある閉点 $t\in\Aone$ の fiber に属し，
+その fiber の一意性に反する．従って $\sigma$ は全射であり，同型となる．
+
+$W\to\mathcal Q$ は $\PGL(C)$ torsor である．その引戻しには $S_t$ の section があるので，
+$(t,g)\mapsto(t,gS_t)$ が所要の自明化を与える．
+\end{proof}
+
+\begin{remark}[分類の範囲と検算]\label{juc:scope}
+この系では第一関係の表示とパラメーター $t$ を残し，$C$ の基底変換だけで割っている．
+すべての生成空間の基底変換を忘れた粗 moduli が $\Aone$ であるという主張ではない．
+第一関係そのものがこの既知の族と異なる AS 対象の分類は依然として残る．
+
+\path{scripts/verify_jordanian_untwist.py}は既知の積に対する
+$m_{012}^{(0)}F_{AB}=m_{012}^{(1)}$，
+$m_{123}^{(0)}F_{BC}=m_{123}^{(1)}$ を有理数上で検査する．
+さらに異なる Jordan 型と双対数の行列表示で，exp/log の逆関係，
+加法群作用の変換，三重テンソルの恒等式を検査する．
+通常の Schur 性・相対接空間・全 fiber の分類の根拠は，上の普遍的な証明である．
+有限個の行列例から分類を推測していない．
+\end{remark}
+
+\subsection{正則 Jordan 型における明示標準形}
+\label{jor:regular-section}
+
+この小節では第一関係を $R_1$ に固定し，
+$C,F$ の $\mathbb G_a$ 表現がともに一つの Jordan block $J_7$ である場合を，
+関係式そのものから分類する．この仮定を任意の Schur 表現へ拡大しない．
+以下の計算は，この型の completion が既知の Jordanian 点と一致することの
+独立した具体的な検査にもなる．
+
+$V_6$ の単項式基底における作用素を
+\[
+ E_{i-1,i}=i,\qquad L_{i,i-1}=7-i\quad(1\le i\le6),
+ \qquad H=\operatorname{diag}(3,2,1,0,-1,-2,-3)
+\]
+とする．その他の成分は零であり，$[E,L]=2H$，$[H,E]=E$ である．
+$C,F$ の基底を選び，両者の加法群の生成元を $E$ とできる．
+$B$ 上では実際の第一関係の基底を保ち，生成元を
+\[
+ N_B=\begin{pmatrix}0&1/2&1/2\\0&0&1\\0&0&0\end{pmatrix}
+\]
+とする．このとき $\beta=(\beta_0,\beta_1,\beta_2)$ の同変性は
+\begin{equation}\label{jor:regular-equivariance}
+ [E,\beta_0]=0,\qquad
+ [E,\beta_1]=\tfrac12\beta_0,\qquad
+ [E,\beta_2]=\tfrac12\beta_0+\beta_1
+\end{equation}
+である．従って $X=\beta_2$ を用いれば
+\[
+ \beta_0=2(\operatorname{ad}E)^2X,
+ \qquad \beta_1=(\operatorname{ad}E)X-(\operatorname{ad}E)^2X,
+ \qquad (\operatorname{ad}E)^3X=0.
+\]
+この線型空間の次元は $19$ である．実際，
+$\End(V_6)=V_0\oplus V_2\oplus\cdots\oplus V_{12}$ より
+$\dim\ker(\operatorname{ad}E)^3=1+6\cdot3=19$ となる．
+
+\begin{lemma}[Schur 候補の正規化]\label{jor:regular-normal-form}
+式\eqref{jor:regular-equivariance}を満たす Schur 表現は，
+$E$ と可換な $C,F$ の基底変更により
+\begin{equation}\label{jor:regular-beta}
+ \beta_0=E,\qquad \beta_1=-\frac12H,\qquad
+ \beta_2=-\frac14L-\frac12H+\sum_{i=0}^6b_iE^i
+\end{equation}
+と書ける．
+\end{lemma}
+\begin{proof}
+$E$ は正則冪零なので，第一の式から $\beta_0=p(E)$ である．
+$\beta_0=2[E,[E,X]]$ の trace は零であり，$p$ の定数項は零である．
+$p(E)=p_1E+\cdots+p_6E^6$ と書く．
+第二の式の解は
+\[
+ \beta_1=-\frac12\frac{p(E)}E H+a(E)
+\]
+であり，第三の式の trace から $a(0)=0$ が従う．
+
+$p_1=0$ と仮定する．このとき $\beta_0,\beta_1$ は真の上三角行列であり，
+$[E,X]=\beta_1+\beta_0/2$ も真の上三角行列である．
+従って $X$ は上三角である．最後の主張は下三角の各対角線について
+\[
+ (j+r)X_{j+r,j}-jX_{j+r-1,j-1}=0\qquad(r\ge1)
+\]
+を $j=0$ から順に読むことで分かる．
+$X$ の両端の対角成分を $d_0,d_6$ とし，$T=E^6\ne0$ と置く．
+真の上三角行列 $\beta_0,\beta_1$ とは左右の積が零であり，
+$TX=d_6T$，$XT=d_0T$ である．
+$(d_0,d_6)\ne(0,0)$ なら
+\[
+ (g_C,g_F)=(d_6T,d_0T)
+\]
+は非零の非スカラー自己準同型である．両方零なら $(T,0)$ がそうなる．
+これは Schur 性に反するので $p_1\ne0$ である．
+
+$p(E)/E$ は可逆であるから，$F$ 側だけの基底変更で
+$\beta_0=E$ にできる．すると
+$\beta_1=-H/2+\sum_{i=1}^6a_iE^i$ となる．
+\[
+ g=\exp\left(-2\sum_{i=1}^6\frac{a_i}{i}E^i\right)
+\]
+で $C,F$ を同時に共役すると，$gHg^{-1}=H-E(\log g)'(E)$ により
+$\beta_1=-H/2$ となる．最後の式を解けば
+$\beta_2=-L/4-H/2+b(E)$ を得る．すべての級数は $E^7=0$ により有限和である．
+\end{proof}
+
+\begin{proposition}[正則型の関係式の全解]\label{jor:regular-incidence}
+Proposition~\ref{net:jordanian} の $M_1=\sum x_iN_i$ と
+式\eqref{jor:regular-beta}を用い，
+$\kappa=\sum N_i\otimes\beta_i$ とする．
+$\rank\kappa=20$ の部分スキームは，$\mathbb A^7_b$ の被約直線
+\begin{equation}\label{jor:regular-line}
+ b_0=6,\quad b_1=-5,\quad b_2=2,\quad
+ b_3=-\frac15,\quad b_4=-\frac2{15},\quad
+ b_5+\frac18b_6=\frac1{30}
+\end{equation}
+である．この直線は残る基底変更の一軌道である．
+従って，$C=F=J_7$ の範囲で Schur な incidence completion は，
+既知の非零 Jordanian completion の一同型類だけである．
+\end{proposition}
+\begin{proof}
+$28\times28$ 行列 $\kappa$ の行・列を零始まりで添字付けし，
+\[
+ P=\{0,\ldots,6,\ 8,\ldots,13,\ 15,\ldots,20,\ 27\}
+\]
+を取る．$P$ による主小行列の行列式は，すべての $b$ に対して定数
+\[
+ \det\kappa_{P,P}=\frac{820125}{256}\ne0
+\]
+である．従って $\rank\kappa\ge20$ はこの chart 全体で成立し，
+$\rank\kappa=20$ の ideal は，$P^c$ を昇順に並べた $8\times8$ の Schur 補行列
+\[
+ \Gamma=\kappa_{P^c,P^c}
+       -\kappa_{P^c,P}\kappa_{P,P}^{-1}\kappa_{P,P^c}
+\]
+の成分で生成される．逆行列も $\mathbb Q[b]$ 上で定義されている．
+
+この ideal を大きな minors の一覧で保存する必要はない．
+$\Gamma$ の添字も零始まりとして，$\Gamma_{0,1},\ldots,\Gamma_{0,5}$ に
+式\eqref{jor:regular-line}のそれ以前の等式を順に代入すると，それぞれ
+\[
+ -\frac54(b_0-6),\quad -3(b_1+5),\quad -3(b_2-2),\quad
+ -5\left(b_3+\frac15\right),\quad
+ -9\left(b_4+\frac2{15}\right)
+\]
+を得る．これら五式を $\Gamma_{0,7}$ に代入した結果は
+\[
+ 1920\left(b_5+\frac18b_6-\frac1{30}\right)
+\]
+である．逆に六式を代入すると $\Gamma$ の全成分が零となる．
+これらは多項式恒等式であり，ideal の両包含を証明する．
+定数 minor と恒等式は
+\path{scripts/verify_regular_jordanian.py} により有理数係数で再現できる．
+
+残余基底変更を明示する．$G_t=1+tE^6$ とすると
+$G_t\beta_0G_t=\beta_0$，$G_t\beta_1G_t=\beta_1$ であり，
+\[
+ G_t\beta_2G_t-\beta_2=-\frac32tE^5+2b_0tE^6.
+\]
+式\eqref{jor:regular-line}上では
+\[
+ (b_5,b_6)\longmapsto(b_5-3t/2,b_6+12t)
+\]
+なので，直線全体に推移的に作用する．これは $F$ 側に $G_t$，
+$C$ 側に $G_t^{-1}$ を用いる基底変更である．特に $b_6=0$ とでき，代表元は
+\begin{equation}\label{jor:regular-representative}
+ \beta_2^*=-\frac14L-\frac12H+6-5E+2E^2
+           -\frac15E^3-\frac2{15}E^4+\frac1{30}E^5
+\end{equation}
+となる．
+
+既知の Jordanian 積では $C,F$ の生成元は
+$N=-\frac12\log(1-E)$ である．最後の基底ベクトルを $v_6$ とし，
+$Nv_j=jv_{j-1}$ によって基底を作れば $N$ を $E$ に共役できる．
+Lemma~\ref{jor:regular-normal-form} の基底変更と上の残余作用を適用すると，
+その積は厳密に式\eqref{jor:regular-representative}となる．
+この同定も同じコードが有理数上で確認する．
+従って代表元は既知の AS completion であり，主張を得る．
+\end{proof}

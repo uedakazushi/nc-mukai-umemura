@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.6}
+\newcommand{\PaperVersion}{0.7}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -68,7 +68,11 @@ Bondal--Polishchuk の復元定理と高次表現論を用い，この分類を
 任意の第一関係に対する AS completion の同型類が有限個であることを示す．
 特に MU の第一関係では，開軌道から同変性を強制することで，
 同変性を仮定しないすべての AS completion を MU の一同型類に分類する．
-この fiber では二つの行列の階数 $48,50$ が AS 延長の必要十分条件となる．
+さらに加法群作用を持つ未知の completion に相対逆 twist を施し，
+通常の Schur 性と相対接空間の消滅が保存されることを証明する．
+これにより非零 Jordanian 第一関係の全 AS completion も既知の一同型類に分類する．
+両 fiber では二つの行列の階数 $48,50$ が AS 延長の必要十分条件となり，
+第一関係の量子化直線に沿う候補空間は $\Aone\times\PGL_7$ と同定される．
 Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を組み合わせ，
 被約形式 hull が滑らかな9次元の可換枝と2次元の nilpotent cone の
 原点での接合であることを示す．full hull は非被約であり，原点を除く可換枝では
@@ -157,10 +161,18 @@ Grant--Iyama\cite[Theorem 3.13, Corollary 4.3, Theorem 4.21]{GrantIyama20}
 末端の一ブロックを Kronecker 自己準同型と completion の接空間に同定すると，
 任意の第一関係での有限性を得る．さらに第\ref{mug:section}節では，
 この有限性と MU の $\SL_2$ 作用から，固定 MU 第一関係の全 AS completion の一意性を証明する．
-これらの本数値型における分類結果の先行性は，既知の解消定理とは別に確認を要する．
+第\ref{juc:section}節では，$C$ 上の Borel 作用を仮定せず相対逆 twist を構成する．
+一般的な twist の構成\cite{GZ98}に加えて，通常の自己準同型と相対接空間を
+加法群不変部分から回復する議論を与え，Jordanian 第一関係の全 fiber を分類する．
+量子化直線上の族の一意性には，非分岐射の対角に関する
+\cite[Tag 05W1]{StacksProject}を用いる．
+これらの本数値型における分類結果の先行性は，既知の解消・twist 定理とは別に確認を要する．
 Schreyer\cite{Schreyer01} の apolar 構成と，Mukai\cite{Mukai02Survey}，
 Bayer--Kuznetsov--Macr\`i\cite{BKMModels26} の交代 net の条件を区別し，
 第\ref{cnb:section}節で対称化可能性・二次生成性・滑らかさの境界を明示する．
+第\ref{clr:section}節では，\cite[Theorem 1.1]{BKMBundles26}の Mukai 束の一意性と
+有限の Borel--Bott--Weil 表を用いて，滑らかな交代 net の同型類を復元する．
+これは既知の古典的分類の具体化であり，一般の第一関係の AS completion の一意性は含まない．
 
 局所構造には Keller\cite{Keller03} と Lowen--Van den Bergh\cite{LVdB05}
 による Hochschild complex の高次構造の比較，Van den Bergh\cite{VdB07}
@@ -211,8 +223,10 @@ $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 階数条件 $(48,50)$ を満たす completion は
 有限個の自由な $\PGL_7$ 開軌道に分かれる．その相対商は第一 Grassmann 多様体上で
 非分岐かつ準有限である．各第一関係で AS 条件を判定する有限の段数は存在するが，
-一様で計算可能な段数は未決定である．MU の第一関係に限れば候補は MU の一軌道だけであり，
+一様で計算可能な段数は未決定である．MU と非零 Jordanian の第一関係では，
+それぞれの既知の completion が全候補を尽くす．両 fiber では
 この二つの階数条件だけで AS 延長の必要十分条件となる．
+さらに量子化直線上では，$C$ の基底変換だけで割った相対候補空間は直線そのものである．
 \item $\mathcal I_8$ には第一関係の Grassmann 多様体を支配する
 九十二次元の既約成分があり，その全点が AS 延長を持たない．
 completion 全体を $28\times28$ 行列の階数条件と Kronecker 表現の Hom で記述し，
@@ -235,7 +249,7 @@ full hull の接錐は純 Cartan 模型，Hilbert--Samuel 重複度は4となる
 判別式は一点で交点数4を持つ二つの滑らかな二次曲線になる．
 両点で第一関係を固定した completion は，残る矢印空間の基底変更を除いて
 局所的に一意である．これらは大域分類の具体的な不変量と局所認識条件を与える．
-MU の第一関係に対する大域的一意性は第\ref{mug:section}節で同変性を仮定せず証明する．
+MU と Jordanian の第一関係に対する大域的一意性は第\ref{mug:section}--\ref{juc:section}節で同変性を仮定せず証明する．
 第\ref{tor:section}節の指定トーラス chart は，その明示的な ideal 計算を与える．
 \item $B_t$ は全 $\Aone$ 上で smooth proper であり，各ファイバーは
 geometric helix を持つ Euler 次数22の非可換 Fano minifold を与える．
@@ -268,9 +282,11 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/relations}
 \input{sections/first-net}
 \input{sections/classical-net}
+\input{sections/classical-recovery}
 \input{sections/completion-obstruction}
 \input{sections/recognition}
 \input{sections/mu-completion}
+\input{sections/jordanian-completion}
 \input{sections/equivariant-completion}
 \input{sections/local-poisson}
 \input{sections/mixed-obstruction}

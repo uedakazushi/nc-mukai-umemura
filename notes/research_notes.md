@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.6
+2026-12-05 / v0.7
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -30,15 +30,20 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | I8 の92次元非AS成分 | `cmp:non-as-component`、flag模型と有理数上の接空間rank38 | 本文に証明、独立点検、再現計算。全点でC-support≤4。 |
 | 固定第一関係の有限性 | `rec:schur-tangent`, `rec:finite-completions` | 末端Ext複体と接空間を同定。任意のRで有限開軌道、相対商は非分岐・準有限。N(R)は非有効な存在。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
+| Jordanian第一関係の全AS completion | `juc:uniqueness`, `juc:relative-untwist`, `juc:decorated-tangent` | Ga持上げと相対逆twistで通常Schur・相対剛性を保存。全fiber一意性を独立監査、行列恒等式はQで検算。 |
+| 相対逆twistの一般原理 | `juc:general-untwist` | 任意次元のsolvable pairでSchur・相対剛性の候補空間がPGL(C)同変scheme同型。冪零liftの存在・一意性・正則性を独立点検。任意数値型のAS性保存は含めない。 |
+| 量子化直線上の族の一意性 | `juc:line-trivialization` | 非分岐商のsectionと全閉fiber一意性から商A1、torsor A1×PGL7。第一関係とparameterのframingを残す。 |
+| Jordanianの明示標準形 | `jor:regular-normal-form`, `jor:regular-incidence` | Schur候補の正規化、定数20minor、六つの逐次一次式、残余gauge軌道をQ上で再現。 |
 | トーラス同変completionの一意性 | `tor:chart-classification`、木による正規化と六変数ideal | 指定した非消滅chart全域の分類。21-minor idealとのscheme上の一致も点検。 |
 | 4-jet・接錐・nilradicalの有限長構造 | `jet:finite-determinacy`, `jet:hilbert-samuel`, `jet:nilradical-length` | 任意の高次係数へのfiltered証明を独立監査。N²長さ699、最大有限長部分779、接錐は純Cartan。必要な有限階数を再実行。 |
 | 低次検査を通る非AS例 | `def:only-three-dimensions`, `def:concise-counterexample` | defect一を三次元組へ制限。明示例は全三次まで通るが第四の四次overlapで失敗。 |
 | 可換枝の長さ4とnilradical指数3 | `sq:normal-cartan`, `sq:punctured-square-zero`, `nil:mu-index-three` | 本文に証明、独立点検。1155×1755整数行列の非零minor411 mod1009を再実行。 |
 | 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
+| 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
 | MU の被約形式 hull | `loc:reduced-hull`、Keller / LVdB / VdB / Yekutieli / LPT | 本文に完全証明、複数AIの独立監査。9次元と2次元の二成分、full hull は非被約 |
 | 法則空間と I8 の完成局所環 | `loc:law-scheme`, `loc:transverse-a1`, `loc:incidence-scheme` | 軌道の滑らかな因子245 / 68。全域の成分分類ではない |
 | 非可換成分と可換 locus の集合としての交点 | `mod:geometric-intersection`、KPS / Polishchuk | 指定数値型では MU 軌道だけ。局所の被約交差は上の局所定理で別途決定 |
-| 第一関係の net と completion | `net:jordanian`, `cla:relative-rigidity`, `cla:symmetrizable-smooth` | Q 上の厳密計算と幾何的証明。MU fiber の全AS点は別途大域的一意性で決定。Jordanian・一般netの網羅は未証明 |
+| 第一関係の net と completion | `net:jordanian`, `cla:relative-rigidity`, `cla:symmetrizable-smooth` | Q 上の厳密計算と幾何的証明。MU/Jordanianの両fiberの全AS点を大域的一意性で決定。一般netの網羅は未証明 |
 | 内在的 Serre 反標準環の Hilbert 級数 | 主稿 `hel:serre-ring` | 全次数で通常の反標準環と一致。明示的 Euler 補正模型との同型は未証明 |
 | 非零 B_t の Hochschild 剛性 | 主稿 `der:rigidity`、[コード](../scripts/compute_hochschild.py)、[証明書](../certificates/hochschild_t1_mod1009.json) | 計算機補助証明。有理数による結合律・導分性、mod1009 の二つの非零小行列式を実行確認 |
 | 非零 Cartan 微分 `d₂:V₈→V₁₂` | 主稿の混合障害の節、`der:rigidity`, `der:outer-derivation` | 重み、実際の導分の持上げ、局所化したスペクトル系列による証明。全局所変形空間は含まない |
@@ -102,7 +107,11 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 
 末端二行列の階数が(48,50)となる開集合をWとすると、U1⊂Wであり、有限開軌道・非分岐準有限商の議論はW全体で成立する。MU 第一関係の fiber は `W(R0)=U1(R0)=AS(R0)=PGL7·S_MU`。SL2の連結性が各開軌道を保ち、スカラー安定化群の中央拡大をsl2基底の修正で分裂させる。7次元Schur表現の中心parityと五型の排除によりβ=T1になる。係数零境界・別指標・非同変という場合分けは、この AS fiber の分類には不要となった。第二関係だけを変えて新しい AS 点を得ることはできない。
 
-非零Jordanian第一関係の連結安定化群からも Ga 同変性を強制できる。実際の生成元は A=J4、B=J3 であり、C,F の225組の Jordan 型に自己準同型複体の埋込み条件を課すと103組が残る。これは実現性・incidence・W・ASを保証しない。行列、Ga liftの証明、条件と再現手順は [Jordanian completion の現行ノート](jordanian-completions.md) を参照する。一般Rでは `W/PGL7` の像の方程式と有限fiberの同型判定が中心課題になる。
+非零Jordanian第一関係の全fiberも `W(R1)=U1(R1)=AS(R1)=PGL7·S_J` と決定した。Ga liftから相対逆twistを作り、三重tensorの可逆写像でincidenceを保つ。通常Schur性はGa不変Endとtrace分裂、通常の相対剛性は作用素付き接空間の次元49+dim(Q^Ga)で回復する。Artin変形でJordan型・冪零指数・tracefree条件を固定しないことが肝要である。MU側でnilpotent liftが一意なので逆写像は既知Jordanianだけとなる。証明の正本は `juc:section`。
+
+任意次元のsolvable pairについても、相対逆twistは通常Schur・相対剛性の候補空間のPGL(C)同変scheme同型を与える（`juc:general-untwist`）。唯一の冪零Ga liftが線型方程式の一意解として正則に依存する。一般数値型のAS性の保存は別問題。
+
+量子化直線に沿っては、unramified商のcanonical sectionが全閉fiberを尽くすため、商は直線そのもの、候補空間はA1×PGL7となる。正則型の具体的な標準形も `jor:regular-incidence` で独立に決定した。Ga同変Schurだけでは非正則型も存在する有用な例を [Jordanian completion ノート](jordanian-completions.md) に保持する。一般Rでは `W/PGL7` の像の方程式と有限fiberの同型判定が中心課題になる。
 
 ### 第一 net への射影に現れる余分な成分
 
@@ -182,95 +191,24 @@ f_F\beta_b=\beta_bf_C
 
 という非スカラー自己準同型があり、Schur条件に反する。従ってASではない。`scripts/verify_torus_boundary.py` が入力を再構成し、この恒等式をQ上で検査する。DABCの四次overlapの次元4もQ上で確認できる。これは支持次元が不足する既存の非AS成分とは異なり、MU第一関係のconciseな境界で末端検査の必要性を示す例である。全零パターンの探索を分類証明に使う必要はなく、MUのAS fiber全体は開軌道からの同変化で分類した。
 
-### 次回監査対象：滑らかな交代 net からの可換幾何の復元
+### 滑らかな交代 net の認識・復元と、全 AS 分類への橋
 
-これは独立監査前の証明案。対称第一 net 全域との同一視や、全 AS completion の分類を含まない。
+主稿 `clr:section` に、独立点検済みの証明を統合した。既知のMukai分類の具体化として扱い、新規の幾何的分類やmoduli stackの同値を主張しない。
 
-V=C7 とし、Ω_nd⊂Gr(3,Λ²V*) を全非零 form が rank6 の開集合とする。
-X_N⊂Gr(3,V) の等方 locus が滑らかな部分を Ω_sm と置く。
+- S29は、contraction rank4かつ共通symmetrizerが一次元となるP(Sym²A⊗B)=P29の非空開集合。逆写像はframe Nと可逆symmetrizer Mからq_b=N_b M^(-t)で与え、frameに依存せず代数的に貼り合う。
+- Ω_nd⊂Gr(3,Λ²V*)を全非零formがrank6の部分、Ω_smを等方三様体が滑らかな部分とすると、Ω_sm(C)/PGL7とsmooth prime V22の同型類は一対一に対応する。
+- BKM Models Proposition B.6からlci・次数22・ω=O(-1)・H*(O)=Cを得る。Ω_sm上の縦Jacobianから族がsmooth properであり、非空開集合の連結性と一つの既知fiberのPicZから全fiberがprimeとなる。Ω_nd全体のflat性を別の前提にする必要はない。
+- 20partitionのCauchy–Pieri–Bott表とKoszul複体から、tautological U|XがBKM Bundles Theorem1.1の一意なU3であると分かる。netはΛ²H0(U3*)→H0(Λ²U3*)のkernelとして内在的に復元される。表と完全な計算仕様は主稿、独立した整数列挙は `scripts/verify_classical_bbw.py` に保存した。
+- rank6はP²上の七つの6×6主Pfaffianの無共通零点条件。smoothnessはGr(3,7)の35chartsで、等方9式と9×12 Jacobianの220個の9-minorのidealが単位idealとなること。この二段階は幾何的認識の有限判定であり、3RIの判定ではない。
 
-候補となる正確な主張は、**集合としての同型類**について
+全 AS 分類へ残る橋は次の通り。
 
-    Ω_sm(C)/PGL(V)  ↔  smooth prime V22 の同型類
+- 良い交代netと対称第一関係のP29座標との構成的な対応を作る。Faenzi/Schreyerのapolar構成で、二次生成だけでなく必要なBetti表と束の局所自由性を確認する。
+- S29全域がapolar構成を満たすわけではない。rank-one quadricを含む明示例は二次生成を失うが、別の非可換AS完成の不存在はまだ示していない。
+- 良い古典第一関係にcanonical AS completionが存在することと、同じRの全W/AS候補がそれに一致することを分ける。後者の一般的な一意性は未証明。
+- 非対称化可能な一般RにおけるW/PGL7の像と、既知Jordanian以外の有限候補の有無を調べる。
 
-である。moduli stack の同値はここでは主張しない。
-
-#### 滑らかな net の像が prime であること
-
-Prop.B.6 により Ω_nd 上の全 fiber は rank9 の正則切断の零点で、純次元3。
-universal family は lci で flat、Ω_sm 上では smooth proper である。
-Ω_sm は非空な開集合なので irreducible で、複素解析的にも連結。
-少なくとも一つの fiber は BKM Theorem1.1 により smooth prime V22。
-smooth proper family の整数コホモロジーが局所定数であることと
-H1(O)=H2(O)=0 を使えば、全 smooth fiber の Picard 群は Z。
-O(1)=-K の三次積22より、その class は primitive である。
-従って全 fiber は smooth prime V22。全射性は BKM Theorem1.1。
-
-#### net の復元に必要な有限 BBW 表
-
-G=Gr(3,7)、U を tautological rank3 bundle とする。
-E=(Λ²U*)⊗N* で X_N は E の正則切断の零点。
-次の表で挙げない H^q(G,F⊗Λ^jE*) は零となる。
-
-| F | (j,q) | 非零コホモロジー |
-|---|---|---|
-| O | (0,0) | C |
-| U | なし | 0 |
-| U* | (0,0) | V* |
-| End(U) | (0,0) | C |
-| Λ²U* | (0,0) | Λ²V* |
-| Λ²U* | (1,0) | N |
-
-Cauchy 分解は
-
-    Λ^j((Λ²U)⊗N)
-      = ⊕_{λ⊂3×3, |λ|=j} S_λ(U*)⊗O(-j)⊗S_{λ^t}N.
-
-Λ²U=U*⊗O(-1) を使用した。各項に F を tensor するには、F=U なら
-Pieri の vertical 2-strip と追加 twist -1、F=U* なら 1-strip、
-F=End(U) なら 2-strip→1-strip と twist -1、F=Λ²U* なら2-stripを使う。
-S_μ(U*)⊗O(t) の Bott sequence は
-
-    (μ1+t+6, μ2+t+5, μ3+t+4, 3,2,1,0).
-
-重複する成分があれば消滅する。残るのは上の表の各項だけである。
-20個の λ⊂3×3 とこの Pieri 展開を Python の有限列挙で確認した。実行用の独立ファイルは未保存であり、次回は上の完全な有限仕様から再生成する。
-この確認は別担当による独立数学監査ではない。
-
-Koszul spectral sequence より U|X は BKM Bundles Theorem1.1 の一意な U3 となり、
-さらに
-
-    0→N→Λ²V*→H0(X_N,Λ²U3*)→0
-
-が得られる。X_N≅X_N' は U3 の一意性により U3 を保ち、
-H0(U3*)=V* の基底変更を通じて PGL(V) に持ち上がる。
-最後の kernel 等式が N を復元するので、上の同型類対応は単射。
-
-#### 有限な smoothness gate
-
-本文の 12→9 differential d_(N,U) が全等方 U において全射であることが必要十分。
-Grassmannian の有限個の affine chart で、等方性の9式と Jacobian の全9-minorを
-合わせて零点がないことを判定できる。射影性により悪い net の像は閉集合。
-これは幾何的 smoothness の有限判定であり、3RI の有限判定ではない。
-
-#### 全 AS 分類のために残る橋
-
-次回検証できる簡単な大域表示：S29 は P(Sym²A⊗B)=P29 の開集合と
-同型になるはずである。写像は対称 tensor q の contraction A*→A⊗B の像を取る。
-逆に R の frame N:F→A⊗B と共通 symmetrizer M:A→F* を選べば、
-q_b=N_b M^(-t):A*→A は対称である。frame を N→Ng, M→g^tM と
-変えても q は不変で、M のスカラー倍は q の射影類を変えない。
-rank15 層では symmetrizer kernel は直線束なので、この逆写像は代数的に glue する。
-これは第一関係だけの記述であり、completion の存在を含まない。未独立監査。
-
-- S29 の全 net が canonical apolar construction の仮定を満たすわけではない。
-  明示例 (I,diag(1,2,3,4),J) は apolar 二次生成すら失う。
-- apolar 二次生成が成立しても、必要な Betti 表や syzygy bundle の局所自由性は別途必要。
-- skew net の rank6 は lci を与えるが smoothness は保証しない。本文の node 例がこれを区別する。
-- 良い対称 net から得られる canonical completion と、同じ第一関係を持つ全3RI completion の一致は未証明。
-- 既に MU の第一関係を固定しても、遠方に非ASな I8 completion が存在する。
-  局所一意性を全 I8 の大域一意性へ拡張できない。
-- Ω_sm/PGL7 の古典的分類が成立しても、非可換第一 net とその completion を尽くさない。
+MUおよび非零Jordanianの全AS fiberは既に一軌道と決定した。incidenceには非AS completionもあるため、上のAS一意性を全I8の一意性と読み替えない。
 
 ## 6. 混合高次障害の具体的な課題
 

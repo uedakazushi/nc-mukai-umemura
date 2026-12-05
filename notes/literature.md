@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.6
+2026-12-05 / v0.7
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -28,6 +28,14 @@
 Coll–Gerstenhaber–Giaquinto, *An explicit deformation formula with noncommuting derivations* (1989) が二次元可解 Lie 代数の変形公式の出典である。**原論文本文は未取得**であり、書誌と帰属を Pym15・GZ98・BL26 の文献欄から照合した。原論文の未読の定理番号は付さない。
 
 Giaquinto–Zhang, *Bialgebra actions, twists, and universal deformation formulas*, J. Pure Appl. Algebra 128 (1998), 133–151, [arXiv:hep-th/9411140](https://arxiv.org/abs/hep-th/9411140), [本文](https://arxiv.org/pdf/hep-th/9411140) では、module algebra の twist と二次元可解 Lie 代数の UDF を扱う。Theorem 2.20 は関連する対称化された公式を与える。入力代数が可換であることは一般的 twist 構成の必須条件ではなく、同変 End 代数にも適用できる。ただし、この事実を任意の全加群圏間の同値と読み替えてはならない。
+
+### 相対逆twistと全completion分類で追加した内容
+
+GZ98 の Definition 1.2 / Theorem 1.3 は twisting element とmodule algebraの結合性を扱う。2026-12-05に上記arXiv本文の該当箇所を再確認した。そこから、未知のcompletionすべてにBorel作用が存在することや、通常の相対変形の剛性が保存されることを自動的に結論しない。
+
+主稿 `juc:relative-untwist` では、既知のA,BのH作用と未知CのGa作用だけで相対逆twistを構成し、三重tensorの二表示からincidenceを保存する。`juc:schur` はtrace分裂により通常Schurを、`juc:decorated-tangent` は作用素も動かす接空間から通常の相対剛性を保存する。これをMU第一関係の全分類へ適用したJordanian第一関係の全分類は、一般UDFの存在定理と区別する。正則型の独立した明示標準形も本文に記載した。これらの個別の先行性は最終確認前である。
+
+量子化直線上の族の一意性には、Stacks Project [Tag 05W1](https://stacks.math.columbia.edu/tag/05W1), Lemma 67.38.9（algebraic spacesのunramified射の対角はopen immersion）を用いる。sectionを対角のbase changeとして開埋込みとし、全閉fiberの一意性から同型を得る。scheme版は [Tag 024T](https://stacks.math.columbia.edu/tag/024T), Proposition 41.6.1。両一次資料を2026-12-05に確認した。商は第一関係のframingとparameterを残したものである。
 
 ### Pym15：MU への適用は明示済み
 
@@ -310,7 +318,9 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 
 - arXiv v3: https://arxiv.org/pdf/2402.07154 （2025-09-24）
 - 刊行版: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D148AFC78AC047B4089B0886C053517A/S0010437X26102917a.pdf/mukai-bundles-on-fano-threefolds.pdf
-- Theorem 1.1（arXiv p.2）：g=rs≥6 の smooth prime Fano における rank-r Mukai bundle U_r の一意性。r,c1=K,H*(U_r)=0,Ext*(U_r,U_r)=C,U_r* の大域生成と h0=r+s が特徴付け。
+- Theorem 1.1（arXiv p.2）：g=rs≥6 の smooth prime Fano における rank-r Mukai bundle U_r の一意性。r,c1=K,H*(U_r)=0,Ext*(U_r,U_r)=C,U_r* の大域生成、h0=r+s、H>0(U_r*)=0が特徴付け。
+
+2026-12-05に親担当と独立担当がarXiv本文の上記箇所を再閲覧し、刊行書誌もCambridge公式ページで確認した。主稿 `clr:section` のBBW表・Koszul微分・net復元を独立点検し、整数列挙を再実行した。既知の古典的分類を新規AS分類と扱わない。
 
 ### Faenzi
 
@@ -333,9 +343,10 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
 | MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hullの有限係数の同値類、大域分類、先行性は未確定。指数3・N²長さ699・接錐は別節で決定 |
 | 92次元の全点非AS成分・Kronecker表示 | [completion節](../papers/sections/completion-obstruction.tex)にflag構成・接空間計算・排除の証明 | この成分はASモジュライの追加成分ではない。先行性未確認 |
-| 固定第一関係の有限性・MU fiberの全AS分類 | [逆Serre節](../papers/sections/recognition.tex)と[MU completion節](../papers/sections/mu-completion.tex)。有限開軌道から同変性を強制しMU一軌道を証明 | 一般Rの全軌道・一様な有限判定は未解決。具体的分類定理の先行性未確認 |
+| 固定第一関係の有限性・MU/Jordanian両fiberの全AS分類 | [逆Serre節](../papers/sections/recognition.tex)、[MU completion節](../papers/sections/mu-completion.tex)、[Jordanian completion節](../papers/sections/jordanian-completion.tex)。有限軌道からの群作用持上げ・相対逆twistで両fiberを一軌道と決定。一般次元のSchur相対剛性候補空間も同型 | 一般Rの全軌道・一様な有限判定は未解決。具体的分類定理の先行性未確認 |
 | トーラス同変chartの明示計算 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | AS fiber全体は上の大域的一意性で決定。incidenceの非AS点とは区別 |
 | 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
+| 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。一般第一関係との橋と全AS completionの一意性は未解決 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |

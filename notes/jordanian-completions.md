@@ -1,41 +1,22 @@
-# 固定 Jordanian 第一関係と Ga 同変化
+# Jordanian 第一関係の全 completion と同変表示の限界
 
-2026-12-05 / v0.6
+2026-12-05 / v0.7
 
-固定第一関係の有限開軌道定理（主稿 `rec:finite-completions`）を非零 Jordanian 関係へ適用する。以下は厳密な必要条件であり、完全分類や候補の実現性は主張しない。再現コードは [verify_ga_completions.py](../scripts/verify_ga_completions.py)。Ga 同変化の証明を独立に点検し、表現型と安定化群を整数・有理数上で再検査した。
+## 確定した分類と証明の所在
+
+非零Jordanian第一関係R1の全AS completionは、同変性・Jordan型・既知族への特殊化を仮定せず、既知の一同型類だけである。主稿 `juc:uniqueness` に十分な証明を置いた。W=U1=ASとなり、末端二行列の階数(48,50)が必要十分。量子化直線に沿う候補空間はA1×PGL7、そのPGL7商はA1（`juc:line-trivialization`）。第一関係の表示とparameterを残した商である。
+
+核心は、Ga lift NC から EC=1−exp(−2NC)、S0=exp(2H_B⊗NC)S1 を作る相対逆twistである。CのBorel作用を使わず、incidence・通常Schur・通常相対剛性を保存する。作用素も動かすArtin変形で冪零指数を固定すると証明が壊れるため、残余の冪零性だけを用いる。主稿 `juc:relative-untwist`, `juc:schur`, `juc:decorated-tangent` を参照し、ここでは証明を重複しない。
+
+この方法は任意次元のsolvable pairにも適用でき、Schurかつ相対剛的な候補空間のPGL(C)同変scheme同型を与える（`juc:general-untwist`）。唯一の冪零liftの正則性も証明した。任意数値型のAS性の保存は含めない。
+
+正則型では `jor:regular-normal-form`, `jor:regular-incidence` に明示標準形とrank20 idealの独立計算を置いた。再現は [verify_jordanian_untwist.py](../scripts/verify_jordanian_untwist.py) と [verify_regular_jordanian.py](../scripts/verify_regular_jordanian.py)。普遍証明を複数のAIが独立点検し、行列恒等式を有理数上で再実行した。人手・形式証明器・査読および新規性の最終確認は未了。
 
 ## 実際の安定化作用
 
-既存の t=1 の第一関係 R1 に対し、tracefree stabilizer Lie algebra は一次元である。
-その生成元は既存の A=V3, B=V2 の単項式基底で
+既存のt=1の第一関係に対するtracefree stabilizerは一次元。標準単項式基底で A=V3,B=V2 の生成元は −log(1−E)/2 で、Jordan型はA=J4,B=J3となる。明示行列と関係の保存は `verify_ga_completions.py --repo-root .` でQ上に再現できる。一般W点のC,Fの型はあらかじめ指定せず、全分類定理の帰結として両方J7になる。
 
-    N_A = [[0,1/2,1/2,1],[0,0,1,3/2],[0,0,0,3/2],[0,0,0,0]],
-    N_B = [[0,1/2,1/2],[0,0,1],[0,0,0]].
-
-N_B,N_B²,N_B³ の階数は (2,1,0)、N_A の冪の階数は (3,2,1,0)。
-したがって B の Ga 表現は正則な Jordan block J3 である。
-両行列は、標準の raising operator E に対し -log(1-E)/2 と一致する。
-関係空間の保存とこれらの等式を有理数上で再検査する実行法：
-
-    python3 scripts/verify_ga_completions.py --repo-root .
-
-## W の点では Ga 同変化を強制できる
-
-固定 R1 の W の点 S では PGL(C) 軌道が開で、End_Kr(Tβ)=C である。
-Ga の連結性により、Ga はその軌道を保つ。従って
-
-    H={(g,c)∈Ga×GL(C) | (ρ_B(g)⊗c)S=S} → Ga
-
-は全射で、核は scalar Gm。
-Lie algebra の lift (N_B,X_C) を取り、X_C の半単純部分を X_s とする。
-N_B⊗1+1⊗X_C の半単純部分は 1⊗X_s である。
-S は元の作用素に不変だから、その多項式である半単純部分にも不変。
-Schur 性により X_s はスカラーである。これを引いた N_C=X_C-X_s は冪零であり、
-N_B⊗1+1⊗N_C は S を保つ。指数写像により真の Ga 作用を得て、
-F=(B⊗C)/S を商表現とすれば β は Ga 同変になる。
-
-これは H の Lie algebra が加法的 Jordan 分解で閉じることを用いる議論と同じだが、
-行列と不変部分空間から直接確認できる。
+以下の表現論と反例は、Ga同変性・Schur性だけではこの結論を得られず、相対剛性の保存が必要である理由を整理するものである。
 
 ## 225 Jordan 型の必要条件
 
@@ -82,17 +63,92 @@ Jordan block の長さが m 以上であるものの個数を b_m(M) と書く�
 | (5,2) | (2,2,2,1) |
 
 単に dim ker N^m(U)−1≤dim ker N^m(V) を全 m に課すだけでは113組のままである。
-以上はコードによる厳密な整数計算で再現済み。103組の Schur 実現性、κ rank20、
-小さい二行列の W 条件、AS 性はいずれも未判定である。
+以上は [verify_ga_completions.py](../scripts/verify_ga_completions.py) で再現できる必要条件である。相対逆twist定理により、この103組のうちR1のW点を持つのは(C,F)=(J7,J7)だけと分かった。これは型別のrank計算による排除ではない。一般のGa同変Kronecker表現のSchur実現性は、下記の例・有限探索と区別する。
 
-## 逆 twist への残る橋
 
-Ga 同変性は SL2 同変性より弱い。例えば C=F=J7 でも
-dim Hom_Ga(J3⊗J7,J7)=7+7+5=19 であり、SL2 の一次元とは異なる。
-C,F の各 Jordan module を個別に SL2 表現へ延長しても、β がその延長と両立するとは限らない。
+## 全パラメータ表示
 
-一方、既知の安定化生成元が -log(1-E)/2 なので、持ち上げた N_C から
-E_C=1-exp(-2N_C) を多項式で復元できる。既知の H_B とこの E_C を使って
-有限 thread の積を部分的に逆 twist する方針は残る。
-この操作の定義、incidence の保存、および **通常の W 条件の保存**は別々に証明する必要がある。
-Ga 同変性だけから MU への逆 twist が可能、あるいは不可能とも結論していない。
+B=J3 の基底を N_B b0=0, N_B b1=b0, N_B b2=b1 と固定する。
+C,F の任意の七次元 Jordan 型と作用 N_C,N_F に対し、
+
+\[
+D(X)=N_FX-XN_C\quad(X\in\operatorname{Hom}(C,F))
+\]
+
+と置く。Ga 同変な β:B⊗C→F の条件は
+
+\[
+D(\beta_0)=0,\quad D(\beta_1)=\beta_0,\quad
+D(\beta_2)=\beta_1.
+\]
+
+従って全写像は一意に
+
+\[
+\beta=(D^2X,DX,X),\qquad X\in\ker D^3
+\]
+
+と表せる。これにより候補ごとの全写像空間は49×49整数行列 D の三乗の核だけで生成できる。
+[verify_ga_schur.py](../scripts/verify_ga_schur.py) は有理数上の核を取り、各基底ベクトルの分母を払って整数入力にする。
+
+## 103型を通る基本的な全射・単射条件
+
+Schur な β は全射であり共通核を持たない。よって F は J3⊗C の商、C は J3*⊗F の部分加群である。
+有限次元冪零 Jordan module は自己双対なので、Jordan block の長さ m 以上の個数を b_m とすれば
+
+\[
+b_m(F)\le b_m(J_3\otimes C),\qquad
+b_m(C)\le b_m(J_3\otimes F)
+\]
+
+が必要。この整数不等式を全 m について追加しても、既存の103組はすべて残る。
+
+## 非regularな Schur 表現の具体例
+
+C=J4⊕J3, F=J3⊕J3⊕J1 とする。J の超対角を1、添字を0始まりとし、X の非零成分を
+
+\[
+X_{1,4}=X_{2,5}=X_{5,2}=X_{6,4}=1,\qquad
+X_{3,0}=-3,\quad X_{6,1}=-1
+\]
+
+と定める。D³X=0 が成分計算で成り立つ。β=(D²X,DX,X) に対し、
+β:B⊗C→F は全射、C→F³ は単射であり、自己準同型を定める
+
+\[
+\Delta:\operatorname{End}(C)\oplus\operatorname{End}(F)
+\longrightarrow\operatorname{Hom}(B\otimes C,F),
+\quad (U,V)\longmapsto V\beta-\beta(1\otimes U)
+\]
+
+の98列の行列は有理数上でrank97である。したがって End_Kr(β)=C。
+ここで全射・共通核・自己準同型の階数はすべて有理数上の厳密消去で検査する。
+
+非零 Jordanian 第一関係R1の B 上の生成元を J3 に共役し、対応する第一 net N_b を用いると、
+
+\[
+\operatorname{rank}\Bigl(\sum_bN_b\otimes\beta_b\Bigr)=26
+\]
+
+が有理数上で成立する。従ってこの例は必要なrank20を満たさず、I8の点ではない。
+この例が証明するのは **Ga 同変性と Schur 性から C=F=J7 は従わない**こと、およびincidence条件を省略できないことである。
+新しい AS completion や非AS incidence点を構成したものではない。
+
+## 103型の有限な探索の範囲
+
+全103組について整数基底の三つの指定specializationを調べると、**47組でSchur実現の証明となるrank97の小行列式が存在**する。
+49×49のD³の核は先にQ上で構成しているため、有限体上の候補を標数零へ持ち上げる問題はない。
+mod1009でrank97であれば標数零のrankは少なくとも97であり、スカラー対が核にあるため高々97。従ってrankは正確に97。
+
+残る56組ではこの三つのspecializationからwitnessが得られなかっただけであり、非Schur性・不存在は証明していない。
+47組についてもI8・W・ASの実現は主張しない。これは全103型の実現性分類ではない。
+
+再現：
+
+```sh
+python3 scripts/verify_ga_schur.py
+python3 scripts/verify_ga_schur.py --scan
+```
+
+第一コマンドは疎な例の全ての主張をQ上で検査する。第二コマンドは47組のpositive witnessと56組の未判定を分けて出力する。
+大量の中間行列・探索ログは不要であり、コードの整数入力とseedから再生成できる。
