@@ -1801,6 +1801,61 @@ def check_bicubic_mixed_linear_coefficients():
     return 4
 
 
+def check_bicubic_last_pairing_forms():
+    """Verify the rank bounds and the residual minors in the four last charts."""
+    x,y,z = q = sp.symbols("x y z")
+    u,v,w = r = sp.symbols("u v w")
+    b0,b1,b2,b3 = sp.symbols("b:4")
+    delta = x*v-y*u
+    excluded = (z*x*v*v-w*u*y*y, z*x*(v*v-u*u)-w*u*(y*y-x*x))
+    for form in excluded:
+        assert rank(bicubic_coefficient_contraction(form,q,r)) == 18
+
+    charts = (
+        (x*u*(z*u-w*x), b0, (
+            ((3,6,12),(16,23,26),{},4*b3**4/3),
+            ((13,16,25),(23,25,26),{b3:0},-b1*b2**2*(b1-b2)**2),
+            ((6,16,25),(16,23,26),{b3:0,b2:0},-3*b1**5),
+            ((6,16,23),(16,25,26),{b3:0,b1:0},-3*b2**5),
+            ((6,16,23),(16,23,26),{b3:0,b2:b1},2*b1**6/3),
+        )),
+        (x*u*(z*v-w*y), b0, (
+            ((2,3,13),(9,19,29),{},-b2**3),
+            ((3,13,23),(13,23,27),{b2:0},-4*b3**5/9),
+            ((9,19,27),(3,13,23),{b2:0,b3:0},3*b1**4),
+        )),
+        (x*v*(z*u-w*x), b1, (
+            ((2,3,6),(19,27,29),{},b2**3),
+            ((6,16,23),(13,22,23),{b2:0},-3*b3**5),
+            ((6,16,25),(9,19,29),{b2:0,b3:0},3*b0**4),
+        )),
+        (x*v*(z*(u+v)-w*(x+y)), b1, (
+            ((2,3,13),(8,18,28),{},-b3**3),
+            ((2,3,12),(19,28,29),{b3:0},-b2**3),
+            ((9,19,27),(8,18,28),{b3:0,b2:0},-3*b0**4),
+        )),
+    )
+    binary = b0*x*u+b1*x*v+b2*y*u+b3*y*v
+    for leading, removable, minors in charts:
+        top = bicubic_coefficient_contraction(leading,q,r)
+        _, columns = top.rref()
+        _, rows = top.extract(range(30),columns).T.rref()
+        assert len(rows) == len(columns) == 14
+        matrix = bicubic_coefficient_contraction(leading+delta*binary.subs(removable,0),q,r)
+        constant = top.extract(rows,columns)
+        inverse = constant.inv()
+        perturbation = inverse*(matrix.extract(rows,columns)-constant)
+        assert (perturbation**4).applyfunc(sp.expand).is_zero_matrix
+        pivot_inverse = (sp.eye(14)-perturbation+perturbation**2-perturbation**3)*inverse
+        for minor_rows, minor_columns, specialization, expected in minors:
+            assert set(minor_rows).isdisjoint(rows) and set(minor_columns).isdisjoint(columns)
+            residual = (matrix.extract(minor_rows,minor_columns)
+                        -matrix.extract(minor_rows,columns)*pivot_inverse
+                        *matrix.extract(rows,minor_columns))
+            assert sp.expand(residual.subs(specialization).det()-expected) == 0
+    return [len(excluded),sum(len(minors) for _,_,minors in charts)]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1921,6 +1976,7 @@ def main(rational=False):
         'bicubic_leading_coefficient_minors_Q': check_bicubic_leading_coefficient(),
         'bicubic_linear_coefficient_minors_Q': check_bicubic_linear_coefficient(),
         'bicubic_mixed_linear_coefficient_checks_Q': check_bicubic_mixed_linear_coefficients(),
+        'bicubic_last_pairing_forms_Q': check_bicubic_last_pairing_forms(),
         'AS': False,
     }, indent=2))
 
