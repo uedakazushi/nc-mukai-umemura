@@ -247,9 +247,30 @@ def check_three_dimensional_factor():
     print(f"{count} exact tests of the three-dimensional factor and connecting map")
 
 
+def check_confluent_symmetry():
+    v = sp.Symbol("v")
+    count = 0
+    rank_one = 0
+    for divisor in (u**2, (u - 1)**2, u**2 - 1):
+        for a, b, c, d in product((-1, 0, 1, 2), repeat=4):
+            if a * d == b * c:
+                continue
+            pairing = sp.rem((v - u) * (-a * u * v + b * u + c * v - d), divisor, u)
+            polynomial = sp.Poly(pairing, u, v)
+            coefficients = sp.Matrix(
+                2, 3, lambda i, j: polynomial.coeff_monomial(u**i * v**j)
+            )
+            if coefficients.rank() == 1:
+                assert b == c, (divisor, a, b, c, d)
+                rank_one += 1
+            count += 1
+    print(f"{count} exact confluent symmetry matrices checked ({rank_one} of rank one)")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
     check_first_endpoint_jets()
     check_rank_one_evaluation()
     check_three_dimensional_factor()
+    check_confluent_symmetry()

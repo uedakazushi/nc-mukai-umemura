@@ -5489,6 +5489,150 @@ $\Ext^1(M,A)$ は十二次元だから，縮約階数を保つ拡大は八次元
 従って $a$ は巡回である．
 \end{proof}
 
+\begin{theorem}[三直線・七重直線における階数一持上げの全排除]
+\label{loc:jordanian-boundary-three-lines-rank-one-excluded}
+命題~\ref{loc:jordanian-boundary-three-lines-sevenfold-first} の階数一の場合は存在しない．
+\end{theorem}
+\begin{proof}
+命題~\ref{loc:jordanian-boundary-three-lines-stable-factors} の四分割を考え，
+非一次因子 $A$ を部分に取る向きを選ぶ．
+$A$ の右・左特異 block が一つずつの場合，それらを $R,L$，正則部を $W$，
+$A$ の可逆矢印を $B$，$K=B_{LR}$ と書く．
+まず右指数一なら $K=0$ が必要である．実際，
+縮約の左核の右特異終点成分を行 $u$ とすると，
+$u,uD\in\langle b,bD\rangle$ である．
+$b,bD,bD^2$ は一次独立なので $u$ は $b$ の倍数であり，$bX=0$ である．
+従って $B$ の右特異終点行の変位は縮約像に入る．
+この行をスカラー倍しても近傍で縮約像が一定なので，全拡大の縮約階数も保たれる．
+pencil の自己同型が $R,L$ 上でそれぞれスカラー $s,t$ で作用すれば，
+$\det B$ と $K$ はともに $t/s$ 倍となる．一行のスカラー倍は
+$K$ を固定して $\det B$ を動かすから，$K\ne0$ なら
+固定第一関係に対する末端の有限性に反する．
+この議論は Theorem~\ref{loc:jordanian-boundary-sevenfold-small-constituents-excluded}
+の行変形と同じであり，$D$ の半単純性は用いない．
+右指数二でも $b,bD,bD^2,bD^3$ が独立なら，同じ結論である．
+実際，二行 $u_1,u_2$ に対し $u_1,u_2+u_1D,u_2D\in\langle b,bD\rangle$
+から両方が $b$ の倍数となる
+（Proposition~\ref{loc:jordanian-boundary-sevenfold-six-pencil} の行変形）．
+
+$n=3$ では $K$ は可逆な交代行列なので矛盾する．
+$n=4$ では両指数が一で，$K=0$ のもとで
+冪単方程式の $(R,R)$ 成分は $P_{RW}B_{WR}=M_R$ ($M=Y,Z$) である．
+二矢印に共通核がないため $B_{WR}$ は単射でなければならないが，正則部は一次元である．
+$n=5$ と，$n=6$ で指数 $(1,1)$ の場合も排除される．
+実際，任意の右特異終点行の変位は同じく縮約像に入るので，
+元の像と階数を保ち，末端の有限性から pencil を固定する基底変更の接に入る．
+すると Theorem~\ref{loc:jordanian-boundary-sevenfold-five-constituent-excluded}
+の $(R,R)$ 行変位に関する無限小方程式が適用できる．
+その証明は $K=0$ とこの接条件だけを使い，五次元の場合は矛盾を与える．
+六次元ではさらに Proposition~\ref{loc:jordanian-boundary-sevenfold-six-asymmetric}
+の最初の正則方程式の議論が適用でき，やはり矛盾する．
+
+$n=6$ で pencil の一般階数が四の場合，正則部はなく評価行列の階数は二である．
+双方の評価は次数二以下の多項式をそのまま含むため，
+Proposition~\ref{loc:jordanian-boundary-sevenfold-six-pencil} の
+係数行列の階数二の因数分解がそのまま適用できる．
+これは $B_{LR}$ の核から傾き零の真部分表現を与え，安定性に反する．
+従って一般階数は五で，前命題から混合指数と特異補正一だけが残る．
+部分に取った向きで右指数が一なら $K=0$ となり，
+$(L,L)$ 方程式 $-B_{LW}Q_{WL}=M_L$ が
+三次元の左特異終点を二次元の正則始点から張ることを要求して矛盾する．
+
+以下では因子を転置して右・左指数 $(1,2)$，$b$ が巡回，$\deg\mu_a=3$ の向きで議論する．
+$J$ を正則部の行列，$H=B_{LW}$ とする．縮約階数十八，
+$p_L=20-g$，$q\le3-g$ なので，評価合成 $\bar U(B\oplus B)\bar V$ の階数は高々一である．
+特異部分の剰余式は
+\[
+ F(u,v)=(v-u)\ell(u)Kk(v)\pmod{\mu_a(u)},\qquad
+ \ell(u)=(u^2,-u,1),\quad k(v)=(-v,1)^{\mathsf T}.
+\]
+$v$ 次数は高々二で，$\mu_b$ による剰余は不要である．
+この式が零なら $K=0$ となり，上と同じ $(L,L)$ 方程式に反する．
+よって $F=A(u)C(v)$ は非零の階数一であり，評価合成全体の階数も一である．
+すべての補正が最大となって $\rank T_1=\rank(T_1+T_0)+q$ である．
+ゆえに $\im T_0\subset\im T_1$ で，正則部の全ての $(Jw,-w)$ は
+$\im T_0$ の逆像に含まれる（$b$ は巡回で，$\bar V$ が不足する核方向を補う）．
+従って左特異側では
+\[
+ \ell(u)H(J-uI)\pmod{\mu_a(u)}
+\]
+の全ての列が $A(u)$ の倍数である．
+
+まず $\rank K=1$ を仮定する．$\ell(u)K=g(u)\xi$ と書く．
+$v\,\xi k(v)$ と $\xi k(v)$ は独立なので，$F$ の階数一から
+$ug$ は $\mathbb C[u]/\mu_a$ で $g$ の倍数である．
+よってある根 $\lambda_*$ に対して $g$ は
+$\nu(u)=\mu_a(u)/(u-\lambda_*)$ の非零定数倍である．
+このとき $A$ も $g$ に比例する．
+左特異終点から $\mathbb C[u]/\nu$ への写像を
+$\mathcal L:z\mapsto\ell(u)z\bmod\nu$ とおくと，
+\[
+ \mathcal L K=0,\qquad T J=u T,\quad T=\mathcal L H .
+\]
+また $M=Z$ の $(L,L)$ 冪単方程式に $\mathcal L$ を掛けると
+$\mathcal L Z_L=-TQ^Z_{WL}$ となる．
+$\mathcal L Z_L$ は $(-u,1)$ の二列により同型なので $T$ も同型である．
+$T$ によって正則部を $\mathbb C[u]/\nu$ と同一視すれば
+$J$ は乗算 $u$，$\mathcal LH=I$ となる．
+$\mathcal L Y_L=-J\mathcal L Z_L$ であり，
+各生成元 $M$ で $Q^M_{WL}=-\mathcal LM_L$ となる．
+二つの intertwining 方程式を $Z_L,Y_L$ の像に適用すると
+$P^M_{WL}=-M_W\mathcal L$ となる．
+
+$S=B_{WR}$，$p_M=P^M_{RW}$，正則部分の誘導作用を $C_M$ とすると，
+$Q^M_{RW}=\binom{-p_MJ}{p_M}$ で，正則部の方程式は
+\[
+ [C_M,B_{WW}]-SQ^M_{RW}=2M_W .
+\]
+$\nu$ が相異なる二根を持つ場合は $C_Y=C_Z=0$ である．
+従って $SQ^Z_{RW}=-2I$，$SQ^Y_{RW}=2J$ から
+$p_ZS=(0,-2)$，$p_YS=(-2,0)$ を得る．
+$(R,R)$ 成分は $P^M_{RL}K=3M_R$ となり，$\rank K=1$ に反する．
+
+$\nu$ が二重根なら原点をその根に移す．$J^2=0$ かつ $J\ne0$ で，
+$C_Y,C_Z$ は $J$ の倍数である．
+$Q^Y,Q^Z$ の交換子の $(W,L)$ 成分と $\mathcal L Z_L$ の可逆性から
+$C_Y+C_ZJ=0$ なので $C_Y=0$ である．
+従って $SQ^Y_{RW}=2J$ である．また $Y$ の $(L,W)$ 成分は
+$KQ^Y_{RW}=0$ であり，$(R,R)$ 成分を右から $Q^Y_{RW}$ に作用させると
+$2p_YJ=Y_RQ^Y_{RW}=-p_YJ$ となる．よって
+$Q^Y_{RW}=\binom{0}{p_Y}$，$p_Y\ne0$ であり，$K$ の第二列は零である．
+$S$ の第二列を $s_2$ とすれば $s_2p_Y=2J$ である．
+$Z$ の $(R,R)$ 成分の第二列から $p_Zs_2=1$ となる．
+他方，$Q^Y,Q^Z$ の交換子の $(R,L)$ 成分から
+$Q^Y_{RW}+Q^Z_{RW}J=0$ なので $p_Y=-p_ZJ=-p_Y/2$ となり矛盾する．
+
+従って $K$ は階数二である．$F(u,u)=0\bmod\mu_a$ なので $\mu_a$ は $A C$ を割る．
+$\deg C\le2$ から $\mu_a$ のある根 $\lambda$ で $A(\lambda)=0$ となる．
+原点を $\lambda$ に移せば $\ell(0)K=0$ となり，
+$K=\binom{K_0}{0}$ と書け，$K_0=\left(\begin{smallmatrix}a'&b'\\c'&d'\end{smallmatrix}\right)$ は可逆である．
+式 $F$ の $u$ を一つ消去して，$\mathbb C[u]/(\mu_a/u)$ における
+\[
+ (v-u)\,L(u,v),\qquad L(u,v)=-a'uv+b'u+c'v-d'
+\]
+も階数一である．$\mu_a/u$ が相異なる根 $s,t$ を持つなら，
+$L(s,v),L(t,v)$ は非零であり，階数一から $L(s,t)=L(t,s)=0$ となる．
+よって $b'=c'$ である．二重根 $s$ の場合には
+$(v-s)L(s,v)$ とその $u$ 微分が比例する．$v=s$ で評価して $L(s,s)=0$ を得る．
+$L(s,v)$ は非零なので $\partial_v L(s,s)\ne0$ であり，
+微分行が $(v-s)^2$ で割れる条件は
+$\partial_u L(s,s)=\partial_v L(s,s)$ である．この場合も $b'=c'$ となる．
+
+元の向きに戻せば $K=(K_0,0)$ で $K_0$ は対称かつ可逆である．
+二次元正則部の交換する冪零作用の線型包は高々一次元なので，
+正則部で作用が零となる非零方向 $M=\alpha Y+\beta Z$ がある．
+Theorem~\ref{loc:jordanian-boundary-four-lines-nonzero-excluded}
+の最後の冪単方程式はこの形の $K$ だけを用いる．
+具体的に $(W,R),(L,W)$ 成分から $P_{WL}=Q_{WL}=0$，
+$Q_{RW}$ の最初の二行と $P_{RW}$ の第一行は零となる．
+$w=Q_{RL}$ とすれば $(R,R)$ の第一行と $(L,L)$ 成分は
+\[
+ (w_1,w_2)K_0=(\alpha,\beta),\qquad
+ -K_0(w_1,w_2)^{\mathsf T}=(\alpha,\beta)^{\mathsf T}
+\]
+である．対称性から $\alpha=\beta=0$ が従い矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
