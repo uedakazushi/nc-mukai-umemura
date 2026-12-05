@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.21 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.22 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -62,6 +62,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | smooth septicの3+1における特異三次因子の排除と商net | `sep:singular-three-excluded`, `sep:three-one-quotient-net` | det T≡0の安定三次因子は交代標準形となり、κrank≥15。残るrank14ではμのrank≤2退化スキームは(6,5)商netのκrank≤10と同じ。逆方向は転置で計算。 |
 | smooth septicの3+1全排除 | `sep:three-one-terminal-excluded` | 始点条件下で第二netを(6,5)から(1,2)への拡大と見て変形する。固定第一netで階数20を保つ接空間に基底変更を除いて次元≥2が残り、末端剛性に反する。 |
 | 部分表現による末端階数制限と smooth septic の2+2 | `sep:terminal-filtration-bound`, `sep:two-two-terminal-ranks` | 核の部分空間から商因子の余核への合成は恒等的に零。末端階数50から2+2の因子縮約階数は(8,12)に限り、拡大は階数加法的かつ非分裂。階数八因子の巡回形からβは対称化可能。全排除は未証明。 |
+| smooth septic の2+2の小行列検査 | `sep:two-two-polynomial-reduction`, `sep:two-two-terminal-slice` | 階数12因子は多項式除法による4×4行列の階数2にスキームとして同値。固定第一netで末端変形を(m,ℓ)の十四変数へ落とす。階数保存拡大の存在・全排除は未判定。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
