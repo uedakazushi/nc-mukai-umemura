@@ -893,3 +893,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.147. 一次外積・両五張りでの単根と向き
 
 `sep:both-zero-marked-rank-three-linear-bezout-two-five-distinct`。重根なら外側因子の共通支持から末端 Schur 性に反する。指定方向次数一の二次核を部分側に置くと第一一次因子も部分で，両二次核の指定方向次数(1,1)を排除。反対側三次核は指定評価階数一。`sep:both-zero-marked-rank-three-linear-bezout-two-five-nilpotent`。半単純型では指定点を避ける一次因子と拡大が局所二次元で，同型軌道は一次元以下。従って冪零型に限る。
+
+### 11.148. 両五張りの二次・三次核で指定方向次数一を排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-two-five-nilpotent-excluded`。残る階数一冪零の商を xI+y(I+cR)+zR に取る。第一連結の中央・最下段各一成分で u₁=0、w₁=v₁ が従い、左核の二位の極の分子が x+y で割れる。従って左核次数は二以下。

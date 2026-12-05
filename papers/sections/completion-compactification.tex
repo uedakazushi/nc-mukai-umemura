@@ -11253,6 +11253,56 @@ $U$ の右核は $K,F_0$ の始点を張り，左核は $W_1,K$ の終点の双�
 これは固定第一関係の有限性に反する．
 \end{proof}
 
+\begin{corollary}[両五張りの二次・三次核で指定方向次数一を排除]
+\label{sep:both-zero-marked-rank-three-linear-bezout-two-five-nilpotent-excluded}
+一次外積で両側の核の張りが五次元，核次数対が $(2,3)$ なら，二次核側の指定方向次数は一ではない．
+\end{corollary}
+\begin{proof}
+その仮定の下では，系~\ref{sep:both-zero-marked-rank-three-linear-bezout-two-five-nilpotent} により
+反対側の外側商は階数一の冪零指定矢印を持つ．
+二次核側の因子を $xI_2$ とし，商の係数を
+$(R,I,M)$，$R=e_1e_2^{\mathsf T}$，$M=I+cR$ に取る．
+実際，$M$ は $R$ と可換で，その固有値は第一拡大二次式の，
+$xI_2$ に対応する根とは異なる方である．座標を定数倍してその固有値を一に取れる．
+第一拡大行は $(0,-1,1)$ とする．
+$K$ から $xI_2$ への列は $y$ 矢印の行 $(e_3^{\mathsf T},e_1^{\mathsf T})$ を並べた行列 $E$ とできる．
+これは命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-fixed-five-span} の
+二次式 $y^2,yz$ の表示である．
+
+商から $K$ への非対角を $C$，商から最下段への非対角を $G$ とする．
+$x$ 矢印を分裂変更で零にし，$C_z$ は $d e_1e_2^{\mathsf T}$ に取れる．
+指定評価の階数等号から $C_z(\ker R)\subset\operatorname{im}B_K$ であり，
+$C_z$ への分裂変更 $B_K S-X_K S R$ によりその第一列と第二列の下二成分を順に消せる．
+このとき $G_z$ は $\ker R$ を殺すから，最上段と最下段の間の分裂変更で零にできる．
+$C_y$ の三行を $u,v,w$，$G_y$ を $J$ とする．
+
+商の縮約核 $(Ra,a,Ma)$（$a\in\mathbb C^2$）の中央への持ち上げを
+$(T_0a,T_1a,T_2a)$ とすると，
+$\kappa_K(T_0,T_1,T_2)=-\kappa_C(R,I,M)$ である．
+その $x,y$ 成分は
+\[
+ T_1=\begin{pmatrix}v_1&v_2\\-u_1/2&-(u_2+v_1)/2\\0&0\end{pmatrix},
+ \qquad
+ T_2=\begin{pmatrix}w_1&w_2\\0&-w_1\\-u_1/2&(-u_2+v_1)/2\end{pmatrix}.
+\]
+従って第一拡大行の中央第一成分は，
+$-Y_KT_1+Y_KT_2-C_y+C_yM$ の第一行
+$(u_1/2,cu_1+(u_2+v_1)/2-w_1)$ である．
+指定評価で商の出力を消す際の中央への補正は，$f(M)=cR$ と $C_z=dR$（三行への埋め込み）から
+第二入力成分にだけ生じる．従って第一入力成分の条件は $u_1=0$ である．
+最下段の第一拡大行は $E(T_2-T_1)+J(M-I)$ であり，
+指定評価は最下段に寄与しない．その第二行第一成分は $w_1-v_1$ なので，$w_1=v_1$ となる．
+
+左原始核の商側成分は，共通分母を除けば
+$-t^{\mathsf T}C(t)D_0(t)^{-1}$ であり，$t=(z,x,y)^{\mathsf T}$ である．
+$D_0=(x+y)I+(z+cy)R$ だから二位の極を生む可能性があるのは
+$t^{\mathsf T}C(t)R$ の項だけである．
+しかし $t^{\mathsf T}C(t)$ の第一成分は $v_1y(x+y)$ となる．
+実際，$C_z$ は第二列のみ，$C_x=0$，$u_1=0$，$w_1=v_1$ である．
+故に分母は $x+y$ の一位以下となり，
+左核の共通分母が二次であるという仮定に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
