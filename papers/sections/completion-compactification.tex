@@ -3591,6 +3591,85 @@ $\ker B$ のうち $U$ の始点で割った商の次元は $6-e-r$ なので，
 これは $k\ge4-e$ なら二十以下であるから，第三項を得る．
 \end{proof}
 
+\begin{corollary}[指定点と一般右核の直線束の中心が一致する場合の排除]
+\label{sep:both-zero-rank-six-pencil-center-excluded}
+系~\ref{sep:both-zero-rank-six-index-four-general} の状況では $p\ne q_0$ である．
+特に一次因子が部分なら，右最小指数は二で $\rank\beta(p)=4$ である．
+\end{corollary}
+\begin{proof}
+$p=q_0$ とし，前系の記号で $n=6-e$，$B_U=0$ と置く．
+拡大の分裂変更を $A:V_{\rm source}\to U_{\rm source}$，
+$D:V_{\rm target}\to U_{\rm target}$ と書く．
+$\Hom(V,U)$ の条件のうち第一矢印は $DB_V=0$ である．
+この条件を満たす $(A,D)$ の空間は
+$n(e+1)+e(n+1-r_V)$ 次元であり，残りの二矢印の条件は高々 $2en$ 個である．
+Schur 性により $\Hom(V,U)=0$ なので $e r_V\ge n+e=6$ が必要である．
+
+$e r_V=6$ のとき，$DB_V=0$ を満たす分裂変更から
+残りの二矢印の非対角成分への写像は，単射かつ同次元なので全射である．
+この場合 $r=r_V$ なら第一矢印の非対角成分 $E_B$ は $\ker B_V$ を殺し，
+分裂変更により $E_B=0$ にできる．さらに上記の全射性で残りも消せるから，
+第二拡大が分裂し Schur 性に反する．従って $e r_V=6$ なら $r>r_V$ である．
+$e=2$ なら $r_V\ge3$ から $r\ge4$，$e=3$ なら $r_V\ge2$ から $r\ge3$ となる．
+一方 $B_U=0$ なので $r\le n$ であり，両場合とも $r=n$，$\ker B=U_{\rm source}$ である．
+
+一次因子が商なら，系~\ref{sep:both-zero-rank-six-pencil-orientation} の計算により，
+連結写像の階数は全非零第一拡大で $e-1-d$ に等しい．
+他に $\ker B$ の成分はないため，縮約階数は第一拡大によらず，始点有限性に反する．
+
+一次因子が部分なら，$\ker\kappa_{T,U}$ 上の連結写像の階数は
+同じ系の計算により $e-(r-r_V)$ である．
+従って全体の縮約階数は少なくとも $R+r+e-r+r_V=19+r_V-k+d$ である．
+一般左核の全矢印像の和の次元が二以上であることから $k\le n-2=4-e$ であり，
+$r_V\ge6/e$ と合わせると，階数二十のためには
+\[
+ (e,r_V,k,d)=(2,3,2,0)\quad\text{または}\quad(3,2,1,0)
+\]
+が必要である．
+
+第二拡大の連結写像を調べる．$U$ の矢印を $(0,X_U,Y_U)$ とし，
+余核を $Q_U=\operatorname{coker}(-Y_U,X_U)$ と同一視する．
+$f=(z_0,z_1,z_2)\in\ker\kappa_{T,V}$ の連結写像は
+\[
+ L_f(E_B,E_X,E_Y)=[(-E_Yz_0+E_Bz_2,\ E_Xz_0-E_Bz_1)]\in Q_U
+\]
+である．非零の $f$ について，これは $\Ext^1(V,U)$ から $Q_U$ への全射となる．
+実際，$z_0\ne0$ なら $E_X,E_Y$ を動かし両成分を任意にできる．
+$z_0=0$ で $z_1,z_2$ が独立なら $E_B$ で同じことができる．
+残る場合，非零の $(\alpha,\gamma)$ に対して $(\alpha w,\gamma w)$ 全体を掃く．
+この空間と $\im(-Y_U,X_U)$ の交わりは
+$\ker(\gamma Y_U+\alpha X_U)$ に対応して一次元なので，余核への像は $e-1$ 次元である．
+
+$e=2$ なら $\dim\Ext^1(V,U)=2$，$\dim Q_U=1$ であり，
+二次元の $\ker\kappa_{T,V}$ は $f\mapsto L_f$ により
+$\Ext^1(V,U)^*\otimes Q_U$ と同型である．
+$d=0$ は第二拡大が零であることを強制し矛盾する．
+
+$e=3$ なら $f$ は一次元の商縮約核を張り，階数保存第二拡大は
+三次元の $\Ext^1(V,U)$ 上の全射 $L_f$ の核として一次元である．
+第一拡大については，上の下界が既に二十であり，
+第一拡大の残る連結写像は $f$ 上で評価して $\operatorname{coker}B_V$ に移したものである．
+これは $\operatorname{coker}B$ における $U$ の終点の像が，
+$\ker\kappa_{T,U}$ からの連結写像の像に等しいためである．
+$f$ の階数が一ならその像直線の全矢印像の和は高々一次元である．
+階数二なら $\rank B_V=2$ より $f(p)\ne0$ であり，
+系~\ref{sep:both-zero-rank-six-at-p-four} の階数二の場合と同じく，
+$\im f$ の全矢印像は $\operatorname{coker}B_V$ で高々一次元である．
+いずれも第一拡大の線型条件が高々一つであり，始点有限性に反する．
+
+$f$ の階数が三なら，系~\ref{sep:both-zero-rank-six-at-p-four} と同じく
+$B_V,f$ と第一 net を固定して対称成分を動かす．
+第一拡大の連結写像を零にする条件は $\operatorname{coker}B_V$ への評価の零であり，
+少なくとも十次元のアフィン変形空間を得る．
+$\ker\kappa_{T,V}=\langle f\rangle$ と $\Hom(V,U)=0$ を保つ開近傍で，
+一次元の $\ker L_f$ からもとの第二拡大を通る局所代表を取る．
+$\rank B=3$ は開条件なのでこの近傍で保てる．従って縮約階数は二十で，
+両端条件も開近傍で成り立つ．
+$f$ と $B_V$ を固定した商の同型軌道の次元は高々八であり，
+無限個の非同型な商 $V$ が現れる．$U$ は最小不安定化部分として復元できるため，
+固定第一関係の有限性に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

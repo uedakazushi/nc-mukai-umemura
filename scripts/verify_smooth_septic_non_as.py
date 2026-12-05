@@ -591,6 +591,9 @@ def check_skew_three_one_connecting_rows():
         assert rank(quotient) == index-1
         center_quotient = sp.eye(index)[:-1, :].row_join(sp.eye(index)[1:, :])
         assert (center_quotient*(-y).col_join(x)).is_zero_matrix
+        pair = center_quotient*(a*sp.eye(index)).col_join(b*sp.eye(index))
+        assert pair[:, :index-1].det() == a**(index-1)
+        assert pair.subs(a, 0)[:, 1:].det() == b**(index-1)
         center_column = (a*x+b*y).col_join(c*y)
         center_image = center_quotient*center_column
         assert center_image == (a*sp.eye(index+1)[:-2, :] +
