@@ -941,3 +941,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.159. 張り (4,6) の平方因子型で指定評価と向きを限定
 
 `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark`。部分向きで小さい一次商も指定点を通ると、第一拡大式は単根二つ、指定像の最下段との交差は M,R の共通像。第一連結をこの像で割ると右核成分が従属する。商向きでは R が非零なら ker R⊂ker M、R=0 なら第一拡大式は重根で E_z e₁=0 と M(E_y e₁+E_z e₃)=0。
+
+### 11.160. 張り (4,6) の平方因子型で部分向きを排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-sub-excluded`。平方零係数が指定点で消え，一次商は指定点外。第一連結から w=0、u=v を得て、残る標準形の外側二次式は (0,zy,y²)。全縮約階数20・末端 Petri 階数37を有理数上で確認し部分向きを排除。商向きが残る。
