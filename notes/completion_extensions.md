@@ -937,3 +937,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.158. 張り (4,6) の三次核側の異根型を排除
 
 `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-excluded`。残る異根型では一次商 x+z、外側因子 xI₂ と x+y。持ち上げと第一連結で d=w=(v−u)/2、α+β=0。正規化した一つの標準形の末端 Petri 階数は有理数上で38。平方因子の場合が残る。
+
+### 11.159. 張り (4,6) の平方因子型で指定評価と向きを限定
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark`。部分向きで小さい一次商も指定点を通ると、第一拡大式は単根二つ、指定像の最下段との交差は M,R の共通像。第一連結をこの像で割ると右核成分が従属する。商向きでは R が非零なら ker R⊂ker M、R=0 なら第一拡大式は重根で E_z e₁=0 と M(E_y e₁+E_z e₃)=0。

@@ -11834,6 +11834,80 @@ $(z,x,y)$ の順に $(0,0,0,1),(0,0,0,0),(0,-1,1,0)$ である．
 末端条件~\eqref{rec:terminal-gate} の五十に達しないため，異根型は排除される．
 \end{proof}
 
+\begin{corollary}[四・六張りの平方因子型における指定評価と向き]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark}
+三次核側を外側部分に置き，$F=xI_3+yM+zR$，
+$B=x^2$ とする．$U=\operatorname{im}M+\operatorname{im}R$ とおく．
+\begin{enumerate}
+\item 第一の一次因子が部分なら，$R=0$ であり，四次元側の外側商 $\ell$ は指定点を通らない．
+\item 第一の一次因子が商で $R\ne0$ なら，第一拡大式は単根二つを持ち，
+      $\ker R\subset\ker M$ である．
+\item 第一の一次因子が商で $R=0$ なら，第一拡大式は重根を持ち，
+      $E_z e_1=0$ および $M(E_y e_1+E_z e_3)=0$ が成り立つ
+      （後者では $E_x=0$ と正規化する）．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+座標を $(z,x,y)$ の順に取り，指定点を $p=(1:0:0)$ とする．
+命題~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic} により
+$M,R$ は平方零で，少なくとも一方が非零である．
+$\ell$ が $x$ に比例すれば $F$ の二矢印の共通核を使って
+$\ell$ から $F$ への非零写像ができ，末端 Schur 性に反する．
+従って $\ell(p)=0$ なら $\ell=x+y$ と座標を取れる．
+
+まず第一の一次因子が部分で $\ell(p)=0$ と仮定する．
+第一連結を商へ射影すると $f(1)=0$ を得る．
+$F$ 自身の縮約核上の第一拡大行の値は $f(M)$ で，
+その像は全指定評価像と $F$ の終点との交わり $S$ に入る．
+$K(p)$ の階数は二なので $\dim S\le1$ である．
+$f(M)=f(0)I+f'(0)M$ から $f(0)=0$，従って $f'(0)\ne0$ である．
+従って $S$ は $\operatorname{im}M$ を含み，また $\operatorname{im}R$ を含む．
+どちらかは非零なので $S=U$ は一次元となる．
+指定像の $K$ への射影は階数二であり，
+$C_z\in\operatorname{im}B_K$ および $E_z e_1\in S$ を得る．
+
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic-nonscalar} と同じ
+中央の持ち上げの計算を用いる．
+$C_z=C_x=0$ とすると，第一拡大行 $(0,-1,1)$ の中央第一成分は $C_y$ の第一成分の半分である．
+指定像はこれを持たないので零となる．
+分裂変更と左核の原始性から $C_y=e_3$ とでき，中央への持ち上げは $(0,0,e_1)$ となる．
+第一拡大行の中央成分は $-e_2$ で，これを指定評価で生じる $K$ 側のベクトルは
+$-e_3$ に $\mathbb C e_1$ を加えたものである．
+最下段の第一拡大行の値は $S$ を法として $E_y e_1$ である．
+実際，$F$ 自身の作用は $\operatorname{im}M$ に入り，$G$ の二項は相殺する．
+$G_z$ と $E_z e_1$ は $S$ に入るため，$E_y e_1+E_z e_3\in S$ が従う．
+従って $H=E(t)t$ を $S$ で割って $x=0$ に制限すると，
+$z^2,zy$ の二係数が零であり，二成分は $y^2$ の倍数である．
+右核恒等式を $S$ で割ると $V=-xH$ となるため，
+$V$ の非零定数結合が $x^2$ で割れ，六次元張りに反する．
+従って $\ell(p)\ne0$ であり，指定評価の残余階数一を $\ell(p)$ が占めるので $R=0$ である．
+
+次に第一の一次因子が商で $R\ne0$ とする．
+指定評価の階数加法から $\ell(p)=0$ である．
+転置して対角の第一連結を考えると $f(1)=0$ および
+$\operatorname{im} f(M^{\mathsf T})\subset\operatorname{im}R^{\mathsf T}$ を得る．
+従って $f(0)=0$，$f'(0)\ne0$ で，
+$\operatorname{im}M^{\mathsf T}\subset\operatorname{im}R^{\mathsf T}$ となる．
+これは $\ker R\subset\ker M$ に等しい．
+
+最後に第一の一次因子が商で $R=0$ とする．
+転置後の商 $F^{\mathsf T}$ の第一連結により $f(M^{\mathsf T})=0$ である．
+$M\ne0$，$M^2=0$ だから第一拡大行は $(0,0,1)$ に正規化できる．
+$\ell(p)\ne0$ なら，指定評価階数三から $K,F$ の始点への制限は階数二である．
+$\ell(p)=0$ なら，$\ell=x+y$ の縮約核への転置後の第一拡大行の値は非零で，
+転置後の指定像は $\ell$ の終点を含むため，同じ制限が階数二となる．
+従って $E_z e_1=0$ である．
+
+$E_x=0$ とし，転置した商の縮約核 $(0,a,M^{\mathsf T}a)$ を中央に持ち上げる．
+中央への寄与は $K$ の縮約で $(E_y^{\mathsf T}a,E_z^{\mathsf T}M^{\mathsf T}a,-E_z^{\mathsf T}a)$
+となる持ち上げである．標準交代の縮約を解くと，その $y$ 成分の第二座標は
+$-(E_z^{\mathsf T}M^{\mathsf T}a)_3$ となる．
+従って第一拡大行の中央第一成分は
+$(E_z^{\mathsf T}M^{\mathsf T}a)_3+(E_y^{\mathsf T}M^{\mathsf T}a)_1$ である．
+指定像の同成分は $E_z e_1=0$ により零であるから，
+$M(E_y e_1+E_z e_3)=0$ を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
