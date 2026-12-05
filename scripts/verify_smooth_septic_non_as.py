@@ -1292,6 +1292,35 @@ def check_four_four_tangent_first_row():
     return len(cases)
 
 
+def check_four_four_mixed_obstruction():
+    """Check the dual rows and the residual on third-coordinate extensions."""
+    x, y, z, m = sp.symbols("x y z m")
+    e1, e2, e3 = (sp.eye(3)[i,:] for i in range(3))
+    zero_row = sp.zeros(1,3)
+    cases = (
+        (1,m,0,-m,1,e1+m*e2,zero_row,e3,m*e3),
+        (1,m,m*m,-2*m,1,e1,-m*e1,e3,m*e3),
+        (0,1,1,0,0,e1,zero_row,zero_row,e3),
+        (0,1,0,1,0,e2,zero_row,zero_row,-e3),
+    )
+    for ell,slope,a,b,c,xi,h0,h1,h2 in cases:
+        net = sp.Matrix([[-y,x,0,0], [0,-y,0,x],
+                         [-ell*z,-slope*z,ell*x+slope*y,0]])
+        p, first, second = (net.diff(t) for t in (z,x,y))
+        zero = sp.zeros(3,4)
+        contraction = sp.BlockMatrix(
+            [[zero,second,-first], [-second,zero,p], [first,-p,zero]]).as_explicit()
+        phi = sp.Matrix.hstack(zero_row,-e2,e1)
+        assert (phi*contraction).is_zero_matrix
+        h = sp.Matrix.hstack(h0,h1,h2)
+        row = sp.Matrix.hstack(sp.zeros(1,4),xi*(a*first+b*second),c*xi*second)
+        assert (h*contraction-row).applyfunc(sp.expand).is_zero_matrix
+        assert (xi*p).is_zero_matrix
+        assert h0[2] == 0
+        assert h1[2] == 1 or h2[2] in (1,-1)
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1396,6 +1425,7 @@ def main(rational=False):
         'three_five_quotient_first_row_charts_Q': check_three_five_quotient_first_row(),
         'four_span_quadratic_syzygy_contraction_ranks_Q': check_four_span_quadratic_nets(),
         'four_four_tangent_first_row_charts_Q': check_four_four_tangent_first_row(),
+        'four_four_mixed_obstruction_cases_Q': check_four_four_mixed_obstruction(),
         'AS': False,
     }, indent=2))
 
