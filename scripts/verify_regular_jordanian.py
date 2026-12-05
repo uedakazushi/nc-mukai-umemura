@@ -46,10 +46,15 @@ def normalise(beta,e,h,f):
     return beta,b
 
 
+def tangent_first_arrows(pencil, extension):
+    middle = sp.Matrix([[0, 1], [1, 0]])
+    return [sp.diag(sp.diag(1, 0), sp.eye(2)), sp.diag(middle, pencil),
+            sp.diag(0, 1).row_join(extension).col_join(sp.zeros(2, 4))]
+
+
 def check_tangent_first_lifts():
     """Check the nilpotent lifts in both tangent-dominant first-net forms."""
     parameter = sp.symbols('lambda_tangent')
-    factors = [sp.diag(1, 0), sp.Matrix([[0, 1], [1, 0]]), sp.diag(0, 1)]
     variants = [
         (sp.zeros(2), sp.eye(2),
          [[0, 0, 0, -2], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 3, 0]],
@@ -59,8 +64,7 @@ def check_tangent_first_lifts():
          [[0, -1, -2, 0], [0, 0, 0, -2*parameter-2], [0, 0, 0, 3*parameter+2], [0, 0, 0, 0]]),
     ]
     for pencil, extension, target_rows, source_rows in variants:
-        arrows = [sp.diag(factors[0], sp.eye(2)), sp.diag(factors[1], pencil),
-                  factors[2].row_join(extension).col_join(sp.zeros(2, 4))]
+        arrows = tangent_first_arrows(pencil, extension)
         target, source = sp.Matrix(target_rows), sp.Matrix(source_rows)
         for arrow, derivative in zip(arrows, [arrows[1], 2*arrows[2], sp.zeros(4)]):
             assert (target*arrow-arrow*source-derivative).applyfunc(sp.expand) == sp.zeros(4)
@@ -79,8 +83,54 @@ def check_tangent_first_lifts():
     assert sp.gcd(source[1, 3], source[2, 3]) == 1
 
 
+def check_tangent_small_factors():
+    """Verify the rank cases without sampling either parameter."""
+    x, y, z, a, lam = sp.symbols('x y z a lambda_tangent')
+    fat = sp.Matrix([[z, 0], [-y, z], [0, -y]])
+    curve = sp.Matrix([[z, 0], [a*y, z], [-x, -y]])
+    line = sp.Matrix([[x, y], [z, 0], [0, z]])
+    split = tangent_first_arrows(sp.zeros(2), sp.eye(2))
+    nonsplit = tangent_first_arrows(sp.Matrix([[0, 1], [0, 0]]),
+                                    sp.Matrix([[0, lam], [1, 0]]))
+
+    def contraction(arrows, factor):
+        return sum((sp.kronecker_product(n, factor.diff(variable))
+                    for n, variable in zip(arrows, (x, y, z))),
+                   sp.zeros(4 * factor.rows, 4 * factor.cols))
+
+    def rank_minor(matrix):
+        columns = matrix.rref()[1]
+        rows = matrix[:, list(columns)].T.rref()[1]
+        return len(columns), sp.factor(matrix.extract(rows, columns).det())
+
+    for arrows, ranks in [(split, [4, 6, 6]), (nonsplit, [6, 6, 6])]:
+        for factor, expected in zip((fat, curve, line), ranks):
+            assert rank_minor(contraction(arrows, factor.T))[0] == expected
+
+    assert rank_minor(contraction(split, fat)) == (6, 1)
+    assert rank_minor(contraction(split, line)) == (7, 1)
+    split_curve = contraction(split, curve)
+    assert rank_minor(split_curve) == (7, a-1)
+    assert rank_minor(split_curve.subs(a, 1))[0] == 7
+
+    nonsplit_fat = contraction(nonsplit, fat)
+    assert rank_minor(nonsplit_fat) == (7, lam)
+    assert rank_minor(nonsplit_fat.subs(lam, 0))[0] == 7
+    nonsplit_line = contraction(nonsplit, line)
+    assert rank_minor(nonsplit_line) == (7, lam**2)
+    assert rank_minor(nonsplit_line.subs(lam, 0))[0] == 6
+    nonsplit_curve = contraction(nonsplit, curve)
+    assert rank_minor(nonsplit_curve) == (7, lam*(a-1)*(a+lam))
+    assert rank_minor(nonsplit_curve.subs(a, 1)) == (7, lam*(lam+1))
+    assert rank_minor(nonsplit_curve.subs(lam, 0)) == (7, -a**2*(a-1))
+    assert rank_minor(nonsplit_curve.subs({a: 1, lam: 0}))[0] == 7
+    assert rank_minor(nonsplit_curve.subs(a, -lam)) == (6, -lam**2*(lam+1))
+    assert rank_minor(nonsplit_curve.subs({a: 1, lam: -1}))[0] == 6
+
+
 def main(repo_root):
     check_tangent_first_lifts()
+    check_tangent_small_factors()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -187,6 +237,7 @@ def main(repo_root):
         'dual_discriminant_conics_checked':True,
         'tangent_dominant_first_net_checked':True,
         'tangent_dominant_nilpotent_lifts_checked':True,
+        'tangent_dominant_small_factors_checked':True,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

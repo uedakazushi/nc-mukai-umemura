@@ -1238,6 +1238,69 @@ $X_A N_b-N_bX_R=N_{D_B b}$ を解けばその Jordan 型が得られる．
 \texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
 \end{remark}
 
+\begin{proposition}[$L^2Q$ 型での不安定第二 net の最小因子]
+\label{loc:jordanian-tangent-no-three}
+Proposition~\ref{loc:jordanian-tangent-first-normal-form} のように，
+第一 net の安定二次因子を部分とする向きに揃える．
+この向きで Jordanian AS 境界点の第二 net の最小 destabilizer $U_-$ は
+次元 $(3,2)$ ではない．従って
+Lemma~\ref{ptd:extremal} の $(c_-,c_+)$ は $(4,4),(4,5),(5,5)$ に限られる．
+
+$c_+=5$ なら，最大 destabilizer による商の次元は $(2,3)$ であり，
+その Borel 固定 net は次のいずれかである（係数は第二 net の平面座標）：
+\[
+ H_{\mathrm{fat}}=\begin{pmatrix}z&0\\-y&z\\0&-y\end{pmatrix},\quad
+ H_a=\begin{pmatrix}z&0\\ay&z\\-x&-y\end{pmatrix}\ (a\ne0),\quad
+ H_{\mathrm{line}}=\begin{pmatrix}x&y\\z&0\\0&z\end{pmatrix}.
+\]
+分裂商の第一標準形では $H_{\mathrm{fat}}$ を除く．非分裂商の第一標準形では
+$H_{\mathrm{line}}$ に対し $\lambda\ne0$，$H_a$ に対し $a+\lambda\ne0$ が必要である．
+\end{proposition}
+\begin{proof}
+最小 destabilizer と最大 destabilizer は一意なので Borel 群が保存する．
+最小 destabilizer が $(3,2)$ なら安定であり，その転置は安定な $(2,3)$ である．
+最大 destabilizer による商が $(2,3)$ の場合も安定である．
+転置は矢印空間の作用を変えない．また，第一標準形に揃える同時転置は
+両端の Schur 条件と末端接写像の階数を保つので，
+Theorem~\ref{ptd:rank-reduction} の階数条件を適用できる．
+
+安定な $(2,3)$ net を $3\times2$ の一次行列として，
+極大小行列式を考える．これらがすべて零なら，
+階数一以下の線型行列空間は共通核または共通像直線を持つので，安定性に反する．
+極大小行列式が共通の二次因子を持つ場合，その余因子は定数であり，
+三つの小行列式の比が定める左核の直線は一定となる．従って共通像は二次元以下であり，
+やはり安定性に反する．共通の一次因子がある場合，対応する射影直線は Borel 群で不変なので
+$z=0$ である．その上では階数一以下の pencil となり，
+共通核があればその直線の全矢印による像が一次元以下で矛盾する．
+従って共通像直線を持ち，その二つの係数行は独立である．
+残る矢印は共通像直線で割ると可逆でなければならない．
+そうでなければ source のある直線が全矢印で共通像直線に入るからである．
+以上から左右基底変更で $H_{\mathrm{line}}$ を得る．
+
+共通因子がない場合，Hilbert--Burch により階数低下は長さ三の非共線スキームで，
+その最小自由解消が元の行列を左右基底変更まで復元する．
+Borel 群に不変な有限スキームの台はその唯一の固定点 $[1:0:0]$ である．
+長さ三で埋込み次元が二なら極大 ideal の平方なので $H_{\mathrm{fat}}$ を得る．
+埋込み次元が一なら，接線は冪単群の接空間作用が保つ唯一の直線 $z=0$ である．
+実際，命題~\ref{loc:jordanian-tangent-first-normal-form} の冪零作用の双対は，
+$x=1$ の chart で線型部分が $(y,z)\mapsto(-2z,0)$ となる．
+従ってスキームは $z=a y^2$，$y^3=0$ で与えられ，非共線性から $a\ne0$ である．
+その三つの二次式 $(xz-ay^2,yz,z^2)$ の syzygy により $H_a$ が得られる．
+
+これら三つの行列と命題~\ref{loc:jordanian-tangent-first-normal-form} の
+第一 net との縮約を比較する．$H_{\mathrm{fat}}^{\mathsf T},H_a^{\mathsf T},
+H_{\mathrm{line}}^{\mathsf T}$ の縮約階数の上界は，分裂商でそれぞれ $4,6,6$，
+非分裂商で $6,6,6$ である．
+これらは有理函数体上の行簡約による上界なので，全てのパラメーター点で成立する．
+$H_{\mathrm{fat}},H_a,H_{\mathrm{line}}$ の側では，分裂商の階数は $6,7,7$，
+非分裂商は順に $7$，$7$（$a+\lambda=0$ のとき $6$），
+$7$（$\lambda=0$ のとき $6$）である．
+行簡約と例外値での小行列式は
+\texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
+Theorem~\ref{ptd:rank-reduction} は $U_-$ が $(3,2)$ または商が $(2,3)$ のとき
+その縮約階数が七であることを要求するので，結論が従う．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

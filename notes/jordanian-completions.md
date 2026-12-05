@@ -176,3 +176,9 @@ python3 scripts/verify_ga_schur.py --scan
 `loc:jordanian-tangent-first-normal-form`。第一netはSchurなので、同型な一次因子Sを部分と商の両端に持てない。転置を許せば安定二次因子Tを部分とし、商PはS²かSの非分裂自己拡大。Borel作用でExt¹(S,S)・Ext¹(S,T)の不変直線は各一つ。P=S²ならExt¹(S,T)への二列が基底でなければSchur性に反し、一型になる。非分裂P=(I₂,J₂,0)ならsocleへの制限が非零の不変直線に入り、余る重み−1の成分はPの単冪自己同型で消す。重み−2の上三角成分を標準化すると、第三矢印だけにE=[[0,λ],[1,0]]が残る。λは固定矢印基底の同型不変量。いずれもBorel不変なSchur第一netだがAS completionは主張しない。
 
 `loc:jordanian-tangent-block-test`。第二netの部分や商γ=(X,Y,Z)に対し、縮約は対角[[X,Y],[Y,Z]]、I₂⊗X+J⊗Yと、上三角E⊗Zから計算できる。三不安定型のrank7/13、10/10、13/7をこの式とconnecting mapで検査する。Gaのtraceless liftについて、分裂商の(A,R)型は(J₄,J₃+J₁)。非分裂商ではAはλ=−1でJ₃+J₁、他はJ₄。Rはλ=−1/2でJ₂+J₂、他はJ₃+J₁。明示liftの恒等式は `verify_regular_jordanian.py` でλを変数のまま検算できる。
+
+### 最小不安定化部分 (3,2) の排除
+
+`loc:jordanian-tangent-no-three`。向きをTが部分となるように揃えると、第二netの最小destabilizerと最大destabilizerは一意性からBorel固定。安定(2,3)の極大小行列式に共通因子がなければ、長さ三非共線のHilbert–Burch点スキームがBorelの唯一固定点に支持される。極大idealの平方または固定接線に接するz=a y², y³=0（a≠0）。共通因子があれば、安定性と共通核・共通像のpencilにより共通固定直線z=0を持つ一型だけである。
+
+これらの行列を転置した(3,2)と、第一netの二標準形の縮約は全パラメータでrank≤6。末端gateが要求するrank7と矛盾するため最小のc₋=3を除外する。最大側c₊=5の商(2,3)では、分裂商の場合は極大ideal平方型を除外。非分裂商の場合は直線型でλ≠0、曲線型でa+λ≠0が必要。上界は函数体での行簡約、下界は小行列式とその零になる座標の分岐を `verify_regular_jordanian.py` で確認する。λ、aの有限標本のみから一般化していない。

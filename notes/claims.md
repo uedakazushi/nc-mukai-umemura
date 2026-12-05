@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.36 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.37 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -39,6 +39,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | Jordanian境界の滑らかな二重conicの認識 | `loc:jordanian-boundary-smooth-double` | 矢印の印付きconicと接線平方の極限を既知の量子化族のt→0と照合し、第一netの半安定商の分離性とMU固定fiber一意性を適用。第一detが滑らかな平方ならMU、第二detのLQ³型は排除。 |
 | Jordanian境界の接線平方が支配する場合 | `loc:jordanian-boundary-tangent-dominant` | 第二L⁵Qは排除。第一L²Qなら第二netは不安定・det≡0。第一のS同値類は安定二次因子と同型一次因子二つ。反対側の一矢印だけが可逆な極限と半安定商を用いる。 |
 | Jordanian L²Q のBorel第一net標準形 | `loc:jordanian-tangent-first-normal-form`, `loc:jordanian-tangent-block-test` | 転置を許せば分裂商の一型および非分裂商の一変数族。Ga持上げのJordan型と例外パラメータを決定し、不安定第二netの部分・商について小blockの階数式を得た。AS completionの有無は未判定。 |
+| Jordanian L²Q の不安定第二netの小因子 | `loc:jordanian-tangent-no-three` | 第一netの向きを揃えると最小destabilizer (3,2)は縮約階数不足で排除。最大商(2,3)のBorel固定三形を分類し、第一netの型とパラメータでさらに制限。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得る。存在の幾何入力は既知で、全域一意性と始点商の同型はK3剛性認識による。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
 | MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
