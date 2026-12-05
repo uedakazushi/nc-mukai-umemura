@@ -2326,6 +2326,37 @@ def check_rank_three_higher_system_left_quadratic():
     return 2
 
 
+def check_rank_three_cubic_system_projection():
+    """Check rank and admissible relation lines in the abstract eight-row net."""
+    x, y, z, u, v, w = sp.symbols('x y z u v w')
+    left, right = (x, y, z), (u, v, w)
+
+    def monomials(degree):
+        return [(i, j, degree-i-j) for i in range(degree+1) for j in range(degree-i+1)]
+
+    forms = ((u*v, -x*u**2+y*v**2), (u**2, y*u*v+x*v**2))
+    for index, (P, h0) in enumerate(forms):
+        arrows = []
+        for i, j in ((1, 2), (2, 0), (0, 1)):
+            determinant_coefficient = left[i]*right[j]-left[j]*right[i]
+            linear_rows = sp.Poly(P*determinant_coefficient, *left, *right)
+            quadratic_rows = sp.Poly(h0*determinant_coefficient, *left, *right)
+            arrows.append(sp.Matrix(3, 10, lambda a, b: linear_rows.coeff_monomial(
+                monomials(1)[a]+monomials(3)[b])).col_join(
+                sp.Matrix(5, 10, lambda a, b: quadratic_rows.coeff_monomial(
+                    monomials(2)[a+1]+monomials(3)[b]))))
+        X, Y, B = arrows
+        zero = sp.zeros(8, 10)
+        contraction = sp.BlockMatrix([[zero, B, -Y], [-B, zero, X], [Y, -X, zero]]).as_explicit()
+        assert contraction.rank() == 20
+        target = sp.Matrix.vstack(*(v.T for v in contraction.T.nullspace()))
+        coordinates = sp.symbols('r:8')
+        relation = sp.kronecker_product(sp.eye(3), sp.Matrix(coordinates))
+        constraints = sp.linear_eq_to_matrix(list(target*relation), coordinates)[0]
+        assert constraints.nullspace() == [sp.eye(8)[:, 6+index]]
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2457,6 +2488,7 @@ def main(rational=False):
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
+        'rank_three_cubic_system_projection_Q': check_rank_three_cubic_system_projection(),
         'AS': False,
     }, indent=2))
 

@@ -10580,6 +10580,63 @@ $P(x,y)Q(u,v)-P(u,v)(uQ_1(x,y)+vQ_2(x,y))$ を $\Delta$ で割れば
 最後に $a\ge d\ge3$，$b\ge3$，$a+b\le6$ より $a=b=d=3$ を得る．
 \end{proof}
 
+\begin{theorem}[指定双対係数階数三の右側高次系を全排除]
+\label{sep:both-zero-marked-rank-three-rank-three-higher-right-system-excluded}
+定理~\ref{sep:both-zero-marked-rank-three-rank-three-higher-right-system} の
+右係数系の次数は，共通因子を除くと二である．
+\end{theorem}
+\begin{proof}
+前定理により，右側の高次系では両原始核が三次で，右係数系は共通因子のない三次系である．
+右係数の三次元空間に一次式を掛ける写像は，六次元から五次元への写像なので，
+非零一次 syzygy がある．前定理と同じ基底変更で右係数を $(uP,vP,Q)$ とし，
+$P,Q$ は互いに素，次数は二と三である．
+$Q=uQ_1+vQ_2$ と書くと，左側の三次 syzygy は
+\[
+ J(x,y,z)(-y,x,0)+A(x,y,z)(-Q_1(x,y),-Q_2(x,y),P(x,y))
+\]
+となる．実際，第三成分は $P$ で割れ，第二項を引けば残りは $(-y,x,0)$ の倍数である．
+ここで $A$ は非零一次式，$J$ は二次式で，$h$ の指定方向次数が高々一なので
+$A,J$ の $z$ 次数も高々一である．
+前定理と同じ二変数での正規化により，
+\[
+ h=J(q)P(r)+A(q)h_0(q,r),\qquad
+ (P,h_0)=(uv,-xu^2+yv^2)\quad\text{または}\quad(u^2,yuv+xv^2)
+\]
+を得る．
+
+まず $A$ が $J$ を割らない場合を考える．
+左係数を $J(z,y,x)$ と $A(yz,y^2,xz,xy,x^2)$ に対応する八個の形式として扱い，
+一旦それらを独立とみなした係数縮約を $\widetilde\kappa$ とする．
+これは $P\det(q,r,t)$ と $h_0\det(q,r,t)$ の係数行列を縦に連結した部分の縮約である．
+実際の八形式の間の関係は一次元で，その係数ベクトル $r$ は最初の三座標で非零である．
+実際，$J\ell=A R$（$\ell$ 一次，$R$ は $z^2$ を含まない二次式）なら，
+$A\nmid J$ より $\ell$ は $A$ の倍であり，残る $R$ は $J$ の倍である．
+従って実際の縮約は $\widetilde\kappa$ の出力を
+$\mathbb C^3\otimes\langle r\rangle$ で割ったものになる．
+
+二つの標準形とも $\widetilde\kappa$ の階数は二十である．
+また $\mathbb C^3\otimes\langle r\rangle\subset\operatorname{im}\widetilde\kappa$
+の条件は，第一型では $r$ が八座標の第七方向に，第二型では第八方向に
+比例することである（再現スクリプト参照）．
+これは $\widetilde\kappa$ の左核を，$r$ を各矢印位置に置いた三つの列に適用して得る線型条件である．
+いずれの方向も最初の三座標が零なので，実際の関係 $r$ はこの条件を満たさない．
+従って商で失う階数は高々二であり，実際の係数縮約階数は十八以上となる．
+これは第二縮約の上界十七に反する．
+
+従って $J=A\ell$ となる．$\ell$ が $z$ に依存するなら，前定理の二つの標準形と同様に
+$h/A=zP+h_0$ と取れる．その係数部分は両側六次元で縮約階数十七である．
+しかし $A$ は非定数なので，原始性により左核の張りは七次元である．
+右の張りも七次元なら，係数恒等式から七次の第二 net に共通余核が生じる．
+右の張りが六次元なら，第七行は最初の六列上で零であり，第七列に非零一次式を持つ．
+その縮約階数二を加えると十九以上となり矛盾する．
+
+最後に $\ell$ が二変数一次式なら，$A$ を除いた $\Delta h$ は左で二変数二次系である．
+係数階数三からこの系は二次式全体で，共通因子がない．
+転置して右側二次系を適用でき，六行型は定理~\ref{sep:both-zero-marked-rank-three-rank-three-quadratic-system-six-rows-excluded}
+により排除されている．五行型なら命題~\ref{sep:both-zero-marked-rank-three-rank-three-quadratic-system-five-rows}
+の表示から，共通因子を除いた左右双次数はともに二となり，右側高次系に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
