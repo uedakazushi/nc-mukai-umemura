@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.18 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.19 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -59,6 +59,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 定階数六の外の判別七次曲線 | [completion_extensions.md](completion_extensions.md) §11 | 既知Jordanianのdetは直線と三conicの積。滑らかなdet βを持つ別の固定βでは二次元の非AS polystable族があり、指定点のκrank20・Petri rank17・End次元3を厳密検算。射影rank条件だけからの排除の障害であり、新しいAS対象ではない。 |
 | smooth septicの小さい半安定分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded` | 安定二次因子のκrank≥8、等号の両巡回標準形から一次因子との階数保存拡大が両方向で零。1⁴とSchurな2+1+1を全排除。Γ Ext¹=kerμと反復拡大でp=qも扱う。2+2と安定N4は未解決。 |
 | smooth septicの3+1始点必要条件 | `sep:three-one-initial` | 一次因子は曲線上、安定三次因子はκrank14。各拡大方向のμ（3→7）はrank2で、曲線上のrank≤2退化スキームの被約孤立点が必要。末端・全排除は未判定。 |
+| smooth septicの3+1における特異三次因子の排除と商net | `sep:singular-three-excluded`, `sep:three-one-quotient-net` | det T≡0の安定三次因子は交代標準形となり、κrank≥15。残るrank14ではμのrank≤2退化スキームは(6,5)商netのκrank≤10と同じ。逆方向は転置で計算。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

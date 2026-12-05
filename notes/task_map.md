@@ -1,11 +1,11 @@
 # 課題別入口
 
-2026-12-05 / 数学 v0.18・構成 v1。通常は一行だけ選ぶ。定理ラベルで該当範囲を検索し、必要な依存結果を追う。詳細は [主張索引](claims.md) で個別検索。課題は現在の状態へ置換する。
+2026-12-05 / 数学 v0.19・構成 v1。通常は一行だけ選ぶ。定理ラベルで該当範囲を検索し、必要な依存結果を追う。詳細は [主張索引](claims.md) で個別検索。課題は現在の状態へ置換する。
 
 | 課題 | 最初に読む範囲（主稿は papers/sections/） | 検査・終了条件 |
 | --- | --- | --- |
 | A：閉残余（最優先） | [local-poisson.tex](../papers/sections/local-poisson.tex) `loc:known-locus-open`, `loc:residual-generic-reduction`；[recognition.tex](../papers/sections/recognition.tex) `rec:initial-schur-tangent`, `rec:terminal-gate`；[枠組みノート](classification_framework.md) の閉残余節 | 両端gateを保った成分・層の一般点を表示し、失敗段または新AS族を決定 |
-| A1：smooth septicの2+2、3+1、安定N4 | [completion-compactification.tex](../papers/sections/completion-compactification.tex) `sep:rank-eight-normal-form`–`sep:three-one-initial`；[拡大ノート§11](completion_extensions.md) | 小因子のrankとconnecting map、始点Ext²/末端Petri。1⁴とSchurな2+1+1は排除済み。3+1はrank14と曲線上μの被約孤立退化点に帰着。[検算](../scripts/verify_smooth_septic_non_as.py) |
+| A1：smooth septicの2+2、3+1、安定N4 | [completion-compactification.tex](../papers/sections/completion-compactification.tex) `sep:rank-eight-normal-form`–`sep:three-one-quotient-net`；[拡大ノート§11](completion_extensions.md) | 小因子のrankとconnecting map、始点Ext²/末端Petri。1⁴とSchurな2+1+1は排除済み。3+1は可逆な矢印の線型結合を持つrank14の三次因子と曲線上の(6,5)商netの被約孤立退化点に帰着。[検算](../scripts/verify_smooth_septic_non_as.py) |
 | B：Jordanian境界 | [local-poisson.tex](../papers/sections/local-poisson.tex) `loc:jordanian-boundary-symmetry`；[Jordanianノート](jordanian-completions.md) | HH¹≥2のstabilizerを分類し、AS境界がMUのみか判定。[既知判別式](../scripts/verify_regular_jordanian.py) |
 | C：特異な定階数6 | [classical-net.tex](../papers/sections/classical-net.tex) `cnb:singular-conormal-rank`, `cnb:degenerate-hessian`；[completion-compactification.tex](../papers/sections/completion-compactification.tex) `rev:strict-first-partitions`, `rev:two-two-extension-condition`；[拡大§10](completion_extensions.md)・[apolar幾何§10](apolar_geometry.md) | 2+2のμ、3+1のrank≤14、安定N4の剛性。Picard/Weil因子と特異点。[Hessian例](../scripts/verify_singular_beta_hessian.py) |
 | D：他の判別型・不安定第二net | [completion-petri.tex](../papers/sections/completion-petri.tex) `ptd:three-types`, `ptd:rank-reduction`；[拡大§1–8](completion_extensions.md) | det≡0でrank低下、不安定三型、中央m≤2、末端Petri・逆Serre。特異/非被約な非零detも別層 |

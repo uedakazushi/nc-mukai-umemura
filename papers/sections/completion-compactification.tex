@@ -2357,6 +2357,86 @@ $\operatorname{rank}\mu_p=2$ を得る．この階数二の点の近くでは可
 曲線が滑らかなので，接空間零と被約孤立点であることは同値である．
 \end{proof}
 
-この必要条件の下でも，階数十四の安定 $T$ の全域と両方向の退化閉部分スキーム，
-さらに末端検査の判定は残る．$2+2$ と安定な $(4,4)$ も未判定であり，
-滑らかな七次判別曲線を持つ AS 対象の不存在は未証明である．
+\begin{proposition}[滑らかな七次判別曲線における特異三次因子の排除]
+\label{sep:singular-three-excluded}
+$\det\beta$ が滑らかな七次曲線を定め，$T$ が安定な次元 $(3,3)$ の
+第一 net であるとする．$\det T\equiv0$ なら $\operatorname{rank}\kappa_{T,\beta}\ge15$ である．
+従って Proposition~\ref{sep:three-one-initial} の三次因子は可逆な矢印の線型結合を持つ．
+\end{proposition}
+
+\begin{proof}
+まず $T$ の矢印空間に階数一の行列 $D$ があると仮定する．
+$H=\ker D$，$L=\operatorname{im}D$ と置き，$D$ を残りの二矢印 $E_1,E_2$ と
+ともに矢印の基底に選ぶ．ここで矢印は互いに独立とは限らない．
+$\det(zD+xE_1+yE_2)$ の $z$ の係数は，非零定数倍を除き，
+$H\to A_T/L$ に誘導される二次 pencil の行列式であり，恒等的に零である．
+二対二の特異 pencil は共通核直線または共通像直線を持つ．実際，独立な二つの
+階数一行列 $u\alpha,v\gamma$ について，$u,v$ と $\alpha,\gamma$ がともに
+独立なら和は可逆である．pencil の像空間が一次元以下のときも結論は成り立つ．
+共通核の場合は $H$ の直線が全矢印で $L$ に入り，共通像の場合は
+$H$ が全矢印でその像直線の逆像である二次元空間に入る．
+どちらも安定性に反する．
+
+従って矢印空間の全非零元は階数二である．次元一以下では安定性に反する．
+次元二では Lemma~\ref{rev:three-matrix-spaces} の三型のうち，共通像型と共通核型は
+それぞれ真の共通像と非零共通核を持つ．中間型では source の最初の二座標からなる
+平面が target の第一座標直線に入る．これらも安定性に反する．
+次元三の場合は同補題により標準の交代三次 net である．
+
+この交代標準形では，$\beta$ の可逆な線型結合を選んでから，
+交代三次行列空間における基底変換を合同変換で実現できる．実際，
+三次元の外積二乗表現は $g\mapsto\det(g)g^{-\mathsf T}$ と同型であり，
+$\mathbb C$ 上で全射である．第二 net の左基底変更も用いて
+$\beta=(I,X,Y)$ とすると，縮約は符号と block の順序を選んで
+\[
+ \begin{pmatrix}0&Y&-X\\-Y&0&I\\X&-I&0\end{pmatrix}
+\]
+となる．右下の可逆な十四次 block を消去すると，階数は
+$14+\operatorname{rank}(XY-YX)$ である．$X,Y$ が可換なら共通固有ベクトルがある．
+その直線は $I,X,Y$ の共通不変直線となり，$\det\beta$ が分解するので，
+滑らかな七次曲線の既約性に反する．よって縮約階数は十五以上である．
+\end{proof}
+
+\begin{corollary}[一次因子との拡大を計算する商 net]
+\label{sep:three-one-quotient-net}
+Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
+$\operatorname{rank}\kappa_T=14$ とする．$D=\ker\beta(p)$，
+$L=\sum_b\beta_b(D)$ と置く．$\dim L=2$ であり，誘導 net
+$\bar\beta_b:C_0/D\to F_0/L$ は次元 $(6,5)$ であり，重み $6f-5c$ で安定である．
+$U=T$，$V'=S_p$ の拡大方向では
+\[
+ \operatorname{rank}\mu_p=\operatorname{rank}\kappa_{T,\bar\beta}-8.
+\]
+さらに，曲線上の $\operatorname{rank}\mu\le2$ スキームと
+$\operatorname{rank}\kappa_{T,\bar\beta}\le10$ スキームは一致する．
+逆方向には $T^{\mathsf T},\beta^{\mathsf T}$ に同じ構成を適用する．
+\end{corollary}
+\begin{proof}
+$D$ は一次元で，$p$ が $\beta_b|_D$ の一次関係を与えるため $\dim L\le2$ である．
+$\beta$ の安定性から $\dim L>1$ である．商 net の部分表現の次元を
+$(c,f)$ とすると，引き戻しは $\beta$ の次元 $(c+1,f+2)$ の部分表現である．
+$c\le5$ なら安定性から $f+2>c+1$，従って $f\ge c$ であり，
+非零部分表現に対して $6f-5c>0$ となる．$c=6$ なら
+$\beta$ の全矢印の像が $F_0$ を張るため $f=5$ である．
+これで商 net の安定性が従う．非零 $k\in D$ を選ぶと，
+拡大の off-diagonal 列 $(a_b)$ は $\sum_b a_b\otimes\beta_b k$ を通じて
+$A_T\otimes L$ 全体を掃く．その $\operatorname{coker}\kappa_T$ への像が
+$\mu_p$ の像である．曲線上局所的に $k$ を選び，写像
+$A_T^{\oplus3}\to A_T\otimes L$ の核と
+$A_T^{\oplus3}\to\operatorname{Ext}^1_{\mathrm{Kr}_3}(S_p,T)$ の核を
+それぞれ局所分裂で除くと，$\mu$ と
+$A_T\otimes L\to\operatorname{coker}\kappa_T$ の小行列式イデアルは一致する．
+
+結合行列 $[\kappa_T,\,A_T\otimes L\hookrightarrow A_T\otimes F_0]$ で
+$\kappa_T$ の十四次 block を消去すれば，残余行列は後者の写像となる．
+一方，包含の六次 block を消去すれば，残余行列は $\kappa_T$ を
+$A_T\otimes(F_0/L)$ へ射影したものである．これは $R_T\otimes D$ を殺すので，
+局所分裂でその零列を除くと $\kappa_{T,\bar\beta}$ が得られる．
+よって階数の差は $14-6=8$ であり，両方の小行列式イデアルは
+結合行列の十七次小行列式イデアルに等しい．転置は拡大方向を交換する．
+\end{proof}
+
+残る $3+1$ 型では可逆な矢印の線型結合を持つ安定 $T$ の階数十四の
+locus と，両方向の商 net の退化閉部分スキームを調べる必要がある．
+末端検査，$2+2$ と安定な $(4,4)$ の判定，および滑らかな七次判別曲線を持つ
+AS 対象の不存在は未証明である．
