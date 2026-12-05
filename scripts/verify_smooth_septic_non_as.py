@@ -513,6 +513,35 @@ def check_skew_three_one_terminal_weights():
     return totals
 
 
+def check_singular_skew_factor_border_ranks():
+    """Check the border lower bound for rectangular kernel and cokernel blocks."""
+    size = 7
+    zero = sp.zeros(size)
+    rng = Random(45)
+    checks = {}
+    for evaluation_rank in (5, 6):
+        b = sp.diag(sp.eye(evaluation_rank), sp.zeros(size-evaluation_rank))
+        x, y = [sp.Matrix(size, size, lambda i, j: rng.randrange(-3, 4))
+                for _ in range(2)]
+        x[evaluation_rank:, evaluation_rank:] = sp.zeros(size-evaluation_rank)
+        y[evaluation_rank:, evaluation_rank:] = sp.zeros(size-evaluation_rank)
+        contraction = sp.BlockMatrix([[zero, y, -x], [-y, zero, b], [x, -b, zero]]).as_explicit()
+        right = y[:, evaluation_rank:].row_join(-x[:, evaluation_rank:])
+        left = (-y[evaluation_rank:, :]).col_join(x[evaluation_rank:, :])
+        pivot = list(range(size, size+evaluation_rank)) + list(range(2*size, 2*size+evaluation_rank))
+        remain = [i for i in range(3*size) if i not in pivot]
+        residual = contraction.extract(remain, remain) - (
+            contraction.extract(remain, pivot) * contraction.extract(pivot, pivot).inv()
+            * contraction.extract(pivot, remain)
+        )
+        assert residual[:size, size:] == right
+        assert residual[size:, :size] == left
+        assert residual[size:, size:].is_zero_matrix
+        assert rank(contraction) >= 2*evaluation_rank + rank(right) + rank(left)
+        checks[evaluation_rank] = [rank(right), rank(left), rank(contraction)]
+    return checks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -588,6 +617,7 @@ def main(rational=False):
         'skew_three_one_shear_checked': check_skew_three_one_shear(),
         'skew_three_one_graded_block_ranks_Q': check_skew_three_one_graded_blocks(),
         'skew_three_one_terminal_weight_counts': check_skew_three_one_terminal_weights(),
+        'singular_skew_factor_borders_Q': check_singular_skew_factor_border_ranks(),
         'AS': False,
     }, indent=2))
 
