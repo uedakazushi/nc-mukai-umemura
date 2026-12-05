@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.138 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.139 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -238,6 +238,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四・六張りの両二次核で六次元側の正則因子 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic` | 六次元側はスカラーまたは共通像を持つ二つの独立階数一矢印。後者では第一一次因子は部分、二根は相異なる。 |
 | 四・六張りの両二次核で第一の一次因子の向きを限定 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic-nonscalar` | 第一連結の中央成分を指定評価で消す条件から、非スカラー型と第一一次因子が部分のスカラー型を排除。 |
 | 一次外積で四・六張りの両二次核を排除 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-quadratic-excluded` | 商向きのスカラー型では縮約の持ち上げから非対角を一意に正規化でき、末端 Petri 階数は39。 |
+| 四・六張りの三次核側の外側因子 | `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic` | 外積二次式が相異二因子なら二重スカラーと単純スカラー、平方なら階数一以下の平方零束を伴う単一スカラー。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
