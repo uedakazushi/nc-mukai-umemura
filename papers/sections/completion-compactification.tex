@@ -13979,6 +13979,74 @@ $\operatorname{Gr}(2,4)$ で右辺の三つの単項式の次数はそれぞれ 
 これは第五 Chern 類の消滅に反する．
 \end{proof}
 
+\begin{proposition}[小旗上の核支持と零次元退化の長さ]
+\label{sep:septic-small-flag-degeneracy-length}
+滑らかな七次判別曲線を持つ第二 net $\beta$ は $(2,3)$ 旗を持たず，
+安定四次第一 net $N$ は $\rank\kappa_{N,\beta}=20$ を満たすとする．
+定理~\ref{sep:septic-small-flag-necessary} の記号で，
+$C_\beta\times\operatorname{Gr}(2,R)$ 上の
+$K_0\otimes\mathcal O\to\mathcal Q\boxtimes\mathcal U$
+の単射性が破れるスキームを $Z$ とする．
+その点に対応する非零核テンソルの第二側支持 $D$ は $(3,4)$ 旗の source であり，
+対応する $p\in C_\beta$ でこの旗の評価は階数を落とす．
+各 $(3,4)$ 旗の評価の階数低下スキームは長さ六である．
+
+さらに $(3,4)$ 旗が有限で，各旗の source $D$ で
+$\dim(K_0\cap(R\otimes D))\le1$ と仮定する．
+このとき $Z$ は零次元で，その長さは $2940$ である．
+従ってその台は高々「旗の個数の六倍」の点を持ち，
+旗が $490$ 個未満なら $Z$ は非被約である．
+\end{proposition}
+\begin{proof}
+命題~\ref{sep:stable-four-low-rank} により，$(2,3)$ 旗がないとき
+$K_0$ は階数二以下の非零テンソルを持たない．
+従って $Z$ の点 $(p,S)$ における非零核テンソルは階数三で，
+第二側支持 $D$ は $\ker\beta(p)$ を含む．
+第一側支持は超平面であり，定理~\ref{sep:generic-three-four-excluded} と同じ
+階数不等式から $\dim\beta(B\otimes D)$ は四または五である．
+
+この次元が五の場合を排除する．$H_D=(D,\beta(B\otimes D))$ は安定であり，
+$H_D$ から $\beta$ への非零射は source で単射である．
+これは定理~\ref{sep:generic-three-four-excluded} の傾きの議論と同じく，
+$(2,3)$ 旗がないことを使う．target での単射性はここでは不要である．
+$0\ne d\in D\cap\ker\beta(p)$ とすると，射の source 成分を $d$ に評価した値は
+一次元の $\ker\beta(p)$ に属する．この評価は単射なので，
+$\dim\operatorname{Hom}(H_D,\beta)=1$ となる．
+従って拡大複体の計算により復元した第一部分 net の縮約階数は二十である．
+定理~\ref{sep:septic-small-flag-necessary} の証明と同じく，
+$p\otimes d$ における追加列の条件から双対第一 net の $(1,1)$ 部分 net が生じ，
+安定性に反する．従って $D$ は $(3,4)$ 旗の source である．
+
+固定した $(3,4)$ 旗の評価は $\mathbb P^2$ 上の
+$3\mathcal O\to4\mathcal O(1)$ である．
+階数低下点は $C_\beta$ 上に限られ，非零の三次小行列式が
+既約七次曲線の全体で消えることはないため，階数低下スキームは有限である．
+階数は低下点でも二であり，Porteous 公式によりその長さは
+$c_2(4\mathcal O(1))=6$ となる．
+
+有限旗と各支持上の核の次元一以下を仮定すれば，
+固定 $D,p$ に対して非零核テンソルはスカラーを除き高々一つである．
+そのテンソルの $R\otimes\mathcal U_p$ への射影は階数二なので，
+$S$ はその第一側支持に一意に決まる．
+従って $Z$ は有限である．また $Z$ の点での核は一次元である．
+実際，核が二次元以上ならその射影直線の全テンソルは階数三で，
+第二側支持の写像は有限個の旗のうち一つに一定となり，
+同じ $D$ 上に二つの独立なテンソルがあることになる．
+
+この退化スキームの余次元は期待値の五に等しいので，
+その長さは Porteous 公式により $\int c_5(\mathcal Q\boxtimes\mathcal U)$ である．
+これは定理~\ref{sep:septic-small-flag-necessary} の計算では $140\deg\mathcal U$ であった．
+判別曲線上の完全列
+\[
+ 0\to\mathcal L(-1)\to 7\mathcal O_{C_\beta}(-1)
+   \xrightarrow{\beta}7\mathcal O_{C_\beta}\to L\to0
+\]
+で $L$ は余核直線束であり，平面上の解消
+$0\to7\mathcal O_{\mathbb P^2}(-1)\to7\mathcal O_{\mathbb P^2}\to i_*L\to0$
+から $\deg L=21$ である．従って $\deg\mathcal U=21$，
+長さは $2940$ となる．台の個数の上界は各旗の階数低下スキームの長さ六から従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
