@@ -11969,6 +11969,53 @@ $(0,0,0,1),(0,0,0,0),(0,0,1,0)$ とする．
 従って末端条件~\eqref{rec:terminal-gate} に反する．
 \end{proof}
 
+\begin{corollary}[四・六張りの平方因子型で非零指定矢印は二次元束に属する]
+\label{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-pencil}
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark} の
+商向きで $R\ne0$ なら，冪零係数の張りは二次元である．
+座標と基底を取り
+\[
+ F=xI_3+z e_1e_3^{\mathsf T}+y e_2e_3^{\mathsf T},\qquad \ell=x+y
+\]
+とできる．このとき $H=E(t)t$ の第三成分は $x$ を法として $y^2$ の非零定数倍である．
+\end{corollary}
+\begin{proof}
+系~\ref{sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-mark}
+により，$\ell(p)=0$ で $\ell$ は $x$ に比例せず，
+$\ker R\subset\ker M$ である．
+従って $\ell=x+y$，$R=e_1e_3^{\mathsf T}$ とし，
+冪零係数の張りが一次元なら $z$ に $y$ の倍数を加えて $M=0$ に取れる．
+二次元なら同じ変形と基底変更で $M=e_2e_3^{\mathsf T}$ に取れる．
+転置後の第一拡大行は $(0,-1,1)$ である．
+
+指定評価の対角階数の和は三であるから，
+元の向きで $E_z e_1\in\operatorname{im}R=\mathbb C e_1$ である．
+分裂変更で $E_x=0$ とする．
+$a$ を $\ker R^{\mathsf T}\cap\ker M^{\mathsf T}$ に属する標準基底ベクトルとし，
+$E_z^{\mathsf T}a=(0,l,n)^{\mathsf T}$，$E_y^{\mathsf T}a=(h,i,j)^{\mathsf T}$ と書く．
+転置した商の縮約核の元 $(0,a,0)$ は第二縮約の階数加法により持ち上がる．
+中央への持ち上げ $(T_0,T_1,T_2)$ は標準交代の縮約で
+$(E_y^{\mathsf T}a,0,-E_z^{\mathsf T}a)$ に送られる．
+従って $T_1$ の第二成分は $(h-n)/2$，$T_2$ の第二成分は零であり，
+第一拡大行の中央第一成分は $-(h+n)/2$ となる．
+
+この元に対する第一拡大行の最上段成分は零である．
+指定評価で最上段成分が零なら，最上段の始点成分は $\ker R^{\mathsf T}$ に入る．
+その中央第一成分への寄与は $E_z e_1\in\operatorname{im}R$ により零であり，
+$K(p)^{\mathsf T}$ の第一行も零である．
+従って $h+n=0$ となる．
+すなわち $a^{\mathsf T}H$ の $x=0$ 上の制限では $z^2,zy$ の係数が零である．
+
+$M=0$ ならこの議論を $a=e_2,e_3$ に適用できる．
+$F$ の下二行が $xI_3$ の下二行と等しいため，
+右核の外側成分 $V$ の下二成分は $-xH$ の下二成分となる．
+これらは $x^2$ を法として従属し，六次元張りに反する．
+従って冪零係数の張りは二次元である．
+この場合も $a=e_3$ には上の計算を適用でき，
+$H_3$ は $x=0$ 上で $y^2$ の倍数である．
+その係数が零なら $V_3=-xH_3$ が $x^2$ で割れ，やはり六次元張りに反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

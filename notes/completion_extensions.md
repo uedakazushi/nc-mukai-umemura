@@ -945,3 +945,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.160. 張り (4,6) の平方因子型で部分向きを排除
 
 `sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-sub-excluded`。平方零係数が指定点で消え，一次商は指定点外。第一連結から w=0、u=v を得て、残る標準形の外側二次式は (0,zy,y²)。全縮約階数20・末端 Petri 階数37を有理数上で確認し部分向きを排除。商向きが残る。
+
+### 11.161. 張り (4,6) の平方因子型で非零指定矢印は二次元束に属する
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-square-nonzero-pencil`。転置後の商で Rᵀ、Mᵀ の共通核上の第一連結から H の対応成分の z²,zy 項が消える。一次元束なら二成分が外積因子を法として従属し排除。二次元束では共通核に対応する H₃ が x=0 上で y² の非零倍。
