@@ -4214,6 +4214,57 @@ $Ae_2\equiv\gamma e_2\pmod{\ker P}$ を使うと，前系の $(4,1)$ の排除�
 スカラー変形は有限性に反する．以上で $r=4$ は排除された．
 \end{proof}
 
+\begin{corollary}[指数二・指定点階数三で商縮約核が二次元の場合]
+\label{sep:both-zero-rank-six-pencil-two-rank-three-graph}
+系~\ref{sep:both-zero-rank-six-pencil-two-operator-graph} で $r=3$ とする．
+$P$ は階数一の冪零作用素であり，$P,Q$ は可換である．
+$F_V=D\oplus\mathbb C h\oplus\mathbb C v$，$H=D\oplus\mathbb C h$，$Ph=v$ と取ると，
+\[
+ P=\begin{pmatrix}0&0&0\\0&0&0\\0&1&0\end{pmatrix},\qquad
+ Q=\begin{pmatrix}A&u&0\\0&\alpha&0\\\psi&b_0&\alpha\end{pmatrix},\qquad\psi\ne0 .
+\]
+第一拡大の二次式 $F(t)=at^2-bt+c$ に対して $\rank F(A)=1$ であり，
+$\psi|_{\ker F(A)}\ne0$ である．$\alpha$ と $A$ の全固有値は $F$ の根である．
+\end{corollary}
+\begin{proof}
+$\rank(P|_H)=1$ なので $D=H\cap\ker P$ は三次元である．
+$[P,Q]|_H=0$ より $PQD=0$ であり，$QD\subset H$ なら $D$ は $Q$ 不変となる．
+すると商 $V$ に $(3,3)$ 部分があり，その引き戻しは第二 net の $(6,5)$ 部分となるので
+命題~\ref{ptd:three-types} に反する．従って $QD$ は $H$ に含まれず，
+$\ker P$ は少なくとも四次元なので $\rank P=1$ である．
+
+$H=\ker\ell$ とする．商縮約の第一，第二成分への射影の全射性から
+$\ell P|_H,\ell Q|_H$ は独立である．実際，その射影を消す行汎関数の対は，
+最初の二列によりそれぞれ $\ell$ の倍数となり，
+第三列は $\ell P|_H,\ell Q|_H$ の線型関係を与える．
+$P=v\varphi$ と書けば $\ell(v)\ne0$ である．
+冪零性により $\varphi(v)=0$ であり，$PQD=0$ から
+$\varphi Q=\alpha\varphi+\rho\ell$ と書ける．
+$[P,Q]|_H=0$ より $Qv=\alpha v$ であり，$\varphi Q$ を $v$ で評価すると $\rho=0$ である．
+これで $P,Q$ は可換となり，所望の行列形を得る．$QD\not\subset H$ は $\psi\ne0$ を与える．
+
+第一拡大の階数条件は
+\[
+ \rank\begin{pmatrix}F(A)\\\psi\bigl(aA+(a\alpha-b)I\bigr)\end{pmatrix}=1
+\]
+である．$P,H$ と第一 net を固定し，この行列形でこの条件を保つ $Q$ の変形を考える．
+系~\ref{sep:both-zero-rank-six-pencil-two-spectrum} と同様に，商の縮約像は
+第一，第二成分を底とするグラフのままであり，その底への射影は開近傍で全射である．
+第二拡大はもとの非零類を通るように取れ，縮約階数と両端条件を開近傍で保つ．
+商のグラフの一意性から $Q$ の特性多項式は同型不変量なので，
+これが変われば固定第一関係の有限性に反する．
+
+$F(A)=0$ なら下の行が非零という開条件だけなので $\alpha$ を自由に変えられ，矛盾する．
+従って $\rank F(A)=1$ である．$L=\ker F(A)$ は二次元で $A$ 不変である．
+$\psi|_L=0$ なら上の階数条件はすべての $\alpha$ で成り立つので，同じ矛盾を得る．
+従って $\psi|_L$ は非零であり，
+その上の方程式から $b/a-\alpha$ は $A|_L$ の固有値となる．
+$F(A)|_L=0$ なのでこれは $F$ の根であり，根の和により $\alpha$ も $F$ の根である．
+$A$ に $F$ の根でない固有値があれば，$\rank F(A)=1$ により
+対応する一般化固有空間は一次元で，その $A$ 不変補空間は $L$ である．
+その固有値だけを変形しても上の行列は階数一のままであり，$Q$ の特性多項式が変わって矛盾する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

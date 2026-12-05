@@ -737,6 +737,22 @@ def check_three_two_centralizer_determinants():
     return len(centralizer)
 
 
+def check_rank_three_operator_polynomial():
+    """Check both components of the polynomial on the evaluation kernel."""
+    a_matrix = sp.Matrix(3, 3, sp.symbols("d:9"))
+    psi = sp.Matrix(1, 3, sp.symbols("p:3"))
+    a, b, c, alpha, b0 = sp.symbols("a b c alpha b0")
+    q = sp.BlockMatrix([[a_matrix, sp.zeros(3, 1), sp.zeros(3, 1)],
+                        [sp.zeros(1, 3), sp.Matrix([[alpha]]), sp.zeros(1, 1)],
+                        [psi, sp.Matrix([[b0]]), sp.Matrix([[alpha]])]]).as_explicit()
+    polynomial = (a*q**2-b*q+c*sp.eye(5))[:, :3]
+    upper = a*a_matrix**2-b*a_matrix+c*sp.eye(3)
+    lower = psi*(a*a_matrix+(a*alpha-b)*sp.eye(3))
+    difference = polynomial-upper.col_join(sp.zeros(1, 3)).col_join(lower)
+    assert difference.applyfunc(sp.expand).is_zero_matrix
+    return polynomial.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -821,6 +837,7 @@ def main(rational=False):
         'long_jordan_commutator_entry_checks_Q': check_long_jordan_commutator_entry(),
         'repeated_root_centralizer_dimensions_Q': check_repeated_root_centralizer_coefficients(),
         'three_two_centralizer_dimension_Q': check_three_two_centralizer_determinants(),
+        'rank_three_operator_polynomial_domain_dimension_Q': check_rank_three_operator_polynomial(),
         'AS': False,
     }, indent=2))
 
