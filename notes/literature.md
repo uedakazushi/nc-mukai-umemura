@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.14
+2026-12-05 / v0.15
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -333,6 +333,7 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 - arXiv v3: https://arxiv.org/pdf/2402.07154 （2025-09-24）
 - 刊行版: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/D148AFC78AC047B4089B0886C053517A/S0010437X26102917a.pdf/mukai-bundles-on-fano-threefolds.pdf
 - Theorem 1.1（arXiv p.2）：g=rs≥6 の smooth prime Fano における rank-r Mukai bundle U_r の一意性。r,c1=K,H*(U_r)=0,Ext*(U_r,U_r)=C,U_r* の大域生成、h0=r+s、H>0(U_r*)=0が特徴付け。
+- Definition5.1（p.32）・Theorem5.3（p.33）・Corollary5.9（p.38）：Mukai sheafの認識には例外性を仮定せず、rank/c1・acyclic性・双対の大域生成とh0/higherを確認すればよい。一意性の後に局所自由性から例外性を得る。2026-12-05に一次本文を再確認し、`rev:fiberwise-mukai-recognition` でもこの順序を用いた。
 
 2026-12-05に親担当と独立担当がarXiv本文の上記箇所を再閲覧し、刊行書誌もCambridge公式ページで確認した。主稿 `clr:section` のBBW表・Koszul微分・net復元を独立点検し、整数列挙を再実行した。既知の古典的分類を新規AS分類と扱わない。
 
@@ -373,7 +374,7 @@ Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と�
 - Nogin, *Helices on some Fano threefolds: constructivity of semiorthogonal bases of K0*, Ann. Sci. ÉNS(4)27(1994),129–172, [DOI](https://doi.org/10.24033/asens.1691)、[本文](https://www.numdam.org/article/ASENS_1994_4_27_2_129_0.pdf)。Theorem8.3, p.163はcanonical rank/c1への還元を与える。Lemma4.1, p.148の共通I_p^aの曖昧さは、本稿の逆順双対列の先頭がOであることからa=0として除く。任意のK0基底を同じ類へ移せるとは仮定しない。
 - Polishchuk, [arXiv:0710.4195](https://arxiv.org/pdf/0710.4195), §1、式(1.1)、Theorem1.2とTheorem1.1の証明。既知full束列の存在、変異で束にとどまる性質、幾何的helix延長を確認。Theorem1.2の追加Ext¹消滅は比較する第一の束だけに要求されるため、既知full列側へ適用することで循環を避ける。
 
-`geo:relations` の自然なHom同型と元の二つの積の一致は本稿の直接証明による。この条件付き認識の独立した先行性は未確認である。
+`geo:relations` の自然なHom同型と元の二つの積の一致は本稿の直接証明による。`rev:fiberwise-mukai-recognition`–`rev:geometric-open-gate` は、未知の第一関係に対する中央fiber完全性を幾何的第一関係と同値にする。Mukai束の既知の一意性の適用と、元の関係式の回収を分けている。`rev:smooth-two-factor-bound` の特異点構成は定階数pencilの評価列とGrothendieck分裂を用いる。`rev:three-factor-smooth-bound` の三次定階数二の空間・pencil分類はP1/P2/P3上の核と余核の直線束および線型syzygyから本文で証明し、未確認の行列空間分類の文献に依存しない。三次元因子の排除と全第一net安定性は本稿のconormal・相対conic・Chern類の議論による。これらの認識・排除の独立した先行性は未確認である。
 
 ## 7. 現在の成果の分類と残る比較
 

@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.14}
+\newcommand{\PaperVersion}{0.15}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -74,6 +74,10 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 滑らかな等方三様体上の幾何的 thread と積を同定する．
 逆向きには，滑らかな等方三様体を持つ任意の定階数六の第二 net に対し，
 既知の例外列から元の第二の積を持つ幾何的 AS completion を構成する．
+この範囲では，自然な三項束複体の全点での中央完全性と，第一関係が幾何的であることを
+同値とし，有限な開条件で認識する．また，安定な二次元第一因子の縮約階数が
+十以下なら等方三様体の特異点を構成する．三次元因子の縮約階数も十五以上と評価し，
+滑らかな古典側では階数二十以下の半安定な四対四第一 net はすべて安定と示す．
 射影的な半安定 MU completion 空間は被約一点であり，
 MU を含む古典側の開集合へ半安定 completion の一意性を伝播する．
 不安定候補の小さい端因子も調べ，MU の三対二因子空間を二重 twisted cubic，
@@ -206,6 +210,24 @@ Proposition~\ref{rev:two-factor-rank-bound} は，定階数六の第二 net と�
 低階数な交代ブロック行列の locus の次元と，Schur な net の合同軌道次元を比較する．
 その結果，厳密半安定な四対四の第一 net では分割 $1+1+1+1$ と $2+1+1$ が排除され，
 $2+2$ と $3+1$ だけが残る．
+Theorem~\ref{rev:smooth-two-factor-bound} はさらに，縮約の核の pencil を
+$\mathbb P^1$ 上の評価束として分裂させ，階数十以下の二次元因子から
+等方三様体の特異点を直接構成する．従って滑らかな古典側では $2+2$ 型も生じない．
+Theorem~\ref{rev:three-factor-smooth-bound} は三次元因子にも階数十五以上を与える．
+conormal 零恒等式と三次の定階数二行列空間から核 pencil を認識し，
+非退化 conic の affine 空間への射が射影三様体上で一定になることと，
+核束の第二 Chern character を比較する．これにより $3+1$ 型も排除され，
+Corollary~\ref{rev:smooth-first-stable} でこの範囲の全第一 net 候補の安定性を得る．
+
+Theorem~\ref{rev:fiberwise-mukai-recognition} と
+Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三項束複体の
+全点での中央完全性を，幾何的第一関係であることと同値にする．
+端束の行列式・acyclic 性・双対の大域生成性を証明した上で，
+Bayer--Kuznetsov--Macr\`i\cite[Definition 5.1, Theorem 5.3]{BKMBundles26} の
+Mukai 束の特徴付けを適用し，最後に元の評価写像の関係を回収する．
+既知の Mukai 束の一意性と，本稿の有限な点別条件による第一関係の認識を区別する．
+これらの直接的な認識・排除の独立した先行性は未確認であり，AS 性による
+点別完全性の強制と，滑らかな古典側全域での AS 一意性は未証明である．
 第\ref{apo:section}節では，Schreyer の一般 net の Betti 表を，
 任意の concise net の Koszul 複体と symmetrizer による公式へ拡張する．
 束の定階数条件を，polar cubic とその積分条件から

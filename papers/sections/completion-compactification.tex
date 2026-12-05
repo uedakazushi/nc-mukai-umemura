@@ -757,19 +757,299 @@ Mukai bundle の族を得る．
 重なり上では相対 Hom は直線束であり，評価により二つの Mukai bundle は
 この直線束による twist を除いて同型となる．従って第一 net の基底変更を除いた
 同型類は貼り合う．AS 第一 net の自動半安定性により，特に相対射影 rank locus
-$\overline{\mathcal Z}_{\rm rev}\times_{\mathcal B}T\to T$ の section を得る．
+$\overline{\mathcal Z}_{\mathrm{rev}}\times_{\mathcal B}T\to T$ の section を得る．
 ここで全域に一つの framed Mukai bundle が存在すると主張しているわけではない．
 
 Corollary~\ref{rev:open-at-most-one} を $T$ に引き戻すと，MU を含む非空開部分
 $T^\circ\subset T$ で
 \[
- \overline{\mathcal Z}_{\rm rev}\times_{\mathcal B}T^\circ\simeq T^\circ
+ \overline{\mathcal Z}_{\mathrm{rev}}\times_{\mathcal B}T^\circ\simeq T^\circ
 \]
 となる．従ってこの範囲の全 AS completion は上の幾何的 completion に一致する．
 $T\setminus T^\circ$ での他の AS completion の不存在，および任意の第一 net の
 canonical な Scorza theta pair への認識は，なお別に証明する必要がある．
 \end{remark}
 
+
+\subsection{点別完全性による幾何的第一関係の認識}
+
+本節では $\beta:B\otimes V\to V^*$ を全非零成分の階数が六である
+交代 net，$X=X_\beta\subset\operatorname{Gr}(3,V)$ を滑らかな等方三様体とする．
+Theorem~\ref{rev:constant-beta-existence} の記法を用い，
+$H=-K_X$，$\mathcal U\subset V\otimes\mathcal O_X$，
+$\mathcal Q=(V\otimes\mathcal O_X)/\mathcal U$ と書く．
+従って $\operatorname{Pic}(X)=\mathbb ZH$ であり，
+$(\mathcal O_X,\mathcal Q,\mathcal U^*,\mathcal E_2^*)$ は
+完全強例外束列である．ここで $\mathcal E_2$ は rank 二の Mukai 束である．
+
+\begin{lemma}\label{rev:tautological-stability}
+$\mathcal Q$ と $\mathcal U^*$ は $H$ に関して slope 安定である．
+\end{lemma}
+\begin{proof}
+既知の評価完全列と Mukai 束の cohomology により
+\[
+ H^\bullet(\mathcal U)=H^\bullet(\mathcal Q^*)=0,
+ \qquad H^0(\mathcal Q)=V,\quad H^0(\mathcal U^*)=V^*,
+ \qquad H^{>0}(\mathcal Q)=H^{>0}(\mathcal U^*)=0.
+\]
+Serre 双対性から $H^0(\mathcal Q(-H))=0$ である．
+また $\bigwedge^2\mathcal Q^*\subset\bigwedge^2V^*\otimes\mathcal O_X$
+の大域切断を定数ベクトル $v\in V$ で contraction すると
+$H^0(\mathcal Q^*)$ に入るので，その切断は零である．従って
+\[
+ H^0\bigl(\mathcal Q(-H)\bigr)
+ =H^0\bigl(\textstyle\bigwedge^2\mathcal Q(-H)\bigr)
+ =H^0\bigl(\textstyle\bigwedge^3\mathcal Q(-H)\bigr)=0;
+\]
+後二項では $\det\mathcal Q=\mathcal O_X(H)$ を用いた．
+$\mathcal Q$ の rank $r=1,2,3$ の destabilizing subsheaf があれば，
+その行列式 $\mathcal O_X(aH)$ は $a\ge1$ を満たし，
+$\bigwedge^r\mathcal Q(-aH)$ の非零切断を与える．
+$\mathcal O_X((a-1)H)$ の非零切断を掛ければ上の消滅に反する．
+
+同様に $H^0(\bigwedge^2\mathcal U)=0$ は
+$\mathcal U\subset V\otimes\mathcal O_X$ と $H^0(\mathcal U)=0$ から従う．
+$\det\mathcal U^*=\mathcal O_X(H)$ より
+\[
+ H^0(\mathcal U^*(-H))=H^0(\textstyle\bigwedge^2\mathcal U)=0,
+ \qquad
+ H^0(\textstyle\bigwedge^2\mathcal U^*(-H))=H^0(\mathcal U)=0.
+\]
+同じ行列式の議論が $\mathcal U^*$ の安定性を与える．
+\end{proof}
+
+$\dim A=\dim R=4$，$N:R\hookrightarrow A\otimes B$ とし，
+\[
+ \kappa_N=\sum_bN_b\otimes\beta_b:R\otimes V\longrightarrow A\otimes V^*,
+ \qquad \operatorname{rank}\kappa_N=20,\qquad K_N=\ker\kappa_N
+\]
+と置く．転置 net $N^{\mathsf T}:A^*\to R^*\otimes B$ についても
+$\operatorname{rank}\kappa_{N^{\mathsf T}}=20$ である．
+以下の束複体の構成自体には $N^{\mathsf T}$ の単射性を要しない．
+等方性により束複体
+\begin{equation}\label{rev:fiber-complex-definition}
+ \mathcal F_N=
+ [K_N\otimes\mathcal O_X\xrightarrow{d_{-2}}R\otimes\mathcal Q
+                \xrightarrow{d_{-1}}A\otimes\mathcal U^*]
+\end{equation}
+が定まり，次数を $(-2,-1,0)$ とする．
+各 $U\in X$ について
+$h_N(U)=\dim(K_N\cap(R\otimes U))$ と定める．
+\begin{lemma}[点別の両端と中央の余剰]\label{rev:fiber-complex-cohomology}
+すべての $U\in X$ について
+\begin{equation}\label{rev:fiber-cohomology-dimensions}
+ \dim H^\bullet(\mathcal F_N|_U)
+ =\bigl(h_N(U),\ h_N(U)+h_{N^{\mathsf T}}(U)-4,
+                     \ h_{N^{\mathsf T}}(U)\bigr)
+\end{equation}
+である．特に $h_N(U)+h_{N^{\mathsf T}}(U)\ge4$ である．
+\end{lemma}
+\begin{proof}
+$V=U\oplus Q$，$V^*=U^\perp\oplus U^*$ と点ごとに分裂させる．
+等方性により
+\[
+ \kappa_N=\begin{pmatrix}a&b\\0&c\end{pmatrix},\qquad
+ a:R\otimes U\longrightarrow A\otimes U^\perp,\quad
+ c:R\otimes Q\longrightarrow A\otimes U^*
+\]
+と書ける．$\ker a=K_N\cap(R\otimes U)$ だから
+$\rank a=12-h_N(U)$ である．交代性により $c^{\mathsf T}$ は，符号を除き
+$\kappa_{N^{\mathsf T}}$ の $A^*\otimes U$ への制限である．従って
+$\rank c=12-h_{N^{\mathsf T}}(U)$ となる．
+$b$ により誘導される写像を $\rho:\ker c\to\operatorname{coker}a$ とすると，
+\[
+ 20=\rank\kappa_N=\rank a+\rank c+\rank\rho
+\]
+より $\rank\rho=h_N(U)+h_{N^{\mathsf T}}(U)-4$ である．
+射影 $K_N\to R\otimes Q$ の像は $\ker\rho\subset\ker c$，核は $\ker a$ なので，
+三項複体の中央 cohomology は $\ker c/\ker\rho\simeq\im\rho$ となる．
+両端は $\ker a$ と $\operatorname{coker}c$ であり，表示を得る．
+\end{proof}
+
+\begin{theorem}[点別の rank 二条件による第一関係の認識]
+\label{rev:fiberwise-mukai-recognition}
+上の仮定の下で，次の二条件は同値である．
+\begin{enumerate}
+ \item $N$ は，$A,R$ の基底変更を除いて，幾何的 thread
+ $(\mathcal E_2,\mathcal U,\mathcal Q^*,\mathcal O_X)$ の第一関係である．
+ \item すべての $U\in X$ に対して
+ $h_N(U)=h_{N^{\mathsf T}}(U)=2$ である．
+\end{enumerate}
+このとき \eqref{rev:fiber-complex-definition} の両端 cohomology はそれぞれ
+$\mathcal E_2,\mathcal E_2^*$ であり，中央 cohomology は零である．
+これは第一関係の幾何的認識であり，AS 条件から (2) が従うという主張ではない．
+\end{theorem}
+\begin{proof}
+まず (2) を仮定する．式 \eqref{rev:fiber-cohomology-dimensions} と定階数性により
+\[
+ \mathcal E=\mathcal H^{-2}(\mathcal F_N),\qquad
+ \mathcal G=\mathcal H^0(\mathcal F_N)
+\]
+は rank 二の束であり，次の列は完全である：
+\begin{equation}\label{rev:fiber-end-exact-sequence}
+ 0\longrightarrow\mathcal E\longrightarrow K_N\otimes\mathcal O_X
+ \longrightarrow R\otimes\mathcal Q\longrightarrow A\otimes\mathcal U^*
+ \longrightarrow\mathcal G\longrightarrow0.
+\end{equation}
+$\mathcal I=\operatorname{im}(d_{-2})$ は rank 六の部分束である．
+大域切断上の $d_{-1}$ は元の $\kappa_N$ だから，
+\[
+ H^0(\mathcal I)\hookrightarrow R\otimes V,
+ \qquad \operatorname{im}H^0(\mathcal I)\subset\ker\kappa_N=K_N.
+\]
+他方 $K_N\otimes\mathcal O_X\to\mathcal I$ は大域切断上でこの $K_N$ を含むので，
+$H^0(\mathcal I)=K_N$ である．従って
+\begin{equation}\label{rev:fiber-low-acyclicity}
+ H^0(\mathcal E)=H^1(\mathcal E)=0.
+\end{equation}
+
+$\mathcal E^*$ は自明束の商だから大域生成され，
+$\det\mathcal E=\mathcal O_X(-dH)$，$d\ge0$ と書ける．
+$d=0$ なら，行列式が自明な大域生成束 $\mathcal E^*$ は自明である．
+実際，階数個の一般の大域切断の行列式は非零定数なので，それらが大域的な基底となる．
+これは \eqref{rev:fiber-low-acyclicity} に反するので $d\ge1$ である．
+$c_1(\mathcal I)=dH$ と $\mathcal I\subset\mathcal Q^{\oplus4}$，
+Lemma~\ref{rev:tautological-stability} による半安定性から
+\[
+ \frac d6\le\frac14
+\]
+を得る．従って $d=1$ である．
+rank 二の束の標準同型から
+$\mathcal E^*\otimes\omega_X\simeq\mathcal E$ となるので，
+\eqref{rev:fiber-low-acyclicity} と Serre 双対性により $H^\bullet(\mathcal E)=0$ である．
+
+\eqref{rev:fiber-complex-definition} の各項の高次 cohomology は消滅する．その大域切断複体は
+$K_N\to R\otimes V\to A\otimes V^*$ であり，次数零の
+$\operatorname{coker}\kappa_N$ のみを cohomology に持つ．
+従って $\mathcal E[2]\to\mathcal F_N\to\mathcal G$ の三角と
+$\mathcal E$ の acyclic 性から
+\begin{equation}\label{rev:fiber-positive-end-cohomology}
+ H^0(\mathcal G)=\operatorname{coker}\kappa_N\simeq\mathbb C^8,
+ \qquad H^{>0}(\mathcal G)=0.
+\end{equation}
+
+交代性を使って $d_{-1}$ を双対化すると，符号を除いて
+$\kappa_{N^{\mathsf T}}$ の $A^*\otimes\mathcal U$ への制限となる．よって
+\[
+ \mathcal G^*
+ =\ker\bigl(A^*\otimes\mathcal U\longrightarrow R^*\otimes\mathcal Q^*\bigr)
+ =\mathcal H^{-2}(\mathcal F_{N^{\mathsf T}}).
+\]
+転置 net にも同じ証明を適用できるから，
+$\det\mathcal G^*=\mathcal O_X(-H)$，$H^\bullet(\mathcal G^*)=0$ である．
+$\mathcal G$ は大域生成な $A\otimes\mathcal U^*$ の商なので大域生成である．
+従って \eqref{rev:fiber-positive-end-cohomology} と合わせて，$\mathcal G^*$ は
+\cite[Definition 5.1]{BKMBundles26} の type $(2,6)$ の Mukai 束の全条件を満たす．
+ここでは例外性や第二 Chern 類を仮定する必要はない．
+同文献 Theorem 5.3 により $\mathcal G^*\simeq\mathcal E_2$ であり，
+転置に同じ議論を適用して $\mathcal E\simeq\mathcal E_2$ も得る．
+例外性は同文献 Corollary 5.9 の帰結である．
+
+最後に束だけでなく元の $N$ を回収する．
+$\mathcal G\simeq\mathcal E_2^*$ の同型を一つ選ぶ．
+完全例外列の後ろ向き Hom 消滅と Serre 双対性から
+\[
+ \operatorname{RHom}(\mathcal U^*,\mathcal E_2)
+ =\operatorname{RHom}(\mathcal Q,\mathcal E_2)=0.
+\]
+従って \eqref{rev:fiber-end-exact-sequence} に $\operatorname{RHom}(\mathcal U^*,-)$ を適用すると，
+最後の評価射が誘導する写像
+\[
+ A\xrightarrow{\sim}\operatorname{Hom}(\mathcal U^*,\mathcal E_2^*)
+\]
+を得る．さらに $\operatorname{RHom}(\mathcal Q,-)$ を適用すれば，
+$\operatorname{Hom}(\mathcal Q,\mathcal U^*)=B$ の既存の contraction 同定の下で
+\[
+ 0\longrightarrow R\xrightarrow{N}A\otimes B
+ \longrightarrow\operatorname{Hom}(\mathcal Q,\mathcal E_2^*)
+ \longrightarrow0
+\]
+を得る．右の射は評価の合成そのものである．よって $N$ は幾何的第一関係である．
+
+逆向きは，完全例外列
+$(\mathcal O_X,\mathcal Q,\mathcal U^*,\mathcal E_2^*)$ の評価写像による
+連続左変異から従う．すなわち次数一生成・quadratic--Koszul 性と Hilbert 型により
+\[
+ L_{\mathcal O_X}L_{\mathcal Q}L_{\mathcal U^*}\mathcal E_2^*
+ =[K_N\otimes\mathcal O_X\to R\otimes\mathcal Q\to A\otimes\mathcal U^*
+                                      \to\mathcal E_2^*]
+\]
+であり，右辺の次数は $(-3,-2,-1,0)$ である．
+全例外列の Serre 変異公式によりこれは
+$S_X(\mathcal E_2^*)=\mathcal E_2[3]$ に同型である．
+従って \eqref{rev:fiber-end-exact-sequence} は $\mathcal E=\mathcal E_2$，
+$\mathcal G=\mathcal E_2^*$ として成立し，すべての fiber で (2) を得る．
+\end{proof}
+
+\begin{corollary}[中央の点別完全性だけによる認識]
+\label{rev:fiber-middle-gate}
+Theorem~\ref{rev:fiberwise-mukai-recognition} の同値条件は，
+すべての $U\in X$ で
+$H^{-1}(\mathcal F_N|_U)=0$ となることとも同値である．
+\end{corollary}
+\begin{proof}
+非自明な向きのみを示す．式 \eqref{rev:fiber-cohomology-dimensions} により $h_N+h_{N^{\mathsf T}}=4$ である．
+両函数は上半連続なので，和が一定なら各々は局所定数である．
+$X$ は連結だから，その値を $a,b$ と書けば $a+b=4$ である．
+定階数性により \eqref{rev:fiber-end-exact-sequence} が rank $(a,b)$ の端束 $\mathcal E,\mathcal G$ を持って成立する．
+上の $H^0(\mathcal E)=0$ の証明は端の rank に依存しない．
+また
+\begin{equation}\label{rev:fiber-end-character}
+ \operatorname{ch}(\mathcal E)+\operatorname{ch}(\mathcal G)
+ =8-4\operatorname{ch}(\mathcal Q)+4\operatorname{ch}(\mathcal U^*)
+ =4+8\ell.
+\end{equation}
+$a=0$ なら $\det\mathcal G=\mathcal O_X$ なので，大域生成性から
+$\mathcal G$ は自明となり，\eqref{rev:fiber-end-character} に反する．
+$b=0$ なら $\mathcal E^*$ が同じ理由で自明となり，$H^0(\mathcal E)=0$ に反する．
+
+従って $a,b>0$ であり，前と同じ理由で
+$\det\mathcal E=\mathcal O_X(-dH)$，$d\ge1$ である．
+$\mathcal I\subset\mathcal Q^{\oplus4}$ の rank は $8-a$ だから
+$d/(8-a)\le1/4$，従って $d=1$ である．
+もし $(a,b)=(1,3)$ なら $\mathcal E=\mathcal O_X(-H)$，
+$\operatorname{rank}\mathcal G=3$，$c_1(\mathcal G)=H$ である．
+$\mathcal G$ は $\mathcal U^{*\oplus4}$ と同じ slope の商なので半安定である．
+$\mathcal U^*$ の安定性から，評価の非零成分
+$\mathcal U^*\to\mathcal G$ は単射であり，同 rank・同行列式の束の間の射だから同型である．
+しかし
+$\operatorname{ch}_2(\mathcal O_X(-H))+\operatorname{ch}_2(\mathcal U^*)
+=11\ell+\ell=12\ell$ は \eqref{rev:fiber-end-character} に反する．
+$(a,b)=(3,1)$ は転置 net に同じ議論を適用して排除できる．
+ここまでの端の rank と安定性の議論は，net の単射性を使っていない．
+よって $a=b=2$ であり，前定理を適用する．
+\end{proof}
+
+\begin{remark}
+この認識は固定した $\beta$ に対する第一関係の同型類についての主張であり，
+非被約 moduli のスキーム同型を主張しない．
+全 AS 一意性へ残る問題は，任意の AS 候補に対して
+\eqref{rev:fiber-complex-definition} の中央 fiber cohomology が至る所で消えることを示すことである．
+一般点での完全性だけから全点での完全性を結論してはいない．
+\end{remark}
+
+
+\begin{corollary}[幾何的第一関係の有限な開条件]\label{rev:geometric-open-gate}
+滑らかな定階数六の第二 net の族を基底とし，
+$N:R\hookrightarrow A\otimes B$，$\rank\kappa_N=20$ の framed 候補空間を取る．
+その中で $N$ が幾何的第一関係になる幾何学的点の集合は Zariski 開である．
+これは普遍等方三様体上の一つの行列の $16$ 次小行列式で認識できる．
+\end{corollary}
+\begin{proof}
+階数 $20$ の locus では $K_N$ は階数八のベクトル束をなすので，
+\eqref{rev:fiber-complex-definition} は普遍等方三様体上の束複体である．
+その中間の束の階数は $16$ で，連続する微分の合成は零だから
+\[
+ \rank d_{-2}+\rank d_{-1}\le16.
+\]
+中央 fiber cohomology が零でない locus は
+$\operatorname{diag}(d_{-2},d_{-1})$ の階数が $15$ 以下となる閉部分であり，
+局所的にその $16$ 次小行列式で定義される．普遍等方三様体は候補空間上 proper なので，
+この閉部分の像も閉である．その補集合が Corollary~\ref{rev:fiber-middle-gate} の条件であり，
+認識定理によってちょうど幾何的第一関係の集合となる．
+ここでは幾何学的点と開集合を同定しており，非被約候補空間を
+幾何的族の非被約な表現スキームと同一視してはいない．
+\end{proof}
 
 \subsection{定階数六の第二 net に対する二次元第一因子の階数下界}
 
@@ -967,6 +1247,507 @@ $\dim\operatorname{Ext}^1(V,U)=4$ となる．
  \bigr)
 \]
 による非分裂拡大に限られる．この線型写像の定義域は四次元，値域は十六次元である．
-この核の全域での消滅や，残る $3+1$ 型での三次元因子の階数下界は，
-まだ証明していない．従って全 AS 第一 net の安定性までは結論しない．
+この核の全域での消滅は未証明である．ただし $X_\beta$ が滑らかなら，
+後の Theorem~\ref{rev:smooth-two-factor-bound} が階数 $10$ の因子自体を排除する．
+従ってこの拡大写像の残る役割は，特異な等方三様体を持つ第二 net の境界である．
 \end{remark}
+
+
+\subsection{滑らかな等方三様体上での二次元因子の階数下界}
+
+\begin{theorem}[滑らかな古典側における二次元因子の下界]
+\label{rev:smooth-two-factor-bound}
+$\beta:B\otimes V\to V^*$ を交代 net とし，$\dim B=3$，$\dim V=7$ とする．
+すべての非零成分の階数が $6$ であり，等方三様体
+\[
+ X=X_\beta=\{U\in\operatorname{Gr}(3,V)\mid
+                   \beta_b|_{U\times U}=0\text{ for all }b\in B\}
+\]
+が滑らかであると仮定する．安定な次元 $(2,2)$ の第一 net $N$ に対して
+\[
+ \rank\kappa_{N,\beta}\ge12
+\]
+が成り立つ．より具体的には，$\rank\kappa_{N,\beta}\le10$ ならば，
+その核内の四次元部分空間から $X_\beta$ の特異点を構成できる．
+\end{theorem}
+\begin{proof}
+Lemma~\ref{rev:stable-two-normal-form} により第一 net を対称二対二の標準形へ移し，
+矢印空間の変更に対応する逆基底変更を $\beta$ に施す．
+$X_\beta$ は三つの形式の張る空間だけで決まるため変わらず，
+$\beta$ の全非零成分の階数も $6$ のままである．
+$D=\kk^2$ とすると，縮約は $T=D\otimes V$ 上の交代形式
+\[
+ \kappa=
+ \begin{pmatrix}\beta_0&\beta_1\\\beta_1&\beta_2\end{pmatrix}
+ \colon T\longrightarrow T^*
+\]
+である．階数 $10$ 以下を仮定し，$\ker\kappa$ 内の四次元部分空間 $K$ を選ぶ．
+
+まず $\ker\kappa$ には非零の decomposable tensor がない．
+もし $(av,bv)\in\ker\kappa$，$v\ne0$，$(a,b)\ne(0,0)$ ならば
+\[
+ (a\beta_0+b\beta_1)v=0,\qquad
+ (a\beta_1+b\beta_2)v=0
+\]
+となる．二つの係数ベクトル $(a,b,0)$，$(0,a,b)$ は一次独立なので，
+独立な二形式が共通核直線 $\kk v$ を持つ．その pencil の全形式は
+六次元空間 $V/\kk v$ に降り，非退化でなければならない．
+しかしその $6\times6$ Pfaffian は二変数の三次斉次式であり，
+$\mathbb P^1$ 上に零点を持つ．その点で元の形式の階数は $4$ 以下となり，
+定階数 $6$ に反する．従って $K$ の任意の非零元 $(v,w)$ において
+$v,w$ は一次独立である．
+
+$p_0,p_1:K\to V$ を二つの射影とする．上で示した性質から，任意の
+$[s:t]\in\mathbb P^1$ で $sp_0+tp_1$ は単射である．実際，
+$sp_0(k)+tp_1(k)=0$ となる非零 $k$ があれば $p_0(k),p_1(k)$ が一次従属になる．
+従って $\mathbb P^1$ 上にベクトル束の完全列
+\begin{equation}\label{rev:two-factor-pencil-bundle}
+ 0\longrightarrow K\otimes\mathcal O_{\mathbb P^1}(-1)
+ \xrightarrow{\;sp_0+tp_1\;}
+ V\otimes\mathcal O_{\mathbb P^1}
+ \longrightarrow\mathcal E\longrightarrow0
+\end{equation}
+を得る．$\mathcal E$ は階数 $3$，次数 $4$ で，大域生成される．
+$H^0(\mathcal O_{\mathbb P^1}(-1))=H^1(\mathcal O_{\mathbb P^1}(-1))=0$ なので，
+商写像は同型 $V\simeq H^0(\mathcal E)$ を誘導する．従ってこの商写像は
+$\mathcal E$ の全大域切断による評価写像である．
+Grothendieck の分裂定理により
+\[
+ \mathcal E\simeq\bigoplus_{i=1}^3\mathcal O_{\mathbb P^1}(a_i),
+ \qquad a_i\ge0,\qquad a_1+a_2+a_3=4.
+\]
+ゆえに少なくとも一つの $a_i$ は $2$ 以上である．
+
+ここで評価写像の標準的な block を明示する．
+$\mathcal O(a)$，$a\ge2$ の大域切断の単項式基底
+$s^a,s^{a-1}t,\ldots,t^a$ に対応する $V$ 内の基底を
+$e_0,\ldots,e_a$ とすると，その評価写像の核は列
+\[
+ t e_j-s e_{j+1}\qquad(0\le j<a)
+\]
+で生成される $\mathcal O(-1)^{\oplus a}$ である．
+分裂に対応して $V=H^0(\mathcal E)$ を分解し，式\eqref{rev:two-factor-pencil-bundle}
+の核をこの標準核と同一視すると，二つの $\mathcal O(-1)^{\oplus4}$ 間の
+同型は定数行列である．従ってこれは $K$ の基底変更で実現され，
+$K\subset V\oplus V$ は
+\[
+ (-e_1,e_0),\qquad(-e_2,e_1)
+\]
+を含む．$u_0=e_2$，$u_1=-e_1$，$u_2=e_0$ と置けば，これらの符号と順序を変えて
+\[
+ k=(u_0,u_1),\qquad k'=(u_1,u_2)\in K
+\]
+を得る．$u_0,u_1,u_2$ は一次独立である．
+
+$k,k'\in\ker\kappa$ より
+\begin{equation}\label{rev:two-factor-chain-relations}
+ \begin{aligned}
+  \beta_0u_0+\beta_1u_1&=0,&
+  \beta_1u_0+\beta_2u_1&=0,\\
+  \beta_0u_1+\beta_1u_2&=0,&
+  \beta_1u_1+\beta_2u_2&=0
+ \end{aligned}
+\end{equation}
+となる．最初の二式を $u_0,u_1$ と pairing し，交代性を使うと，
+$\beta_b(u_0,u_1)=0$ をすべての $b$ について得る．
+最後の二式から同じく $\beta_b(u_1,u_2)=0$ を得る．
+さらに第一式と第二式を $u_2$ と pairing し，第四式を $u_0$ と pairing すれば，
+$\beta_b(u_0,u_2)=0$ も従う．従って
+\[
+ U=\langle u_0,u_1,u_2\rangle\in X_\beta.
+\]
+
+この点は特異である．実際，$X$ は $\operatorname{Gr}(3,V)$ 上の階数 $9$ の束
+$B^*\otimes\bigwedge^2\mathcal U^*$ の切断の零点集合である．
+その $U$ における微分の双対は，$\sigma_b=v_b\wedge w_b$ に対して
+\[
+ (\sigma_b)_b\longmapsto
+ \sum_b\bigl(w_b\otimes\beta_bv_b-v_b\otimes\beta_bw_b\bigr)
+ \in U\otimes(V/U)^*
+\]
+という縮約を線型に拡張したものである．$\beta_b(U,U)=0$ なので
+$\beta_bv_b,\beta_bw_b$ は $V/U$ 上の形式に降りる．
+非零元
+\begin{equation}\label{rev:two-factor-conormal}
+ (\sigma_0,\sigma_1,\sigma_2)
+ =(u_0\wedge u_1,\ u_0\wedge u_2,\ u_1\wedge u_2)
+\end{equation}
+の像は
+\begin{align*}
+ &u_1\otimes(\beta_0u_0-\beta_2u_2)
+  +u_2\otimes(\beta_1u_0+\beta_2u_1)\\
+ &\hspace{2cm}-u_0\otimes(\beta_0u_1+\beta_1u_2)=0
+\end{align*}
+である．最後の等式は式\eqref{rev:two-factor-chain-relations} による．
+従って切断の微分は全射でない．
+定階数 $6$ の仮定の下で $X$ は純次元 $3$ の局所完全交叉である
+（Lemma~\ref{clr:smooth-prime-image} の証明，
+\cite[Proposition B.6]{BKMModels26}）．
+$\dim\operatorname{Gr}(3,7)=12$ と切断の階数 $9$ から，
+$\dim T_UX\ge4$ となり，$U$ は $X$ の特異点である．
+これは滑らかさに反する．従って $\rank\kappa>10$ であり，
+交代行列の階数が偶数であることから $\rank\kappa\ge12$ となる．
+\end{proof}
+
+\begin{remark}[Lagrangian 部分束による別証]
+主証明は Picard 群や交点数を使わず，特異点を実際に構成する．
+階数 $10$ の排除には次の数値的な別証もある．
+この場合 $K=\ker\kappa$ は四次元，$\overline T=T/K$ は十次元 symplectic 空間である．
+任意の $U\in X$ について $D\otimes U$ は六次元の等方部分空間なので，
+$h(U)=\dim(K\cap(D\otimes U))\ge1$ となる．
+$h(U)\ge2$ なら，独立な $(v,w),(v',w')\in K\cap(D\otimes U)$ から作る
+\[
+ (v\wedge v',\ v\wedge w'+w\wedge v',\ w\wedge w')
+\]
+は上と同じ微分の双対の核に入る．この元は非零である．実際，
+$v,w$ は一次独立であり，三成分がすべて零なら
+$v'=av$，$w'=bw$，$(b-a)v\wedge w=0$ より二元が比例してしまう．
+従って $X$ が滑らかなら $h(U)=1$ である．
+
+よって定階数写像 $D\otimes\mathcal U\to\overline T\otimes\mathcal O_X$ の
+核は直線束 $\mathcal L$，像は階数 $5$ の Lagrangian 部分束 $\mathcal H$ であり，
+\[
+ 0\to\mathcal L\to D\otimes\mathcal U\to\mathcal H\to0,
+ \qquad 0\to\mathcal H\to\mathcal O_X^{\oplus10}\to\mathcal H^*\to0
+\]
+を得る．従って
+$0=\operatorname{ch}_2(\mathcal H)
+ =2\operatorname{ch}_2(\mathcal U)-\operatorname{ch}_2(\mathcal L)$．
+Lemma~\ref{clr:smooth-prime-image} と Theorem~\ref{rev:constant-beta-existence}
+の数値より，$\operatorname{Pic}(X)=\mathbb ZH$，$H^3=22$，
+$H\operatorname{ch}_2(\mathcal U)=1$ である．
+$\mathcal L=\mathcal O_X(mH)$ として $H$ と交差させると
+$0=2-11m^2$ となり，$m\in\mathbb Z$ に反する．
+\end{remark}
+
+\begin{corollary}[滑らかな古典側に残る第一 net の厳密半安定型]
+\label{rev:smooth-strict-first-partitions}
+前定理の第二 net に対して，半安定な次元 $(4,4)$ の第一 net $N$ が
+$\rank\kappa_{N,\beta}\le20$ を満たすとする．
+$N$ が厳密半安定なら，Jordan--H\"older 因子の分割は $3+1$ に限られる．
+このとき三次元因子の $\kappa$ の階数は $14$ 以下である．
+\end{corollary}
+\begin{proof}
+Corollary~\ref{rev:strict-first-partitions} で残った $2+2$ 型では，
+associated graded の階数が前定理により $12+12=24$ 以上になる．
+associated graded への退化で階数は増えないから，元の階数 $20$ 以下に反する．
+$3+1$ 型の数値条件は同じ既存の系による．
+\end{proof}
+
+この排除は $X_\beta$ の滑らかさを用いており，特異な $X_\beta$ に対する
+階数 $10$ の因子の不存在を主張しない．残る $3+1$ 型は次節で排除する．追加の安定な第一 net の不存在は別問題である．
+
+
+\subsection{滑らかな等方三様体上での三次元第一因子の排除}
+\label{rev:three-factor-section}
+
+本節では $\beta:B\otimes V\to V^*$ を七次の交代 net とし，
+$\dim B=3$，すべての $0\ne b\in B$ で $\rank\beta_b=6$ とする．
+等方三様体 $X=X_\beta\subset\operatorname{Gr}(3,V)$ は滑らかと仮定する．
+Lemma~\ref{clr:smooth-prime-image} により $X$ は smooth prime $V_{22}$ であり，
+tautological 束を $\mathcal U$ とすると
+\[
+ \operatorname{Pic}(X)=\mathbb Z H,\quad H^2=22\ell,\quad
+ \operatorname{ch}_1(\mathcal U)=-H,\quad
+ \operatorname{ch}_2(\mathcal U)=\ell,
+ \qquad H\ell=1
+\]
+である．$X$ は連結で射影的である．
+第二 Chern character の値は Theorem~\ref{rev:constant-beta-existence} の数値を用いる．
+
+\begin{theorem}[安定な三次元第一因子の下界]
+\label{rev:three-factor-smooth-bound}
+$N=(N_0,N_1,N_2)$ を $\theta(c,f)=f-c$ に関して安定な
+次元 $(3,3)$ の三矢印 Kronecker 表現とする．上の仮定の下で
+\[
+ \rank\kappa_{N,\beta}\ge15,
+ \qquad
+ \kappa_{N,\beta}=\sum_{b=0}^2N_b\otimes\beta_b
+ \colon R\otimes V\longrightarrow A\otimes V^*,
+ \quad\dim R=\dim A=3
+\]
+が成り立つ．$\det N$ の非零性，滑らかさ，対称化可能性は仮定しない．
+\end{theorem}
+
+\begin{lemma}[三次の定階数二の線形空間]
+\label{rev:three-matrix-spaces}
+$P\subset\operatorname{Mat}_3(\kk)$ のすべての非零元が階数二であるとする．
+このとき $\dim P\le3$ である．$\dim P=3$ なら左右の基底変更により
+$P=\bigwedge^2\kk^3$ となる．$\dim P=2$ なら，基底変更により次の三型の
+いずれかである：
+\[
+ P_{\mathrm{im}}(s,t)=
+ \begin{pmatrix}s&t&0\\0&s&t\\0&0&0\end{pmatrix},\qquad
+ P_{\mathrm{mix}}(s,t)=
+ \begin{pmatrix}s&t&0\\0&0&s\\0&0&t\end{pmatrix},\qquad
+ P_{\mathrm{ker}}(s,t)=
+ \begin{pmatrix}s&0&0\\t&s&0\\0&t&0\end{pmatrix}.
+\]
+それぞれ共通像が二次元，中間型，共通核が一次元である．
+\end{lemma}
+\begin{proof}
+$\dim P\le1$ なら次元上界は明らかなので，$\dim P\ge2$ とする．
+$\mathbb P(P)$ 上の行列を
+$3\mathcal O(-1)\to3\mathcal O$ と見ると，核と余核は直線束である．
+核を $\mathcal O(-a)$，余核を $\mathcal O(b)$ と書く．
+核の包含と余核の生成性より $a\ge1$，$b\ge0$ で，第一 Chern 類から
+$a+b=3$ となる．$\mathbb P(P)$ の次元が二以上なら，第二 Chern character
+から $a^2-b^2=3$，従って $(a,b)=(2,1)$ となる．
+核の包含は三つの一次式で与えられ，共通零点を持たない．
+$\mathbb P^3$ 上ではこれは不可能なので $\dim P\le3$ である．
+$\mathbb P^2$ 上では三つの一次式は座標となる．余核の三つの一次式も座標であり，
+Koszul syzygy によって行列は標準の三次交代行列に同値となる．
+
+$\mathbb P^1$ 上では $(a,b)=(3,0),(2,1),(1,2)$ の三通りである．
+核と余核の最小 syzygy を選ぶと順に表示した三型を得る．
+例えば $(1,2)$ では共通核を除いた $3\times2$ 行列は
+$\mathcal O(-1)^2\hookrightarrow\mathcal O^3$ を与え，余核は $\mathcal O(2)$ である．
+その三つの二次式は独立である．独立でなければその核が
+$\mathcal O\oplus\mathcal O(-2)$ となり，$\mathcal O(-1)^2$ に等しくならない．
+従って二次 Veronese の標準 syzygy が $P_{\mathrm{ker}}$ を与える．
+$(3,0)$ はその転置である．$(2,1)$ では核と余核の一次式を基底に選び，
+核ベクトルを $(-t,s,0)^{\mathsf t}$，余核の covector を $(0,-t,s)$ とできる．
+両方の syzygy を課すと行列は
+\[
+ \begin{pmatrix}a s&a t&\alpha s+\gamma t\\0&0&b s\\0&0&b t\end{pmatrix}
+\]
+となる．定階数二より $a,b\ne0$ であり，定数の列操作で $\alpha,\gamma$ を除き，
+$a,b$ を正規化すれば表示した中間型を得る．
+\end{proof}
+
+\begin{lemma}[smoothness が与える conormal の制限]
+\label{rev:three-conormal}
+$U\in X$ とし，
+\[
+ K=\ker\kappa_{N,\beta},\qquad
+ K^t=\ker\kappa_{N,\beta}^{\mathsf t},\qquad
+ H_U=K\cap(R\otimes U),\qquad
+ H_U^t=K^t\cap(A^*\otimes U)
+\]
+と置く．$v=(v_r)\in H_U$，$w=(w_a)\in H_U^t$ に対し
+\begin{equation}\label{rev:three-conormal-zero}
+ \sum_{a,r}(N_b)_{ar}\,v_r\wedge w_a=0\quad(b=0,1,2)
+\end{equation}
+である．また $H_U,H_U^t$ に非零な階数一 tensor は存在しない．
+\end{lemma}
+\begin{proof}
+$X$ は階数九の束 $B^*\otimes\bigwedge^2\mathcal U^*$ の切断の
+滑らかな余次元九の零点である．従って conormal 写像
+\[
+ B\otimes\bigwedge^2U\longrightarrow U\otimes(V/U)^*
+\]
+は単射である．左辺に式\eqref{rev:three-conormal-zero}の三成分を入れると，
+その像は $\kappa v=0$ と $\kappa^{\mathsf t}w=0$ により零となる．
+実際，接変位 $\delta:U\to V/U$ と pairing すると
+$\sum_{b,a,r}(N_b)_{ar}
+ [\beta_b(\delta v_r,w_a)+\beta_b(v_r,\delta w_a)]$ であり，
+二つの核の条件で各項の和が零になる．
+
+階数一 tensor $r\otimes u\ne0$ が $K$ にあるとする．
+$N$ の安定性より $\dim\langle N_br\rangle\ge2$ である．
+一方，Proposition~\ref{cpp:corank-one-semistable} より定階数六の $\beta$ は安定なので
+$\dim\langle\beta_bu\rangle\ge2$ である．
+$\kappa(r\otimes u)=0$ は，前者の転置写像の少なくとも二次元の像が，
+後者の写像 $B\to V^*$ の高々一次元の核に入ることを意味し，矛盾する．
+転置についても同じである．実際，転置第一 net の部分表現は，
+元の $N$ の商表現を双対化したものなので，$N$ の安定性は転置の安定性を与える．
+\end{proof}
+
+\begin{lemma}[点ごとの核の全場合分け]
+\label{rev:three-pointwise-cases}
+$\rank\kappa_{N,\beta}\le14$ とする．このとき階数はちょうど $14$ であり，
+各 $U\in X$ で
+\[
+ (h_U,h_U^t):=(\dim H_U,\dim H_U^t)
+ \in\{(4,0),(0,4),(2,2)\}
+\]
+となる．$X$ 上ではこの三型のいずれか一つだけが起こる．
+\end{lemma}
+\begin{proof}
+$r=\rank\kappa$，$E=\operatorname{im}\kappa$ とする．
+$E\to A\otimes U^*$ の階数は $9-h_U^t$ なので
+\[
+ \dim(E\cap(A\otimes U^\perp))=r-9+h_U^t.
+\]
+ここに $\kappa(R\otimes U)$ が入り，その次元は $9-h_U$ である．従って
+\begin{equation}\label{rev:three-kernel-sum}
+ h_U+h_U^t\ge18-r\ge4.
+\end{equation}
+階数一 tensor を持たない部分空間は $3\times3$ 行列空間では高々四次元である．
+これは $\mathbb P^8$ 内の Segre 多様体 $\mathbb P^2\times\mathbb P^2$ の
+次元が四であることから従う．よって $h_U,h_U^t\le4$ である．
+
+両者が正であるとする．$H_U$ が可逆 tensor $v:U^*\to R$ を含むなら，
+式\eqref{rev:three-conormal-zero} は，$t=w v^{-1}:R\to A^*$ に対し
+$t^{\mathsf t}N_b=N_b^{\mathsf t}t$ となる．
+非零の $t$ が特異なら
+$N_b(\ker t)\subset\ker t^{\mathsf t}$ が正しい真の balanced 部分表現を与え，
+安定性に反する．従って $t$ は可逆である．二つの可逆なこのような $t$ の比は
+$N$ の自己準同型を与え，Schur 性よりスカラーになる．
+ゆえに $h_U^t=1$ であり，その非零元も可逆である．
+逆向きに同じ議論をすると $h_U=1$ となり，\eqref{rev:three-kernel-sum}に反する．
+従って両者が正なら，両空間の非零元はすべて階数二である．
+
+もし $h_U\ge3$ なら，その三次元部分空間を前補題で交代行列空間に移せる．
+任意の $w\in H_U^t$ について $M=w^{\mathsf t}N_b$ と置くと，
+$Mv$ がすべての交代行列 $v$ に対して対称となる．
+これは $Mv+vM^{\mathsf t}=0$ と同値であり，$\bigwedge^2\kk^3$ 上の
+誘導作用が零となる．$\bigwedge^2\kk^3\simeq(\kk^3)^*\otimes\det(\kk^3)$ では
+この作用は $(\operatorname{tr}M)I-M^{\mathsf t}$ である．trace を取ると
+$\operatorname{tr}M=0$，従って $M=0$ となる．従って
+$w^{\mathsf t}N_b=0$ がすべての $b$ で成立し，$N$ の全像が $A$ を張ることから
+$w=0$ である．これは $h_U^t>0$ に反する．転置側も同じなので，
+両者が正なら $h_U,h_U^t\le2$，従って $(h_U,h_U^t)=(2,2)$ である．
+片側が零なら，他側は四となる．いずれの場合も和は四なので，
+\eqref{rev:three-kernel-sum}から $r=14$ を得る．
+
+$h_U,h_U^t$ は上半連続である．$(4,0)$ locus は $h_U\ge4$ により閉，
+$h_U^t=0$ により開である．$(0,4)$ についても同じである．
+$X$ の連結性より，三型の一つだけが全点で起こる．
+\end{proof}
+
+\begin{lemma}[二つの核 pencil と対称化]
+\label{rev:three-pencil-symmetry}
+$H_U,H_U^t$ がともに二次元なら，それらは
+Lemma~\ref{rev:three-matrix-spaces} の共通核型であり，
+同じ二次元部分空間 $L_U\subset U$ に支持される．
+さらに $R,A$ の基底を選ぶと $N_b$ は三つとも対称になる．
+\end{lemma}
+\begin{proof}
+$H_U$ の pencil を表示した三型に正規化する．
+$0\ne w\in H_U^t$ は階数二である．
+$M=w^{\mathsf t}N_b$ と置き，$MP(s,t)$ が対称という条件を課す．
+それぞれの型で得られる線形空間は
+\[
+\begin{array}{c|c}
+ P_{\mathrm{im}}&
+ M=\begin{pmatrix}0&0&a\\0&0&b\\0&0&c\end{pmatrix}\\[3pt]
+ P_{\mathrm{mix}}&
+ M=\begin{pmatrix}0&a&0\\0&0&a\\a&b&c\end{pmatrix}\\[3pt]
+ P_{\mathrm{ker}}&
+ M=\begin{pmatrix}a&b&c\\b&c&d\\0&0&0\end{pmatrix}.
+\end{array}
+\]
+第一型では $N_b$ が固定した二次元部分空間を
+$\ker w^{\mathsf t}$ の一次元空間へ送るので不安定である．
+第二型では $\det M=a^3$ で，$\rank M\le\rank w=2$ より $a=0$ となる．
+すると $N_b$ が固定した一次元部分空間を
+$\ker w^{\mathsf t}$ へ送り，これも安定性に反する．
+
+従って第三型だけが残る．その最後の零行は
+$(w e_3)^{\mathsf t}N_b=0$ をすべての $b$ について意味する．
+全像が $A$ を張るので $w e_3=0$ であり，$H_U^t$ も同じ共通核を持つ．
+従って両空間の tensor は同じ二平面 $L_U\subset U$ に支持される．
+$H_U^t$ の $3\times2$ pencil も全点で階数二なので，
+$P_{\mathrm{ker}}$ と同じ標準形にできる．この正規化では既に選んだ $L_U$ の基底を
+変える必要はない．実際，評価 $H_U^t\otimes L_U^*\to A^*$ は全射である．
+像が二次元以下なら，二対二 pencil の二次行列式が $\mathbb P^1$ 上で零になり，
+定階数二に反するからである．その一次元の核は decomposable でない．
+もし $w\otimes l$ が核にあれば，非零 $w:L_U^*\to A^*$ の単射性に反する．
+従って $H_U^t$ の基底だけを選んで核を $\bigwedge^2L_U^*$ と同定でき，
+商の $A^*$ の基底を選ぶと標準的な掛算
+$L_U^*\otimes L_U^*\to\Sym^2L_U^*$ が得られる．
+
+両 pencil の標準形を式\eqref{rev:three-conormal-zero}へ代入すると，
+各 $N_b$ は
+\[
+ N_b=\begin{pmatrix}a_b&b_b&c_b\\b_b&c_b&d_b\\c_b&d_b&e_b\end{pmatrix}
+\]
+となる．特に対称である．これらの線形恒等式は
+\path{scripts/verify_three_factor_pencils.py} が有理数上で再現する．
+\end{proof}
+
+\begin{proof}[Theorem~\ref{rev:three-factor-smooth-bound} の証明]
+階数が $14$ 以下と仮定する．前補題群より階数は $14$ で，
+三つの一定型のいずれかが全 $X$ 上で成り立つ．
+$K,K^t$ はともに七次元である．交わり $H_U,H_U^t$ は一定階数なので，
+$X$ 上の部分束 $\mathcal H\subset K\otimes\mathcal O_X$ と
+$\mathcal H^t\subset K^t\otimes\mathcal O_X$ を与える．
+\eqref{rev:three-kernel-sum}で等号が成り立つため，次は完全である：
+\begin{equation}\label{rev:three-exact-complex}
+0\longrightarrow\mathcal H\longrightarrow R\otimes\mathcal U
+ \longrightarrow E\otimes\mathcal O_X
+ \longrightarrow A\otimes\mathcal U^*
+ \longrightarrow(\mathcal H^t)^*\longrightarrow0,
+ \qquad\dim E=14.
+\end{equation}
+
+型 $(4,0)$ ではこの複体から
+\[
+ \operatorname{ch}(\mathcal H)
+ =3\operatorname{ch}(\mathcal U)+3\operatorname{ch}(\mathcal U^*)-14,
+ \quad c_1(\mathcal H)=0,\quad c_2(\mathcal H)=-6\ell
+\]
+を得る．一方，$\mathcal H$ は自明束の部分束なので $\mathcal H^*$ は大域生成される．
+$\operatorname{Pic}(X)=\mathbb ZH$ と $c_1=0$ からその行列式は自明である．
+階数個の大域切断を一点で独立に選べば，行列式は非零定数なので至る所で独立である．
+従って $\mathcal H^*$ は自明束となり，非零の第二 Chern 類に反する．
+型 $(0,4)$ も転置で排除される．
+
+残る型は全点で $(2,2)$ である．一つの点に前補題を適用して
+$N$ を対称化すると，$\kappa$ は交代行列になり，
+$\mathcal H^t$ は $\mathcal H$ と同一視できる．
+完全複体\eqref{rev:three-exact-complex}の第二 Chern character より
+\begin{equation}\label{rev:three-ch2}
+ \operatorname{ch}_2(\mathcal H)=3\ell
+\end{equation}
+となる．同じことは，$E$ の十四次元の非退化交代形式に関して
+$(R\otimes\mathcal U)/\mathcal H$ が rank 七の Lagrangian 部分束となることからも従う．
+
+各 $U$ での共通支持 $L_U$ は，評価
+$\mathcal H\otimes R^*\to\mathcal U$ の像として階数二の部分束
+$\mathcal L\subset\mathcal U$ を与える．
+非零の $h\in\mathcal H_U$ は単射 $h:\mathcal L_U^*\hookrightarrow R$ であり，
+その像を annihilate する直線は $\mathbb P(R^*)$ の点を定める．これにより
+\[
+ \nu:\mathbb P_X(\mathcal H)\longrightarrow X\times\mathbb P(R^*)
+\]
+を得る．各 fiber の写像は標準 $P_{\mathrm{ker}}$ の二次 minor による
+二次 Veronese 埋込みであり，その像は非退化 conic である．
+この conic は $U$ に関して正則に動く．具体的には，$\nu^*\mathcal O(1)$ の
+各 fiber は $\mathcal O_{\mathbb P^1}(2)$ であり，
+\[
+ \Sym^2R\otimes\mathcal O_X\longrightarrow
+ \pi_*\nu^*\mathcal O(2)
+\]
+は rank 六から rank 五への全射となる．核直線束が conic の式を与えるので，
+正則な射
+\[
+ X\longrightarrow
+ \mathbb P(\Sym^2R)\setminus\{\det=0\}
+\]
+が得られる．右辺は ample な determinant hypersurface の補集合なので affine である．
+$X$ は連結射影多様体で $H^0(X,\mathcal O_X)=\kk$ だから，この射は定数である．
+
+従って $\nu$ は $\mathbb P_X(\mathcal H)$ を $X$ と一つの固定 smooth conic の積へ
+fiber ごとに同型に写す．これは proper な射であり，各 fiber が同型なので有限となる．
+両辺は $X$ 上平坦であるから，単位写像の核と余核に Nakayama を適用して同型を得る．
+よって $\mathbb P_X(\mathcal H)\simeq X\times\mathbb P^1$ であり，
+ある直線束 $M$ により $\mathcal H\simeq M^{\oplus2}$ となる．
+最後の主張は，二つの相対 $\mathcal O(1)$ の差が基底の直線束の引戻しであることからも分かる．
+$M=\mathcal O_X(mH)$ と書くと
+\[
+ \operatorname{ch}_2(\mathcal H)=c_1(M)^2=22m^2\ell
+\]
+であり，\eqref{rev:three-ch2}の $22m^2=3$ は整数 $m$ に対して不可能である．
+これですべての場合が排除された．
+\end{proof}
+
+\begin{corollary}[滑らかな古典的第二 net 上の第一 net の安定性]
+\label{rev:smooth-first-stable}
+上の $\beta$ に対し，半安定な次元 $(4,4)$ の第一 net が
+$\rank\kappa\le20$ を満たすなら，それは安定である．
+\end{corollary}
+\begin{proof}
+厳密半安定な associated graded の分割のうち，
+$1+1+1+1$ と $2+1+1$ は既存の階数下界で排除されている．
+滑らかさの下での二次元因子の階数 $12$ 以上という結果により，$2+2$ も排除される．
+三次元因子は本定理で階数 $15$ 以上，一次元因子は階数六なので，
+$3+1$ の和も $21>20$ となる．
+閉な階数条件は associated graded へ保存されるから，結論を得る．
+\end{proof}
+
+
+この安定性は，滑らかな等方三様体を持つ定階数六の第二 net に限定した結論である．
+追加の安定な第一 net の不存在，AS 性による点別完全性の強制，
+特異な等方三様体や定階数六でない第二 net の分類は，ここからは従わない．

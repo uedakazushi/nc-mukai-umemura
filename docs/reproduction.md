@@ -1,10 +1,18 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.14
+2026-12-05 / v0.15
 
 ## 1. 現行証明と今回の検証範囲
 
-定階数6のβに対する安定(2,2)因子のrankκ≥10は、全三strataの次元36/47/48、独立な線型条件27/28、symplectic factorizationのfiber、Schur合同軌道49を複数AIで独立点検した。標本計算に依存しない証明であり、新しい大量計算や重複検証コードは追加していない。1+1+1+1と2+1+1の全排除、残る2+2のμ（4→16）、3+1のrank≤14を本文とノートで区別した。
+以下は現行結果の検証状態であり、保持する全計算を今回再実行したという意味ではない。
+
+今回の新しい論理点検は、滑らかな定階数6 βに対する二次元因子rankκ≥12、三次元因子rankκ≥15、全厳密半安定分割の排除、中央fiber完全性による幾何的第一関係の認識と有限な開gateである。二次元因子ではP1評価束の分裂から実際の特異点を構成する証明を独立点検した。三次元因子では全点の(4,0)/(0,4)/(2,2)分類、三つの定階数二pencil、対称化、相対conicの正則性、affine空間への射の定数性、P1束の自明化、Chern characterの矛盾を複数AIで独立点検した。行列式の非零性や一般性を追加していない。
+
+`verify_three_factor_pencils.py` を構成担当と別担当が有理数上で実行し、三型のconormal線型解、mixed型のdet=a³、二つのcommon-kernel pencilからのHankel対称形、三次交代空間の忠実な誘導作用、conicの二次minorを確認した。この小さい証明書は係数恒等式だけを検査し、幾何的な排除は本文の証明による。既存の `verify_geometric_thread_bbw.py` のChern character・Euler数も今回再実行して確認した。
+
+点別認識では、二つのtautological束の安定性、端束のdet=−H、H0/H1消滅からSerre双対によるacyclic性、転置による両端のMukai認識、RHomによる元Nの回収、h+hT4から2/2への帰着を独立点検した。BKM arXiv v3のDefinition5.1、Theorem5.3、Corollary5.9を親担当と独立担当が一次本文で確認した。AS⇒このgate、全域の唯一性、非被約moduliの同定は今回の結論に含まない。
+
+定階数6のβに対する安定(2,2)因子のrankκ≥10は、全三strataの次元36/47/48、独立な線型条件27/28、symplectic factorizationのfiber、Schur合同軌道49を複数AIで独立点検した。標本計算に依存しない証明であり、この下界自体に標本の大量計算や重複コードは不要である。この一般下界は特異Xを含む範囲で保持する。滑らかな場合は上記の強い下界で全厳密半安定分割を排除し、2+2のμ（4→16）と3+1のrank≤14は特異境界の残存条件として区別した。
 
 MUの実際のZariski被覆では、H不変graph切片、excellent性によるactual成分分離、A1不変idealのNakayama証明、古典77次元族のétale性、境界の開像、全幾何学的点と非被約schemeの区別を複数AIで論理点検した。逆向き像の滑らかな因子は68+49−15=102であり、一般の形式冪級数環のcancellationは使わない。
 
@@ -22,7 +30,7 @@ MUの実際のZariski被覆では、H不変graph切片、excellent性によるac
 
 固定β_MUの逆向き射影rank locusでは、n≤4の全7 Borel型と全polystable分割をQ上で再実行し、唯一点のPetri17・基底変更31・積PG=0・商接空間0を確認した。別担当が既存helperを使わず全3n²成分の同変方程式から独立に再構成し、全型・階数・双対係数−2・既存MU第一関係への可逆intertwinerを再現した。相対GITの基底変更、strictly semistable閉部分の排除、全schemeの一点性、開近傍への閉埋め込みと既知族への引戻しの証明も独立点検した。主資産は `verify_reverse_mu_fiber.py` 一本とし、独立監査の重複実装や再生成可能な出力は収録しない。
 
-既存の端因子Borel全3/7型・D3のJacobian二重構造・D4の滑らかさ、MU/Jordanian全fiber分類、射影的MU fiber、束条件からの幾何的thread、Hochschild証明書、full hullの有限階数・nilradicalの結果は現行成果として保持する。これらの全計算や逆Serre全十六ブロックを今回再実行したとは扱わない。構成可能性と一様有限認識の同値も本文の証明として保持し、その成立自体・有効上界は未証明である。
+既存の端因子Borel全3/7型・D3のJacobian二重構造・D4の滑らかさ、MU/Jordanian全fiber分類、射影的MU fiber、束条件からの幾何的thread、Hochschild証明書、full hullの有限階数・nilradicalの結果は現行成果として保持する。これらの全計算や逆Serre全十六ブロックをこの改訂で再実行したとは扱わない。構成可能性と一様有限認識の同値も本文の証明として保持し、その成立自体・有効上界は未証明である。
 
 全第一関係のAS像・軌道・成分の網羅、第二netの一般的なAS半安定性、ASによるtheta条件、滑らかさ・canonical性の必要性、full hullの残る係数、qgrとtilting模型の比較は未解決。形式証明器、独立した人手の全体監査、査読、新規性の最終確認は未実施である。
 
@@ -59,6 +67,7 @@ python3 scripts/verify_borel_small_factors.py
 python3 scripts/verify_borel_seven.py
 python3 scripts/verify_pencil_product.py
 python3 scripts/verify_geometric_thread_bbw.py
+python3 scripts/verify_three_factor_pencils.py
 python3 scripts/verify_petri_defect.py
 python3 scripts/verify_extension_obstruction.py
 python3 scripts/verify_torus_boundary.py
@@ -73,7 +82,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 
 `verify_structure.py` は最高重み環の Hilbert 有理式、Klein 不変式の三つの合理式恒等式、重み・次数、Euler 行列からの Serre 作用の最大冪単性・Euler 次数22・内在的反標準環の全次数 Hilbert 有理式、主稿の引用・参照・input を確認する。構造恒等式は以前の実行結果を保持し、今回は追加した引用・参照・inputを含め同コードを再実行した。すべて一致した。
 
-`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。既存の全体検査はexit 0確認済みの結果を保持する。今回はJordanianの第二netの可逆成分の検査を追加し、その部分だけを既存積から直接再実行した。浮動小数点近似による判定はない。
+`verify_classification.py` は `compute_hochschild.py` の有理数上の積から二点の関係核・canonical tensor・接写像・軌道写像を作る。既存の全体検査はexit 0確認済みの結果を保持する。Jordanianの第二netの可逆成分は既存積から直接確認済みの結果を保持する。浮動小数点近似による判定はない。
 
 | 確認対象 | τ=0 | τ=1 | 根拠 |
 | --- | --- | --- | --- |
@@ -99,9 +108,10 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_pencil_product.py` | nilpotent pencilのannihilator積rank34、固定34次minor=−1、余核関係、普遍Frobenius対det=1、重み付き退化をQ上の恒等式で確認。一般pencilからの退化・Torへの帰結は本文の証明による。 |
 | `verify_borel_seven.py` | 全373型から普遍支持で59、開軌道13・多項式End29・I5三型・I3+I3二型を排除。11型でSchur補行列の5-minorを再生成しgcd=1を確認、余次元と軌道次元から8型を排除。双対2型のgauge正規化と非零minor、最後の86型の零係数二枝と非零枝をすべて検査し、非canonicalな残存型は空。証明書は `certificates/borel_seven.json`。全373型の列挙を別実行した出力で最終証明書も再検算した。 |
 | `verify_geometric_thread_bbw.py` | U*⊗U*とその−1 twistの全20partitionのBBW項、E_XのChern character、Euler行列、χ(E_X*)=8、ξ⁴=8を厳密確認。幾何的完全性とfullnessは原稿の証明による。 |
+| `verify_three_factor_pencils.py` | smooth βの三次元因子排除に使う三つの定階数二pencilとconormalの全線型解、mixedのdet=a³、Hankel形、交代三次空間、Veronese conic minorのQQ上の恒等式。全域排除・相対conic・Chern類の議論は本文による。 |
 | `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
-| `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、今回(0,0)のMU/Jordanian二例だけをQ直接消去で再確認。 |
+| `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、保存済みの(0,0) MU/Jordanian二例はQ直接消去で確認済み。 |
 | `verify_sl2_completions.py` | 7次元SL2表現15種の225組にEuler指標のSchur必要条件を課すと(V6,V6)だけ。整数算術のみ。本文の手証明を独立に検算。 |
 | `verify_defect_one.py` | 整数行列の独立入力から一因子(4,3,7,8)、隣接支持(4,14,4,14)、全三次overlap(8,4,3,7)、四次(1,1,1,5)、末端Ext(0,4,10,20)を確認。四次まで通る反例ではない。 |
 | `verify_ga_completions.py --repo-root .` | 七次元 Jordan 型225組から必要条件で113組、自己準同型複体の Jordan 埋込み条件で103組へ絞る。第一関係R1のtracefree安定化次元1、A=J4・B=J3、生成元 −log(1−E)/2 をQ上で確認。候補の実現性・W・ASの判定ではない。 |
@@ -151,7 +161,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.14をLuaLaTeX・latexmkで組版し、166頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、逆向き量子化直線、全smooth古典的第二netへの存在、二対二標準形と全strataの次元表、A1不変ideal、MUのZariski被覆、逆向き像の認識を現行PDFの9代表頁で表示確認した。359ラベル、51文献項目中47引用、82個のMarkdown相対リンクを検査し、参照切れはない。全166頁を拡大して再点検したという意味ではない。
+**組版確認の状態：** 2026-12-05に現行v0.15をLuaLaTeX・latexmkで組版し、177頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。要旨、点別完全性による幾何的認識、開条件、滑らかな古典側での二次元・三次元因子の排除、定階数行列空間、相対conicの議論を現行PDFの7代表頁（1, 121, 123, 126, 129, 131, 132頁）で表示確認した。386ラベル、51文献項目中47引用、83個のMarkdown相対リンクを検査し、参照切れはない。全177頁を拡大して再点検したという意味ではない。
 
 実行ホストの標準TeX環境はlualatex formatが欠けていたため、利用可能な補完済みTeX treeを環境変数で指定して実行した。主稿・共通latexmk設定には環境固有のパスを埋め込んでいない。再生成には上記の完全なLuaLaTeX/LuaTeX-ja環境が必要。VS CodeのUI操作は未実施。
 

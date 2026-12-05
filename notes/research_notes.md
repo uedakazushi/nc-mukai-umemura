@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.14
+2026-12-05 / v0.15
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -31,7 +31,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 固定第一関係の有限性 | `rec:schur-tangent`, `rec:finite-completions` | 末端Ext複体と接空間を同定。任意のRで有限開軌道、相対商は非分岐・準有限。N(R)は非有効な存在。 |
 | 固定第二関係の有限性 | `rec:initial-schur-tangent`, `rec:finite-first-relations` | 始点(0,0)の複体(1,16,32,64)、階数(15,17)から第一netのSchur性と固定Sでの相対剛性。PGL4商はGr(14,21)上準有限非分岐。対称性不要。Schur(4,4)のEuler制限により第一netは自動的にθ半安定。MU/Jordanianの始点ブロックをQ上で直接検算。 |
 | 逆向き射影fiberと量子化直線 | `rev:projective-mu`, `rev:open-at-most-one`, `rev:quantization-line` | MU全7 Borel型・全polystable分割を排除し、Petri17・orbit31でfiber Spec C。proper伝播とトーラス作用により全量子化直線の引戻しA1、Jordanian固定第二netの全AS一意も得る。 |
-| 厳密半安定な第一netの二型排除 | `rev:stable-two-normal-form`–`rev:two-two-extension-condition` | 全点rank6のβに対し安定(2,2)因子のκrank≥10。低階数blockの全strataの次元36/47/48と合同軌道49の矛盾で証明。残る2+2のμは4→16、3+1の因子rank≤14。本文証明を独立点検、全AS第一netの安定性は未証明。 |
+| 滑らかな古典側の全第一net候補の安定性 | `rev:smooth-two-factor-bound`, `rev:three-factor-smooth-bound`, `rev:smooth-first-stable` | 安定(2,2)因子rankκ≥12、安定(3,3)因子≥15から全厳密半安定分割を排除。二次元は直接特異点構成、三次元はconormal・定階数pencil・射影性・Chern characterの矛盾。全det N型を含む。本文証明を複数AIで独立点検し、三pencilの線型恒等式をQ上で確認。 |
+| 点別完全性による幾何的第一関係の認識 | `rev:fiberwise-mukai-recognition`–`rev:geometric-open-gate` | h=hT2、中央fiber完全性、幾何的第一関係が同値。端束のdet/acyclic/生成性を証明してBKMの一意性を使い、RHomで元Nを回収。16-minorのproper像の補集合が開gate。AS⇒gateと全域一意性は未証明。 |
 | MUのZariski局所分類と逆向き像 | `loc:a1-invariant-ideal`–`loc:reverse-zariski-image` | 古典77次元族のétale被覆とPGL2不変境界排除でI8のMU開近傍全幾何学的点を既知二族で覆う。逆像R[[102]]、被約成分111/104・交差102・接114。本文証明とAI独立点検。全域分類ではない。 |
 | 滑らかな古典的第二net全体でのAS存在 | `rev:constant-beta-existence`、KuzFano09 Theorem4.1、Polishchuk11 §1(1.1) | 元のβを積に持つ(E2,U,Q*,O)を全smooth定階数6βに構成。étale局所族からGIT切断を得て、MUを含む開では全AS一意。既知幾何定理の適用で、全域一意性は未証明。 |
 | 候補数の一様上界と有限認識の特徴付け | `rec:uniform-candidate-count`, `rec:constructibility-equivalence`, `rec:algebraic-cover-criterion` | 準有限性から候補数は一様有界。AS locusの構成可能性・開性・一様有限判定が同値。全代数族被覆を証明すれば有限判定の存在が従う。一般代数幾何からの帰結、成立そのもの・有効上界は未証明。 |
@@ -342,6 +343,6 @@ Pym の Painlevé VI と同変束の提案は既知の研究提案である。�
 
 ## 9. 保存と次の再開
 
-現在の主稿・コード・証明書・文献だけで有限次元計算を再開できる。最優先は I8 の全域における AS 条件と全軌道の分類である。MUの実際のZariski近傍は既知二族で分類した。次は近傍外の逆向き候補、特に定階数6側の厳密半安定2+2・3+1型と安定な別候補を調べる。full hullの残る冪零係数は追加課題。切断環・Serre 偏極の比較は分類への寄与に応じて進める。原稿の生成、数学的点検、計算、LuaLaTeX組版、GitHub反映の状態は [再現手順](../docs/reproduction.md) を参照する。
+現在の主稿・コード・証明書・文献だけで有限次元計算を再開できる。最優先は I8 の全域における AS 条件と全軌道の分類である。MUの実際のZariski近傍は既知二族で分類した。次は近傍外の逆向き候補、滑らかな定階数6側では全厳密半安定分割を排除したので、安定N4の4×3核空間対から中央fiber完全性を狙う。特異境界では2+2・3+1型、定階数6の外では追加成分が残る。full hullの残る冪零係数は追加課題。切断環・Serre 偏極の比較は分類への寄与に応じて進める。原稿の生成、数学的点検、計算、LuaLaTeX組版、GitHub反映の状態は [再現手順](../docs/reproduction.md) を参照する。
 
 幾何的threadへの認識は [apolar_geometry.md](apolar_geometry.md) に整理した。束条件からTor定階数6、滑らかさを加えると全点CM twisted cubic対応・基本完全列・full very strong例外列・元のq,βとの積の一致を得て、canonical AS性まで認識する。全ASの網羅と同じ第一関係上の別completion排除は未解決。

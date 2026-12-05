@@ -1,6 +1,6 @@
 # 対称第一関係から幾何的 thread への認識
 
-2026-12-05 / v0.14
+2026-12-05 / v0.15
 
 主稿 `atr:constant-rank` と `geo:section` に、束条件と滑らかさから canonical completion の AS-regular 性を得る証明を収めた。このノートは仮定・写像・残る分類問題を整理し、本文の証明は複製しない。
 
@@ -72,7 +72,7 @@ canonical completionでK=ZとS=im ell2を固定すると、δκ Z=0はδβ ell2=
 
 Mukai束の例外性・大域生成性から相対Quotにétale局所切断を作り、一意性により相対GITへ降下する。逆向きproper伝播と合わせると、第二netのMU開近傍では全AS completionが一意である。第一関係を固定する前向きの一意性とは基底が異なるため、§3の未解決点を無条件に解消したとはしない。全smooth古典的第二netでの唯一性と第一netのcanonicalなScorza認識が次の問題である。
 
-## 8. 未知の第一netからMukai束へ進むための具体的条件
+## 8. 点別完全性と幾何的第一関係の同値
 
 滑らかな定階数6の交代βを固定し、N:R→A⊗B、dim R=dim A=4、rankκ=20とする。K_N=kerκ（次元8）からX_β上の束複体
 
@@ -81,24 +81,25 @@ Mukai束の例外性・大域生成性から相対Quotにétale局所切断を�
                      \longrightarrow A\otimes\mathcal U^*]
 \]
 
-を次数−2,−1,0に置く。第一写像はR⊗VからR⊗Qへの射影、第二写像はκをU*へ射影したもので、等方性によりR⊗U上で消える。U∈X_βにおいてh_N(U)=dim(K_N∩(R⊗U))と置く。転置netについても同様に定めると、fiber cohomologyの次元は
+を次数−2,−1,0に置き、h_N(U)=dim(K_N∩(R⊗U))とする。主稿 `rev:fiber-complex-cohomology` のblock計算により、fiber cohomologyは
 
 \[
-(h_N(U),\ h_N(U)+h_{N^{\mathsf T}}(U)-4,\ h_{N^{\mathsf T}}(U)).
+(h_N(U),\ h_N(U)+h_{N^{\mathsf T}}(U)-4,\ h_{N^{\mathsf T}}(U))
 \]
 
-証明は点ごとの分裂V=U⊕Q、V*=U^⊥⊕U*からκ=[[a,b],[0,c]]と書く線型代数である。交代性よりcの転置は符号を除き転置netのUへの制限だから、rank a=12−h_N、rank c=12−h_{N^T}となる。ρ:ker c→coker aをbが誘導する写像とすると、rankκ=rank a+rank c+rankρよりrankρ=h_N+h_{N^T}−4。さらにK_N→ker cの像はkerρ、核はker aであり、上の三項が得られる。
+という次元を持つ。`rev:fiberwise-mukai-recognition` と `rev:fiber-middle-gate` は次の三条件の同値を証明する。
 
-従って全等方Uでh_N+h_{N^T}≥4である。両方が全点で2なら複体は中央で完全、両端cohomologyはrank2の束になる。**AS条件からこの点別の二つの値が2になるかは未証明**であり、rankκ=20のみから既に従ったとはしない。この条件を示し、得られたrank2束をMukai束として認識することが、全域一意性への幾何的な着手点となる。
+1. Nは幾何的thread (E2,U,Q*,O)の第一関係である。
+2. 全点でh_N=h_Nt=2である。
+3. 全点でF_Nの中央fiber cohomologyが零である。
 
-幾何的completionでは実際に両端はE2,E2*であり、h_N=h_{N^T}=2となる。数値一致ではなく、完全列(O,Q,U*,E2*)の評価写像による連続左変異から
+点別完全性から端束E,Gを作り、H0(im(KO→RQ))=KによりH0(E)=H1(E)=0を得る。Qの安定性と像のrank6からdet E=−Hを強制し、Serre双対でacyclic性を得る。転置側も同様で、G*の双対は大域生成、h0=8、高次cohomology零となる。BKM Definition5.1の全条件を確認してTheorem5.3を適用し、E≅G*≅E2と認識する。最後にRHom(U*,−), RHom(Q,−)で元の評価写像のkernel Nまで回収する。詳細な証明は主稿に統合しており、数値一致だけで束や写像を同定していない。
 
-\[
-0\to\mathcal E_2\to K_N\otimes\mathcal O_X\to R\otimes\mathcal Q
- \to A\otimes\mathcal U^*\to\mathcal E_2^*\to0
-\]
+条件3から条件2へは、二つの上半連続函数の和が4なので各々一定となること、Q/U*の安定性、端束のChern characterから(0,4),(1,3),(3,1),(4,0)を除く。幾何的completionから逆向きの条件を得る完全列は連続左変異によるもので、`geo:fundamental`とは別の完全列である。
 
-を得る。具体的にA=Hom(U*,E2*)とし、次数一生成・quadratic–Koszul性からRHom(Q,L_{U*}E2*)=R[1]、RHom(O,L_Q L_{U*}E2*)=K_N[2]となる。連続変異の四項複体（次数−3,−2,−1,0）はSerre変異公式によりS_X(E2*)=E2*(−H)[3]=E2[3]である。従って上の完全性と端束の同定が従う。これはgeo:fundamentalの別の完全列と混同しない。
+`rev:geometric-open-gate` はこの認識を有限な開条件へ移す。普遍X上のblockdiag(d−2,d−1)の16-minorが全て消える閉locusを候補空間へproper射影し、その像の補集合を取ればよい。非被約moduliのscheme同型を主張せず、幾何学的点の認識として用いる。
+
+**AS⇒中央fiber完全性は未証明**である。一般点での完全性だけでは足りず、全X上のrank-dropを排除する必要がある。これが滑らかな古典的第二net上での全AS一意性に向けた、現在の具体的な目標である。
 
 別の近道の障害も明確である。Γを頂点1,2,3の部分代数、M_N=P0|_Γとすると、次元ベクトルは(4,8,8)で、射影分解は
 
