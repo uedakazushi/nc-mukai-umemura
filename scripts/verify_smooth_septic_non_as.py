@@ -2155,8 +2155,6 @@ def check_linear_core_rank_one_quotient():
 
 def check_moving_image_terminal_petri():
     """Check the generic Petri rank for the moving-image linear Bezout net."""
-    from sympy.polys.matrices import DomainMatrix
-
     parameter = sp.Symbol('tau')
     skew = (
         sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
@@ -2184,6 +2182,46 @@ def check_moving_image_terminal_petri():
             [column, middle, zero],
             [corner, extension, lower],
         ]).as_explicit())
+    result = terminal_petri_rank(first, second)
+    assert result == 37
+    return result
+
+
+def check_four_six_quadratic_terminal_petri():
+    """Check the scalar quotient normal form for quadratic spans four and six."""
+    skew = (
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    )
+    e1, e2, e3 = (sp.eye(3)[:, index] for index in range(3))
+    zero = sp.zeros(3)
+    zero_column = sp.zeros(3, 1)
+    first = [
+        arrow.row_join(zero_column).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, -1, 1, 0)))
+    ]
+    second = []
+    directions = zip(
+        skew,
+        (e1*e1.T+e2*e3.T, zero, e3*e3.T),
+        (zero_column, zero_column, e3),
+        (-e1, zero_column, zero_column),
+    )
+    for index, (middle, extension, column, corner) in enumerate(directions):
+        second.append(sp.BlockMatrix([
+            [sp.Matrix([[int(index != 0)]]), sp.zeros(1, 3), sp.zeros(1, 3)],
+            [column, middle, zero],
+            [corner, extension, int(index == 1)*sp.eye(3)],
+        ]).as_explicit().T)
+    result = terminal_petri_rank(first, second)
+    assert result == 39
+    return result
+
+
+def terminal_petri_rank(first, second):
+    from sympy.polys.matrices import DomainMatrix
+
     contraction = sum(
         (sp.kronecker_product(arrow, evaluation) for arrow, evaluation in zip(first, second)),
         sp.zeros(28),
@@ -2201,8 +2239,7 @@ def check_moving_image_terminal_petri():
                     (target*sp.kronecker_product(arrow, variation)*source).reshape(64, 1)
                 )
     petri = DomainMatrix.from_Matrix(sp.Matrix.hstack(*columns)).to_field()
-    assert petri.rank() == 37
-    return 37
+    return petri.rank()
 
 
 def check_rank_three_quadratic_system_first():
@@ -2674,6 +2711,7 @@ def main(rational=False):
         'square_quotient_connecting_conditions_Q': check_square_quotient_connecting_conditions(),
         'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
         'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
+        'four_six_quadratic_terminal_petri_rank_Q': check_four_six_quadratic_terminal_petri(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
