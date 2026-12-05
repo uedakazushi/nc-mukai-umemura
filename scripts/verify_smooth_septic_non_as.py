@@ -655,6 +655,21 @@ def check_index_two_operator_graph():
     return kernel.cols
 
 
+def check_jordan_projection_away_from_socle_line():
+    """Extend a flag-preserving socle change and project off its chosen line."""
+    jordan = sp.zeros(5)
+    jordan[0, 1] = jordan[2, 3] = jordan[3, 4] = 1
+    change = sp.eye(5)
+    change[2, 0] = change[3, 1] = 1
+    assert change*jordan == jordan*change
+    projection = change*sp.diag(0, 0, 1, 1, 1)*change.inv()
+    assert projection*jordan == jordan*projection
+    assert projection**2 == projection
+    assert (projection*change[:, 0]).is_zero_matrix
+    assert projection.trace() == 3
+    return rank(projection)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -735,6 +750,7 @@ def main(rational=False):
         'skew_three_one_connecting_kernel_dimensions_Q': check_skew_three_one_connecting_rows(),
         'fixed_tensor_symmetric_deformation_dimensions_Q': check_fixed_tensor_symmetric_deformations(),
         'index_two_operator_graph_evaluation_kernel_dimension_Q': check_index_two_operator_graph(),
+        'jordan_projection_away_from_socle_line_rank_Q': check_jordan_projection_away_from_socle_line(),
         'AS': False,
     }, indent=2))
 
