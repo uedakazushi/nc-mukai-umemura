@@ -753,6 +753,19 @@ def check_rank_three_operator_polynomial():
     return polynomial.cols
 
 
+def check_rank_three_scalar_invariant():
+    """Check invariance of the scalar after the off-diagonal shift."""
+    matrix = sp.Matrix(3, 3, sp.symbols("m:9"))
+    chi = sp.Matrix(1, 3, sp.symbols("p:3"))
+    u = sp.Matrix(3, 1, sp.symbols("u:3"))
+    w = sp.Matrix(3, 1, sp.symbols("w:3"))
+    b0 = sp.Symbol("b0")
+    shifted_u = u-matrix*w
+    shifted_b0 = b0-(chi*matrix*w)[0]
+    assert sp.expand(shifted_b0-(chi*shifted_u)[0]-b0+(chi*u)[0]) == 0
+    return True
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -838,6 +851,7 @@ def main(rational=False):
         'repeated_root_centralizer_dimensions_Q': check_repeated_root_centralizer_coefficients(),
         'three_two_centralizer_dimension_Q': check_three_two_centralizer_determinants(),
         'rank_three_operator_polynomial_domain_dimension_Q': check_rank_three_operator_polynomial(),
+        'rank_three_scalar_invariant_Q': check_rank_three_scalar_invariant(),
         'AS': False,
     }, indent=2))
 

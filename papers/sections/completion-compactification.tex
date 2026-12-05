@@ -4265,6 +4265,57 @@ $A$ に $F$ の根でない固有値があれば，$\rank F(A)=1$ により
 その固有値だけを変形しても上の行列は階数一のままであり，$Q$ の特性多項式が変わって矛盾する．
 \end{proof}
 
+\begin{corollary}[指数二・指定点階数三では商縮約核は一次元]
+\label{sep:both-zero-rank-six-pencil-two-rank-three-kernel-one}
+系~\ref{sep:both-zero-rank-six-pencil-index-two-contraction} で $r=3$ なら
+$\dim\ker\kappa_{T,V}=1$ である．
+第一拡大の連結写像を商の縮約余核に射影した写像は零である．
+\end{corollary}
+\begin{proof}
+商縮約核の次元が二と仮定する．前系の記号を用い，
+$A_0=A-\alpha I$ とし，$A_0$ の零一般化固有空間を $D_0$，
+それ以外の一般化固有空間の和を $D_*$ とする．
+$u,b_0$ を動かしても第一拡大の階数条件は変わらず，
+前系の変形の議論により候補の開近傍で第一関係と両端条件を保てる．
+
+商の同型なら，縮約像のグラフにより $P$ と可換で $H$ を保つ基底変換が
+二つの $Q$ を共役にする．この基底変換は
+\[
+ \begin{pmatrix}T&w&0\\0&s&0\\0&0&s\end{pmatrix},\qquad s\ne0
+\]
+と書け，$Q(u,b_0)$ と $Q(u',b_0')$ の共役の式は
+\[
+ TA=AT,\qquad \psi T=s\psi,\qquad
+ u'=s^{-1}(Tu-A_0w),\qquad b_0'=b_0-s^{-1}\psi w
+\]
+を与える．
+
+$\psi|_{D_0}=0$ なら，$D_0$ 上で零，$D_*$ 上で $\psi A_0^{-1}$ と定めた行汎関数 $\chi$ は
+$\chi A_0=\psi$，$\chi T=s\chi$ を満たす．
+従って $b_0-\chi u$ は商の同型不変量であり，$b_0$ を動かすと有限性に反する．
+
+$\psi|_{D_0}\ne0$ の場合，$A_0|_{D_0}$ は一つの Jordan block であることを示す．
+$F$ が重根を持つなら $\rank F(A)=1$ かつ $\dim D=3$ なので
+$A_0$ は長さ三の単一 block である．
+$F$ が相異なる根 $\alpha,\beta$ を持つなら，
+$\rank F(A)=1$ は $A$ が長さ二の block を一つ持ち，残りが一次 block であることを意味する．
+また $\psi$ は $\ker F(A)$ 上で固有値 $\beta$ の左固有汎関数であり，その制限は非零なので，
+$A$ に固有値 $\beta$ が現れる．
+もし $D_0$ に二つ以上の block があれば，$\alpha$ の長さ二と長さ一の block がともに
+現れるしかなく，$\beta$ が現れない．従って $D_0$ は一つの block である．
+
+この block 上で $T$ は $A_0$ の多項式であり，
+非零の $\psi|_{D_0}$ が $\psi T=s\psi$ を満たすので，その定数係数は $s$ である．
+よって $u$ の $D_0/A_0D_0$ への成分は上の共役の式で変わらない．
+この成分を動かせば同じ第一関係に対して無限個の非同型な商が現れ，
+第二 net は最小不安定化部分 $U$ を一意に復元するので，
+固定第一関係の有限性に反する．
+最後に $k=1,d=1$ なら第二 net の交代縮約階数は十七なので，
+第一拡大の連結写像そのものが零である．$k=1,d=0$ なら
+系~\ref{sep:both-zero-rank-six-pencil-index-two-nonzero-a} により $a\ne0$ であり，
+系~\ref{sep:both-zero-rank-six-pencil-index-two-contraction} から商への射影が零である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
