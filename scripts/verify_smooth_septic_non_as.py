@@ -2089,6 +2089,33 @@ def check_linear_bezout_exact_residual():
     return 12
 
 
+def check_square_quotient_connecting_conditions():
+    """Check the remaining quotient kernel and its first connecting row."""
+    alpha,gamma,a,b,c = sp.symbols("alpha gamma a b c")
+    skew = (
+        sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]]),
+        sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]]),
+        sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]]),
+    )
+    B,X,Y = [
+        arrow.row_join(sp.Matrix([0,coefficient,0])).col_join(sp.Matrix([[0,0,0,last]]))
+        for arrow,coefficient,last in zip(skew,(gamma,alpha,0),(0,0,1))
+    ]
+    v0 = sp.Matrix([-gamma/2,0,0,0])
+    v1 = sp.Matrix([-alpha,gamma/2,0,0])
+    v2 = sp.Matrix([0,0,-gamma/2,1])
+    zero = sp.zeros(4)
+    contraction = sp.BlockMatrix([[zero,Y,-X],[-Y,zero,B],[X,-B,zero]]).as_explicit()
+    assert (contraction*sp.Matrix.vstack(v0,v1,v2)).applyfunc(sp.expand).is_zero_matrix
+    assert rank(contraction)==11
+    residual = (a*X+b*Y)*v1+c*Y*v2
+    assert residual[[0,3],:] == sp.Matrix([gamma*b/2,c])
+    assert v0.subs(gamma,0).is_zero_matrix
+    assert (B*v1).subs(gamma,0).is_zero_matrix
+    assert (B*v2).subs(gamma,0).is_zero_matrix
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2214,6 +2241,7 @@ def main(rational=False):
         'quadratic_bezout_cubic_kernel_cases_Q': check_quadratic_bezout_cubic_kernels(),
         'rank_two_linear_kernel_terminal_cases_Q': check_rank_two_linear_kernel_terminal(),
         'linear_bezout_exact_residual_cases_Q': check_linear_bezout_exact_residual(),
+        'square_quotient_connecting_conditions_Q': check_square_quotient_connecting_conditions(),
         'AS': False,
     }, indent=2))
 
