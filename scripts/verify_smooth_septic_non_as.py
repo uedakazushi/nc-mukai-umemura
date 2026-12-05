@@ -887,6 +887,25 @@ def check_rank_six_five_dimensional_residual():
     return ranks
 
 
+def check_linear_kernel_skew_subquotient_ranks():
+    """Verify the contraction ranks of the skew net and its projections."""
+    skew = [
+        sp.Matrix([[0, 0, 0], [0, 0, 1], [0, -1, 0]]),
+        sp.Matrix([[0, 0, -1], [0, 0, 0], [1, 0, 0]]),
+        sp.Matrix([[0, 1, 0], [-1, 0, 0], [0, 0, 0]]),
+    ]
+    variants = [skew, [arrow[:2, :] for arrow in skew],
+                [arrow[:, :2] for arrow in skew]]
+    ranks = []
+    for net in variants:
+        contraction = sum(
+            (sp.kronecker_product(left, right) for left, right in zip(skew, net)),
+            sp.zeros(3*net[0].rows, 3*net[0].cols))
+        ranks.append(rank(contraction))
+    assert ranks == [9, 6, 6]
+    return ranks
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -977,6 +996,7 @@ def main(rational=False):
         'index_three_quotient_graph_domain_dimension_Q': check_index_three_quotient_graph_equations(),
         'index_three_two_row_obstruction_dimension_Q': check_index_three_two_row_obstructions(),
         'rank_six_five_dimensional_residual_ranks_Q': check_rank_six_five_dimensional_residual(),
+        'linear_kernel_skew_subquotient_ranks_Q': check_linear_kernel_skew_subquotient_ranks(),
         'AS': False,
     }, indent=2))
 
