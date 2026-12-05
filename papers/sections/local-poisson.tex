@@ -2050,6 +2050,130 @@ Jordanian AS 境界点の第一判別式が三本以上の異なる直線を含�
 全ての場合で線形階数の矛盾または Gr\"obner 基底 $\{1\}$ を得る．
 \end{proof}
 
+\begin{proposition}[階数三の直線型の小さい安定商]
+\label{loc:jordanian-boundary-line-small-stable-quotient}
+Proposition~\ref{loc:jordanian-boundary-line-rank-three-pencil} の
+正規化を固定する．第二 net の最大不安定化部分 $U=U_+$ が
+次元 $(5,4)$ なら，安定商 $V$ の三矢印行列 $xX+yY+zZ$ は
+\[
+ V_*=
+ \begin{pmatrix}
+ x&0\\
+ y-2z&x\\
+ 0&y-2z
+ \end{pmatrix}
+\]
+に同型である．このとき $\dim\End(U)=2$ であり，
+$\Ext^1(V,U)$ 上の縮約連結写像は恒等的に零である．
+双対的に，最小不安定化部分が次元 $(3,2)$ なら
+その転置に矢印変換
+$(X^{\mathsf T},Y^{\mathsf T},Z^{\mathsf T})\mapsto
+ (X^{\mathsf T},-Y^{\mathsf T},Z^{\mathsf T}+3Y^{\mathsf T})$
+を施した表現は $V_*$ であり，対応する商の自己準同型空間は二次元である．
+\end{proposition}
+\begin{proof}
+$V$ の次元は $(2,3)$ で，縮約階数は七である
+（Theorem~\ref{ptd:rank-reduction}）．
+トーラスと冪単群は $U$ を保つため $V$ に作用する．
+$X$ は重みを一だけ下げ，$Y,Z$ は重みを保つ．
+冪単群の持上げ $(P,Q)$ は重みを一だけ上げ，
+$PY=YQ$，$PZ=ZQ$，$PX-XQ=Y$ を満たす．
+さらに縮約の対角が $Z+iY$，$i=0,1,2,3$ である．
+
+$Z+uY$ の一般階数が一以下の場合を考える．
+右最小指数零は矢印 $X$ を加えると次元 $(1,1)$ または $(1,0)$ の
+部分表現を与え，$V$ の安定性に反する．従って一般階数は一で，
+pencil は $L_1^{\mathsf T}=(1,u)$ と二つの左指数零の block の直和である．
+安定性は $X$ の二次元商への射影が単射であることを要求する．
+従って基底変更で
+$V_0=\bigl(\begin{smallmatrix}x&0\\0&x\\y&z\end{smallmatrix}\bigr)$
+になる．
+
+一般階数二の場合，左の唯一の最小指数を $k$ とすると，
+正則部分は $2-k$ 次元である．$k=2$ では対角階数和八なので排除される．
+$k=1$ なら左 block $L_1=(1,u)^{\mathsf T}$ と一次正則 block の組であり，
+対角階数和から正則根は有限である．
+$p$ を左 block の重みとすると，両 block の重みが等しい場合は $X=0$ となる．
+正則 block から左 block への pencil の射は零なので，
+$PX-XQ=Y$ の正則対角成分が非零となるには正則 block の重みが $p+1$
+でなければならない．そのとき両頂点での持上げの成分は
+$Q=q$，$P=q(-r,1)$ と書ける（正則 block は $u-r$）．
+$X$ の成分を列 $v$ とすると左対角成分は $-vq=(0,1)^{\mathsf T}$，
+正則対角成分は $q(-r,1)v=1$ である．前者に $(-r,1)$ を掛けると矛盾する．
+
+$k=0$ なら左 block は $(0,1)$，正則部分は二次元である．
+両根が無限遠なら対角階数和八で排除される．
+正則因子が非分裂の Jordan block なら，一つの重みにあるため
+正則部分における $X,P,Q$ は零である．
+同じ重みの二つの一次正則 block でも同様である．
+根が両方とも有限なら正則部分上の $Y$ は可逆だが，
+この場合 $PX-XQ$ の正則対角は左零 block を経由する階数一以下の写像なので矛盾する．
+
+相異なる根で正則 block の重みが異なる場合も，両 block 間の pencil の射は零だから，
+同じ理由で少なくとも一根は無限遠である．
+有限根の block は左零 block の重みの一つ上にあり，
+$X$ で左零 block に非零に写る．
+無限遠の block からも $X$ が非零でなければ安定性に反する．
+それが左零 block に写ると $PX-XQ$ の正則部分に非零の非対角成分が出るので，
+有限根の block に写るしかない．
+こうして $V$ は
+$\bigl(\begin{smallmatrix}x&0\\y-rz&x\\0&z\end{smallmatrix}\bigr)$
+に正規化できる．対角階数和は $r\in\{0,1,2,3\}$ のときに限って七である．
+$r<3$ なら $i=r$ の核から次の左零 block の余核へ $X$ が非零に写るため，
+全階数は八以上となる．従って $r=3$ であり，この形を $V_1$ とする．
+
+残るのは同一の有限根 $r$ の二つの一次正則 block で重みが異なる場合である．
+正則部分の上で $Y=I_2$，$Z=-rI_2$ と取れる．
+$PX-XQ=Y$ の正則部分内の寄与がなければ階数一以下なので，
+二つの重みの差は一で，$P=Q=aE_{21}$，$X=bE_{12}$ という正則部分の成分を持つ
+（添字は重みの昇順）．低い重みの正則直線から出る $X$ は
+安定性により非零なので，左零 block に入る．
+この左零 block を経由する項は低い重みの正則直線の対角成分だけに寄与する．
+高い重みの対角成分から $ab=1$ を得るため，
+$X$ は高い正則 block から低い正則 block，
+そこから左零 block へと非零に写り，両成分を一に正規化できる．
+従って $V$ は $V_*$ の $2$ を $r$ に換えた形である．
+$r$ が指定四点にないと対角階数和は八である．
+$r\in\{0,1,2,3\}$ での縮約階数は順に $8,8,7,6$ であり，
+$r=2$ だけを得る．
+
+最後の階数と，三形 $V_0,V_1,V_*$ の縮約階数七における
+商の全矢印の変位の Petri 階数 $1,2,3$ は
+\texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
+Proposition~\ref{loc:jordanian-tangent-maximal-quotient-petri} と同じ部分変形の議論により
+$8-\dim\End(U)\le 3+p_V$，$\dim\End(U)\le2$ が必要なので，
+$V_0,V_1$ は排除され，$V_*$ では等号から $\dim\End(U)=2$ となる．
+さらに同命題と同様に，実際の拡大類への押し出し
+$\End(U)\to\Ext^1(V,U)$ は同型であり，連結写像は恒等的に零である．
+最後に両 net を転置し，第一の四次基底の順序を反転すると，
+第一は元の正規形に戻せ，第二には表示した矢印変換が入る．
+縮約階数と末端条件は転置で保存されるため，最小不安定化部分にも結論が移る．
+\end{proof}
+
+\begin{corollary}[不安定化指標の制限]
+\label{loc:jordanian-boundary-line-destabilizer-indices}
+同じ階数三の直線型で第二 net が不安定なら，
+$(c_-,c_+)$ は $(3,4),(4,4),(4,5)$ のいずれかである．
+\end{corollary}
+\begin{proof}
+命題~\ref{loc:jordanian-boundary-line-small-stable-quotient} により
+$c_-=c_+=5$ の場合は安定な最大部分が二次元の自己準同型空間を持つことになり，
+矛盾する．両 net を転置した議論で $(3,3)$ も排除される．
+$(3,5)$ なら，同命題で与えた $V_*$ から
+\[
+ U_-=
+ \begin{pmatrix}
+ x&-y+z&0\\
+ 0&x&-y+z
+ \end{pmatrix}
+\]
+への source と target の写像をそれぞれ $E_{11}$ とすると，
+三矢印に可換な非零射を得る．
+従って $T\twoheadrightarrow V_*\to U_-\hookrightarrow T$
+が非零の平方零自己準同型となり，第二 net の Schur 性に反する．
+残る三組は Lemma~\ref{ptd:extremal} から従う．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
