@@ -606,6 +606,24 @@ def check_skew_three_one_connecting_rows():
     return results
 
 
+def check_fixed_tensor_symmetric_deformations():
+    """Count variations of two arrows with the distinguished arrow fixed."""
+    source_basis = sp.eye(4)
+    tensors = {
+        3: (source_basis[:, 0], source_basis[:, 1], source_basis[:, 2]),
+        2: (sp.zeros(4, 1), source_basis[:, 0], source_basis[:, 1]),
+    }
+    dimensions = {}
+    for tensor_rank, (f0, f1, f2) in tensors.items():
+        # The five target rows have independent copies of these equations.
+        equations = f0.T.row_join(sp.zeros(1, 4)).col_join(
+            sp.zeros(1, 4).row_join(f0.T)).col_join(f2.T.row_join(-f1.T))
+        dimension = 5*(equations.cols-rank(equations))
+        assert dimension == (25 if tensor_rank == 3 else 35)
+        dimensions[tensor_rank] = dimension
+    return dimensions
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -684,6 +702,7 @@ def main(rational=False):
         'singular_skew_factor_borders_Q': check_singular_skew_factor_border_ranks(),
         'skew_three_one_right_block_ranks_Q': check_skew_three_one_right_block(),
         'skew_three_one_connecting_kernel_dimensions_Q': check_skew_three_one_connecting_rows(),
+        'fixed_tensor_symmetric_deformation_dimensions_Q': check_fixed_tensor_symmetric_deformations(),
         'AS': False,
     }, indent=2))
 
