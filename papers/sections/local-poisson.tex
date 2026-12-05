@@ -6294,6 +6294,177 @@ $W_0/\mathbb C e$ は二次元なので，両作用の共通核は $W_0$ で $\m
 安定な第二 net の pencil の一般階数は五または六なので，結論を得る．
 \end{proof}
 
+\begin{proposition}[Jordan 型 $(3,1)$ における安定・一般階数五の正則根]
+\label{loc:jordanian-boundary-three-lines-j31-stable-five-roots}
+定理~\ref{loc:jordanian-boundary-three-lines-j31-stable-six-excluded} の状況で
+第二 net が安定とする．第二 pencil の左右の最小指数はそれぞれ $(1,1)$ で，
+正則部は根 $0,1,-1$ のいずれかにある長さ一の block 一つである．
+根が $1$ または $-1$ なら，可逆矢印 $B$ は
+$\ker Y$ を $\im L_-$ に送り，
+$\operatorname{coker}L_+$ 上で $Z$ 方向の持上げは正則冪零，
+$Y+Z$ 方向の持上げは零である．
+\end{proposition}
+\begin{proof}
+一般階数は五なので，左右に正の最小指数が二つずつある．
+正則部の大きさを $m$ とすると，$m=0$ なら指数は一つだけ二で残りは一，
+$m=1$ ならすべて一である．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-rank-six-roots} と同じ積の計算を
+一般階数五で行うと
+\[
+ 2g_0+g_++g_-=\delta_++\delta_-+j
+\]
+となる．記号は同命題の通りで，$\delta_\pm,j$ の計算には $B=I$ とした表示を用いる．
+Kronecker 基底に移ると，$\delta_\pm$ は
+$B(\ker Y)$ の $\operatorname{coker}L_\pm$ への像の次元を測る．
+特に $g_0=g_+=g_-=0$ の場合には
+\[
+ B\ker Y\subset\im L_+\cap\im L_-,\qquad
+ B\ker L_-\subset\im L_+
+\]
+であり，非対角残余は零である．
+
+以下では二つの右特異始点の和を $E$，右特異終点の和を $F$ とする．
+$m=0$ で右の指数が一と二の場合，左の両指数は一なので，
+$\im L_+\cap\im L_-=F$ である．従って右の二つの $Y$ の核ベクトル
+$v_1,v_2$ は $B$ により $F$ へ送られる．
+右指数 $i$ の始点・終点を $E_i,F_i$ とし，
+$Y_i=(I_i,0)$，$Z_i=(0,I_i)$ の基底で $v_i$ を最後の基底とする．
+右特異部分の自己準同型の異なる block 間の成分は
+指数二から一への方向だけであり，$F_2\to F_1$ が行 $(p_1,p_2)$ なら
+$E_2\to E_1$ は行列
+$\left(\begin{smallmatrix}p_1&p_2&0\\0&p_1&p_2\end{smallmatrix}\right)$ である．
+これは二矢印との交換条件から直接従う．
+対角の作用は冪零性により零である．
+
+$Z$ 方向の持上げを $(P,Q)$ とし，その右特異 block 間の成分を上の記号で書く．
+$Qv_1=0$，$Qv_2=p_2v_1$ である．$PB-BQ=Z$ を $v_2$ に適用し
+$F_2$ に射影すると，$Bv_1$ の $F_2$ 成分 $x$ に対し
+$-p_2 x=(0,1)^{\mathsf T}$ となる．従って $p_2\ne0$，
+$(p_1,p_2)x=-1$ である．しかし同じ式を $v_1$ に適用すると，
+$P Bv_1=Zv_1$ により $(p_1,p_2)x=1$ であり矛盾する．
+
+残りのうち，$m=0$ で右指数が二つとも一の場合と，
+$m=1$ で正則根が $0,1,-1$ の外にある場合を考える．
+どちらも $B(E)\subset\im L_+$ である．実際，右特異部の
+$\ker Y$ と $\ker L_-$ の和が $E$ である．
+また $\im L_+\cap\im L_-=F\oplus D'$ で，
+$D'$ は前者では左指数二の終点における二つの像の交わりの直線，
+後者では正則終点の直線である．
+もし $B\ker Y\subset F$ なら両辺は二次元なので同じ空間である．
+$Z:\ker Y\to F$ は同型であり，$PZ=ZQ$ と $PB-BQ=Z$ を
+この空間に制限すると，$[Q,Z^{-1}B]=I$ となり跡が矛盾する．
+
+従って $w\in\ker Y$ で $Bw$ が $D'$ への非零成分を持つものがある．
+$L_-v=Bw$ と $Yt=Zw$ を満たす $v,t$ を取り，$t$ は $E$ に取る．
+非対角残余が零だから，$B$ を恒等にする基底では $Y(v+t)\in\im(YL_+)$ である．
+$\ker Y\subset\im L_+$ なので $B(v+t)\in\im L_+$ が従い，
+$Bt\in\im L_+$ から $Bv\in\im L_+$ となる．
+$L_-$ は左特異部分で単射であり，正則部があればそこで可逆であるから，
+$v$ は $E$ と，$D'$ の $L_-$ による逆像の直線 $D''$ の和にあり，
+$D''$ への成分は非零である．従って $B(E+D'')\subset\im L_+$ である．
+ここで $E+D''=\ker(\pi Z)$，$\pi:V_{\rm target}\to\operatorname{coker}L_+$ である．
+正則部がある場合は $D''$ が正則始点全体で，左指数一の各 block で
+$\pi Z$ は同型を与える．正則部がない場合は，左指数二の基底で
+$D'$ は $(1,0,-1)^{\mathsf T}$ の直線，$D''$ は $(1,1)^{\mathsf T}$ の直線であり，
+$\ell_+=(1,-1,1)$ に対して $\ell_+ Z_{L_2}=(-1,1)$ である．
+左指数一の block も合わせれば同じ結論となる．
+いずれも $\pi Z$ は全射である．従って
+系~\ref{loc:jordanian-boundary-three-lines-j31-nonsemisimple-root} と同じく
+$\ker(\pi Z)$ と $\im L_+$ による商に冪単方程式を下ろすと，
+商上の交換子が恒等写像に等しくなり跡が矛盾する．
+
+最後に正則根が $1$ または $-1$ の場合を考える．
+$U=\ker(\pi Z)$ は $E$ と根 $-1$ の正則始点の和であり，
+$U=\ker Y+\ker L_-$ となる．$\pi Z$ は全射である．
+$H'=\pi B(U)$ とおく．$\pi B\ker Y$ の次元は $\delta_+$ で，
+$\pi B\ker L_-$ がその空間を法として張る次元は $j$ 以下である．
+後者は $B=I$ の表示で，$\ker L_-$ 上の非対角残余が $Y$ であり，
+$Y:\,V/(\ker Y+\im L_+)\to\im Y/\im(YL_+)$ が同型であることによる．
+従って $\dim H'\le\delta_++j\le1$ である．
+$H'=0$ なら上と同じ跡の矛盾が生じるので $\dim H'=1$，$\delta_-=0$ である．
+命題~\ref{loc:jordanian-boundary-three-lines-j31-zero-root-quotient} の
+商での交換子の議論は，$U=\ker(\pi Z)$ と $\dim H'=1$ だけで適用できる．
+実際 $H'$ は誘導作用で保たれ，冪零性から殺される．従って
+$Z$ 方向の作用は正則冪零，$Y+Z$ 方向の作用は零である．
+\end{proof}
+
+\begin{corollary}[安定・一般階数五における正則根 $1$ の排除]
+\label{loc:jordanian-boundary-three-lines-j31-stable-five-no-positive}
+前命題の正則根は $0$ または $-1$ に限られる．
+\end{corollary}
+\begin{proof}
+正則根を $1$ と仮定する．右と左には同じ指数一の特異 block が
+二つずつあるので，右では $Y_R=(I_2,0)$，$Z_R=(0,I_2)$，
+左ではその転置を用いる．正則部分 $W$ は一次元で $Y_W=-1$，$Z_W=1$ である．
+右特異始点，終点を $E,F$ とし，
+$K=B_{LR}$ を右特異始点から左特異終点への成分とする．
+
+$\pi:V_{\rm target}\to\operatorname{coker} L_+$ とする．この場合 $\ker(\pi Z)=E$ であり，
+前命題の証明により $\pi B(E)$ は $Z$ 方向の正則冪零作用の核直線である．
+一方，$W$ はこの商に含まれる一次元の不変空間で，
+誘導される作用は冪零であるから零である．従って $\pi B(E)=W$ となる．
+特に $K$ の像は左特異部での $L_+$ の像に入る．
+さらに $B\ker Y\subset\im L_-$ であり，
+左特異部で二つの評価像の交わりは零なので $K|_{\ker Y}=0$ である．
+従ってある二次行列 $K_1$ について
+\[
+ K=\begin{pmatrix}K_1&0\\K_1&0\end{pmatrix}.
+\]
+
+$M=Y+Z$ の持上げを $P,Q$ とする．前命題により $\operatorname{coker}L_+$ 上の
+誘導作用は零である．特に左特異部の二つのコピーの間の作用は零であり，
+$P_{LL}=Q_{LL}=0$ となる．実際，指数一の同型な block 間の準同型は
+両頂点で同じ係数による恒等写像であり，その係数行列は余核の作用に等しい．
+また $Q_{WL}=g$ と書くと $P_{WL}=(-g,g)$ である．
+この行が $\operatorname{coker}L_+$ 上で与える $W$ への成分も零なので $g=0$ である．
+$(L,L)$ で $PB-BQ=M$ を用いると
+$-K Q_{RL}=M_L=(I_2,I_2)^{\mathsf T}$ となり，$K_1$ は可逆である．
+次に $P_{RW}=p$ とすると $Q_{RW}=(-p,p)^{\mathsf T}$ であり，
+同じ方程式の $(L,W)$ 成分は $K Q_{RW}=0$ である．
+従って $K_1p=0$ から $p=0$ となる．
+
+$B\ker Y\subset F\oplus W$ であり，$P_{RW}=0$ と正則作用の冪零性から
+$P$ は $W$ を殺す．従って $PB-BQ=M$ を $\ker Y$ に制限して
+$F$ に射影した式は，$M|_{\ker Y}=Z|_{\ker Y}$ に対する式である．
+$Z:\ker Y\to F$ は同型で，$PZ=ZQ$ なので，
+この式は $Z^{-1}\operatorname{pr}_F B|_{\ker Y}$ と $Q|_{\ker Y}$ の
+交換子が恒等写像に等しいことを要求し，跡が矛盾する．
+\end{proof}
+
+\begin{corollary}[安定・一般階数五の正則根は零]
+\label{loc:jordanian-boundary-three-lines-j31-stable-five-zero-root}
+前命題の正則根は零に限られる．
+\end{corollary}
+\begin{proof}
+根 $-1$ を仮定する．命題~\ref{loc:jordanian-boundary-three-lines-j31-stable-five-roots}
+の記号を用いる．$\delta_-=0$，$\delta_++j=1$ である．
+もし $\delta_+=0$ なら $B\ker Y\subset\im L_+\cap\im L_-=F$ となる．
+実際，左特異部では両評価像の交わりは零，根 $-1$ の正則部では $L_-=0$ である．
+前命題と同じく $Z:\ker Y\to F$ は同型で，$B$ もそのような同型になるため，
+$PB-BQ=Z$ はこの空間で交換子が恒等写像に等しいことを要求し矛盾する．
+従って $\delta_+=1$，$j=0$ である．
+
+$V'=\operatorname{coker}L_+$，$\pi:V_{\rm target}\to V'$，
+$U=\ker(\pi Z)$，$H'=\pi B(U)$ とする．
+$V'$ は二次元，$H'$ は一次元で，$\delta_+=1$ なので
+$H'=\pi B\ker Y$ である．$Z$ 方向の誘導作用 $P'$ は $H'$ を殺す．
+$\pi Z$ の線型切断を取り，その上の $\pi B$ を $S:V'\to V'$ と書くと，
+冪単方程式から $\im([P',S]-I)\subset H'$ である．
+
+$S$ が $H'$ を保つことを示す．$w\in\ker Y$ を取り，
+$B w\in\im L_-$ を使って $L_-v=Bw$ を解く．
+この場合 $\ker Y$ は右特異始点に含まれるので，
+$Yt=Zw$ を満たす $t$ は右特異始点 $E$ 内に取れる．
+$B$ を恒等にした表示では $j=0$ により，残余の値 $Y(v+t)$ は $\im(YL_+)$ に属する．
+したがって元の基底では $\pi B(v+t)\in\pi B\ker Y=H'$ である．
+また $t\in E\subset U$ なので $\pi Bv\in H'$ となる．
+他方 $\pi L_-=-2\pi Z$ により $\pi Zv=-\pi Bw/2$ であり，
+この値は $w$ を動かすと $H'$ 全体を張る．
+切断の選び方による $\pi Bv$ の差は $H'$ に入るから $S(H')\subset H'$ である．
+従って $[P',S]$ を $V'/H'$ に下ろすと恒等写像になり，
+非零空間での跡が矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

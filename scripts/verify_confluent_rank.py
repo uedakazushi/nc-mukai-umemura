@@ -469,6 +469,41 @@ def check_negative_root_trace_equations():
     print("Three symbolic negative-root block and trace identities checked")
 
 
+def check_rank_five_singular_blocks():
+    y1, z1 = sp.Matrix([[1, 0]]), sp.Matrix([[0, 1]])
+    y2 = sp.eye(2).row_join(sp.zeros(2, 1))
+    z2 = sp.zeros(2, 1).row_join(sp.eye(2))
+    p, q = sp.Matrix(1, 2, sp.symbols("p:2")), sp.Matrix(2, 3, sp.symbols("q:6"))
+    relations = sp.solve(list(p * y2 - y1 * q) + list(p * z2 - z1 * q), list(q), dict=True)
+    assert len(relations) == 1
+    assert q.subs(relations[0]) == sp.Matrix([[p[0], p[1], 0], [0, p[0], p[1]]])
+    reverse_p = sp.Matrix(2, 1, sp.symbols("r:2"))
+    reverse_q = sp.Matrix(3, 2, sp.symbols("s:6"))
+    relations = sp.solve(
+        list(reverse_p * y1 - y2 * reverse_q) + list(reverse_p * z1 - z2 * reverse_q),
+        list(reverse_p) + list(reverse_q),
+        dict=True,
+    )
+    assert len(relations) == 1
+    assert reverse_p.subs(relations[0]).is_zero_matrix and reverse_q.subs(relations[0]).is_zero_matrix
+
+    left_plus = (y2 + z2).T
+    left_minus = (y2 - z2).T
+    intersection = sp.Matrix([1, 0, -1])
+    assert left_plus.row_join(intersection).rank() == left_minus.row_join(intersection).rank() == 2
+    assert left_minus * sp.Matrix([1, 1]) == intersection
+    evaluation = sp.Matrix([[1, -1, 1]])
+    assert (evaluation * left_plus).is_zero_matrix
+    assert evaluation * z2.T == sp.Matrix([[-1, 1]])
+
+    cross = sp.Matrix(2, 2, sp.symbols("k:4"))
+    regular_lift = sp.Matrix(2, 1, sp.symbols("p:2"))
+    left_cross = cross.row_join(sp.zeros(2)).col_join(cross.row_join(sp.zeros(2)))
+    controlled = left_cross * (-regular_lift).col_join(regular_lift)
+    assert controlled == (-cross * regular_lift).col_join(-cross * regular_lift)
+    print("Exact minimal-block morphisms and evaluation maps checked for generic rank five")
+
+
 if __name__ == "__main__":
     check()
     check_normal_forms()
@@ -481,3 +516,4 @@ if __name__ == "__main__":
     check_quotient_commutator()
     check_regular_root_trace_equations()
     check_negative_root_trace_equations()
+    check_rank_five_singular_blocks()
