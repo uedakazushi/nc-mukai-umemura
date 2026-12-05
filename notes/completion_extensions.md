@@ -932,4 +932,8 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 
 ### 11.157. 張り (4,6) の異根型で商向きを排除
 
-`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-quotient`。四次元側の一次商の指定評価によらず E(p)p=0。転置して第一拡大行の根を外積二因子に固定すると、二重スカラー側の縮約核から中央第一成分 −λ(h+n)/2 を得る。従って二重側の z²,zy 項が消え、六次元張りに反する。異根型では第一一次因子が部分、四次元側の一次商が指定点を避ける場合だけが残る。
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-quotient`。四次元側の一次商の指定評価によらず E(p)p=0。転置して第一拡大行の根を外積二因子に固定すると、二重スカラー側の縮約核から中央第一成分 −λ(h+n)/2 を得る。従って二重側の z²,zy 項が消え、六次元張りに反する。異根型の残りは次項で排除する。
+
+### 11.158. 張り (4,6) の三次核側の異根型を排除
+
+`sep:both-zero-marked-rank-three-linear-bezout-four-six-cubic-distinct-excluded`。残る異根型では一次商 x+z、外側因子 xI₂ と x+y。持ち上げと第一連結で d=w=(v−u)/2、α+β=0。正規化した一つの標準形の末端 Petri 階数は有理数上で38。平方因子の場合が残る。

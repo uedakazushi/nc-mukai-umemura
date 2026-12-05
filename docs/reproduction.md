@@ -393,7 +393,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_three_factor_pencils.py` | smooth βの三次元因子排除に使う三つの定階数二pencilとconormalの全線型解、mixedのdet=a³、Hankel形、交代三次空間、Veronese conic minorのQQ上の恒等式。全域排除・相対conic・Chern類の議論は本文による。 |
 | `verify_four_factor_conormal_barrier.py` | 安定Hankel4 netの三Jacobian chart ideal=(1)、三次元rank2空間のconormal恒等式、rank2 minor、実際のκ核を否定する六関係のdet−109をQ上で確認。一般βのAS性は検査しない。 |
 | `verify_singular_beta_hessian.py` | 定階数6の特異例の四maximal minors・六例外点・Jacobian rank8・四次元接空間・Hessian rank3をQ上で確認。高次型や孤立性は判定しない。 |
-| `verify_smooth_septic_non_as.py` | 滑らかな判別七次曲線を三chartのJacobian ideal=(1)で確認。defaultはF_101＋射影的proper性、`--rational-smoothness` はQ上で直接確認。κrank8+6+6=20、End次元3、ε1/ε2階数13/17をQ上で確認。巡回型のcoboundary恒等式と三場合の両向きμrank2もQ上で確認。全2+1+1排除は本文の全点証明による。この計算はv0.18の3+1の始点条件を検証するものではない。一次外積で両二次核の張りが (4,6) の標準形では全縮約階数20・末端Petri階数39をQ上で確認。 |
+| `verify_smooth_septic_non_as.py` | 滑らかな判別七次曲線を三chartのJacobian ideal=(1)で確認。defaultはF_101＋射影的proper性、`--rational-smoothness` はQ上で直接確認。κrank8+6+6=20、End次元3、ε1/ε2階数13/17をQ上で確認。巡回型のcoboundary恒等式と三場合の両向きμrank2もQ上で確認。全2+1+1排除は本文の全点証明による。この計算はv0.18の3+1の始点条件を検証するものではない。一次外積で両二次核の張りが (4,6) の標準形では全縮約階数20・末端Petri階数39をQ上で確認。 同じ張りの異根型で三次核を含む標準形は全縮約階数20・末端Petri階数38。 |
 | `verify_apolar_bundle_gate.py` | MUはP6=5かつrank≤2なし。rank2例はP6=−1かつL(e0)rank5。polar例はP6=0・rank≤2なし・L(p)rank5。3chartのGröbner基底とpolar空間次元もQ上で確認。一般定理は本文の証明による。 |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
 | `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 始点gate(15,17)を出力へ追加し、保存済みの(0,0) MU/Jordanian二例はQ直接消去で確認済み。 |

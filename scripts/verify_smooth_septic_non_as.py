@@ -2219,6 +2219,35 @@ def check_four_six_quadratic_terminal_petri():
     return result
 
 
+def check_four_six_distinct_cubic_terminal_petri():
+    """Check the sole normal form with distinct cubic outer factors."""
+    e1, e2, e3 = (sp.eye(3)[:, index] for index in range(3))
+    skew = (e2*e3.T-e3*e2.T, e3*e1.T-e1*e3.T, e1*e2.T-e2*e1.T)
+    zero = sp.zeros(3)
+    zero_column = sp.zeros(3, 1)
+    first = [
+        arrow.row_join(zero_column).col_join(sp.Matrix([row]))
+        for arrow, row in zip(skew, ((0, 0, 0, 1), (0, 0, 0, 0), (0, -1, 1, 0)))
+    ]
+    directions = zip(
+        skew,
+        (zero, sp.eye(3), e3*e3.T),
+        ((e1+e3)*e3.T, zero, (e2-e3)*e3.T),
+        (e1, zero_column, 2*e2+e3),
+        (zero_column, zero_column, e1+e2),
+    )
+    second = []
+    for index, (middle, lower, extension, column, corner) in enumerate(directions):
+        second.append(sp.BlockMatrix([
+            [sp.Matrix([[int(index != 2)]]), sp.zeros(1, 3), sp.zeros(1, 3)],
+            [column, middle, zero],
+            [corner, extension, lower],
+        ]).as_explicit())
+    result = terminal_petri_rank(first, second)
+    assert result == 38
+    return result
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -2712,6 +2741,7 @@ def main(rational=False):
         'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
         'moving_image_terminal_petri_rank_Q_tau': check_moving_image_terminal_petri(),
         'four_six_quadratic_terminal_petri_rank_Q': check_four_six_quadratic_terminal_petri(),
+        'four_six_distinct_cubic_terminal_petri_rank_Q': check_four_six_distinct_cubic_terminal_petri(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
