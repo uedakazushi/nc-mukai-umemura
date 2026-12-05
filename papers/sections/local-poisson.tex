@@ -4519,6 +4519,59 @@ $\eta u=0$ である．単純固有値での左右固有空間の pairing は非
 $\lambda$ は重根である．
 \end{proof}
 
+\begin{proposition}[六次元安定因子の pencil の階数]
+\label{loc:jordanian-boundary-sevenfold-six-pencil}
+Theorem~\ref{loc:jordanian-boundary-sevenfold-five-constituent-excluded} の残る
+分割 $6+1$ で，六次元安定因子を部分に取る．その pencil の一般階数は五である．
+右・左指数は $(1,1)$，または $b$ の支持が三で右指数が二の形に限られる．
+\end{proposition}
+\begin{proof}
+一般階数四と仮定すると，左右に二つずつ指数一の特異 block があり，
+正則部分は零である．前定理までの階数計算により，
+縮約階数十八は評価行列の階数二を要求する．
+$K=B_{LR}$ を四次元の右特異始点から四次元の左特異終点への成分とする．
+二つの左核と右核による pairing を $2\times2$ の多項式行列 $K(s,t)$ と書くと，
+これは各変数について次数高々一で，その係数行列の階数は $\rank K$ である．
+評価行列は $\mathcal P(s,t)=(t-s)K(s,t)$ を両支持上で評価したものなので，
+各支持は三点以上であることから，$\mathcal P$ の二変数の係数行列の階数も二である．
+
+従って $\mathcal P(s,t)=A(s)B_0(t)$ と分解できる．
+ここで $A,B_0$ は各変数で次数高々二の二次行列である．
+$A(s)B_0(s)=0$ であり，両者とも非零なので，各々の函数体上の階数は一である．
+$A(s)=u(s)v(s)$ と書き，行 $v$ の二成分の最大公約式を一に取る．
+その核を張る原始列を $v^\perp(t)=(-v_2(t),v_1(t))^{\mathsf T}$ とすると，
+$B_0(t)=v^\perp(t)z(t)$ と書ける．定数行 $v$ では
+$A(s)B_0(t)$ が恒等的に零となるため，$v$ の次数は一または二である．
+次数が一なら二つの係数行は独立で，
+$v(s)v^\perp(t)$ は $t-s$ の非零定数倍である．従って $K(s,t)$ は
+$u(s)z(t)$ の定数倍で，係数行列の階数は一である．
+次数が二なら $A,B_0$ の次数上界から $u,z$ は定数である．
+このとき $K(s,t)$ は定数の外積に各変数で次数一以下のスカラー多項式を
+掛けたものだから，係数行列の階数は高々二である．
+よっていずれも $\rank K\le2$ である．
+すると $\ker K$ は次元二以上で，可逆矢印はこれを二次元の右特異終点へ送る．
+可逆性から $\dim\ker K=2$ であり，二つの pencil 矢印も右特異始点を
+右特異終点へ送るため，傾き零の真部分表現が得られ，安定性に反する．
+
+一般階数五なら右・左特異 block は一つずつで，指数は二以下である．
+右指数が一の場合は Theorem~\ref{loc:jordanian-boundary-sevenfold-small-constituents-excluded}
+により $B_{LR}=0$ である．左指数が二なら正則部は二次元に過ぎず，
+$M_{LL}=-B_{LW}Q_{WL}$ を二矢印に適用して得る
+$\rank B_{LW}\ge3$ と矛盾する．
+
+右指数が二で $b$ の支持が四の場合も，行変形により $B_{LR}=0$ となる．
+実際，縮約の左核の右特異終点成分を $u_1,u_2$ とし，
+$E=\langle b^{\mathsf T},Db^{\mathsf T}\rangle$ とすれば，
+三つの始点列から $u_1,u_2+Du_1,Du_2\in E$ を得る．
+$b^{\mathsf T},Db^{\mathsf T},D^2b^{\mathsf T},D^3b^{\mathsf T}$ は独立なので，
+$u_1,u_2$ はともに $b^{\mathsf T}$ の倍数である．
+従って二つの右特異終点行のどちらも，前定理と同じ階数保存変形に使える．
+$B_{LR}=0$ なら冪単方程式の $(R,R)$ 成分が
+$P_{RW}B_{WR}=M_R$ を与え，二矢印の共通核が零であるため，
+三次元の右特異始点が正則始点へ単射でなければならない．
+正則部分は二次元以下なので矛盾する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

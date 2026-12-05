@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.81 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.82 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -159,3 +159,5 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 四直線と七重直線で、右指数一の場合の可逆矢印の行変形と固定第一関係の有限性により3+1⁴と4+1³を全排除。6+1の安定因子は縮約階数18、5+1+1の安定因子は階数十五以上。主稿 `loc:jordanian-boundary-sevenfold-small-constituents-excluded`。
 
 四直線と七重直線の5+1+1を全排除。残る6+1で指数(1,1)の場合、可逆矢印のS=B_WRとH=B_LWに対し、ker Hはim Sに含まれる重根の固有直線で、im Sは正則作用素で不変。主稿 `loc:jordanian-boundary-sevenfold-five-constituent-excluded`。
+
+四直線と七重直線の6+1で、六次元安定因子の一般pencil階数四を評価行列の階数二と多項式因数分解で排除。一般階数五の左右指数は(1,1)、または右指数二かつbの支持三に限る。主稿 `loc:jordanian-boundary-sevenfold-six-pencil`。
