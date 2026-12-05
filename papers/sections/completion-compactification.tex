@@ -2763,3 +2763,73 @@ Theorem~\ref{sep:three-one-terminal-excluded} で排除済みである．
 \end{proof}
 
 従って滑らかな七次判別曲線の場合，残る AS 判定は安定な第一 net に限られる．
+
+\begin{proposition}[安定な四次第一 net の低階数の矢印と核]
+\label{sep:stable-four-low-rank}
+$N$ を安定な次元 $(4,4)$ の第一 net とし，第二 net $\beta$ の判別曲線を
+滑らかな七次曲線とする．$\operatorname{rank}\kappa_{N,\beta}=20$ なら，
+$N$ の矢印の任意の非自明な線型結合は階数二以上である．さらに $\det N\equiv0$ なら，
+矢印空間の一般元は階数三で，階数二の点が存在する．
+
+$\ker\kappa_{N,\beta}\subset R\otimes C_0$ は非零な階数一テンソルを持たない．
+階数二のテンソル $k$ が入るとき，その両側の支持平面を
+$H\subset R$，$D\subset C_0$ とすると
+\[
+ \dim\sum_b N_b(H)=\dim\sum_b\beta_b(D)=3
+\]
+である．後者の二次元から三次元への部分 net の階数低下スキームは，
+判別曲線上の長さ三の非共線な部分スキームである．
+余核の双対にも同じ結論が成り立つ．
+\end{proposition}
+\begin{proof}
+ある矢印の線型結合の階数が一以下であるとし，これを $N_0$ と書き，
+$H_0=\ker N_0$ とする．残りの二矢印からなる pencil のすべての
+非零係数の線型結合は，$H_0$ に制限すると単射である．
+そうでなければ，その核の直線の全矢印による像は次元一以下となり，
+$N$ の安定性に反する．第二 net の対応する二矢印の張る射影直線は
+判別曲線に含まれないので，この二矢印の一方を可逆に選べる．
+共通左基底変更により二矢印を $I,X$ とし，$X$ を上三角化する．
+$H_0\otimes C_0$ 上で縮約は block 上三角となり，
+対角 block は $H_0$ に制限した pencil の評価である．
+各 block は単射なので全体も単射であり，
+$\operatorname{rank}\kappa_{N,\beta}\ge7\dim H_0\ge21$ となって矛盾する．
+
+$\det N\equiv0$ の場合に一般階数が二だとする．階数二の元の核平面から
+その余核への写像は，階数二以下のスキームの接条件により全矢印について零である．
+従って核平面の全矢印による像が同じ像平面に含まれ，安定性に反する．
+一方，階数が全点で三なら，$4\mathcal O(-1)\to4\mathcal O$ の核を
+$\mathcal O(-a)$，余核を $\mathcal O(b)$ と書いて Chern character を比較すると
+$a+b=4$，$a^2-b^2=4$ となる．整数解がないので階数二の点が必要である．
+
+
+次に $k$ を階数 $d\le2$ の非零テンソルとし，
+$k$ が与える同型 $H^*\simeq D$ を用いる．
+矢印の基底を $b$ で添字付けると，$k$ が核に入ることは
+\[
+ A^*\longrightarrow (H^*)^{\oplus3}\simeq D^{\oplus3}
+        \xrightarrow{(\beta_b)}F_0
+\]
+が零であることに等しい．第一写像の階数は矢印の像の和
+$\sum_b N_b(H)$ の次元 $r_N$ であり，第二写像の階数を $r_\beta$ とする．
+従って $r_N+r_\beta\le3d$ である．双方の安定性から $r_N,r_\beta\ge d+1$ なので，
+$d=1$ は不可能で，$d=2$ では両階数が三となる．
+
+$L=\sum_b\beta_b(D)$ とし，平面上で部分 net を
+$D\otimes\mathcal O(-1)\to L\otimes\mathcal O$ と見る．
+その極大小行列式は，全 $\beta$ の行列式を最初の二列で展開すると
+判別七次曲線の方程式を生成イデアルに含む．また，極大小行列式は二次式であり
+少なくとも一つが非零である（判別曲線外では $\beta$ が可逆である）．
+従って滑らかな七次曲線の既約性により，階数低下スキーム $Z$ は有限である．
+極大小行列式のイデアルの高さは高々二なので，この有限スキームは空でない．
+極大小行列式の余次元二の Hilbert--Burch 解消は
+\[
+ 0\longrightarrow 2\mathcal O(-3)\longrightarrow
+ 3\mathcal O(-2)\longrightarrow\mathcal I_Z\longrightarrow0 .
+\]
+従って $Z$ は長さ三であり，$H^0(\mathcal I_Z(1))=0$ なので非共線である．
+さらに階数六の曲線上で $\ker\beta(p)\subset D$ となる点がこの
+$Z$ である．スキームとしても，曲線上で可逆な六次小行列を消去して
+$\beta$ を階数六の標準射影に移すと，部分 net の階数低下は
+核直線の $C_0/D$ への合成の零スキームと一致する．
+両 net を転置すれば余核の双対に同じ結論を適用できる．
+\end{proof}

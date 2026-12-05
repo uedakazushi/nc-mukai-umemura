@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.23 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.24 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -64,6 +64,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 部分表現による末端階数制限と smooth septic の2+2 | `sep:terminal-filtration-bound`, `sep:two-two-terminal-ranks` | 核の部分空間から商因子の余核への合成は恒等的に零。末端階数50から2+2の因子縮約階数は(8,12)に限り、拡大は階数加法的かつ非分裂。階数八因子の巡回形からβは対称化可能。全排除は下の定理を参照。 |
 | smooth septic の2+2の小行列検査 | `sep:two-two-polynomial-reduction`, `sep:two-two-terminal-slice` | 階数12因子は多項式除法による4×4行列の階数2にスキームとして同値。固定第一netで末端変形を(m,ℓ)の十四変数へ落とす。階数保存拡大の全排除は下の定理を参照。 |
 | smooth septicの2+2全排除と第一netの安定性 | `sep:two-two-excluded` | conicの共通点を避ける基底選択によりmとdet Pを互いに素にする。核からℓへの同型を使って階数保存拡大の分裂を両方向で証明。全厳密半安定分割を両端検査で排除。 |
+| smooth septicの安定N4における低階数条件 | `sep:stable-four-low-rank` | κrank20なら矢印の非自明な線型結合はrank≥2。κの核と余核双対に階数一テンソルはない。階数二テンソルでは両支持が(2,3)部分netを与え、第二net側の階数低下は判別七次曲線上の長さ三の非共線スキーム。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
