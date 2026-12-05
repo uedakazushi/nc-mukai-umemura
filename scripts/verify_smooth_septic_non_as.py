@@ -1354,6 +1354,26 @@ def check_four_four_double_rank_two():
     return len(cases)
 
 
+def check_three_span_fixed_first_row():
+    """Verify the trace and determinant description of the fixed first row."""
+    u, d, v, e, r, s = sp.symbols("u d v e r s")
+    j = sp.Matrix([[u,d],[v,e]])
+    b = sp.Matrix([[0,0,0],[0,0,1]])
+    x = sp.eye(3)[:2,:]
+    y = sp.Matrix([[u,v,r],[d,e,s]])
+    zero = sp.zeros(2,3)
+    contraction = sp.BlockMatrix([[zero,y,-x],[-y,zero,b],[x,-b,zero]]).as_explicit()
+    xi = sp.Matrix([[1,0]])
+    h0 = (-j[:,0]).T
+    h1 = sp.Matrix([[-s,r]])
+    h2 = (j*h1.T).T
+    expected = sp.Matrix.hstack(sp.zeros(1,3),
+                               xi*(j.det()*x-j.trace()*y), xi*y)
+    actual = sp.Matrix.hstack(h0,h1,h2)*contraction
+    assert (actual-expected).applyfunc(sp.expand).is_zero_matrix
+    return 2
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1460,6 +1480,7 @@ def main(rational=False):
         'four_four_tangent_first_row_charts_Q': check_four_four_tangent_first_row(),
         'four_four_mixed_obstruction_cases_Q': check_four_four_mixed_obstruction(),
         'four_four_double_rank_two_cases_Q': check_four_four_double_rank_two(),
+        'three_span_fixed_first_row_conditions_Q': check_three_span_fixed_first_row(),
         'AS': False,
     }, indent=2))
 

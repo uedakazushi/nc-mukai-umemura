@@ -6399,6 +6399,117 @@ $(1,1)$ 部分を持つ．双対的に $W$ は同じ直線を消す $(1,1)$ 商�
 これは $\beta$ の非スカラー自己準同型を与え Schur 性に反する．
 \end{proof}
 
+\begin{lemma}[階数一評価を持つ $(3,2)$ 部分の第一拡大行]
+\label{sep:quadratic-three-span-fixed-first-row}
+命題~\ref{sep:both-zero-minimal-kernel-span} の $(3,2)$ 部分 $U$ の指定評価が階数一とする．
+固定した第一拡大行に対し，$\ker\kappa_{T,U}$ 上の指定余核への値が零となる
+部分 net の空間は，その条件を満たす任意の点で局所次元十四以上である．
+\end{lemma}
+\begin{proof}
+第一拡大行の係数を $(a,b,c)$ とする．係数基底 $(p,x_*,y_*)$ を適当に選ぶと，
+$c\ne0$ であり，$U(x_*)^{\mathsf T}$ を $\im U(p)^{\mathsf T}$ で割った
+二次正方評価は可逆である．
+第一の選択が開条件なのは，非零二次形式 $as^2+bst+ct^2$ を
+$p$ を殺す一次形式上で評価したときの零集合が有限であることによる．
+この二次形式の零集合は定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded} の
+$(1,1)$ net の議論により内在的である．
+第二の開条件が非空であることは，二次正方の束が恒等的に特異なら共通核か共通余核を持ち，
+いずれも $U^{\mathsf T}$ の原始二次核に反することから従う．
+共通余核なら全矢印像は固定二次元に入る．共通核ならその列は
+$\im U(p)^{\mathsf T}$ に値を持つので，全二次小行列式は共通一次因子を持つ．
+
+各 $U$ の近傍で頂点基底を局所的に選び，
+\[
+ B_U^{\mathsf T}=\begin{pmatrix}0&0\\0&0\\0&1\end{pmatrix},
+ \quad
+ X_U^{\mathsf T}=\binom{I_2}{0},
+ \quad
+ Y_U^{\mathsf T}=\binom{J}{r\ \ s},
+ \qquad J=\begin{pmatrix}u&d\\v&e\end{pmatrix}
+\]
+とする．$\xi=(1,0)$ は $U(p)$ の像を殺す．
+第一連結の零条件は
+$\xi((aX_U+bY_U)z_1+cY_Uz_2)=h\kappa_{T,U}(z)$
+を満たす行 $h=(h_0,h_1,h_2)$ の存在である．
+$h_i^{\mathsf T}$ を二成分の列とみなすと，誘導二次正方部分の方程式は
+\[
+ h_0^{\mathsf T}=-cJ e_1,\qquad h_2^{\mathsf T}=J h_1^{\mathsf T},
+ \qquad (aI+bJ+cJ^2)e_1=0
+\]
+である．また第三の終点成分を比較すると $(h_1)_2=cr$ と
+\[
+ (r,s)h_1^{\mathsf T}=0,\qquad
+ (r,s)(h_0^{\mathsf T}-be_1)=(h_2)_2
+\]
+を得る．
+$v\ne0$ なら $e_1$ は $J$ に対する巡回元なので，
+行列式とトレースは $\det J=a/c$，$\operatorname{tr}J=-b/c$ に限られる．
+$v=0$ なら $r\ne0$ である．両方零なら，$U^{\mathsf T}$ の第一列の全矢印像は
+固定直線に入り，全小行列式に共通因子が生じるからである．
+この場合，第三成分の方程式は $r(u+e+b/c)=0$，二次正方部分の式は
+$a+bu+cu^2=0$ を与え，やはり同じ行列式・トレース条件となる．
+逆にこの二条件の下で $h_1^{\mathsf T}=c(-s,r)^{\mathsf T}$ とすれば全方程式を満たす．
+従って十六次元の階数一評価の部分 net 空間の局所チャートにおいて
+条件は二つの方程式であり，主張の次元下界を得る．
+\end{proof}
+
+\begin{proposition}[両二次核の張り $(3,4)$ では最大商の指定評価は階数三]
+\label{sep:both-zero-rank-four-quadratic-three-four-maximal-quotient}
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-evaluation} の状況で，
+$\rank W(p)=3,\ M(p)=0$ である．
+中間因子 $M$ が定める $p$ を殺す一次形式は，
+第一拡大類の二次形式の根である．
+\end{proposition}
+\begin{proof}
+$\rank W(p)=2$ と仮定する．第一関係と $W$ を固定する．
+$M(p)\ne0$ の場合は $M(p)=1$ と規格化して中央の二パラメータを動かす．
+$M(p)=0$ の場合は別の非零矢印を一と規格化し，中央の一パラメータを動かす．
+後者では $\rank j_{WM}=1$ は開条件である．
+どちらの場合も $\rank V(p)=3$，かつ $\operatorname{coker}V(p)\simeq\operatorname{coker}W(p)$
+であり，これらは候補を含む開近傍で保たれる．
+
+補題~\ref{sep:quadratic-three-span-fixed-first-row} により，
+部分の第一連結を満たす $U$ の局所次元は十四以上である．
+$U,M,W$ の上三角係数の三つの非対角ブロックを固定した分裂上で自由に取ると，
+$M\to U,\ W\to M,\ W\to U$ の矢印の成分数はそれぞれ六，九，十八で，
+合計三十三である．
+この上で次の条件を課す．
+\begin{enumerate}
+ \item $V$ の縮約階数を十に保つ条件は高々一つである．
+ 実際，$\ker\kappa_{T,W}$ と $\operatorname{coker}\kappa_{T,M}$ はともに一次元である．
+ \item $V\to U$ の評価連結が零となる条件は高々一つである．
+ 実際，$\ker V(p)$ と $\operatorname{coker}U(p)$ はともに一次元である．
+ \item 第一拡大行の $\operatorname{coker}W(p)$ への射影は
+ 元の候補で零であり，$W$ を固定しているので零のままである．
+ 上の二条件の上では $\operatorname{coker}\beta(p)\to\operatorname{coker}W(p)$ の核は
+ $\operatorname{coker}U(p)$ である．
+ また $\ker\kappa_{T,V}$ は二次元であり，
+ $\ker\kappa_{T,\beta}\to\ker\kappa_{T,V}$ は全射である．
+ $U$ 上の第一連結は既に零なので，
+ 残りの条件は $\ker\kappa_{T,V}$ から一次元の $\operatorname{coker}U(p)$ への値が零，
+ すなわち高々二つである．
+\end{enumerate}
+各条件は定階数の近傍で核・余核の基底を選ぶと正則な方程式である．
+従って元の候補を通る族の局所次元は，
+$M(p)\ne0$ の場合は $14+2+33-4=45$ 以上，
+$M(p)=0$ の場合も $14+1+33-4=44$ 以上である．
+両端条件は元の点を含む開近傍で保たれる．
+
+旗は右核と左核の張りから復元できるので，
+同型は旗を保つ基底変更で与えられる．
+非対角の基底変更の次元は，始点・終点を合わせて
+$M\to U$ が $3+2$，$W\to M$ が $3+4$，$W\to U$ が $9+8$ で，計二十九である．
+対角では $U$ の頂点基底変更が十三次元，
+規格化を保つ $M$ の変更が一次元，固定した Schur 因子 $W$ の変更が一次元である．
+共通スカラーを除くため全軌道次元は高々 $29+13+1+1-1=43$ である．
+どちらの場合も族の次元がこれを超え，固定第一関係の有限性に反する．
+
+従って $\rank W(p)=3$ であり，前命題から $M(p)=0$ となる．
+指定評価の $W(p)$ が単射なので $M$ の指定余核は $V$ の指定余核に単射で入る．
+また $M$ の縮約核は全体の縮約核へ持ち上がる．
+これに第一拡大行を適用すると，$M=(0,s,t)$ 上の値 $as^2+bst+ct^2$ が零になる．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
