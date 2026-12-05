@@ -10,7 +10,7 @@ A separate exact F_101 witness checks the open rank conditions for (3,5) flags.
 """
 import argparse
 import json
-from itertools import combinations_with_replacement, product
+from itertools import combinations, combinations_with_replacement, product
 from random import Random
 
 import numpy as np
@@ -469,6 +469,50 @@ def check_skew_three_one_graded_blocks():
     return [rank(block) for block in blocks]
 
 
+def check_skew_three_one_terminal_weights():
+    """Exhaust the dimensions and residual ranks in the regular second branch."""
+    totals = {}
+    for k in (3, 4, 5):
+        examined = surviving = 0
+        for cuts in combinations(range(1, 7), k-1):
+            boundaries = (0,) + cuts + (7,)
+            dimensions = tuple(b-a for a, b in zip(boundaries, boundaries[1:]))
+            if k == 5 and sorted(dimensions) != [1, 1, 1, 2, 2]:
+                continue
+            if dimensions[-2:] == (1, 1):
+                continue
+            grades = dict(enumerate(dimensions))
+
+            def source(i):
+                return grades.get(i-1, 0) + grades.get(i, 0)
+
+            def target(i):
+                return grades.get(i, 0) + grades.get(i+1, 0)
+
+            bounds = []
+            for i in range(k):
+                minimum = int(i < k-1) + int(i > 0 and dimensions[i-1:i+1] == (1, 1))
+                maximum = min(source(i), target(i)) - int(i == k-1 and target(i) <= source(i))
+                bounds.append(range(minimum, maximum+1))
+
+            for ranks in product(*bounds):
+                if sum(ranks) != 6:
+                    continue
+                examined += 1
+                by_degree = dict(enumerate(ranks))
+                kernel = {i: source(i)-by_degree.get(i, 0) for i in range(-1, k+1)}
+                cokernel = {i: target(i)-by_degree.get(i, 0) for i in range(-1, k+1)}
+                if all(
+                    sum(u*cokernel.get(i+w, 0) for i, u in kernel.items())
+                    >= int(w == 0) + sum(d*grades.get(i+w+1, 0) for i, d in grades.items())
+                    for w in range(-k, k)
+                ):
+                    surviving += 1
+        totals[k] = (examined, surviving)
+    assert totals == {3: (46, 0), 4: (79, 0), 5: (19, 0)}
+    return totals
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -543,6 +587,7 @@ def main(rational=False):
         'skew_three_one_mobius_deformation_checks': check_skew_three_one_mobius_deformations(),
         'skew_three_one_shear_checked': check_skew_three_one_shear(),
         'skew_three_one_graded_block_ranks_Q': check_skew_three_one_graded_blocks(),
+        'skew_three_one_terminal_weight_counts': check_skew_three_one_terminal_weights(),
         'AS': False,
     }, indent=2))
 

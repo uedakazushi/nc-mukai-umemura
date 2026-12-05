@@ -2748,6 +2748,74 @@ $\rank B\ge4$，$\rank C\ge2$ である．従って三次元空間に接する�
 最低次数と最高次数の固有値が一致して矛盾する．
 \end{proof}
 
+
+\begin{theorem}[第一恒等零・第二非零の分岐の全排除]
+\label{sep:zero-first-regular-second-excluded}
+両端条件を満たす incidence 点で第一判別式が恒等的に零なら，
+第二判別式も恒等的に零である．
+\end{theorem}
+\begin{proof}
+第二判別式が非零だと仮定し，命題~\ref{sep:skew-three-one-regular-second} の標準形を取る．
+系~\ref{sep:zero-first-pencil-extreme-grades} により，非零の次数空間の次元を
+$(d_0,\ldots,d_{k-1})$ とすると $3\le k\le5$，$\sum_i d_i=7$ である．
+$k=5$ の次元は順序を除き $(2,2,1,1,1)$ であり，
+最後の二つの次元は同時に一ではない．範囲外では $d_i=0$ とする．
+
+同系の残余 block $D_i$ の階数を $r_i$ とする．
+零行・零列も含めるため $i=-1,k$ では $r_i=0$ とする．
+各次数の核および余核の次元は
+\[
+  u_i=d_{i-1}+d_i-r_i,\qquad
+  v_i=d_i+d_{i+1}-r_i .
+\]
+とくに $v_{-1}=d_0$，$u_k=d_{k-1}$ を落とさない．
+縮約階数二十から $\sum_i r_i=6$ である．
+$0\le i<k$ に対して $r_i\le\min(d_{i-1}+d_i,d_i+d_{i+1})$ で，
+末端 block の非全射性から $r_{k-1}<d_{k-1}$ である．
+下界は
+\[
+ r_i\ \ge\ \mathbf 1_{i<k-1}
+       +\mathbf 1_{i>0,\ d_{i-1}=d_i=1}.
+\]
+実際，$D_i$ は階数が $\rank C_{i-1}+\rank B_i$ 以上の block 三角行列である．
+隣接する $B_i$ は非零であり，$d_{i-1}=d_i=1$ なら
+$B_{i-1}=[H,Y]_{i-1}\ne0$ により二つのスカラーが相異なるので
+$C_{i-1}\ne0$ となる．
+
+固定第一 net のもとで，可逆矢印 $I$ の変位を零に正規化する．
+残る変位は $(\dot B,\dot Y)$ で，基底変位は同時共役である．
+次数差 $w$ の変位として，$\dot B$ が次数 $w+1$，
+$\dot Y$ が次数 $w$ のものを取ると，変位の次元は
+$\sum_i d_i(d_{i+w+1}+d_{i+w})$ である．
+基底変位の像は $\sum_i d_i d_{i+w}-\mathbf 1_{w=0}$ 次元である．
+これは $B,I,Y$ の自己準同型がスカラーだけであることによる．
+
+可逆 pivot を除いた残余行列の一階変位は，$D_i$ の始点から
+$D_{i+w}$ の終点への成分を持つ．実際，$\dot C$ の次数は $w+1$，
+$\dot P(Y)$ の次数は $w$，$\dot B$ の次数は $w+1$ である．
+定階数層への接条件は核から余核への誘導写像が零となることなので，
+命題~\ref{rec:schur-tangent} の末端剛性に必要な不等式は
+\[
+ \sum_{i=-1}^{k} u_i v_{i+w}
+   \ \ge\ \mathbf 1_{w=0}+\sum_{i=0}^{k-1} d_i d_{i+w+1}
+ \qquad(-k\le w\le k-1)
+\]
+となる．範囲外の核・余核も零とする．
+
+これらの整数条件は有限であり，正の次元列を七の順序付き分割として取り，
+各 $r_i$ を上の上下界の間で動かして列挙すると次の通りである．%
+\footnote{\texttt{scripts/verify\_smooth\_septic\_non\_as.py} の
+\texttt{check\_skew\_three\_one\_terminal\_weights}．}
+\[
+ \begin{array}{c|rrr}
+ k&3&4&5\\ \hline
+ \text{階数和と上下界を満たす組}&46&79&19\\
+ \text{全ての次数差の不等式を満たす組}&0&0&0
+ \end{array}
+\]
+従ってどの組も末端条件に反する．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
