@@ -1,0 +1,272 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{交代 net の安定性と proper な completion 判定への還元}
+\label{cpp:section}
+
+本節では，既知の一つの fiber の一意性を一般の第一関係へ拡張するために
+何が必要かを整理する．以下の安定性補題と固定点の分類には証明を与える．
+一方，最後の proper fiber の有限性および任意の AS completion の半安定性は
+追加仮定であり，ここでは証明しない．これらの初等的整理の新規性は未確認である．
+
+\subsection{一定階数の交代 net は Kronecker 安定である}
+
+\begin{proposition}\label{cpp:alternating-stable}
+$\dim V=2d+1$，$d\ge1$ とし，三つの交代写像
+$\beta_b:V\to V^*$ $(b=0,1,2)$ を取る．
+すべての $0\ne x\in\mathbb C^3$ に対して
+$\beta(x)=\sum_bx_b\beta_b$ の階数が $2d$ であると仮定する．
+このとき三矢印 Kronecker 表現 $(V,V^*;\beta_b)$ は
+$\theta(c,f)=f-c$ に関して安定である．
+特に，すべての非零交代形式が階数 $6$ の七次元 net の
+三本の線型写像はこの意味で安定である．
+\end{proposition}
+\begin{proof}
+$n=2d+1$ とする．最大 Pfaffian の列を $p$ と書くと，一定階数の仮定と
+Pfaffian の恒等式から $\mathbb P^2$ 上の完全列
+\begin{equation}\label{cpp:pfaffian-complex}
+0\longrightarrow\mathcal O(-d-1)
+ \xrightarrow{p}V\otimes\mathcal O(-1)
+ \xrightarrow{\beta}V^*\otimes\mathcal O
+ \xrightarrow{p^t}\mathcal O(d)\longrightarrow0
+\end{equation}
+を得る．これは各点で可逆な $2d\times2d$ 主小行列を選べば直接確認できる．
+$\mathcal E=\operatorname{im}\beta$ とすると，左側の短完全列と
+$H^0(\mathcal O(-1))=H^1(\mathcal O(-d-1))=0$ から
+$H^0(\mathcal E)=0$ である．従って
+\[
+ V^*\longrightarrow H^0(\mathcal O(d))
+\]
+は単射であり，$n$ 個の最大 Pfaffian は線型独立である．
+同値に，$\ker\beta(x)$ の直線は $x$ が動くと $V$ 全体を張る．
+また $\beta$ の三成分の像は $V^*$ 全体を張る．
+実際，その共通の annihilator は交代性により
+$\bigcap_{x\ne0}\ker\beta(x)=0$ だからである．
+
+$0\ne U\subsetneq V$ とし，$W=\sum_b\beta_b(U)$，
+$c=\dim U$，$f=\dim W$ と置く．任意の $x\ne0$ に対して
+\[
+ n-1=\rank\beta(x)\le f+n-c
+\]
+なので $f\ge c-1$ である．$f=c-1$ ならこの不等式が等号になるため，
+$\beta(x):U\to W$ は全射で，その核は一次元である．
+従って $\ker\beta(x)\subset U$ がすべての $x\ne0$ について成立し，
+先ほどの張る性質に反する．よって $f\ge c$ であり，半安定性を得る．
+
+次に $f=c$ と仮定して矛盾を導く．部分複体
+\[
+ P:[U\otimes\mathcal O(-1)\longrightarrow W\otimes\mathcal O]
+\]
+は生成点で可逆である．そうでなければ生成点で
+$\ker\beta\subset U$ となり，再びすべての kernel line が $U$ に入る．
+従って $\ker P=0$，$\operatorname{coker}P=\mathcal T$ は torsion 層である．
+商複体
+\[
+ T:[(V/U)\otimes\mathcal O(-1)
+       \longrightarrow(V^*/W)\otimes\mathcal O]
+\]
+の kernel と cokernel を $\mathcal K,\mathcal L$ とする．
+複体の短完全列から
+\[
+0\to\mathcal O(-d-1)\to\mathcal K\to\mathcal T
+ \to\mathcal O(d)\to\mathcal L\to0
+\]
+を得る．torsion 層から直線束への写像は零なので
+$\mathcal L\simeq\mathcal O(d)$ である．
+$T$ の像は自由層から直線束への全射の kernel だから局所自由であり，
+$\mathcal K$ も階数一の局所自由層である．
+$m=n-c$ と置くと $1\le m\le n-1$ であり，$K$ 群で
+\[
+ [\mathcal K]=m[\mathcal O(-1)]-m[\mathcal O]+[\mathcal O(d)]
+\]
+となる．従って $c_1(\mathcal K)=(d-m)H$，
+$\operatorname{ch}_2(\mathcal K)=(m+d^2)H^2/2$ である．
+一方，$\mathcal K$ は直線束なので
+$\operatorname{ch}_2(\mathcal K)=(d-m)^2H^2/2$ でなければならず，
+\[
+ m(m-(2d+1))=0
+\]
+を得る．これは $1\le m\le n-1$ に反する．
+従って真の非零部分空間では常に $f>c$ であり，安定性が成立する．
+\end{proof}
+
+\begin{remark}\label{cpp:mu-stable-direct}
+MU では $V=V_6$ に不変な対称形式を入れると，
+$\beta_b$ は $\mathfrak{sl}_2$ の作用による交代写像となる．
+非零半単純元の固有値は零を一重に含み，非零冪零元は一つの $J_7$ を持つため，
+すべての非零成分の階数は $6$ である．従って前命題を適用できる．
+独立に，$\operatorname{SU}_2$ 不変 Hermitian 形式と直交基底で
+$\sum_b\beta_b^*\beta_b=\sum_b\beta_b\beta_b^*=\lambda I$ $(\lambda>0)$ を使えば，
+$\beta_bU\subset W$ に対して $\dim U\le\dim W$ を得る．
+等号なら $(P_U,P_W)$ が Kronecker endomorphism となるので，
+既知の Schur 性から真の等号部分表現を排除できる．
+\end{remark}
+
+\subsection{射影的な rank locus と MU の固定点}
+
+$\mathfrak M_7$ を $\theta(c,f)=f-c$ に関する
+次元 $(7,7)$ の半安定 Kronecker 表現の GIT 空間とする．
+これは射影的であり，点は polystable 表現の同型類に対応する
+\cite[Propositions 3.1--3.2, 4.3]{King94}．
+第一関係の基底を局所的に選び，
+$\kappa_{R,\beta}=\sum_bN_b\otimes\beta_b$ と置く．
+$21$ 次小行列式が定める閉不変部分の相対 GIT 商を
+\[
+ \overline{\mathcal Z}\ \subset\
+ \operatorname{Gr}(4,12)\times\mathfrak M_7
+\]
+と書く．この射影は proper である．
+第一関係の基底を変えても階数条件は変わらないため，局所構成は貼り合う．
+その $(R,[T])$ での閉点条件は，polystable 代表の $\kappa$ の階数が
+$20$ 以下であることである．閉不変集合は orbit closure を含むため，
+半安定代表の associated graded を取る際にもこの条件は保たれる．
+これは exact rank $20$ や Schur 性が保存されるという意味ではない．
+
+\begin{proposition}\label{cpp:mu-fixed}
+$\overline{\mathcal Z}_{R_0}$ における $\operatorname{SL}_2$ 固定点は
+canonical MU の一点 $z_{\mathrm{MU}}$ だけである．
+この点は fiber の孤立した被約点である．
+\end{proposition}
+\begin{proof}
+固定点の polystable 代表を stable 因子の直和に分解する．
+$\operatorname{SL}_2$ は連結なので，有限個の stable 因子の同型類をそれぞれ保つ．
+各 stable 因子は Schur である．
+Lemma~\ref{mug:equivariance} の中心拡大の分裂の議論は，
+その因子の同型類が固定されているという仮定だけで適用でき，
+各因子に真の代数的 $\operatorname{SL}_2$ 同変構造を入れられる．
+因子の次元は $(n,n)$ である．
+
+$-I$ は $V_2$ に自明に作用するため，Schur 性から source と sink の
+$-I$ の作用は同じスカラーである．従って両者とも，偶数最高重みだけ，
+または奇数最高重みだけからなる．混合した parity は許されない．
+小さい $n$ について，全射性，共通核の不存在，Clebsch--Gordan 則から
+次の候補だけが残る：
+\[
+\begin{array}{c|c}
+ n& (C,F)\\\hline
+ 1&\text{存在しない}\\
+ 2&(V_1,V_1)\\
+ 3&(V_2,V_2)\\
+ 4&(V_3,V_3),\ (V_2\oplus V_0,V_2\oplus V_0)\\
+ 5&(V_4,V_4)\\
+ 7&(V_6,V_6).
+\end{array}
+\]
+$n=7$ は Lemma~\ref{mug:schur-sl2} である．
+残る小次元の場合の除外も明示する．$n=1$ は $V_2\to V_0$ の同変写像がない．
+$n=2,3$ では非自明な候補以外は $V_0$ の直和であり，
+全射性または共通核の条件に反する．
+$n=4$ の奇数最高重みの型は $V_3$ と $2V_1$ である．
+異なる型の組は multiplicity 空間上の階数一の写像を通るので，
+全射性または共通核の条件に反する．$(2V_1,2V_1)$ の写像は
+$\mathsf T_1\otimes M$ であり，$M$ が特異なら共通核を持ち，
+可逆なら二つの同じ表現の直和になるので Schur ではない．
+偶数最高重みの型は $V_2\oplus V_0$ または $4V_0$ で，後者を含む組は除外される．
+$n=5$ の型は $V_4,V_2\oplus2V_0,5V_0$ である．
+$V_2\oplus2V_0$ の $2V_0$ から一つの $V_2$ への成分には共通核があり，
+異なる型の組も全射性または共通核の条件に反する．
+従って上の表は $C\ne F$ の組も含めてすべてを尽くす．
+
+$C=F=V_m$ の場合，非零な第二積は $\mathsf T_1$ の定数倍である．
+$\kappa$ は二つの Casimir の交差項であり，
+$V_3\otimes V_m$ の $V_{m+3},V_{m+1},V_{m-1},V_{m-3}$ 成分上で，
+共通の非零定数倍を除いて
+\[
+ 6m,\quad2m-12,\quad-2m-16,\quad-6m-12
+\]
+を固有値に持つ．存在しない直和成分は除く．
+従って $m=1,2,3,4$ では $\kappa$ は可逆である．
+$m=6$ では kernel は $V_7$ であり，階数は $20$ になる．
+
+残る四次元の型 $C=F=V_2\oplus V_0$ では，同変写像は
+\[
+ \beta=\begin{pmatrix}
+ a\mathsf T_1&c\mathsf T_0\\
+ b\mathsf T_2&0
+ \end{pmatrix}
+\]
+と書ける．安定性から $a,b,c$ はすべて非零である．
+実際，$c=0$ なら $V_0$ は共通核，$b=0$ なら全像の次元は $3$ 以下である．
+$a=0$ なら $V_2$ の像の次元が $1$ 以下で半安定性に反する．
+$V_3\otimes C=V_5\oplus2V_3\oplus V_1$ 上で，
+$\kappa$ の $V_5,V_1$ 成分は非零な $a$ の定数倍である．
+$V_3$ の multiplicity 空間では
+\[
+ \begin{pmatrix}a\lambda&c\mu\\b\nu&0\end{pmatrix},
+ \qquad\mu\nu\ne0
+\]
+となる．上側と下側の off-diagonal はそれぞれ唯一の $V_3$ 包含と射影なので非零である．
+従ってこの場合も $\kappa$ は可逆である．
+
+非自明な polystable 分解の $n$ の分割は
+$5+2,4+3,3+2+2$ のいずれかである．
+$n=1$ の固定 stable 因子が存在しないので $n=6$ を調べる必要はない．
+各因子で $\kappa$ が可逆なため，直和でも階数は $28$ であり，
+$\overline{\mathcal Z}_{R_0}$ に入らない．
+残る $n=7$ の stable 因子は canonical MU そのものである．
+前命題によりこれは実際に安定なので，固定点は正確に一点となる．
+
+この点の近傍では階数が $20$ であり，安定商は通常の completion 商と一致する．
+MU 点の相対接空間は零であるから，fiber の局所環は $\mathbb C$ である．
+従ってこの点は孤立し被約である．
+\end{proof}
+
+\begin{corollary}\label{cpp:mu-boundary}
+$\overline{\mathcal Z}_{R_0}$ が有限なら，それは被約な MU の一点である．
+一般には，MU 点を除いた部分が非空ならば，そこには閉じた
+$\operatorname{SL}_2$ 軌道 $\mathbb P^1$ が存在する．
+\end{corollary}
+\begin{proof}
+有限な場合，連結群 $\operatorname{SL}_2$ はすべての閉点を固定するので前命題を使う．
+一般の場合，MU 点は開かつ閉なので，その補集合は射影的である．
+その非空性を仮定する．上三角 Borel の $\mathbb G_a$ 部分の軌道を
+$\mathbb P^1$ へ延長し，無限遠点を取ると $\mathbb G_a$ 固定点を得る．
+この固定点集合は非空かつ射影的で，商トーラス $\mathbb G_m$ が作用する．
+同様に零での極限を取れば Borel 全体の固定点 $z$ を得る．
+しかし前命題から $z$ は $\operatorname{SL}_2$ 固定点ではない．
+$\operatorname{SL}_2$ で Borel を真に含む閉部分群は全群だけなので，
+$z$ の安定化群は Borel である．従って軌道は
+$\operatorname{SL}_2/B\simeq\mathbb P^1$ であり，射影的なので閉じている．
+\end{proof}
+
+\subsection{一般一意性へ進むために残る条件}
+
+\begin{proposition}[proper な判定空間による伝播]\label{cpp:proper-propagation}
+$T$ を MU 第一関係を含む対称第一関係のパラメーター空間とし，
+その上に $\theta$ 安定な canonical AS completion の切断
+$\sigma:T\to\overline{\mathcal Z}_T$ が存在すると仮定する．
+さらに $\overline{\mathcal Z}_{R_0}$ が有限であると仮定する．
+このとき $R_0$ を含む Zariski 開集合 $T^\circ\subset T$ が存在し，
+\[
+ \overline{\mathcal Z}_{T^\circ}\simeq T^\circ
+\]
+となる．従ってこの開集合では，半安定な rank $\kappa\le20$ の
+completion は canonical な一つだけである．
+さらにこの開集合のすべての AS completion が $\theta$ 半安定であるならば，
+全 AS completion の一意性も従う．
+\end{proposition}
+\begin{proof}
+前系により MU fiber は一点だけである．その点は安定かつ階数 $20$ で，
+$W/\operatorname{PGL}_7$ に入る．従って射影はその点で非分岐である．
+安定かつ階数 $20$ の非分岐な開近傍を取り，必要なら $T$ を縮めると切断の像がその開近傍に入る．
+非分岐射の切断は開埋込みであり，proper 射の切断は閉埋込みなので，
+$\sigma(T)$ は開かつ閉である．その補集合の $T$ への像は proper 性から閉じており，
+MU 点を含まない．その像を除けば補集合が消え，主張の同型を得る．
+canonical 代表が stable であるため，それと S 同値な半安定表現は
+canonical 代表自身と同型である．最後の主張は追加の半安定性の仮定を適用するだけである．
+\end{proof}
+
+\begin{remark}[この還元で未解決のこと]\label{cpp:scope}
+射影的な MU fiber の有限性は，$W$ 内の有限性と異なる．
+前者には rank drop，非 Schur，および相対変形を持つ境界点が含まれる．
+また，任意の AS completion の $\theta$ 半安定性は本稿では未証明である．
+従って前命題から無条件の一般一意性を主張してはいけない．
+固定点の分類は，残る境界があれば必ず $\mathbb P^1$ の閉軌道を持つことを与えるが，
+そのような軌道の不存在は証明しない．
+
+準有限性・非分岐性・分離性と一つの fiber の一意性だけでは不十分である．
+実際，既約な基底 $T$ と閉点 $t_0$ に対し
+\[
+ T\amalg(T\setminus\{t_0\})\longrightarrow T
+\]
+は分離的，準有限かつ\'etale で，全域の切断を持ち，$t_0$ 上だけ一つの点を持つが，
+一般点上では二つの点を持つ．この例が示す欠落は proper 性または適切な境界排除である．
+\end{remark}

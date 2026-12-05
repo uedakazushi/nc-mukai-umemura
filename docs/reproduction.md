@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.7
+2026-12-05 / v0.8
 
 ## 1. 数学・計算の状態
 
@@ -18,6 +18,8 @@
 最初の逆 Serre 条件の十六ブロックの複体を構成し、末端ブロックのExt1・Ext2をSchur性と固定第一関係の相対接空間に同定した。末端二行列の階数(48,50)だけで定まるWについて、有限開軌道・準有限非分岐商・各Rごとの有限判定段数の存在を独立監査した。MU第一関係の全AS completion の一意性は、SL2作用の持上げと五つの表現型の手証明による。別の整数fusion225組の計算も一致した。
 
 非零Jordanian第一関係の全AS completionも相対逆twistで一軌道と決定した。通常Schur性のtrace分裂、作用素付き接空間の次元49+dim(Q^Ga)、Ga liftの一意性と正則性を独立点検した。一般次元の候補空間同型と量子化直線上のA1×PGL7の自明化も主稿に証明した。さらに古典的netの復元をBKMの一次資料・有限BBW表から点検し、S29の明示的大域座標と幾何的有限認識を記載した。
+
+対称netの全Betti表をKoszul複体とsymmetrizerから決定し、密度によるℓ2rank上界とcanonical completionの非空開を証明した。determinant lineを残した束条件付き双対同定も独立点検した。Schurで全巡回四次条件を通る非AS例は、別基底・別のTor代表・別の商による独立検算を行った。88次元Frobenius双対の全高次消滅と非Koszul性は本文の証明による。さらに奇数交代netのθ安定性、射影的MU rank locusの全SL2固定点分類、追加仮定付きproper伝播を証明・独立点検した。全AS半安定性と射影的MU fiberの有限性は未証明である。
 
 既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の残るμ次数2,3,4の係数の同値類、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
 
@@ -39,6 +41,9 @@ python3 scripts/verify_jordanian_untwist.py
 python3 scripts/verify_regular_jordanian.py
 python3 scripts/verify_ga_schur.py
 python3 scripts/verify_classical_bbw.py
+python3 scripts/verify_apolar_completion.py
+python3 scripts/verify_mu_git_fixed.py
+python3 scripts/verify_extension_obstruction.py
 python3 scripts/verify_torus_boundary.py
 python3 scripts/verify_schouten_module.py
 python3 scripts/verify_schouten_nilradical.py
@@ -67,7 +72,7 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 
 ### 新しい分類結果の再現
 
-以下は現行コードに対して確認済みの結果である。v0.7で新たに実行したのは構造参照検査と、相対逆twist・正則Jordanian・非正則Schur例・古典的BBW表の四コード。変更のない既存計算については、それまでの最終コードのexit 0確認を保持し、全件を今回再実行したとはしない。
+以下は現行コードに対して確認済みの結果である。v0.8で新たに実行したのは構造参照検査、apolar completion、射影的MU固定点、extension障害の各コード。変更のない既存計算については、それまでの最終コードのexit 0確認を保持し、全件を今回再実行したとはしない。
 
 | コード | 確認結果と証明への使い方 |
 | --- | --- |
@@ -79,6 +84,9 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_jordanian_untwist.py` | 既知積のtwist恒等式をQ上で確認。異なるJordan型と双対数行列で作用素変換・三重tensor・exp/logの逆関係を検算。作用素変形の冪零指数増加とtracefree非保存も確認。通常Schur・剛性の保存は本文の普遍証明による。 |
 | `verify_regular_jordanian.py` | 19変数のGa同変表示、七変数標準形、定数20minor=820125/256、rank20 idealの六つの逐次一次式、残余gaugeの推移性と既知Jordanian積との一致をQ上で確認。全Jordan型の排除は相対逆twistの別証明による。 |
 | `verify_ga_schur.py` | 型(4,3)/(3,3,1)の非正則Ga同変Schur例をQ上で検査し、surjective rank7、End複体rank97、κ rank26を確認。I8に入らない。任意のオプション `--scan` は103型の指定三specializationで47型のSchur witnessをmod1009で証明し、56型は未判定。非Schur性の排除計算ではない。 |
+| `verify_apolar_completion.py` | 30係数のKoszul/symmetrizer恒等式、MU・Schur非AS境界・非二次生成境界・s=3対角netの全Tor表を検算。境界の全一因子・pair・三次・四次をQで消去し(4,3,7,8),(4,14,4,14),(8,4,3,7),(1,1,1,1)を確認。末端rank(1,48,36)、MUは(1,48,50)。Tor netの共通radical3、点wise syzygy rank5、行列Hilbert恒等式と半安定性の14×14minor証明書det=−1984も厳密検算。Frobenius・非Koszul性は本文の証明と合わせる。 |
+| `verify_mu_git_fixed.py` | 小次元のSL2 Schur必要型を整数fusionで列挙。n=2,3,4,5の既約型κはQ上可逆、V2⊕V0型のdetκ=36000000 a^8b^4c^4、MUはrank20。全SL2固定polystable点の分類は本文の幾何・安定性証明と合わせる。Borel固定点や境界全体の検査ではない。 |
+| `verify_extension_obstruction.py` | 既存defect一例の因子でκrank10,10、coboundary rank21、connecting map rank3をQで検査。Hom(V,U)=3から全上三角extensionが非Schurとなる。一般の不安定候補は排除しない。 |
 | `verify_classical_bbw.py` | 3×3 boxの20partition、Cauchy–Pieri展開、Bott列を整数で全列挙し、五つのbundle twistの非零cohomology表を確認。Mukai束とnetの復元は一次資料を用いる本文の幾何的証明と合わせる。 |
 | `verify_torus_boundary.py` | MU第一関係の別のconcise非AS境界で、指定した非スカラー自己準同型と四次overlap次元4をQ上で確認。他の巡回overlapのmod1009出力だけから標数零の値を主張しない。 |
 | `verify_schouten_module.py` | μ次数1～5・π次数2の整数行列の最大階数、独立minor積96,630,609,284,400 mod1009。任意の高次係数への適用は本文のfiltered証明による。 |
@@ -112,7 +120,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**組版確認の状態：** 2026-12-05に現行v0.7をLuaLaTeX・latexmkで組版し、89頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。全89頁の一覧画像を独立担当が視認し、親担当が表題、相対逆twist・通常Schur・相対接空間・一般次元版・量子化直線・明示標準形・BBW表の主要頁を拡大して視認した。43文献entry、39引用entry、211ラベルについて未解決の引用・参照はなく、Markdownの相対リンクにも欠落はない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
+**組版確認の状態：** 2026-12-05に現行v0.8をLuaLaTeX・latexmkで組版し、100頁のPDFとSyncTeXを生成した。最終ログに未解決の参照・引用、LaTeX warning、overfull/underfull、missing characterはない。全100頁の一覧画像を独立担当が視認し、親担当が全Betti表、determinant lineを含む束の双対性、canonical構成、Schur半安定非AS例、88次元Frobenius双対、交代net安定性、射影的MU固定点と条件付き伝播の主要頁を拡大して視認した。43文献entry、39引用entry、234ラベルについて未解決の引用・参照はなく、Markdownの相対リンクにも欠落はない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
 
 ## 3. 保存と再開可能性
 

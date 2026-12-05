@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.7
+2026-12-05 / v0.8
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -39,6 +39,9 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 低次検査を通る非AS例 | `def:only-three-dimensions`, `def:concise-counterexample` | defect一を三次元組へ制限。明示例は全三次まで通るが第四の四次overlapで失敗。 |
 | 可換枝の長さ4とnilradical指数3 | `sq:normal-cartan`, `sq:punctured-square-zero`, `nil:mu-index-three` | 本文に証明、独立点検。1155×1755整数行列の非零minor411 mod1009を再実行。 |
 | 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
+| apolar全Betti表とcanonical開部分 | `apo:betti`, `apo:s29-betti`, `apo:canonical-open` | Koszul/symmetrizer同定と密度による階数上界を証明・独立点検。30記号の恒等式と4つのnetを厳密検算。 |
+| 88次元Frobenius・非Koszulの二次双対 | `apo:non-as-boundary`, `apo:frobenius-overlaps`, `apo:frobenius-not-koszul` | 全4次overlap・Schur性を通るが末端Ext²=14。全高次消滅と完全対は本文の証明、基礎階数はQで再現。別のAS completionは未排除。 |
+| 交代net安定性・MU射影的固定点 | `cpp:alternating-stable`, `cpp:mu-fixed`, `cpp:proper-propagation` | 安定性・全SL2固定点は証明。一般一意性への還元は追加仮定付き。Borel固定点全体・境界有限性は未解決。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
 | MU の被約形式 hull | `loc:reduced-hull`、Keller / LVdB / VdB / Yekutieli / LPT | 本文に完全証明、複数AIの独立監査。9次元と2次元の二成分、full hull は非被約 |
 | 法則空間と I8 の完成局所環 | `loc:law-scheme`, `loc:transverse-a1`, `loc:incidence-scheme` | 軌道の滑らかな因子245 / 68。全域の成分分類ではない |
@@ -203,12 +206,28 @@ f_F\beta_b=\beta_bf_C
 
 全 AS 分類へ残る橋は次の通り。
 
-- 良い交代netと対称第一関係のP29座標との構成的な対応を作る。Faenzi/Schreyerのapolar構成で、二次生成だけでなく必要なBetti表と束の局所自由性を確認する。
+- S29上では二次生成から全Betti表が従い、rankℓ2=14・rankκ=20の非空開上でcanonical completionが構成できる（主稿 `apo:section`）。残るのは束の全点rank6、Tor netの定階数・滑らかさ、canonical AS性の関係と、その範囲の完全な記述である。
 - S29全域がapolar構成を満たすわけではない。rank-one quadricを含む明示例は二次生成を失うが、別の非可換AS完成の不存在はまだ示していない。
 - 良い古典第一関係にcanonical AS completionが存在することと、同じRの全W/AS候補がそれに一致することを分ける。後者の一般的な一意性は未証明。
 - 非対称化可能な一般RにおけるW/PGL7の像と、既知Jordanian以外の有限候補の有無を調べる。
 
 MUおよび非零Jordanianの全AS fiberは既に一軌道と決定した。incidenceには非AS completionもあるため、上のAS一意性を全I8の一意性と読み替えない。
+
+### apolar境界が示すKoszul exactnessの独立性
+
+主稿 [apolar completion節](../papers/sections/apolar-completion.tex) に全証明を収めた。二つの欠損 t=dim D3/WI2、s=dim Sym(q)−1 が全Betti表を決める。核心はTor3,4≅(Sym(q)/C·id)⊗detWというKoszul微分の同定である。S29でs=0となるため、Betti表は二次生成とは独立の追加条件ではなくなった。
+
+f=x0(x1²+x2²+x3²)+x1³+x1x2x3の三偏微分netはt=s=0で、ℓ2rank14・κrank20、Schurかつθ半安定、全巡回の三次(8,4,3,7)・四次(1,1,1,1)を満たす。しかし末端δ2rank36で相対接空間14次元となり、ASでない。二次双対はHilbert(4,22,36,22,4)の88次元Frobenius代数で全高次は零、しかも非Koszulである。これは全次数の二次双対の次元・Frobenius性を確認しても無限延長のKoszul複体の完全性が残ることを示す。一般の有限AS判定の不存在という主張ではない。
+
+この例の線型syzygy行列は[1:0:0:0]でrank5。Tor積は全射だが交代netの共通radicalは3次元で、等方Grassmannianは6次元Schubert locusを含む。同じ第一関係の別のAS completionは未排除。Tor2,4≅B*の同定は、全点rank6の束条件とdeterminant lineの自明化を付けて証明した。Faenzi Thm4.5全体の一般性をこの束条件だけへ置換する部分はまだ証明していない。
+
+### properな候補空間と不安定completion
+
+主稿 [completionの射影的境界](../papers/sections/completion-compactification.tex) に、一定最大階数の奇数交代netのθ安定性と、rankκ≤20の射影的MU fiberにおける全SL2固定点の分類を収めた。固定点は孤立被約なcanonical MUだけだが、Borel固定点とは異なる。残余境界があれば必ず閉P1軌道を含む。W内の有限性からこの境界を除くことはできない。
+
+一般一意性への条件付き手順は、canonical安定AS切断、射影的MU fiberの有限性、任意のAS completionのθ半安定性を確保することである。最初の切断があっても、単に準有限・非分岐・分離であるだけでは足りない。T⊔(T−{t0})→Tという反例があり、proper性と境界排除が必要となる。次はBorel固定点を全分類するか、境界のP1閉軌道を直接排除する。
+
+不安定側の現在有効な還元は [completion_extensions.md](completion_extensions.md) に記す。ASに必要なKのC-concise性を付けたSchur候補のdestabilizing次元は(3,2),(4,3),(5,4)。因子を固定するとExt¹次元は2,3,2であり、incidenceはconnecting map μ(e)のrank条件になる。追加のHom/End仮定を満たすと相対剛性の必要不等式を得る。既存P⊕Pᵗの上三角extensionはすべてHom(V,U)から平方零自己準同型を持ち、Schurにならない。一般の不安定候補の排除は未完である。apolar非AS反例は2×2行列代入の14×14det=−1984により半安定なので、半安定性だけではこの反例を排除できない。
 
 ## 6. 混合高次障害の具体的な課題
 

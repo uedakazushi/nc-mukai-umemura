@@ -1,0 +1,408 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{対称 net の全 Betti 表と canonical completion}
+\label{apo:section}
+
+対称第一関係の認識を，apolar algebra の計算と completion の構成へつなぐ．
+Schreyer~\cite[Lemma 4.1]{Schreyer01} の一般 net の Betti 表について，
+ここでは任意の concise net に対する二つの欠損量を用いた公式を与える．
+特に $\mathcal S_{29}$ 上では二次生成だけからその全 Betti 表が従う．
+ただし束の局所自由性や AS 正則性は別の条件であり，
+後半で Schur 性と四次までの全交差次元を満たす非 AS 例を構成する．
+これらの具体的公式と例の独立した先行性は未確認である．
+
+\subsection{二つの欠損量による Betti 表}
+
+$\dim W=4$，$\dim B=3$ とし，全射
+$q:\Sym^2W\twoheadrightarrow B$ の双対 net が concise であるとする．
+$D=\Sym W$，$I=\operatorname{Ann}(\im q^*)$，$\mathcal A=D/I$ と置く．
+apolar pairing の規格化を固定して，$\mathcal A_1=W$，$\mathcal A_2=B$，
+その積を $q$ と同定する．$V=I_2$ は七次元である．
+$B$ の基底に対応する対称行列を $Q_0,Q_1,Q_2$ とし，
+\begin{align}
+ t&=20-\rank(W\otimes V\longrightarrow\Sym^3W),\label{apo:cubic-defect}\\
+ s&=\dim\{T\in\End(W):Q_bT=T^{\mathsf T}Q_b\ (0\le b\le2)\}-1
+ \label{apo:symmetrizer-defect}
+\end{align}
+と置く．後者は転置によって既出の共通 symmetrizer 空間と同型である．
+
+\begin{theorem}[concise net の全 Betti 表]\label{apo:betti}
+上の仮定の下で，$\mathcal A$ の最小自由分解は
+\begin{equation}\label{apo:resolution}
+\begin{split}
+0\longleftarrow\mathcal A\longleftarrow D
+ &\longleftarrow D(-2)^7\oplus D(-3)^t\\
+ &\longleftarrow D(-3)^{8+t}\oplus D(-4)^{3+s}\\
+ &\longleftarrow D(-4)^s\oplus D(-5)^8
+ \longleftarrow D(-6)^3\longleftarrow0
+\end{split}
+\end{equation}
+である．特に三段目の余分な線型 syzygy の個数 $\beta_{3,4}$ は
+共通 symmetrizer のスカラーからの超過次元 $s$ に等しい．
+\end{theorem}
+\begin{proof}
+$\mathcal A$ の Hilbert 関数は $(1,4,3)$ であり，次数 $3$ 以上は零である．
+concise 性により $\mathcal A_1$ に socle はない．
+Koszul 複体 $\bigwedge^\bullet W\otimes\mathcal A$ の内部次数 $j$ の項は
+$\bigwedge^iW\otimes\mathcal A_{j-i}$ であるから，調べる帯域は
+$j=i,i+1,i+2$ の三つだけである．
+\[
+ d_i:\bigwedge^iW\otimes W
+       \longrightarrow\bigwedge^{i-1}W\otimes B
+\]
+を $q$ から作る Koszul 微分とする．$d_1$ の階数は $3$ である．
+$I$ は二次と三次で生成され，最小三次生成元の空間は
+$D_3/WV$ なので，$\beta_{1,3}=t$，従って $\rank d_2=12-t$ である．
+また $d_4$ の核は，$\bigwedge^4W\otimes W$ と同定した際に
+共通 radical に一致するので，$\rank d_4=4$ である．
+
+$d_3$ を symmetrizer と同定する．$0\ne\omega\in\det W$ と双対基底を選び，
+\[
+ \Theta(T)=\sum_i\iota_{e_i^*}\omega\otimes T(e_i)
+ \quad\in\bigwedge^3W\otimes W
+\]
+と置く．Koszul の符号に従い，全体の符号を除いて
+\[
+ d_3\Theta(T)=\sum_{i<j}
+ \iota_{e_j^*}\iota_{e_i^*}\omega\otimes
+ \bigl(q(T(e_i),e_j)-q(T(e_j),e_i)\bigr)
+\]
+となる．従って $\ker d_3$ は式\eqref{apo:symmetrizer-defect}の空間に対応する．
+さらに $\Theta(1_W)$ は
+$\bigwedge^4W\otimes\mathcal A_0$ からの境界を生成するので，
+\[
+ \rank d_3=15-s,\qquad \beta_{3,4}=s.
+\]
+次数零の係数からの Koszul 微分
+$\bigwedge^{i+1}W\to\bigwedge^iW\otimes W$ は単射である．
+以上の階数を用いると，残る非零 Betti 数は
+\[
+\begin{array}{c|rrrrrrrr}
+(i,j)&(0,0)&(1,2)&(1,3)&(2,3)&(2,4)&(3,4)&(3,5)&(4,6)\\\hline
+\beta_{i,j}&1&7&t&8+t&3+s&s&8&3
+\end{array}
+\]
+となる．他の内部次数には項がないか，上の単射性・concise 性により
+コホモロジーが零である．これで全分解が決まる．
+\end{proof}
+
+\begin{corollary}\label{apo:s29-betti}
+$R\in\mathcal S_{29}$ に対応する対称 net について，次は同値である．
+\begin{enumerate}
+ \item apolar ideal は二次生成である．
+ \item net は rank-one quadric を含まない．
+ \item 最小自由分解は Schreyer の Betti 表
+ $\bigl(1;7;8,3;8;3\bigr)$ を持つ．
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$\mathcal S_{29}$ 上では $s=0$ である．従って Theorem~\ref{apo:betti} により
+$t=0$ と (3) は同値であり，残りは Lemma~\ref{cnb:apolar} による．
+\end{proof}
+
+\subsection{束の条件を付けた双対性}
+
+以下 $s=t=0$ とし，$Z=\ker(W\otimes V\to D_3)$ と置く．
+その八個の線型 syzygy が与える写像を
+\[
+ L:Z\otimes\OO_{\PP(W^*)}(-3)
+       \longrightarrow V\otimes\OO_{\PP(W^*)}(-2)
+\]
+と書く．二次生成性から右の評価写像は全射であり，
+$\mathcal K=\ker(V\otimes\OO(-2)\to\OO)$ は rank $6$ の束である．
+$L$ の像は $\mathcal K$ に入る．
+
+\begin{proposition}\label{apo:bundle-duality}
+$L$ がすべての点で階数 $6$ を持つと仮定する．このとき
+\[
+ 0\longrightarrow\mathcal E(-5)\longrightarrow Z\otimes\OO(-3)
+   \longrightarrow\mathcal K\longrightarrow0
+\]
+によって rank $2$ の束 $\mathcal E$ が定まり，$\det\mathcal E\simeq\OO$ である．
+行列式の定数直線を $L_0=\det Z\otimes(\det V)^{-1}$ とすると
+\[
+ \operatorname{Tor}^{D}_{2,4}(\mathcal A,\kk)
+ \simeq B^*\otimes L_0\otimes(\det W)^{-1}
+\]
+を得る．定数直線を自明化すれば右辺は $B^*$ と同定できる．
+この仮定なしには，上の同定を Betti 数の一致だけから作らない．
+\end{proposition}
+\begin{proof}
+階数一定の仮定から核は局所自由である．行列式を取ると
+$\det\mathcal K=\OO(-14)$，
+$\det(\mathcal E(-5))=L_0\otimes\OO(-10)$ なので
+$\det\mathcal E=L_0\otimes\OO$ である．
+従って $\mathcal E^*\simeq\mathcal E\otimes L_0^{-1}$ となる．
+射影三空間の直線束の中間コホモロジーの消滅を二つの完全列に適用すると，
+すべての整数 $d$ について
+\[
+ H^1(\mathcal K(d))=\mathcal A_d,\qquad
+ H^2(\mathcal E(d-5))=\mathcal A_d
+\]
+である．一方 $H^1(\mathcal E(-1))$ は
+\[
+ Z\otimes D_1\longrightarrow
+ \ker(V\otimes D_2\longrightarrow D_4)
+\]
+の余核，すなわち $\operatorname{Tor}_{2,4}^{D}(\mathcal A,\kk)$ である．
+$\omega_{\PP(W^*)}=\OO(-4)\otimes\det W$ を用いた Serre 双対性から
+\[
+ H^1(\mathcal E(-1))\simeq
+ H^2(\mathcal E(-3))^*\otimes L_0\otimes(\det W)^{-1}
+\]
+を得る．
+これは Schreyer~\cite[Proposition 4.2, Corollary 4.3]{Schreyer01} の証明を，
+必要な束の条件を明記して適用したものである．
+\end{proof}
+
+\subsection{第二関係を作る線型写像}
+
+二次生成な concise net に対し，$Z$ の包含から
+\begin{equation}\label{apo:ell2}
+ \ell_2:W\otimes Z\hookrightarrow W\otimes W\otimes V
+              \xrightarrow{q\otimes1_V}B\otimes V
+\end{equation}
+を定める．$A=W^*$，$C=V$ と置き，第一関係を
+\[
+ R=\im\bigl(W\xrightarrow{q}W^*\otimes B\bigr)
+       \subset A\otimes B
+\]
+とする．concise 性によりこの写像は単射である．
+
+\begin{proposition}[canonical completion の開部分]\label{apo:canonical-open}
+二次生成な concise net の locus 上で $\rank\ell_2\le14$ である．
+そこには非空開部分 $\mathcal U_{\mathrm{can}}$ があり，その上で
+\[
+ \rank\ell_2=14,\qquad
+ F=\operatorname{coker}\ell_2,\qquad \dim F=7,\qquad
+ \rank\kappa_{R,\beta}=20,
+\]
+ただし $\beta:B\otimes V\twoheadrightarrow F$ である．
+このとき $S=\im\ell_2$ により $(R,S)\in\mathcal I_8$ を得る．
+構成は基底変換と基底変更に両立し，$C=V$ の frame を選ぶことで
+従来の固定 $C$ に対する incidence 空間へ写る．
+$\mathcal U_{\mathrm{can}}$ は MU を含むが，全点の AS 性は主張しない．
+\end{proposition}
+\begin{proof}
+二次生成な concise net は $\PP(\Sym^2W^*\otimes B)$ の非空開部分であり，
+既約かつ被約である．その上で $V,Z$ はそれぞれ rank $7,8$ の核束である．
+Faenzi~\cite[Theorem 4.5]{Faenzi04} は一般の net に対して
+式\eqref{apo:ell2}の階数が $14$ であることを示す．従って局所的に表示した
+すべての $15$ 次小行列式は稠密開部分で零となり，被約性から全体で零である．
+よって階数 $14$ の部分は開で，その上で $F$ は rank $7$ の余核束となる．
+この密度の議論は束 $\mathcal E$ の局所自由性の全点への拡張を意味しない．
+
+任意の $z=\sum_a w_a\otimes v_a\in Z$ に対し，
+\[
+ \kappa_{R,\beta}(z)
+ =\sum_i e_i^*\otimes
+       \beta\bigl(\ell_2(e_i\otimes z)\bigr)=0.
+\]
+従って $Z\subset\ker\kappa_{R,\beta}$ であり，$\rank\kappa\le20$ である．
+その階数が $20$ となる部分も開である．この上では
+$\ker\kappa=Z$，$\dim((R\otimes C)\cap(A\otimes S))=8$ なので
+$(R,S)\in\mathcal I_8$ を得る．
+MU では後述の厳密計算により二つの階数が $(14,20)$ であり，開部分は非空である．
+核・像・余核は上の定階数 locus 上で基底変更に両立し，
+式\eqref{apo:ell2}は内在的であるため，構成は frame の変更にも両立する．
+射影座標のスカラーの変更は必要な直線束の twist として扱えば，同じ関係部分束を与える．
+\end{proof}
+
+この構成の出力を \emph{canonical completion} と呼ぶ．
+一般 net での Faenzi の構成を含むが，この名称は AS 性や他の completion の一意性を
+含意しない．$\mathcal S_{29}\cap\mathcal U_{\mathrm{can}}$ 上では
+Theorem~\ref{apo:betti} により全 Betti 表は既に固定されている．
+さらに末端二行列の階数が $(48,50)$ となる部分を取ることも有限な開条件であるが，
+一般の第一関係について，これを AS 性の十分条件とする証明はない．
+
+\subsection{全 Betti 表と四次までの条件を満たす非 AS 例}
+
+\begin{proposition}\label{apo:non-as-boundary}
+$x_0,x_1,x_2,x_3$ を $W^*$ の座標とし，
+\[
+ f=x_0(x_1^2+x_2^2+x_3^2)+x_1^3+x_1x_2x_3,\qquad
+ U=\langle\partial_1f,\partial_2f,\partial_3f\rangle
+\]
+と置く．この net は concise で，第一関係は $\mathcal S_{29}$ に属する．
+その apolar algebra は Corollary~\ref{apo:s29-betti} の全 Betti 表を持つ．
+さらに $U\in\mathcal U_{\mathrm{can}}$ であり，canonical completion は Schur かつ
+$\theta(c,f)=f-c$ 半安定であるが，AS 延長を持たない．
+canonical 四階 tensor の一因子支持，隣接二因子支持，
+全巡回三次・四次 overlap の次元はそれぞれ
+\[
+ (4,3,7,8),\quad(4,14,4,14),\quad(8,4,3,7),\quad(1,1,1,1)
+\]
+であり，これらの数値条件だけからは AS 正則性を認識できない．
+\end{proposition}
+\begin{proof}
+$\partial_if=\frac12x^{\mathsf T}Q_{i-1}x$ と書けば，入力行列は
+\[
+ Q_0=\begin{pmatrix}0&2&0&0\\2&6&0&0\\0&0&0&1\\0&0&1&0\end{pmatrix},\quad
+ Q_1=\begin{pmatrix}0&0&2&0\\0&0&0&1\\2&0&0&0\\0&1&0&0\end{pmatrix},\quad
+ Q_2=\begin{pmatrix}0&0&0&2\\0&0&1&0\\0&1&0&0\\2&0&0&0\end{pmatrix}.
+\]
+$\det Q_0=4$ なので concise である．
+共通 symmetrizer の $18\times16$ 線型系は階数 $15$，
+$W\otimes V\to D_3$ は階数 $20$ である．従って $s=t=0$ である．
+双対変数を $y_0,\ldots,y_3$ とすると，$V$ の順序付き基底は
+\begin{equation}\label{apo:boundary-v-basis}
+\begin{split}
+(v_0,\ldots,v_6)=\bigl(&y_0^2,\ y_1^2-3y_0y_1,\
+ y_1y_2-\tfrac12y_0y_3,\ y_1y_3-\tfrac12y_0y_2,\\
+ &y_2^2,\ y_2y_3-\tfrac12y_0y_1,\ y_3^2\bigr).
+\end{split}
+\end{equation}
+この基底から $Z$，$\ell_2$，$\beta$，$\kappa$ を順に作ると，
+有理数上の階数は $\rank\ell_2=14$，$\rank\kappa=20$ となる．
+また $L$ を $[1:0:0:0]$ で評価した像は
+\[
+ \{\textstyle\sum_i a_iv_i:a_0=0,\ a_1+a_4+a_6=0\}
+\]
+という五次元空間である．従って Proposition~\ref{apo:bundle-duality} の
+束の条件は満たさない．
+
+非 AS 性には，この束の退化だけを根拠とせず，
+Proposition~\ref{rec:schur-tangent} の末端複体を直接使う．
+$S=\im\ell_2$，$K=(R\otimes V)\cap(A\otimes S)$，
+$Q=\operatorname{coker}\kappa$ とし，二つの微分を
+\[
+ g\longmapsto\beta(1_B\otimes g)|_S,
+ \qquad h\longmapsto q_{AF}(1_A\otimes h)|_K
+\]
+で作る．その有理数上の階数は
+\begin{equation}\label{apo:boundary-terminal-ranks}
+ \rank\delta^0=1,\qquad\rank\delta^1=48,\qquad\rank\delta^2=36
+\end{equation}
+となる．従って Schur 性は成立するが，
+\[
+ \dim\Ext^2_\Lambda(I_3,P_3)=98-48-36=14>0.
+\]
+最初の逆 Serre 消滅条件が破れるため，AS 延長は存在しない．
+固定第一関係の接空間の次元は $98-36=62$，基底変換を除いた接空間の次元は $14$ である．
+
+半安定性も有限な証明書で示せる．下記のコードで選ぶ $\beta$ の基底において
+\[
+ T_0=\begin{pmatrix}-1&-2\\0&-1\end{pmatrix},\qquad
+ T_1=\begin{pmatrix}-1&0\\0&2\end{pmatrix},\qquad
+ T_2=\begin{pmatrix}-2&1\\-1&-1\end{pmatrix}
+\]
+と置くと，$14\times14$ 行列 $\sum_b\beta_b\otimes T_b$ の行列式は $-1984$ である．
+部分表現 $U'\subset C$，$F'\subset F$ に対し，この可逆写像は
+$U'\otimes\kk^2$ を $F'\otimes\kk^2$ に単射で送る．従って
+$2\dim U'\le2\dim F'$ であり，$\theta$ 半安定性を得る．
+この議論から安定性や相対剛性までは結論しない．
+
+階数と巡回 overlap の計算を再現する有限仕様を明記する．
+$V=\ker(q:D_2\to B)$，$Z=\ker(W\otimes V\to D_3)$ を辞書式単項式基底で取り，
+式\eqref{apo:ell2}を作る．$\beta$ は $\ell_2^{\mathsf T}$ の核の転置で表せる．
+$K$ を $\ker\kappa$ の $(R\otimes1_V)$ による像として取り，その包含を
+$w\in A\otimes B\otimes V\otimes K^*$ とみなす．
+各巡回の一因子・二因子 flattening の列空間を取り，三次・四次 tensor 空間の中で
+隣接関係条件の共通核を計算する．これで表示したすべての次元を得る．
+\path{scripts/verify_apolar_completion.py} は上の入力から全行列を再生成し，
+有理数上の厳密消去で検査する．独立な点検では $S$ の別基底と
+$A\otimes F$ 内の商を用いて式\eqref{apo:boundary-terminal-ranks}も確認した．
+有限体における階数欠損から標数零の欠損を推測する計算は用いない．
+\end{proof}
+
+\begin{remark}[Tor net の幾何的な退化]\label{apo:tor-degeneration}
+Koszul 複体の積は $\eta:\bigwedge^2V\to\operatorname{Tor}_{2,4}^{D}(\mathcal A,\kk)$
+を与える．これは Faenzi~\cite[Remark 4.1]{Faenzi04}，
+Schreyer~\cite[\S5]{Schreyer01} の Tor 積である．上の例では全射であるが，
+得られる交代 net は定階数 $6$ ではない．
+式\eqref{apo:boundary-v-basis}の双対基底を $v_i^*$ とし，
+$a=v_0^*$，$b=v_1^*$，$c=v_4^*+v_6^*$，$d=v_5^*$ とすると，
+余核側の基底を選んだ三つの形式は
+\[
+ 2a\wedge(b+c),\qquad
+ -4a\wedge b+b\wedge c-6b\wedge d,\qquad
+ 4a\wedge d-6b\wedge c+b\wedge d+c\wedge d
+\]
+である．従って共通 radical は
+$K_0=\langle v_2,v_3,v_6-v_4\rangle$ という三次元空間であり，
+すべての形式は $V/K_0$ に降りる．七つの主 $6$-Pfaffian は恒等的に零である．
+等方 Grassmannian は
+$\{U_3:\dim(U_3\cap K_0)\ge2\}$ を含む．この Schubert locus は
+$\operatorname{Gr}(2,K_0)$ と $\PP(V/K_2)$ の次元から $2+4=6$ 次元である．
+従ってこの Tor net から三次元の古典的モデルを復元することはできない．
+ただし，同じ第一関係を持つ別の AS completion の不存在は証明していない．
+\end{remark}
+
+\subsection{八十八次元の Frobenius 双対と Koszul 性の失敗}
+
+前例の障害は，四次より先の交差空間を調べるだけでは取り除けない．
+二次双対の全次数と Frobenius pairing は，既に有限の tensor データから決まる．
+
+\begin{lemma}\label{apo:frobenius-overlaps}
+$V_0,V_1,V_2,V_3$ の次元を $(4,3,7,8)$ とし，
+$w\in V_0\otimes V_1\otimes V_2\otimes V_3$ がすべての因子で concise とする．
+隣接二因子の支持 $R_i$ の次元を $(4,14,4,14)$ とし，
+その三次 overlap の次元が $(8,4,3,7)$，四次 overlap が各巡回で
+$\kk\rho^iw$ であると仮定する．
+四頂点巡回 quiver 上の二次代数
+$\Gamma=T_{\kk^4}(\bigoplus_iV_i)/(\bigoplus_iR_i)$ の二次双対 $E=\Gamma^!$ は
+\[
+ \bigl(\dim E_0,\ldots,\dim E_4\bigr)=(4,22,36,22,4),
+ \qquad E_j=0\quad(j\ge5)
+\]
+を満たす八十八次元 Frobenius 代数である．
+\end{lemma}
+\begin{proof}
+二次双対の次数 $j$ の双対空間は，長さ $j$ の tensor 空間内の
+全隣接関係の共通交差である．仮定から次数 $0$ から $4$ までの次元を得る．
+次数 $5$ の共通交差の元は，各巡回で
+\[
+ (\kk\rho^iw\otimes V_i)\cap
+ (V_i\otimes\kk\rho^{i+1}w)
+\]
+に属する．非零元があれば $\rho^iw\otimes u=v\otimes\rho^{i+1}w$ と書ける．
+$u$ に非零な値を取る最後の因子の線型形式で contraction すると，
+$\rho^iw$ の最初の因子に関する支持は高々一次元となる．
+これは concise 性と $\dim V_i>1$ に反する．よって $E_5=0$ であり，
+次数一生成性から全高次も零である．
+
+各頂点で $E_4$ の生成元を選び，それを $1$ に送り他の次数を零に送る
+線型形式の和を $\lambda:E\to\kk$ とする．
+積による $E_1\times E_3$ の pairing は一因子 flattening と双対である．
+concise 性と三次の次元条件によりこれは非退化である．
+$E_2\times E_2$ の pairing も，二因子 flattening の両側支持の定義により非退化である．
+$E_0\times E_4$ については各頂点の top が一次元なので非退化である．
+反対の順の pairing も巡回させた同じ議論で非退化となる．
+従って $(x,y)\mapsto\lambda(xy)$ は非退化な結合的 pairing である．
+\end{proof}
+
+\begin{corollary}\label{apo:frobenius-not-koszul}
+Proposition~\ref{apo:non-as-boundary} の canonical tensor が定める巡回二次代数
+$\Gamma$ およびその二次双対 $E$ は Koszul でない．
+特に，この数値型では二次双対が上の全 Hilbert 関数を持つ Frobenius 代数であることも，
+無限 AS 延長の十分条件ではない．一方，その四頂点の有限 thread $\Lambda$ 自体は
+Proposition~\ref{cla:koszul-thread} により Koszul である．
+\end{corollary}
+\begin{proof}
+前命題の有限計算に Lemma~\ref{apo:frobenius-overlaps} を適用する．
+もし $\Gamma$ が Koszul ならば，その単純加群の Koszul 分解は長さ $4$ で，
+最後の項は各頂点で一つだけである．$E$ の Frobenius pairing によって
+この分解の双対は反対側の Koszul 分解を四次ずらしたものとなる．
+従って $\mathbb Z$ 被覆は両側 AS-Gorenstein index $4$ を持つ．
+長さ $4$ の Koszul 両側解消により大域次元は高々 $4$，
+四次の Ext が非零なので正確に $4$ である．
+
+Hilbert 型と成長も確認する．$P_{i,j}=1$ $(j=i+1\bmod4)$ の巡回行列を用い，
+$d=(4,3,7,8)$，$r=(4,14,4,14)$ と置く．Koszul 性の下で Hilbert 行列の逆は
+\[
+ M(z)=I-\operatorname{diag}(d_i)Pz+
+ \operatorname{diag}(r_i)P^2z^2-
+ \operatorname{diag}(d_{i+3})P^3z^3+Iz^4
+\]
+である．$G$ を式\eqref{cls:full-hilbert}の Euler 行列，
+$D(z)=\operatorname{diag}(1,z,z^2,z^3)$，$C_G=-G^{-\mathsf T}G$ とすると，直接計算で
+\[
+ M(z)=D(z)^{-1}(G^{-1}+z^4G^{-\mathsf T})D(z),\qquad
+ M(z)^{-1}=D(z)^{-1}G(I-z^4C_G)^{-1}D(z)
+\]
+となる．$(C_G-I)^4=0$ なので多項式成長であり，指定した全 Faenzi Hilbert 型と一致する．
+従ってこの被覆は Definition~\ref{cls:as-type} の AS 型となり，
+Theorem~\ref{cls:global-bijection} により有限 thread は $3$RI でなければならない．
+しかし式\eqref{apo:boundary-terminal-ranks}により
+$\Ext^2_\Lambda(I_3,P_3)$ は十四次元である．これは矛盾である．
+最後に Koszul 性は二次双対間で対称なので，$E$ も Koszul でない．
+\end{proof}

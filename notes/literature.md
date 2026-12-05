@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.7
+2026-12-05 / v0.8
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -327,9 +327,17 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 既存 bib key `Faenzi04`。著者 PDF: https://dfaenzi.perso.math.cnrs.fr/publis/v22.pdf
 
 - Definition 3.2、Lemma 6.1 (26)、Remark 6.5、Corollary 6.8 (47)–(48)：第一関係 R は対称 net Ψ の contraction ψ:W→W*⊗V の像。
-- Definition 3.4、Remark 4.1、Theorem 4.5：apolar syzygy による canonical completion。一般性、Betti 表、束の局所自由性を確認して適用する。
+- Definition 3.4、Remark 4.1、Theorem 4.5：apolar syzygy による canonical completion。Theorem 4.5は一般netに対する完全列であり、ℓ2=(Ψ⊗1)qのrank14を与える。2026-12-05に本文の該当証明を再確認した。一般性を無条件に外さない。
 - §8.2、Proposition 8.3：MU を含む明示構成。現行本文の MU germ の議論はこの範囲を使用する。
 
+
+### apolar構成で今回証明した範囲
+
+Schreyer Lemma4.1は一般netのBetti表を与える。本稿 `apo:betti` はKoszul微分を共通symmetrizerと同定し、任意のconcise netの全Betti表を二欠損t,sで記述した。S29では二次生成から全Betti表が従う。Tor積そのものはSchreyer §5・Faenzi Remark4.1の既知構成である。
+
+Faenzi Thm4.5の一般点でのℓ2rank14を、核束上の15-minorの消滅と密度で全二次生成concise locusへrank≤14として延長した。これは同定B*や束の条件を全域へ拡張する議論ではない。全点rank6のsyzygy条件の下では、Schreyer Prop4.2・Cor4.3の完全列とSerre双対性を直接適用し、Tor2,4≅B*⊗detZ⊗(detV)^−1⊗(detW)^−1を証明した。Faenziの完全列全体をこの条件だけへ拡張する部分は未完であり、Sym²Vの積と比較写像をなお点検する必要がある。
+
+三偏微分netのSchur非AS例、88次元Frobenius非Koszul双対、奇数交代netのθ安定性、MU射影的rank locusのSL2固定点分類は本稿に証明を置いた。初等的帰結・具体例としての先行性は未確認である。King94 Proposition4.3（p.523）のprojectivity、Propositions3.1–3.2の安定性・polystableの対応を一次PDFで再確認し、`cpp:section`に使用した。条件付き一意性への伝播を無条件の一般分類とはしない。
 
 ## 7. 現在の成果の分類と残る比較
 
@@ -347,6 +355,8 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 | トーラス同変chartの明示計算 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | AS fiber全体は上の大域的一意性で決定。incidenceの非AS点とは区別 |
 | 相対Schouten・4-jet・nilradical | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・filtered証明。N²長さ699、最大有限長部分779、純Cartan接錐 | 残るμ次数2,3,4の係数の同値類と先行性は未確定 |
 | 古典的netの認識・復元 | [古典的復元節](../papers/sections/classical-recovery.tex)。BKMの分類と束の一意性、独立検算したBBW表からnetを内在的に復元。S29のP29開集合表示も証明 | 既知分類の具体化。一般第一関係との橋と全AS completionの一意性は未解決 |
+| apolar全Betti表・canonical開部分・88次元反例 | [apolar節](../papers/sections/apolar-completion.tex)にKoszul/symmetrizer公式と厳密計算付き反例 | Faenzi一般定理の全点拡張や、別AS completionの排除は含まない。先行性未確認 |
+| 交代net安定性とMU射影的固定点 | [射影的境界節](../papers/sections/completion-compactification.tex)に直接証明と条件付き還元 | 射影的fiber有限性・全AS半安定性は未証明。先行性未確認 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
 | I8 の関係・反例・net と completion | [関係節](../papers/sections/relations.tex)、[第一net節](../papers/sections/first-net.tex)、厳密再現コード | 本型固有の具体的帰結。遠方の全分類と先行性は未確定 |
