@@ -336,3 +336,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線の6+1で指数(1,1),(2,2)を排除。六次元因子を部分に取った向きで指数(2,1)、支持(a,b)=(4,3)に限り、転置側の評価行列とその特異部分は階数一、特異部分は零行を持つ。主稿 `loc:jordanian-boundary-sevenfold-six-asymmetric`。
 
 四直線と七重直線の6+1を転置した向きで、特異評価部分の零行は唯一でその点は正則根。可逆矢印の右特異始点から左特異終点への成分は単射で、像はその評価点の像。零行の点の半単純二重根は排除。主稿 `loc:jordanian-boundary-sevenfold-asymmetric-zero-root`。
+
+第一が四直線で第二が非零のJordanian AS境界を全排除。七重直線の6+1の残余で評価行列は可逆二次blockの対称性を強制するが、正則部分で零となる冪単生成元の両端方程式がそれに矛盾。主稿 `loc:jordanian-boundary-four-lines-nonzero-excluded`。

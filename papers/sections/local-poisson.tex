@@ -4715,6 +4715,65 @@ $Kw_y=-M_L$ の $M=Y$ の式から $(w_y)_2=-1/k$ である．
 従って半単純二重根は存在しない．
 \end{proof}
 
+\begin{theorem}[第一が四直線で第二判別式が非零の Jordanian 境界の排除]
+\label{loc:jordanian-boundary-four-lines-nonzero-excluded}
+第一判別式が相異なる四直線の積で，第二判別式が非零である
+Jordanian AS 境界点は存在しない．
+\end{theorem}
+\begin{proof}
+Theorem~\ref{loc:jordanian-boundary-tangent-dominant} により第二の非零判別式は直線積であり，
+Proposition~\ref{loc:jordanian-boundary-many-lines} により $M^7$ または $M^6M'$ である．
+後者は Theorem~\ref{loc:jordanian-boundary-four-lines-two-lines-excluded} で排除済みなので，
+双対な七重直線の場合だけを考える．
+
+Proposition~\ref{loc:jordanian-boundary-sevenfold-asymmetric-zero-root} の
+転置した向きで，特異評価部分の零行の点を原点とする．
+三点側の残る評価点は相異なる非零点 $u,v$ である．右特異 block は指数一，左は指数二で，
+右核と左核の標準形はそれぞれ $k(t)=(-t,1)^{\mathsf T}$，$\ell(s)=(s^2,-s,1)$ である．
+可逆矢印 $B$ の右特異始点から左特異終点への成分を $K$ とすると，
+$\ell(0)K=0$ で $K$ は単射だから
+\[
+ K=\begin{pmatrix}A&B_1\\C&D\\0&0\end{pmatrix},
+ \qquad K_0=\begin{pmatrix}A&B_1\\ C&D\end{pmatrix}
+\]
+の $K_0$ は可逆である．非零な二行は $(t-u)\ell(u)Kk(t)$ と
+$(t-v)\ell(v)Kk(t)$ の評価であり，階数一により比例する．
+従って $\ell(u)Kk(v)=\ell(v)Kk(u)=0$ である．
+$u,v\ne0$ を使ってそれぞれ展開すると
+\[
+ -uvA+uB_1+vC-D=0,qquad
+ -uvA+vB_1+uC-D=0 .
+\]
+差を取れば $B_1=C$，従って $K_0$ は対称である．
+
+元の向きに戻すと右指数は二，左指数は一で，可逆矢印の同じ成分は
+$(K_0^{\mathsf T},0)=(K_0,0)$ である．
+右特異，正則，左特異の block を $R,W,L$ と書く．
+二次元正則部分に誘導される二つの持上げは交換する冪零行列なので，
+それらの線型包の次元は高々一である．実際，非零な二次冪零行列と可換な
+冪零行列はそのスカラー倍に限られる．従って非零の pencil 方向
+$M=\alpha Y+\beta Z$ で，正則部分への作用が零となるものを取れる．
+その終点・始点の持上げを $P,Q$ とする．
+両端の特異 block はそれぞれ Schur なので，その対角の冪零作用も零である．
+
+$PB-BQ=M$ の $(W,R)$ 成分から $P_{WL}K=0$ が従い，
+$K$ は全射だから $P_{WL}=0$，pencil との交換により $Q_{WL}=0$ である．
+同様に $(L,W)$ 成分から $KQ_{RW}=0$ となり，
+$Q_{RW}$ の最初の二行は零である．正則部分上で $Z$ を恒等に選ぶと，
+$PZ=ZQ$ により $P_{RW}$ の第一行も零である．
+この $Z$ の選び方は零評価点を原点に取ったまま可能である．
+
+$w=Q_{RL}$ と書けば，右指数二・左指数一の標準形において
+$P_{RL}$ の第一行は $(w_1,w_2)$ である．
+従って冪単方程式の $(R,R)$ の第一行と $(L,L)$ 成分はそれぞれ
+\[
+       (w_1,w_2)K_0=(\alpha,\beta),\qquad
+       -K_0(w_1,w_2)^{\mathsf T}=(\alpha,\beta)^{\mathsf T}
+\]
+を与える．$K_0$ の対称性により $(\alpha,\beta)=0$ となり，
+方向 $M$ の非零性に反する．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
