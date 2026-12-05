@@ -624,6 +624,27 @@ def check_fixed_tensor_symmetric_deformations():
     return dimensions
 
 
+def check_index_two_operator_graph():
+    """Compare the graph contraction and its projected extension column."""
+    inclusion = sp.eye(5)[:, :4] - sp.eye(5)[:, 4]*sp.ones(1, 4)
+    p = sp.diag(0, 0, 0, 1, 2)
+    q = sp.diag(1, 2, 1, 3, 4)
+    b_arrow, x_arrow, y_arrow = -p*inclusion, -q*inclusion, inclusion
+    zero = sp.zeros(5, 4)
+    first_rows = sp.BlockMatrix([[zero, y_arrow, -x_arrow],
+                                 [-y_arrow, zero, b_arrow]]).as_explicit()
+    third_row = x_arrow.row_join(-b_arrow).row_join(zero)
+    assert rank(first_rows) == 10
+    assert p.row_join(q)*first_rows == third_row
+    kernel = sp.Matrix.hstack(*b_arrow.nullspace())
+    assert kernel.cols == 2
+    a, b, c = sp.symbols("a b c")
+    projected = (c*y_arrow-q*(a*x_arrow+b*y_arrow))*kernel
+    assert (projected-(a*q**2-b*q+c*sp.eye(5))*inclusion*kernel).is_zero_matrix
+    assert projected.subs({a: 1, b: 3, c: 2}).is_zero_matrix
+    return kernel.cols
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -703,6 +724,7 @@ def main(rational=False):
         'skew_three_one_right_block_ranks_Q': check_skew_three_one_right_block(),
         'skew_three_one_connecting_kernel_dimensions_Q': check_skew_three_one_connecting_rows(),
         'fixed_tensor_symmetric_deformation_dimensions_Q': check_fixed_tensor_symmetric_deformations(),
+        'index_two_operator_graph_evaluation_kernel_dimension_Q': check_index_two_operator_graph(),
         'AS': False,
     }, indent=2))
 

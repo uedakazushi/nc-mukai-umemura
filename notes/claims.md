@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.30 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.31 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -127,6 +127,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一般右核像一次元では一次因子は商 | `sep:both-zero-rank-six-pencil-first-character-quotient` | 一般右核像が一次元の向きでは第一の一次因子は商に限る。右最小指数と指定点階数は (2,3),(2,4),(3,4)。部分の場合，商の縮約核の持ち上がる直線を固定すると，始点有限性または固定第一関係の有限性に反する。 |
 | 指数2での商の縮約核と自己準同型 | `sep:both-zero-rank-six-pencil-index-two-contraction` | 指数2では商の縮約核次元と第二拡大の連結写像階数の組は (1,0),(1,1),(2,1)。商の自己準同型次元は連結写像階数に1を加えた値。(1,1) は指定点階数3に限る。連結写像が全射なら第一拡大の階数は商だけで決まる。 |
 | 指数2での第一拡大係数の非消滅 | `sep:both-zero-rank-six-pencil-index-two-nonzero-a` | 指数2では第一拡大係数 a は非零。a=0 なら商の二矢印の共通核と像から自己準同型次元が3以上となり矛盾。指定点階数4は (k,d)=(2,1) に限る。 |
+| 指数2・商縮約核2の作用素表示 | `sep:both-zero-rank-six-pencil-two-operator-graph` | 指数2・商縮約核次元2では商は五次元終点の二作用素と超平面で表され，交換子は超平面を殺す。第一連結写像の階数は指定点核上の二次多項式の階数。商Endは恒等と像が超平面内の階数1の作用素で張られる。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

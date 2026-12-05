@@ -3859,6 +3859,60 @@ $WA$ を $\im W$ 上に移し，$L$ 上で零とする終点自己写像を作�
 最後の主張は前系による．
 \end{proof}
 
+\begin{corollary}[指数二・商縮約核二次元での作用素表示]
+\label{sep:both-zero-rank-six-pencil-two-operator-graph}
+系~\ref{sep:both-zero-rank-six-pencil-index-two-contraction} で $(k,d)=(2,1)$ とする．
+商の終点 $F_V$ は五次元で，$Y_V$ は商の始点をその超平面 $H$ に同一視する．
+一意な二作用素 $P,Q\in\End(F_V)$ により，商の矢印は
+\[
+ (B_V,X_V,Y_V)=(-P|_H,-Q|_H,\operatorname{incl}_H),\qquad [P,Q]|_H=0
+\]
+と書ける．$D=H\cap\ker P$ とすると，第一拡大の連結写像の階数は
+\[
+ \rank\bigl((aQ^2-bQ+cI)|_D\bigr)=4-r
+\]
+である．
+商の自己準同型環は $H$ を保つ $(P,Q)$ の同時中心化環であり，
+恒等写像と，像が $H$ に含まれる階数一の作用素で張られる．
+\end{corollary}
+\begin{proof}
+$\kappa_{T,V}$ の最初の二成分の核 $S$ は，前系の証明により二次元である．
+$k=2$ なので $S=\ker\kappa_{T,V}$ となり，最初の二成分への写像は全射である．
+従って縮約像の第三成分は最初の二成分 $(u,v)$ の一意な線型関数 $Pu+Qv$ である．
+縮約の三列を比較すると
+\[
+ X_V=-QY_V,\qquad B_V=-PY_V,\qquad -PX_V+QB_V=0
+\]
+となる．$Y_V$ の核は共通核でもあり，一般評価が単射なので零である．
+これで表示と交換子の条件が従う．
+
+$d=1$ により全体の縮約余核は商の縮約余核と同型である．
+商の余核は $(u,v,w)\mapsto w-Pu-Qv$ により $F_V$ と同一視できる．
+第一拡大列の値 $(0,(aX_V+bY_V)z,cY_Vz)$ をこの写像で移すと，
+$(aQ^2-bQ+cI)Y_Vz$ を得る．$\ker B\to\ker B_V$ が全射なのでこれが
+第一拡大連結写像の階数を与え，$\rank\kappa_{T,\beta}=16$ からその階数は $4-r$ となる．
+
+$V$ の自己準同型の終点成分は $Y_V$ との適合性により $H$ を保つ．
+縮約像を保ち，最初の二成分への射影が全射なので，$P,Q$ の双方と可換である．
+逆にこの条件を満たす終点写像は $H$ への制限と組にして自己準同型を定める．
+この環は二次元である．非スカラー元から $F_V/H$ 上のスカラーを引いて得る $N$ は
+非零で，$M=\im N$ は $P,Q$ が保つ $H$ 内の部分空間である．
+従って $M$ は同次元の始点と終点を持つ商 $V$ の部分表現を与える．
+その $\beta$ への引き戻しは defect 一なので，
+命題~\ref{ptd:three-types} により $\dim M\le2$ である．
+
+$\dim M=2$ と仮定する．$W=V/M$ は次元 $(2,3)$ であり，
+$\Hom(W,U)$ は $\Hom(V,U)=0$ に単射で入る．
+Euler 形式は $\chi(W,U)=2\cdot3+3\cdot2-3\cdot2\cdot2=0$ なので，
+$\Ext^1(W,U)=0$ である．$N^2$ は $N$ のスカラー倍である．
+実際，二次元環のうち $F_V/H$ 上で零となる空間が一次元である．
+$N^2=0$ なら $N$ は $W$ を経由し，第二拡大類の引き戻し $N^*E$ は零である．
+$N^2\ne0$ ならスカラー倍して $N^2=N$ とでき，$I-N$ が $W$ を経由するので
+$(I-N)^*E=0$ である．どちらの場合も非スカラー自己準同型が
+第二拡大の自己準同型適合条件を満たしてしまい，$\beta$ の Schur 性に反する．
+従って $N$ の階数は一である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
