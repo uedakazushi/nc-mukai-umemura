@@ -1321,6 +1321,39 @@ def check_four_four_mixed_obstruction():
     return len(cases)
 
 
+def check_four_four_double_rank_two():
+    """Check the first extension restrictions for all rank-two evaluation charts."""
+    x, y, z, m, t, a, b, c = sp.symbols("x y z m t a b c")
+    reduced = sp.Matrix([[-y,0,x,0], [0,0,-z,y], [-z,2*y,0,-x]])
+    tangent = sp.Matrix([[-y,x,0,0], [0,-y,0,x], [-z,-m*z,x+m*y,0]])
+    tangent_infinity = sp.Matrix([[-y,x,0,0], [0,-y,0,x], [0,-z,y,0]])
+    cases = (
+        (reduced, ((1,0,t), (0,0,1), (0,1,0)), False),
+        (reduced, ((0,0,1), (1,0,0), (0,1,0)), False),
+        (tangent, ((-m,1,t), (0,0,1), (1,0,0)), True),
+        (tangent_infinity, ((1,0,t), (0,0,1), (0,1,0)), True),
+    )
+    for net, directions, is_tangent in cases:
+        for transposed in (False, True):
+            arrows = net.T if transposed else net
+            p, first, second = (
+                arrows.subs(dict(zip((x,y,z), direction)), simultaneous=True)
+                for direction in directions)
+            zero = sp.zeros(*arrows.shape)
+            contraction = sp.BlockMatrix(
+                [[zero,second,-first], [-second,zero,p], [first,-p,zero]]).as_explicit()
+            for specialization in ({}, {t:0}, {m:0}, {t:0,m:0}):
+                kernel = sp.Matrix.hstack(*contraction.subs(specialization).nullspace())
+                dual = sp.Matrix.vstack(*(v.T for v in p.subs(specialization).T.nullspace()))
+                n = arrows.cols
+                row = ((a*first+b*second).subs(specialization)*kernel[n:2*n,:]
+                       +c*second.subs(specialization)*kernel[2*n:,:])
+                coefficients = sp.Matrix(list(dual*row)).jacobian([a,b,c])
+                wanted = sp.diag(0,0,1) if transposed and is_tangent else sp.diag(0,1,1)
+                assert coefficients.nullspace() == wanted.nullspace()
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1426,6 +1459,7 @@ def main(rational=False):
         'four_span_quadratic_syzygy_contraction_ranks_Q': check_four_span_quadratic_nets(),
         'four_four_tangent_first_row_charts_Q': check_four_four_tangent_first_row(),
         'four_four_mixed_obstruction_cases_Q': check_four_four_mixed_obstruction(),
+        'four_four_double_rank_two_cases_Q': check_four_four_double_rank_two(),
         'AS': False,
     }, indent=2))
 
