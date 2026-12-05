@@ -1265,6 +1265,33 @@ def check_four_span_quadratic_nets():
     return [case[-1] for case in cases]
 
 
+def check_four_four_tangent_first_row():
+    """Check the first row at the rank-one evaluation of a tangent net."""
+    x, y, z, m, a, b, c = sp.symbols("x y z m a b c")
+    cases = (
+        (1, m,
+         [[0,0,0,0, 0,0,0,1, 0,0,0,0], [0,0,1,0, -1,0,0,0, -2*m,1,0,0],
+          [0,0,0,0, 0,0,1,0, 0,0,m,0], [0,0,m,0, 0,-1,0,0, -m*m,0,0,1]],
+         [[0,a], [b+2*c*m,-c], [0,0], [-a+c*m*m,b]]),
+        (0, 1,
+         [[0,0,0,0, 0,0,0,1, 0,0,0,0], [0,0,0,0, 0,0,0,0, 1,0,0,0],
+          [0,0,-1,0, -1,0,0,0, 0,1,0,0], [0,0,0,0, 0,0,0,0, 0,0,1,0]],
+         [[0,a], [-c,0], [b,-c], [0,0]]),
+    )
+    for ell, slope, basis, expected in cases:
+        net = sp.Matrix([[-y,x,0,0], [0,-y,0,x],
+                         [-ell*z,-slope*z,ell*x+slope*y,0]])
+        p, first, second = (net.diff(t) for t in (z,x,y))
+        zero = sp.zeros(3,4)
+        contraction = sp.BlockMatrix(
+            [[zero,second,-first], [-second,zero,p], [first,-p,zero]]).as_explicit()
+        kernel = sp.Matrix(basis).T
+        assert (contraction*kernel).applyfunc(sp.expand).is_zero_matrix
+        row = (a*first+b*second)*kernel[4:8,:]+c*second*kernel[8:12,:]
+        assert (row[:2,:].T-sp.Matrix(expected)).applyfunc(sp.expand).is_zero_matrix
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1368,6 +1395,7 @@ def main(rational=False):
         'quadratic_hyperplane_contraction_ranks_Q': check_quadratic_hyperplane_quotients(),
         'three_five_quotient_first_row_charts_Q': check_three_five_quotient_first_row(),
         'four_span_quadratic_syzygy_contraction_ranks_Q': check_four_span_quadratic_nets(),
+        'four_four_tangent_first_row_charts_Q': check_four_four_tangent_first_row(),
         'AS': False,
     }, indent=2))
 

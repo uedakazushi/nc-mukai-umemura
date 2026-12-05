@@ -6158,6 +6158,114 @@ $\langle e_2,e_3\rangle$ に含まれる直線を割る．
 階数低下直線上の階数は表示行列から従う．
 \end{proof}
 
+\begin{proposition}[両二次核の張り $(3,4)$ における指定評価]
+\label{sep:both-zero-rank-four-quadratic-three-four-evaluation}
+命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の $(3,4)$ の向きで，
+$U$ を $(3,2)$ 部分，$V=\beta/U$ を次元 $(4,5)$ の商，
+$M,W$ をそれぞれ中間 $(1,1)$ 因子と最大の旗の商 $(3,4)$ とする．
+第一の一次因子は部分，$\rank U(p)=1,\ \rank V(p)=3$ であり，
+$V$ から $U$ への評価連結は零である．
+さらに $\rank W(p)$ は二または三であり，
+\[
+\begin{array}{c|c|c}
+ \rank W(p)&\rank M(p)&\rank j_{WM}\\ \hline
+ 3&0&0\\
+ 2&1&0\\
+ 2&0&1
+\end{array}
+\]
+のいずれかである．ここで $j_{WM}:\ker W(p)\to\operatorname{coker}M(p)$ は
+$V$ の評価連結写像である．
+\end{proposition}
+\begin{proof}
+$U$ の縮約は全射で，$V$ の縮約階数は十である．
+また $\Hom(V,U)=0$ と $\chi(V,U)=-2$ より $\Ext^1(V,U)$ は二次元である．
+$V$ を固定して $U$ を動かすと，指定評価を階数二に保つ部分 net の族は十八次元，
+階数一に保つ族は十六次元であり，いずれも頂点基底変更軌道の高々十二次元を超える．
+一般全射性，原始二次核が三次元を張ること，縮約の全射性，
+及び $\Hom(V,U)=0$ は元の点の開近傍で保たれる．
+補題~\ref{sep:schur-net-evaluation-ext-bound} の全射により，
+この近傍で拡大を動かし評価連結 $j:\ker V(p)\to\operatorname{coker}U(p)$ を固定できる．
+
+$U(p)$ が全射なら，両向きの第一連結条件は $V$ だけで決まる．
+実際，縮約余核と指定余核は商のそれらと同型で，両核も商の核に全射する．
+$\rank U(p)=1$ でも，第一の一次因子が商なら第一連結条件は $V$ と $\ker j$ で決まる．
+第一の一次因子が部分で $j$ が非零なら
+$\operatorname{coker}\beta(p)\simeq\operatorname{coker}V(p)$ なので，やはり $V$ だけで決まる．
+これらの三場合では上の族で縮約階数二十と第一関係を保ち，
+両端条件を元の点を含む開近傍で保てる．
+$U$ は核から復元されるから，互いに非同型の $U$ は互いに非同型の第二 net を与え，
+固定第一関係の有限性に反する．
+従って $\rank U(p)=1,\ j=0$，第一の一次因子は部分であり，
+$\rank\beta(p)=4$ から $\rank V(p)=3$ となる．
+
+$\chi(W,U)=-1$ であるため，補題~\ref{sep:schur-net-evaluation-ext-bound} から
+$\dim\ker W(p)$ は高々一である．
+よって $\rank W(p)\in\{2,3\}$ であり，残りは
+$\rank V(p)=\rank W(p)+\rank M(p)+\rank j_{WM}=3$ から従う．
+\end{proof}
+
+\begin{proposition}[両二次核の張り $(4,4)$ における指定評価と第一拡大]
+\label{sep:both-zero-rank-four-quadratic-four-four-evaluation}
+命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の $(4,4)$ の場合で，
+外側の部分・商を $U,W$ とする．転置を除いて，階数対
+$(\rank U(p),\rank W(p))$ は $(2,2)$ または $(1,2)$ に限られる．
+後者では第一の一次因子は部分である．
+$U=R_{\mathrm{tan}}$ とし，$(p,x_*,y_*)=(z,x,y)$ の係数基底を取る．
+第一拡大行の係数は
+\[
+\begin{array}{c|c}
+ (\ell:m)&[a:b:c]\text{ の候補}\\ \hline
+ (1:m)&[0:-m:1],\ [m^2:-2m:1]\\
+ (0:1)&[1:0:0],\ [0:1:0]
+\end{array}
+\]
+に限られる．
+\end{proposition}
+\begin{proof}
+$\chi(W,U)=-3$ なので $\Ext^1(W,U)$ は三次元である．
+両評価の階数は一から三で，補題~\ref{sep:schur-net-evaluation-ext-bound} により
+$(1,1)$ は不可能である．階数四の全体評価と階数加法式から
+$(1,3),(2,2),(1,2)$ に限られ，評価連結 $j$ の階数は順に零，零，一である．
+$U,W$ の縮約はいずれも階数八なので，縮約連結の始点と終点は一次元ずつである．
+従って縮約連結が零となる第二拡大空間は二次元以上である．
+
+$(1,3)$ または $(1,2)$ で第一の一次因子が商なら，
+いずれも $j$ が単射（$(1,3)$ では始点零）なので
+$\ker\beta(p)=\ker U(p)$ である．
+縮約連結が零なので $\operatorname{coker}\kappa_{T,U}$ は全体の縮約余核に単射で入り，
+第一連結の値はこの部分余核に属する．
+従って第一連結条件は $U$ だけで決まる．
+二次元以上の縮約連結零の拡大空間で $j$ の階数は元の点の開近傍で保たれる．
+そこで第一関係・縮約階数二十・両端条件も保たれる．
+両因子は Schur で右核から $U$ が復元できるので，
+非零拡大の射影空間に無限個の非同型な第二 net が現れ，矛盾する．
+
+従ってこの二階数対では第一の一次因子は部分である．
+$U(p)$ の階数一は命題~\ref{sep:both-zero-rank-four-quadratic-four-span-forms} の
+接ベクトル型の基点に限られる．
+その標準形と指定した基底を取り，第一拡大行
+$(aX_U+bY_U)v_1+cY_Uv_2$ の $\ker\kappa_{T,U}$ から
+$\operatorname{coker}U(p)$ への射影を考える．
+その像は $\im j$ に含まれなければならない．
+$\operatorname{coker}U(p)$ を最初の二成分で表すと，
+核基底の選択によりこの射影は，行の順序を除いて
+\[
+ \begin{pmatrix}0&a\\ b+2cm&-c\\0&0\\-a+cm^2&b\end{pmatrix}
+ \quad(\ell=1),
+ \qquad
+ \begin{pmatrix}0&a\\-c&0\\b&-c\\0&0\end{pmatrix}
+ \quad(\ell=0,\ m=1)
+\]
+の行で張られる（核基底と射影の計算は再現スクリプト参照）．
+$(1,3)$ では $j=0$ なので $a=b=c=0$ となり矛盾する．
+$(1,2)$ ではこの行列の階数は高々一である．
+$\ell=1$ で $a=0$ なら末二つの非零候補行の小行列式は $(b+cm)^2$ となる．
+$a\ne0$ なら第一行が非零なので $b=-2cm,\ a=cm^2$ である．
+$\ell=0$ なら $c=0$ かつ $ab=0$ である．
+これが表の候補を与える．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
