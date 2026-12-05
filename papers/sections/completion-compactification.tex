@@ -4807,6 +4807,77 @@ $\ker\beta(p)\to\ker V(p)$ も全射なので，第一連結写像の階数は�
 従って二矢印は可換である．
 \end{proof}
 
+\begin{corollary}[指定点階数四・一次右核での指定矢印と商の自己準同型]
+\label{sep:both-zero-rank-six-linear-kernel-evaluation}
+系~\ref{sep:both-zero-rank-six-rank-four-linear-kernel} の記号で，
+$U(p)$ が全射なら，第一の一次因子の向きによらず $\dim\End(V)=2$ である．
+このとき次のいずれかが成り立つ．
+\begin{enumerate}
+ \item $V$ は $(1,1)$ 部分と $(3,4)$ 部分の直和である．
+ \item $\End(V)$ の冪零生成元の像は $(1,1)$ 部分である．
+\end{enumerate}
+$U(p)$ の階数が一なら，評価の連結写像を
+$j_E:\ker V(p)\to\operatorname{coker}U(p)$ と書くと，
+$(\rank V(p),\rank j_E)=(3,0)$ または $(2,1)$ である．
+第一の一次因子が商なら，第一の連結条件は商 $V$ 上の連結写像が $\ker j_E$ で零となることである．
+第一の一次因子が部分で $\rank V(p)=3$ なら，後述の係数基底で第一拡大行は
+$[a:b:c]=[1:0:0]$ に限る．
+\end{corollary}
+\begin{proof}
+$U(p)$ が全射の場合を考える．第一の一次因子が商となる向きは前系で示した．
+部分となる向きでは，第一連結写像は
+$\ker\kappa_{T,\beta}\to\operatorname{coker}\beta(p)$ である．
+その値を $U$ 上で評価した成分は $U(p)$ が全射なので余核で零となる．
+また $U$ の交代縮約が全射であるため，
+$\ker\kappa_{T,\beta}\to\ker\kappa_{T,V}$ は全射であり，
+$\operatorname{coker}\beta(p)\simeq\operatorname{coker}V(p)$ である．
+従ってこの向きでも第一連結写像の階数は商 $V$ だけで決まり，
+前系の固定第一関係の有限性の議論で $\dim\End(V)=2$ を得る．
+
+$V$ の任意の部分の defect は非正であり，
+平衡な部分の次元は $(m,m)$ で $m\le2$ である．
+実際，引き戻しの defect に命題~\ref{ptd:three-types} を適用すればよい．
+二次元の自己準同型環が非自明冪等元を持つなら，
+$V$ は二つの部分の直和で，defect の和は $-1$ なので，一方は平衡な $(m,m)$ 部分である．
+$m=2$ なら他方 $W$ は $(2,3)$ で，$\Hom(W,U)=0$ と
+$\chi(W,U)=0$ から $\Ext^1(W,U)=0$ である．
+すると $W$ は第二 net の直和因子となって矛盾する．従って $m=1$ である．
+
+非自明冪等元を持たないなら，二次元環は平方零の非零元 $n$ と恒等元で張られる．
+$\ker n$ と $\im n$ の defect は非正で和が $-1$ である．
+$\ker n$ が平衡なら，平衡部分の次元上界からその次元は高々 $(2,2)$ だが，
+平方零性により終点の核は三次元以上なので矛盾する．
+従って $\im n$ は平衡である．その次元が $(2,2)$ なら
+$W=V/\im n$ は $(2,3)$ で上と同じく $\Ext^1(W,U)=0$ である．
+$n$ は $W$ を経由するので $n^*E=0$ となり，
+$n$ が第二 net の非スカラー自己準同型に持ち上がって矛盾する．
+従って像は $(1,1)$ である．
+
+次に $\rank U(p)=1$ とする．評価の階数加法式から
+$4=1+\rank V(p)+\rank j_E$ であり，$\operatorname{coker}U(p)$ は一次元である．
+これで二つの階数の組を得る．部分縮約は全射なので，
+第一の一次因子が商の場合，第一連結写像の終点は商縮約の余核と同型である．
+その始点 $\ker\beta(p)$ は $\ker V(p)$ のうち $\ker j_E$ 上に全射するので，
+第一連結写像の零条件は主張の通りである．
+
+第一の一次因子が部分で $\rank V(p)=3$ の場合，
+$F_U\cap\im\beta(p)=\im U(p)$ である．
+$U$ を三次交代 net の第三終点成分を割った形とし，
+$p$ の係数を第一方向に取って，
+\[
+ B_U=\begin{pmatrix}0&0&0\\0&0&1\end{pmatrix},\quad
+ X_U=\begin{pmatrix}0&0&-1\\0&0&0\end{pmatrix},\quad
+ Y_U=\begin{pmatrix}0&1&0\\-1&0&0\end{pmatrix}
+\]
+とする．この基底は，$p$ で消去される終点直線が $T(p)$ の像に含まれることから選べる．
+部分縮約の核は入力の三成分を
+$(t,0,0),(0,t,0),(u,v,-t)$ としたものに等しい．
+第一拡大行を $(0,a,0),(0,b,c)$ に正規化すると，
+第一連結写像のこの核上での値は $\operatorname{coker}U(p)$ において $bt+cv$ である．
+これが零でなければ $\operatorname{coker}\beta(p)$ でも零でないため，
+必要な階数二十から $b=c=0$ を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，

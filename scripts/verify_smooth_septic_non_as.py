@@ -906,6 +906,25 @@ def check_linear_kernel_skew_subquotient_ranks():
     return ranks
 
 
+def check_linear_kernel_rank_one_evaluation_row():
+    """Check the first extension row on the projected skew contraction."""
+    b_arrow = sp.Matrix([[0, 0, 0], [0, 0, 1]])
+    x_arrow = sp.Matrix([[0, 0, -1], [0, 0, 0]])
+    y_arrow = sp.Matrix([[0, 1, 0], [-1, 0, 0]])
+    zero = sp.zeros(2, 3)
+    contraction = sp.BlockMatrix([[zero, y_arrow, -x_arrow],
+                                   [-y_arrow, zero, b_arrow],
+                                   [x_arrow, -b_arrow, zero]]).as_explicit()
+    t, u, v, a, b, c = sp.symbols("t u v a b c")
+    source = sp.Matrix([t, 0, 0, 0, t, 0, u, v, -t])
+    assert (contraction*source).is_zero_matrix
+    assert rank(contraction) == 6
+    projected_row = ((a*x_arrow+b*y_arrow)*source[3:6, :]
+                     + c*y_arrow*source[6:9, :])[0]
+    assert projected_row == b*t+c*v
+    return [rank(b_arrow), rank(contraction)]
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -997,6 +1016,7 @@ def main(rational=False):
         'index_three_two_row_obstruction_dimension_Q': check_index_three_two_row_obstructions(),
         'rank_six_five_dimensional_residual_ranks_Q': check_rank_six_five_dimensional_residual(),
         'linear_kernel_skew_subquotient_ranks_Q': check_linear_kernel_skew_subquotient_ranks(),
+        'linear_kernel_rank_one_evaluation_and_contraction_Q': check_linear_kernel_rank_one_evaluation_row(),
         'AS': False,
     }, indent=2))
 

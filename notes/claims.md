@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.44 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.45 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -141,6 +141,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 第一恒等零では一般左右核像ともに二次元 | `sep:both-zero-rank-six-kernel-images-at-least-two`, `sep:both-zero-rank-six-contraction-at-least-sixteen` | 第一恒等零なら第二の一般左右核の全矢印像の和はともに二次元。最後の指数3では第二拡大への自己準同型の作用がスカラーなので商は Schur。第一連結条件から独立な自己準同型が得られて矛盾。交代縮約階数≥16で，指定点階数4なら等号かつ第一連結写像零。 |
 | 両核像二次元の五次余項と多項式ペアリング | `sep:both-zero-rank-six-five-dimensional-reduction`, `sep:both-zero-rank-six-polynomial-kernel-pairing` | 両核像二次元では交代縮約階数は16に五次正方余項の階数を加えた値。指定点階数4では余項が零で，二核の像のペアリングも零。多項式核のペアリングは係数行列式と対角で消える双斉次式の積となる。 |
 | 指定点階数4・一次核の不安定化旗 | `sep:both-zero-rank-six-rank-four-linear-kernel` | 指定点階数4で右核一次なら最小部分は交代 net の (3,2) 商，第二商 (4,5) の交代縮約は階数10，拡大空間は二次元。部分の指定矢印が全射で第一の一次因子が商なら商Endは二次元。左右核とも一次なら最大商は双対 (2,3)，中間 (2,2) の残り二矢印は可換。 |
+| 一次右核の指定矢印と商End | `sep:both-zero-rank-six-linear-kernel-evaluation` | rank4・一次右核で最小部分の指定矢印が全射なら，第一因子の両向きで商Endは二次元。商は (1,1)+(3,4) の直和または冪零自己準同型の像 (1,1)。指定矢印が階数一なら商評価階数と評価連結階数は (3,0),(2,1)，部分向きの (3,0) では第一拡大類は [1:0:0]。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
