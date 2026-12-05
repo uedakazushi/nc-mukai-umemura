@@ -2116,6 +2116,43 @@ def check_square_quotient_connecting_conditions():
     return 2
 
 
+def check_linear_core_rank_one_quotient():
+    """Check the connecting row and centralizer dimensions over Q."""
+    B = sp.Matrix([[0,0,0],[0,0,1],[0,-1,0]])
+    X = sp.Matrix([[0,0,-1],[0,0,0],[1,0,0]])
+    Y = sp.Matrix([[0,1,0],[-1,0,0],[0,0,0]])
+    zero = sp.zeros(3)
+    contraction = sp.BlockMatrix([[zero,Y,-X],[-Y,zero,B],[X,-B,zero]]).as_explicit()
+    a,b,c = sp.symbols("a b c")
+    current = sp.Matrix(sp.symbols("u v w"))
+    at_r = sp.Matrix(sp.symbols("ur vr wr"))
+    at_m = sp.Matrix(sp.symbols("um vm wm"))
+    lift = contraction.inv()*sp.Matrix.vstack(-current,at_r,sp.zeros(3,1))
+    value = (a*X+b*Y)*lift[3:6,:]+c*Y*lift[6:9,:]+b*current+c*at_m
+    expected = b*(current[0]-at_r[1])/2+c*(at_m[0]-at_r[2])
+    assert sp.expand(value[0]-expected) == 0
+
+    def unit(row,column):
+        matrix = sp.zeros(4)
+        matrix[row,column] = 1
+        return matrix
+
+    cases = (
+        (unit(0,1)+sp.diag(0,0,0,1),unit(0,2),4),
+        (unit(0,1)+unit(1,2),unit(0,3),4),
+        (unit(0,2)+unit(1,3),unit(0,2),6),
+        (unit(0,1),unit(2,1),7),
+        (unit(0,2),unit(1,3),6),
+    )
+    generic = sp.Matrix(4,4,sp.symbols("s:16"))
+    for M,R,dimension in cases:
+        assert M*R == R*M
+        equations = list(generic*M-M*generic)+list(generic*R-R*generic)
+        matrix = sp.linear_eq_to_matrix(equations,list(generic))[0]
+        assert 16-rank(matrix) == dimension
+    return len(cases)
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -2242,6 +2279,7 @@ def main(rational=False):
         'rank_two_linear_kernel_terminal_cases_Q': check_rank_two_linear_kernel_terminal(),
         'linear_bezout_exact_residual_cases_Q': check_linear_bezout_exact_residual(),
         'square_quotient_connecting_conditions_Q': check_square_quotient_connecting_conditions(),
+        'linear_core_rank_one_quotient_checks_Q': check_linear_core_rank_one_quotient(),
         'AS': False,
     }, indent=2))
 
