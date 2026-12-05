@@ -1892,6 +1892,49 @@ $p<q$ で，正則 block の重みは $[p,q]$ にある．
 三矢印がその両側をつなげないので直和分解となり，Schur 性に反する．
 \end{proof}
 
+\begin{corollary}[安定な一般階数六の第二 pencil の排除]
+\label{loc:jordanian-boundary-line-pencil-rank-six-excluded}
+Proposition~\ref{loc:jordanian-boundary-line-rank-three-pencil} の
+階数三の仮定の下で第二 net が安定なら，
+共通交点の双対線上の第二 pencil の一般階数は五である．
+\end{corollary}
+\begin{proof}
+一般階数六を仮定する．同命題の Kronecker 標準形で
+\[
+ Z+uY=\operatorname{diag}\left(
+ \begin{pmatrix}1\\u\end{pmatrix},
+ u,\ u-1,\ u-2,\ u-3,
+ \begin{pmatrix}1&u\end{pmatrix}
+ \right)
+\]
+と取れる．この基底変更は各重みの内部で行える．
+左特異 block の重みを零，右特異 block の重みを
+$d\in\{1,2,3\}$ とすると，四正則 block の重みは各々 $1$ または $d-1$ である．
+従って重みの割当ては $16+1+16=33$ 通りで尽くされる．
+
+各割当てについて，$X$ は次数 $-1$ かつ隣接する核から次の余核への写像が零であり，
+$(P,Q)$ は次数一かつ $PY=YQ$，$PZ=ZQ$ を満たす．
+この二組の線型条件の解空間の基底をそれぞれ $X_j$ と $(P_i,Q_i)$ とし，
+\[
+             M_{ij}=P_iX_j-X_jQ_i
+\]
+と置く．加法群の持上げに必要な残りの方程式は
+$\sum_{i,j} a_i b_j M_{ij}=Y$ である．
+
+\texttt{scripts/verify\_regular\_jordanian.py} の有理数上の厳密計算では，
+二十八通りで $Y$ が $M_{ij}$ の線型包に入らない．
+残る五通りは $(d;w_0,w_1,w_2,w_3)$ の記法で
+\[
+ \begin{gathered}
+ (1;0,0,0,1),\quad (1;0,0,1,1),\quad (1;0,1,0,1),\\
+ (1;0,1,1,1),\quad (2;1,1,1,1).
+ \end{gathered}
+\]
+である．各場合に $a_i,b_j$ を変数として上の行列方程式の成分が生成する
+イデアルの有理数上の Gr\"obner 基底は $\{1\}$ である．
+従って複素数上でも解は存在しない．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

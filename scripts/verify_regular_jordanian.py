@@ -7,6 +7,7 @@ not by random samples.  The final check identifies the representative
 with the existing Jordanian product.  No arbitrary Jordan type is claimed.
 """
 import argparse
+from itertools import product
 from math import factorial
 from pathlib import Path
 import sys
@@ -291,10 +292,79 @@ def check_tangent_four_three_pairs():
     assert field_matrix(petri).rank() == 26
 
 
+def check_rank_six_line_pencil_weights():
+    """Exclude all weight assignments for the stable rank-six pencil."""
+    u = sp.Symbol('u')
+    pencil = sp.diag(sp.Matrix([1, u]), *(sp.Matrix([[u-i]]) for i in range(4)),
+                     sp.Matrix([[1, u]]))
+    Y, Z = pencil.diff(u), pencil.subs(u, 0)
+    kernels = []
+    cokernels = []
+    for i in range(4):
+        diagonal = pencil.subs(u, i)
+        assert diagonal.rank() == 5
+        kernels.append(sp.Matrix.hstack(*diagonal.nullspace()))
+        cokernels.append(sp.Matrix.vstack(*(v.T for v in diagonal.T.nullspace())))
+
+    def graded_matrix(target_weights, source_weights, degree, name):
+        positions = [(i, j) for i, target in enumerate(target_weights)
+                     for j, source in enumerate(source_weights) if target-source == degree]
+        variables = sp.symbols(f'{name}:{len(positions)}')
+        matrix = sp.zeros(7)
+        for (i, j), variable in zip(positions, variables):
+            matrix[i, j] = variable
+        return matrix, variables
+
+    def linear_basis(equations, variables):
+        differential, _ = sp.linear_eq_to_matrix(equations, variables)
+        return [dict(zip(variables, vector)) for vector in differential.nullspace()]
+
+    linear_exclusions = 0
+    nonlinear_cases = []
+    for gap in (1, 2, 3):
+        for weights in product(sorted({1, gap-1}), repeat=4):
+            source = [0, *weights, gap, gap]
+            target = [0, 0, *weights, gap]
+            X, x_variables = graded_matrix(target, source, -1, 'variation')
+            P, p_variables = graded_matrix(target, target, 1, 'target')
+            Q, q_variables = graded_matrix(source, source, 1, 'source')
+            lift_basis = linear_basis(list(P*Y-Y*Q)+list(P*Z-Z*Q),
+                                      p_variables+q_variables)
+            x_basis = linear_basis([entry for i in range(3)
+                                    for entry in cokernels[i+1]*X*kernels[i]], x_variables)
+            columns = []
+            for lift in lift_basis:
+                p, q = P.subs(lift), Q.subs(lift)
+                for variation in x_basis:
+                    x = X.subs(variation)
+                    columns.append((p*x-x*q).reshape(49, 1))
+            bilinear = sp.Matrix.hstack(*columns)
+            rhs = Y.reshape(49, 1)
+            over_field = sp.polys.matrices.DomainMatrix.from_Matrix(bilinear).to_field()
+            augmented = sp.polys.matrices.DomainMatrix.from_Matrix(
+                bilinear.row_join(rhs)).to_field()
+            if over_field.rank() != augmented.rank():
+                linear_exclusions += 1
+                continue
+            nonlinear_cases.append((gap, weights))
+            a = sp.symbols(f'a:{len(lift_basis)}')
+            b = sp.symbols(f'b:{len(x_basis)}')
+            equations = bilinear*sp.Matrix([ai*bj for ai in a for bj in b])-rhs
+            groebner = sp.groebner(list(equations), *a, *b, order='grevlex', domain=sp.QQ)
+            assert list(groebner) == [1], (gap, weights)
+
+    assert linear_exclusions == 28
+    assert nonlinear_cases == [
+        (1, (0, 0, 0, 1)), (1, (0, 0, 1, 1)), (1, (0, 1, 0, 1)),
+        (1, (0, 1, 1, 1)), (2, (1, 1, 1, 1)),
+    ]
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
     check_tangent_four_three_pairs()
+    check_rank_six_line_pencil_weights()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -403,6 +473,7 @@ def main(repo_root):
         'tangent_dominant_nilpotent_lifts_checked':True,
         'tangent_dominant_small_factors_checked':True,
         'tangent_dominant_four_three_pairs_checked':True,
+        'rank_six_line_pencil_weight_assignments_excluded':33,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 
