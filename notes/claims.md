@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.28 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.29 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -125,6 +125,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一般右核像が一次元の低階数指定点 | `sep:both-zero-rank-six-index-four-general`, `sep:both-zero-rank-six-pencil-orientation` | 一般右核の全矢印像が一次元なら右最小指数4は指定点階数によらず排除。残る指数2・3では，指定点が中心外で一次因子が部分なら指数2・指定点階数4，中心で一次因子が部分なら商の指定点階数≥2，商ならその縮約核次元<4−e。指定点階数0は Schur 性で排除。 |
 | 指定点と一般右核の中心の一致を排除 | `sep:both-zero-rank-six-pencil-center-excluded` | 右最小指数2・3では指定点と一般右核の直線束の中心は一致しない。中心で Schur 性は e·rank V(p)≥6 を強制し，指数2・3の評価階数を固定する。一次因子の向きと商縮約核により分裂または両端有限性に反する。 |
 | 一般右核像一次元では一次因子は商 | `sep:both-zero-rank-six-pencil-first-character-quotient` | 一般右核像が一次元の向きでは第一の一次因子は商に限る。右最小指数と指定点階数は (2,3),(2,4),(3,4)。部分の場合，商の縮約核の持ち上がる直線を固定すると，始点有限性または固定第一関係の有限性に反する。 |
+| 指数2での商の縮約核と自己準同型 | `sep:both-zero-rank-six-pencil-index-two-contraction` | 指数2では商の縮約核次元と第二拡大の連結写像階数の組は (1,0),(1,1),(2,1)。商の自己準同型次元は連結写像階数に1を加えた値。(1,1) は指定点階数3に限る。連結写像が全射なら第一拡大の階数は商だけで決まる。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

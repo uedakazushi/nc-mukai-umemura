@@ -3735,6 +3735,67 @@ $U$ は最小不安定化部分として第二 net から復元できるため�
 これは固定第一関係の有限性に反する．
 \end{proof}
 
+\begin{corollary}[右最小指数二での商の縮約核と自己準同型]
+\label{sep:both-zero-rank-six-pencil-index-two-contraction}
+前系で $e=2$ とし，$k=\dim\ker\kappa_{T,V}$，
+$d=\rank(\ker\kappa_{T,V}\to\operatorname{coker}\kappa_{T,U})$ とする．
+可能な $(k,d)$ は $(1,0),(1,1),(2,1)$ であり，
+$\dim\End(V)=1+d$，$\rank\kappa_{T,\beta}=17-k+d$ である．
+$(1,1)$ なら $r=3$ に限る．
+$d=0$ なら $V$ を固定して第二拡大は高々一つであり，
+第一拡大列の正規化で $r=4$ なら $a=0$，$r=3$ で $a\ne0$ なら
+第一拡大の連結写像の商への射影は零である．
+$d=1$ なら第一拡大の連結写像の階数は商だけで決まる．
+\end{corollary}
+\begin{proof}
+前系と同じく $k\le2$ であり，
+$f\mapsto L_f$ は $K=\ker\kappa_{T,V}$ から二次元の
+$\Ext^1(V,U)^*\otimes Q_U$ への単射である．
+$k=0$ なら $\rank\kappa_{T,\beta}=17$ であり，縮約階数二十から $r=3$ となる．
+しかしこのとき $\rank B_V=1$ であり，
+\[
+ (z_1,z_2)\in V_{\rm source}\oplus\ker B_V,\qquad
+ Y_Vz_1=X_Vz_2
+\]
+の解空間は，七次元空間上の高々五条件であるため二次元以上である．
+その上で $B_Vz_1=0$ は高々一条件なので，
+非零の $(0,z_1,z_2)\in K$ が得られ，矛盾する．
+また $k=2$ なら非零第二拡大に対する連結写像は全射である．
+これと $R=17-k+d$ により $(k,d)$ と $r$ の制約を得る．
+
+第二拡大類を $E$ とする．$U$ は安定であり，
+自己準同型の拡大適合条件は線型写像
+\[
+ \mathbb C\oplus\End(V)\longrightarrow\Ext^1(V,U),\qquad
+ (z,v)\longmapsto zE-v^*E
+\]
+の核である．適合する対は中間項の自己準同型に持ち上がる．
+Schur 性と $\Hom(V,U)=0$ により核は一次元であり，
+$\dim\End(V)\le2$ である．
+$d=0$ なら $k=1$ であり，$E$ は連結写像を零にする唯一の直線を張る．
+この直線は $\End(V)$ の引き戻しで保たれるため，
+任意の $v$ に対し $v^*E=zE$ となる $z$ が存在する．
+従って $\dim\End(V)=1$ である．
+
+$d=1$ なら $\operatorname{coker}\kappa_{T,\beta}\to
+\operatorname{coker}\kappa_{T,V}$ は同型である．
+$B_U$ の全射性から $\ker B\to\ker B_V$ も全射であり，
+第一拡大の連結写像の階数は商上の写像の階数に等しい．
+従って第一 net と商を固定し，$d=1$ を保つ射影拡大直線の開部分を動かすと，
+縮約階数二十を保つ．もとの候補の近傍では両端条件も成り立つ．
+もし $\End(V)=\mathbb C$ であれば，$U$ の一意性により，
+同型な第二拡大類はスカラー倍に限られる．これは固定第一関係の有限性に反するので，
+$\dim\End(V)=2$ である．
+
+$d=0$ なら $Q_U\to\operatorname{coker}\kappa_{T,\beta}$ は単射である．
+$0\ne w\in\ker B_U$ 上で第一拡大の連結写像は $(0,aX_Uw,0)$ の類を与え，
+命題~\ref{sep:both-zero-rank-six-at-p-five-minimal} の二直線の比較により，
+これは $a\ne0$ なら $Q_U$ を張る．
+$r=4$ なら連結写像は零でなければならないので $a=0$ である．
+$r=3$ で $a\ne0$ なら連結写像の階数一は既に $Q_U$ 上で達成されるので，
+商の余核への射影は零である．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
