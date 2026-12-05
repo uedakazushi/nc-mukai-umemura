@@ -2589,7 +2589,8 @@ $(v,u)_0=\ell(v)$ なので $u\ell$ も自己共役である．
 
 滑らかな七次判別曲線で両端検査を通る候補は，
 上の階数条件を満たす $2+2$ と安定な $(4,4)$ に限られる．
-階数が加法的な $(8,12)$ の非分裂拡大が実際に両端検査を通るかは未判定である．
+Theorem~\ref{sep:two-two-excluded} で，階数が加法的な $(8,12)$ の拡大は
+分裂することを示し，この $2+2$ 型を排除する．
 
 \begin{proposition}[階数十二の二次因子の多項式行列への縮約]
 \label{sep:two-two-polynomial-reduction}
@@ -2678,3 +2679,87 @@ $(m,g)$ も前の remark の十四変数の座標系となる．
 Cayley--Hamilton により $M$ は $m,g$ を $Z$ の特性多項式で割った二つの余り，
 すなわち高々八個の係数だけに依存する．
 \end{remark}
+
+\begin{theorem}[滑らかな七次判別曲線における $2+2$ 型の排除]
+\label{sep:two-two-excluded}
+滑らかな七次判別曲線を持つ第二 net に対し，半安定な第一 net の
+Jordan--H\"older 分割が $2+2$ なら，始点・末端の検査を同時に満たさない．
+従ってこの判別型で両端検査を満たす第一 net は安定である．
+\end{theorem}
+\begin{proof}
+系~\ref{sep:two-two-terminal-ranks} により，非同型の安定因子 $T,T'$ の
+縮約階数はそれぞれ八と十二であり，拡大は階数加法的かつ非分裂であるはずである．
+まず $T$ を部分とする向きを考える．命題~\ref{sep:two-two-polynomial-reduction} の
+正規化でさらに $m$ と $\det P$ を互いに素にできることを示す．
+
+$T$ の矢印空間を二次対称行列空間と同定し，対称積への係数縮約として
+第二 net を双線型写像 $\beta(\alpha,\gamma)$ と書く．
+ここで $\alpha,\gamma$ は二次元空間上の covector である．
+$T$ の合同変換と対応する矢印の基底変更により，$\alpha,\gamma$ を基底に取ったとき
+第二 net の三成分は
+$\beta(\alpha,\alpha),\beta(\alpha,\gamma),\beta(\gamma,\gamma)$ となる．
+この記法では $T$ を $vv^{\mathsf T}$ に写す矢印係数点が
+$[\alpha(v)^2:\alpha(v)\gamma(v):\gamma(v)^2]$ と表示される．
+
+$T$ と $T'$ の行列式 conic は異なるので，その共通点 $vv^{\mathsf T}$ は有限である．
+各共通点で $v$ を殺す非零 covector $\eta_v$ を一つ選ぶ．
+$\beta$ の三成分は線型独立である．そうでなければ，その行列式は高々二変数の
+斉次多項式であり，$\mathbb C$ 上で分解するからである．
+従って $\alpha\mapsto\beta(\alpha,\eta_v)$ の像は二次元で，
+その射影直線は滑らかな七次判別曲線に含まれない．
+また $\alpha\mapsto\beta(\alpha,\alpha)$ の像の射影 conic も
+判別曲線に含まれない．よって $\alpha$ を選んで同時に
+\[
+ \beta(\alpha,\alpha)\text{ が可逆},\qquad
+ \alpha(v)\ne0,\quad \beta(\alpha,\eta_v)\text{ が可逆}
+ \quad\text{（すべての共通点 $v$）}
+\]
+とできる．$\gamma$ を独立に取れば $T'_2$ は可逆であり，
+$\det P(t)$ の各根は $\lambda=\gamma(v)/\alpha(v)$ と表示される．
+このとき $\gamma-\lambda\alpha$ は $\eta_v$ の非零倍なので，
+$\beta(\alpha,\gamma)-\lambda\beta(\alpha,\alpha)$ は可逆であり，
+$\lambda$ は $X=\beta(\alpha,\alpha)^{-1}\beta(\alpha,\gamma)$ の固有値ではない．
+これで互いに素となる．この議論は二つの conic が接する場合にも適用できる．
+
+巡回標準形において $V=\mathbb C[t]/(m)$ と書く．
+$P(t)$ を命題~\ref{sep:two-two-polynomial-reduction} のようにモニックとし，
+$k\in\ker\kappa_{T',\beta}$ に対して $w=\ell(k)\in\mathbb C^2$ と置けば
+\[
+ P(t)k+w=0\pmod m
+\]
+である．$P$ が $V$ 上で可逆なので $k\mapsto w$ は単射であり，
+縮約階数十二よりこの写像は同型である．
+
+拡大の off-diagonal block の二行を $a_b,b_b\in(\mathbb C^2)^*$ とし，
+\[
+ Q(t)=b_0+(b_1-a_0)t+(b_2-a_1)t^2-a_2t^3,\qquad Q_3=-a_2
+\]
+と置く．$Q$ の零化は $T_b$ と source の基底変位から来る coboundary に
+正確に対応する．実際，$Q=0$ は $b_0=a_2=0$，$b_1=a_0$，$b_2=a_1$ である．
+残る target の基底変位から来る coboundary は，
+次数一以下の行多項式を左から $P(t)$ に掛けたものに対応する．
+従って拡大類が零であることは $Q(t)=(h_0+t h_1)P(t)$ と書けることと同値である．
+
+$\operatorname{coker}\kappa_T$ を $(v_0,v_1)\mapsto[v_1-Xv_0]$ で
+$V/\mathbb C u$ に同定する．一次因子の場合の
+式\eqref{sep:connecting-polynomial} と同じ block 消去により，
+$k$ の connecting map による像は
+\[
+ [Q(t)k+t Q_3 w]
+ =[(Q(t)-t Q_3 P(t))k]\quad\text{in }V/\mathbb C
+\]
+である．$R(t)=Q(t)-t Q_3P(t)$ は次数二以下である．
+階数が加法的なら connecting map は零なので，$k=-P^{-1}w$ と
+$w$ が全二次元空間を動くことから，$R P^{-1}$ は $V$ の上で
+定数行 $h$ に等しい．よって $R-hP=0\pmod m$ となり，次数が二以下で
+$\deg m=7$ だから $R=hP$ が多項式として成立する．
+従って $Q=(h+t Q_3)P$ であり，拡大は分裂する．矛盾である．
+
+$T'$ を部分とする拡大は，第一 net と第二 net の同時転置により
+$T^{\mathsf T}$ を部分とする拡大になる．判別曲線，縮約階数，安定性と
+非分裂性を保つので同じ証明が適用できる．他の厳密半安定分割は
+Proposition~\ref{sep:small-partitions-excluded} と
+Theorem~\ref{sep:three-one-terminal-excluded} で排除済みである．
+\end{proof}
+
+従って滑らかな七次判別曲線の場合，残る AS 判定は安定な第一 net に限られる．

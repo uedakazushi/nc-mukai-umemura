@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.22 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.23 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -57,12 +57,13 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 滑らかな判別曲線と最小端因子 | `net:smooth-theta-recognition`, `net:right-kernel-curve`, `ptd:smooth-quartic-endpoint` | 一般4×4 netのdetが滑らかならD3(N)≅Cを非被約基底上の相互復元で証明。対称性は仮定しない。BeauvilleのL、L²=ω、左右の次数6埋込みを比較。非対称の厳密例はκrank7・接次元1。 |
 | 第二netの階数と半安定性 | `cpp:corank-one-semistable`, `cpp:unstable-rank-drop` | 可逆成分ありなら半安定。任意の奇数次元で全点corank1なら交代性なしで安定。七次元不安定候補はdet β≡0かつrank≤5への落ち込みを持つ。Jordanianの可逆成分をQ上で確認。 |
 | 定階数六の外の判別七次曲線 | [completion_extensions.md](completion_extensions.md) §11 | 既知Jordanianのdetは直線と三conicの積。滑らかなdet βを持つ別の固定βでは二次元の非AS polystable族があり、指定点のκrank20・Petri rank17・End次元3を厳密検算。射影rank条件だけからの排除の障害であり、新しいAS対象ではない。 |
-| smooth septicの小さい半安定分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded` | 安定二次因子のκrank≥8、等号の両巡回標準形から一次因子との階数保存拡大が両方向で零。1⁴とSchurな2+1+1を全排除。Γ Ext¹=kerμと反復拡大でp=qも扱う。2+2と安定N4は未解決。 |
+| smooth septicの小さい半安定分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded` | 安定二次因子のκrank≥8、等号の両巡回標準形から一次因子との階数保存拡大が両方向で零。1⁴とSchurな2+1+1を全排除。Γ Ext¹=kerμと反復拡大でp=qも扱う。2+2の排除は下の定理を参照。安定N4は未解決。 |
 | smooth septicの3+1始点必要条件 | `sep:three-one-initial` | 一次因子は曲線上、安定三次因子はκrank14。各拡大方向のμ（3→7）はrank2で、曲線上のrank≤2退化スキームの被約孤立点が必要。末端での全排除は次の定理を参照。 |
 | smooth septicの3+1における特異三次因子の排除と商net | `sep:singular-three-excluded`, `sep:three-one-quotient-net` | det T≡0の安定三次因子は交代標準形となり、κrank≥15。残るrank14ではμのrank≤2退化スキームは(6,5)商netのκrank≤10と同じ。逆方向は転置で計算。 |
 | smooth septicの3+1全排除 | `sep:three-one-terminal-excluded` | 始点条件下で第二netを(6,5)から(1,2)への拡大と見て変形する。固定第一netで階数20を保つ接空間に基底変更を除いて次元≥2が残り、末端剛性に反する。 |
-| 部分表現による末端階数制限と smooth septic の2+2 | `sep:terminal-filtration-bound`, `sep:two-two-terminal-ranks` | 核の部分空間から商因子の余核への合成は恒等的に零。末端階数50から2+2の因子縮約階数は(8,12)に限り、拡大は階数加法的かつ非分裂。階数八因子の巡回形からβは対称化可能。全排除は未証明。 |
-| smooth septic の2+2の小行列検査 | `sep:two-two-polynomial-reduction`, `sep:two-two-terminal-slice` | 階数12因子は多項式除法による4×4行列の階数2にスキームとして同値。固定第一netで末端変形を(m,ℓ)の十四変数へ落とす。階数保存拡大の存在・全排除は未判定。 |
+| 部分表現による末端階数制限と smooth septic の2+2 | `sep:terminal-filtration-bound`, `sep:two-two-terminal-ranks` | 核の部分空間から商因子の余核への合成は恒等的に零。末端階数50から2+2の因子縮約階数は(8,12)に限り、拡大は階数加法的かつ非分裂。階数八因子の巡回形からβは対称化可能。全排除は下の定理を参照。 |
+| smooth septic の2+2の小行列検査 | `sep:two-two-polynomial-reduction`, `sep:two-two-terminal-slice` | 階数12因子は多項式除法による4×4行列の階数2にスキームとして同値。固定第一netで末端変形を(m,ℓ)の十四変数へ落とす。階数保存拡大の全排除は下の定理を参照。 |
+| smooth septicの2+2全排除と第一netの安定性 | `sep:two-two-excluded` | conicの共通点を避ける基底選択によりmとdet Pを互いに素にする。核からℓへの同型を使って階数保存拡大の分裂を両方向で証明。全厳密半安定分割を両端検査で排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
