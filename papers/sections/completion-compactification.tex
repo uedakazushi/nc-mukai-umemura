@@ -2521,5 +2521,72 @@ Proposition~\ref{rec:schur-tangent} の末端剛性に反する．
 同時転置で同型になるため，同じ矛盾を得る．
 \end{proof}
 
-滑らかな七次判別曲線の場合，両端の検査で残るのは $2+2$ と
-安定な $(4,4)$ であり，これらの AS 性は未判定である．
+\begin{proposition}[第一 net の部分表現による末端階数の上界]
+\label{sep:terminal-filtration-bound}
+$\operatorname{rank}\kappa_{N,\beta}=20$ とし，第一 net の短完全列を
+$0\to U\to N\to V'\to0$ とする．このとき
+\[
+ \operatorname{rank}\delta^2
+ \le 64-\dim\ker\kappa_{U,\beta}\cdot\dim\operatorname{coker}\kappa_{V',\beta}
+\]
+である．
+\end{proposition}
+\begin{proof}
+第二 net の矢印の変位 $\dot\beta$ に対する階数接写像は
+$\sum_bN_b\otimes\dot\beta_b$ の核から余核への誘導写像である．
+これは Proposition~\ref{rec:schur-tangent} の $\delta^2$ に一致する．
+実際，第二関係空間の変位は任意の $\dot\beta$ を
+$S=\ker\beta$ に制限することで尽くされ，$\ker\kappa_{N,\beta}$ の像は
+$A\otimes S$ に入る．
+
+任意の $\dot\beta$ に対し，この誘導写像の合成
+\[
+ \ker\kappa_{U,\beta}\hookrightarrow\ker\kappa_{N,\beta}
+ \longrightarrow\operatorname{coker}\kappa_{N,\beta}
+ \twoheadrightarrow\operatorname{coker}\kappa_{V',\beta}
+\]
+は零である．これは $N$ の矢印とそのテンソル積が部分表現の
+source を部分表現の target に送るためである．最初の包含と最後の射影は
+それぞれ単射と全射なので，$\ker\kappa_N$ から $\operatorname{coker}\kappa_N$
+への任意の写像を制限・射影すれば，両端の間のすべての写像を得る．
+従ってこの零条件の余次元は表示した積である．全体は次元 $8\cdot8=64$ なので結論を得る．
+\end{proof}
+
+\begin{corollary}[滑らかな七次判別曲線における $2+2$ 型の階数条件]
+\label{sep:two-two-terminal-ranks}
+$\det\beta$ が滑らかな七次曲線を定め，半安定な第一 net $N$ が
+分割 $2+2$ を持つとする．始点・末端の検査をともに満たすなら，
+二つの安定因子は互いに非同型で，縮約階数の組は $(8,12)$ または $(12,8)$ である．
+拡大は非分裂で，縮約階数は加法的である．
+この場合，第二 net は左右の基底変更で対称化できる．
+\end{corollary}
+\begin{proof}
+二つの安定因子を $U,V'$ とし，
+$a=14-\operatorname{rank}\kappa_{U,\beta}$，
+$b=14-\operatorname{rank}\kappa_{V',\beta}$ と置く．
+Lemma~\ref{sep:rank-eight-normal-form} により $a,b\le6$ である．
+block 三角行列の階数不等式から $a+b\ge8$ なので $a,b\ge2$ でもある．
+末端で $\operatorname{rank}\delta^2=50$ が必要なので
+Proposition~\ref{sep:terminal-filtration-bound} から $ab\le14$ となる．
+両方が三以上なら $a+b\ge8$ より $ab\ge15$ となるから，
+一方が二，他方が六でなければならない．このとき因子の階数の和が二十で，
+connecting map は零である．分裂の場合には射影が，二因子が同型の場合には
+商から部分への非零合成が，スカラーでない自己準同型を与えるため，
+始点の Schur 条件に反する．
+
+階数八の因子を用いると Lemma~\ref{sep:rank-eight-normal-form} より
+$\beta=(I,X,X^2+u\ell)$ と正規化できる．
+巡回ベクトル $u$ を使って
+\[
+ (f(X)u,g(X)u)_0=\ell f(X)g(X)u
+\]
+と対称双線型形式を定める．これは $X$ の最小多項式を法として
+well-defined であり，$\ell$ の双対巡回性から非退化である．
+$X$ はこの形式で自己共役であり，
+$(v,u)_0=\ell(v)$ なので $u\ell$ も自己共役である．
+従って形式の行列を左から掛けると三矢印が対称になる．
+\end{proof}
+
+滑らかな七次判別曲線で両端検査を通る候補は，
+上の階数条件を満たす $2+2$ と安定な $(4,4)$ に限られる．
+階数が加法的な $(8,12)$ の非分裂拡大が実際に両端検査を通るかは未判定である．
