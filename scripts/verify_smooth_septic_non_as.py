@@ -1394,6 +1394,25 @@ def check_three_four_middle_extension():
     return eta.cols
 
 
+def check_three_four_final_deformation():
+    """Check the partial-net invariant and the coefficient used for compensation."""
+    b, d, r, s, sigma, tau, nu = sp.symbols("b d r s sigma tau nu")
+    basis = sp.Matrix([[sigma,tau],[0,nu]])
+    j = sp.Matrix([[-b,d],[0,0]])
+    normal = (basis*j*basis.inv()).applyfunc(sp.cancel)
+    bottom = (nu*sp.Matrix([[r,s]])*basis.inv()).applyfunc(sp.cancel)
+    assert sp.cancel(normal[0,1]*bottom[0]+b*bottom[1]-d*r-b*s) == 0
+    v0 = sp.Matrix(sp.symbols("v0_:3"))
+    v2 = sp.Matrix(sp.symbols("v2_:3"))
+    q = sp.Matrix(2,3,sp.symbols("q:6"))
+    xi = sp.Matrix([[1,0]])
+    h1 = sp.Matrix([[-s,r]])
+    coefficients = (xi*q*v2+h1*q*v0).jacobian(list(q))
+    expected = sp.Matrix.hstack((v2-s*v0).T,(r*v0).T)
+    assert (coefficients-expected).is_zero_matrix
+    return len(list(q))
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -1502,6 +1521,7 @@ def main(rational=False):
         'four_four_double_rank_two_cases_Q': check_four_four_double_rank_two(),
         'three_span_fixed_first_row_conditions_Q': check_three_span_fixed_first_row(),
         'three_four_middle_extension_target_dimension_Q': check_three_four_middle_extension(),
+        'three_four_final_deformation_coefficients_Q': check_three_four_final_deformation(),
         'AS': False,
     }, indent=2))
 

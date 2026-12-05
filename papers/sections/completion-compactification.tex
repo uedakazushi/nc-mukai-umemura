@@ -6590,6 +6590,79 @@ $q$ はこの像を法として非零で，商は一次元なので $\eta q=0$ �
 従って $J$ の第二行は零となり，原始性から $r\ne0$ となる．
 \end{proof}
 
+\begin{theorem}[指定点階数四では左右核がともに二次式となる場合はない]
+\label{sep:both-zero-rank-four-both-quadratic-excluded}
+定理~\ref{sep:both-zero-rank-six-kernel-images-at-least-two} の状況で指定点階数が四なら，
+第二 net の原始左右核生成元の次数は同時に二にならない．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:both-zero-rank-four-quadratic-four-four-excluded} により，
+同時転置を除くと両二次核の残りは $(u,w)=(3,4)$ である．
+命題~\ref{sep:both-zero-rank-four-quadratic-three-four-nonsplit-middle} に従い
+$M=(0,1,0)$，第一拡大行は $(0,b,1)$ と取る．
+$U$ の標準形における誘導行列と最下行は
+\[
+ J=\begin{pmatrix}-b&d\\0&0\end{pmatrix},\qquad (r,s),\qquad r\ne0 .
+\]
+$U$ への $M$ からの非対角矢印を $(0,0,q)$ に取る．
+$W(p)$ は単射なので $W$ から $U$ および $M$ への
+指定非対角成分も零にできる．
+残りを $W\to U$ について $(P,Q)$，$W\to M$ について $(P_M,Q_M)$ と書く．
+
+中央と商からなる $V=\beta/U$ を固定する．
+その縮約核には $M$ の縮約核に由来する $(0,1,0)$ があり，
+商 $W$ の縮約核の生成元 $v=(v_0,v_1,v_2)$ の持ち上げを加えると基底となる．
+持ち上げの $M$ 成分を $m=(m_0,m_1,m_2)$ とする．
+$\xi=e_1^*$ で $U(p)$ の余核を表し，
+$h_0=b\xi,\ h_1=(-s,r),\ h_2=(J(-s,r)^{\mathsf T})^{\mathsf T}$
+と置くと $h\kappa_{T,U}=\xi r_U$ である（前命題）．
+$U$ からの第一連結は零であり，
+$M$ の縮約核から $U$ へ持ち上げたときの残余も $(b\xi-h_0)q=0$ である．
+従って，商 $W$ に由来する核ベクトルについてだけ残る条件を調べればよい．
+$V$ 側の第一連結は元の候補で零であり，$V$ を固定しているので零のままである．
+
+$v$ を含む上の持ち上げを全体の縮約核に持ち上げると，
+$U$ 成分からの残余は
+\[
+ h_0Pv_2-h_2Pv_0+\xi Qv_2+h_1Qv_0
+       +\xi q\,m_2+h_1q\,m_0 .
+\]
+実際，縮約の非対角成分の値は
+$(Qv_1-Pv_2,-Qv_0,Pv_0)+(q m_1,-q m_0,0)$ であり，
+第一拡大行の非対角部分からこれに $h$ を掛けたものを引けばよい．
+$h_0=b\xi$ のため $Qv_1$ と $q m_1$ の係数は消える．
+$v$ はテンソル階数二以上なので $v_0,v_2$ は同時に零ではない．
+$\xi,h_1$ は $r\ne0$ により独立だから，
+写像 $Q\mapsto\xi Qv_2+h_1Qv_0$ は全射である．
+
+ここで $b,r,s,q,P$ と $V$ を固定し，$d$ を元の値の近傍で動かす．
+$U$ は元の点を含む開近傍で原始二次核を保ち，$q$ の拡大類も非零のままである．
+上の全射は $d$ に依らないので，$Q$ の一成分を補正して
+元の候補を通りながら残余の零条件を保てる．
+指定非対角成分が零なので指定評価は階数四，
+$U$ の縮約が全射なので全体の交代縮約は階数十六であり，
+全体の第一連結は零である．
+従って第一関係を固定して縮約階数二十と両端条件を元の点の開近傍で保てる．
+
+最後に，この族の部分 $U$ は互いに非同型である．
+$U^{\mathsf T}$ の $B,X$ を保つ始点・終点の基底変換は
+\[
+ S=\begin{pmatrix}\sigma&\tau\\0&\nu\end{pmatrix},
+ \qquad \operatorname{diag}(S,\nu)
+\]
+である．これは $X=\binom{I_2}{0}$ を保つ変換に $B$ の条件を加えると得られる．
+この作用で
+\[
+ d'=(\sigma d+b\tau)/\nu,\qquad
+ r'=\nu r/\sigma,\qquad s'=s-r\tau/\sigma
+\]
+なので $dr+bs$ は基底変更不変である．
+固定した $r\ne0$ に対し $d$ を動かすとこの値は変わる．
+$U$ は全体の一般右核が張る空間と矢印像から復元できるので，
+これらの第二 net は互いに非同型である．
+固定第一関係の有限性に反し，最後の分岐も排除された．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
