@@ -4595,6 +4595,73 @@ $(0,a X_Vw,0)\in\im\kappa_{T,V}$ を意味する．
 縮約の第二成分は常に零である．$aX_Vw\ne0$ に反するので，$a=0$ である．
 \end{proof}
 
+\begin{theorem}[第一判別式恒等零では一般左右核の矢印像はともに二次元]
+\label{sep:both-zero-rank-six-kernel-images-at-least-two}
+両端条件を満たし，第一判別式が恒等的に零であるとする．
+第二 net の一般右核および一般左核の全矢印像の和の次元は，いずれも二である．
+\end{theorem}
+\begin{proof}
+一般評価を与える係数が各核の矢印像の間の関係を与えるので，
+いずれの次元も高々二である．共通核・共通左核は Schur 性により零なので，
+同時転置により一般右核の全矢印像の和が一次元であると仮定すればよい．
+系~\ref{sep:both-zero-rank-six-pencil-index-three-center-noninjective} の状況になり，
+$a=0$，$\ker Y_V=\langle w\rangle$ である．
+第二拡大類 $E$ は $u=E_Yw$ で表され，$u\ne0$ である．
+$V$ の任意の自己準同型 $v$ は $\ker Y_V$ を保つので，
+引き戻し $v^*E$ は $w$ 上の作用のスカラー倍である．
+従って $v$ はそのスカラーを $U$ 上の作用とすることで，
+第二拡大の中間項の自己準同型に持ち上がる．
+第二 net の Schur 性により $v$ もスカラーであり，$V$ は Schur である．
+
+$S_E$ を，商縮約の第一，第二成分が零で，その二成分を零のまま全体に持ち上げられる
+商テンソルの空間とする．前系の障害式
+\[
+ (\lambda,\mu)\longmapsto
+ (\mu u_0-\lambda u_1,\ \mu u_1-\lambda u_2)
+\]
+は $u\ne0$ なので零写像でなく，$\dim S_E\le1$ である．
+その第三成分の像を $J_E$ とすると，第三成分の核は
+$\ker\kappa_{T,V}$ から全体へ持ち上がる部分であり，
+$k=\dim\ker\kappa_{T,V}$，$d$ を第二連結写像の階数として
+$\dim J_E=\dim S_E-(k-d)\le1-k+d$ である．
+
+$Z=bX+cY$，$D=\ker B_V$ と置く．
+$a=0$ だから第一連結写像は $\kappa_{T,\beta}(-bz,0,0)$ を引くことにより
+第三成分だけの $Zz$ の類で表される．$B_U$ は全射なので，
+第三成分の $U$ の終点は全て縮約像に入る．
+従って第三成分だけのベクトルが縮約像に入る条件は，その商が $J_E$ に入ることである．
+また $\ker B\to D$ は全射であるため，第一連結写像の階数は
+$D\to F_V/J_E$ における $Z_V$ の階数に等しい．
+第二 net の交代縮約階数は $16-k+d$，指定矢印の階数は四なので，
+縮約階数二十から第一連結写像の階数は $k-d$ である．
+したがって $\rank(Z_V|_D)\le\dim J_E+k-d\le1$ となる．
+
+$C=\ker B_V\cap\ker Z_V$，$L=\im B_V+\im Z_V$ と置くと，
+$\dim D=2$ なので $C\ne0$ であり，$\rank B_V=1$ から $\dim L\le3$ である．
+$B_V,Z_V$ と合わせて係数の基底をなす一般矢印 $W$ を取ると，
+$W$ は単射で，$\im W$ は $L$ に含まれないように取れる．
+実際，全矢印像が三次元以下の $L$ に含まれるなら，
+一般左核が全矢印を殺し，その像の和の次元が二以上であることに反する．
+従って $V_{\rm source}/W^{-1}(L)$ は非零である．
+そこから $C$ への非零線型写像を始点自己写像 $A$ とし，
+終点では $\im W$ 上を $WA W^{-1}$，$L$ 上を零とする写像を取る．
+$\im W\cap L$ 上で両定義は一致するので，終点全体に延長できる．
+この対は $B_V,Z_V,W$ と可換であり，像が真部分 $C$ に入る非零の始点成分を持つ．
+従って $V$ の非スカラー自己準同型となり，先に示した Schur 性に反する．
+\end{proof}
+
+\begin{corollary}
+\label{sep:both-zero-rank-six-contraction-at-least-sixteen}
+前定理の状況では $\rank\kappa_{T,\beta}\ge16$ である．
+指定点の評価階数が四なら，この階数は十六であり，第一拡大の連結写像は零である．
+\end{corollary}
+\begin{proof}
+命題~\ref{sep:both-zero-second-rank-four} の下界 $12+s+t$ に
+前定理の $s=t=2$ を代入する．
+指定点階数が四なら，両対角部分の階数の和が既に二十以上なので，
+全体の階数二十から等号と連結写像の零条件を得る．
+\end{proof}
+
 \begin{corollary}[一次因子との拡大を計算する商 net]
 \label{sep:three-one-quotient-net}
 Proposition~\ref{sep:three-one-initial} の記号で $p\in C_\beta$，
