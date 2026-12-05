@@ -956,6 +956,68 @@ def check_four_lines_two_lines_two_generator_weights():
             assert all(dimension < ext for dimension in dimensions)
 
 
+def check_three_lines_two_lines_weights():
+    """Exclude every rank distribution by a graded Petri dimension."""
+    def compositions(total):
+        if total == 0:
+            yield ()
+        else:
+            for first in range(1, total + 1):
+                for tail in compositions(total - first):
+                    yield (first,) + tail
+
+    expected = {
+        (1, 1, 1, 1, 1, 1): 2840,
+        (1, 1, 1, 1, 2): 670,
+        (1, 1, 1, 2, 1): 540,
+        (1, 1, 2, 1, 1): 443,
+        (1, 1, 2, 2): 147,
+        (1, 2, 1, 1, 1): 508,
+        (1, 2, 1, 2): 212,
+        (1, 2, 2, 1): 102,
+        (1, 2, 3): 31,
+    }
+    counts = {}
+    for tail in compositions(5):
+        h = (1,) + tail
+        if any(b > 2*a for a, b in zip(h, h[1:])):
+            continue
+        graded = [i for i, size in enumerate(h) for _ in range(size)]
+        source, target = [i+1 for i in graded] + [0], graded + [0]
+        ext = Counter(f-c+d for f, c, d in product(target, source, (1, 0, 0)))
+        ext.subtract(a-b for a, b in product(source, repeat=2))
+        ext.subtract(a-b for a, b in product(target, repeat=2))
+        ext[0] += 1  # Scalar endomorphisms.
+        counts[h] = 0
+        for m in compositions(4):
+            if len(m) not in (2, 3):
+                continue
+            weights = [i for i, size in enumerate(m) for _ in range(size)]
+            c = Counter(i+j for i, j in product(source, weights))
+            f = Counter(i+j for i, j in product(target, weights))
+            grades = sorted(c.keys() | f.keys())
+            for shifts in product(*(range(1, min(a, b)+1) for a, b in zip(m, m[1:]))):
+                lower_x = Counter()
+                for i, rank in enumerate(shifts):
+                    for j, size in enumerate(h):
+                        lower_x[i+j+1] += rank*size
+                for d in product(*(range(size+1) for size in m)):
+                    if sum(d) not in (2, 3):
+                        continue
+                    lower = lower_x + Counter(dict(enumerate(d)))
+                    ranges = [range(lower[j], min(c[j], f[j])+1) for j in grades]
+                    for ranks in product(*ranges):
+                        if sum(ranks) != 20:
+                            continue
+                        counts[h] += 1
+                        kernel = Counter({j: c[j]-r for j, r in zip(grades, ranks)})
+                        cokernel = Counter({j: f[j]-r for j, r in zip(grades, ranks)})
+                        assert any(dim > sum(k*cokernel[j+s] for j, k in kernel.items())
+                                   for s, dim in ext.items() if dim > 0)
+    assert counts == expected
+    assert sum(counts.values()) == 5493
+
+
 def main(repo_root):
     check_tangent_first_lifts()
     check_tangent_small_factors()
@@ -971,6 +1033,7 @@ def main(repo_root):
     check_rank_three_line_last_partition()
     check_four_lines_two_lines_one_generator()
     check_four_lines_two_lines_two_generator_weights()
+    check_three_lines_two_lines_weights()
     e,h,f = sl2_operators()
     b = sp.symbols('b0:7')
     beta = [e,-h/2,-f/4-h/2+sum((b[i]*e**i for i in range(7)),sp.zeros(7))]
@@ -1091,6 +1154,7 @@ def main(repo_root):
         'rank_three_line_last_partition_excluded':True,
         'four_lines_two_lines_one_generator_cases_excluded':600,
         'four_lines_two_lines_two_generator_weight_distributions_excluded':43,
+        'three_lines_two_lines_weight_distributions_excluded':5493,
         'scope':'all Schur Ga-equivariant completions with C=F=J7; other Jordan types excluded only by a separate theorem'
     },indent=2))
 

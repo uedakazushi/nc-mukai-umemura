@@ -3132,6 +3132,70 @@ $\mathbb C[t]/(t^6)$ 上に落とした縮約の複素階数は二十となる�
 固有値の表示から三つの比が従う．
 \end{proof}
 
+\begin{theorem}[第一が三直線で第二が二直線の Jordanian AS 境界の排除]
+\label{loc:jordanian-boundary-three-lines-two-lines-excluded}
+第一判別式が相異なる三直線を持ち，第二判別式が $M^6M'$，$M'\ne M$
+である Jordanian AS 境界点は存在しない．
+\end{theorem}
+\begin{proof}
+Proposition~\ref{loc:jordanian-boundary-three-lines-two-lines} の表示を使う．
+第一の両頂点の重みの次元列を $m=(m_0,\ldots,m_{s-1})$ と置く．
+重み間を結ぶのは次数一の $X$ だけなので，Schur 性により重みに空隙はなく，
+隣接する各成分の階数 $b_i$ は正である．$X=0$ なら $D$ の中心化代数が
+自己準同型となって Schur 性に反するので $s\ge2$ である．
+Proposition~\ref{loc:jordanian-boundary-line-rank-three-excluded} により
+$\rank X\le2$ なので $s\le3$ である．従って $m$ は四の長さ二または三の順序付き分割であり，
+$1\le b_i\le\min(m_i,m_{i+1})$ である．
+重み $i$ における $D$ の階数を $d_i$ とすれば $0\le d_i\le m_i$，
+$\sum_i d_i\in\{2,3\}$ である．
+
+第二の六次元部分の次数別次元列を $h$ とする．巡回性により $h_0=1$，
+$\sum h_i=6$ であり，正の成分は連続して $h_{i+1}\le2h_i$ を満たす．
+第二の source と target の重み $j$ の次元を $S_j,T_j$ とすると，
+一次因子 $z$ の重みを零に取って
+$S_j=h_{j-1}+\delta_{j0}$，$T_j=h_j+\delta_{j0}$ である．
+添字範囲外の成分を零とする．縮約の source と target の重み別次元は
+$c_j=\sum_i m_i S_{j-i}$ と $f_j=\sum_i m_i T_{j-i}$ である．
+重み別階数 $r_j$ は
+\[
+ d_j+\sum_i b_i h_{j-i-1}\le r_j\le\min(c_j,f_j),
+ \qquad \sum_j r_j=20
+\]
+を満たす．実際，六次元部分の $X\otimes I_6$ の pivot を第一重み順に選ぶと，
+他の二項は第一重みを上げないので選んだ小行列は block 三角になる．
+一次因子 $z$ の縮約 $D$ の pivot を加えても block 三角のままである．
+
+Petri 写像の source の重み $k$ の次元は
+\[
+ A_k=\sum_j S_j(T_{j+k-1}+2T_{j+k})
+       -\sum_j(S_j S_{j+k}+T_j T_{j+k})+\delta_{k0}.
+\]
+これは矢印の変位の次元から基底変更の次元を引き，重み零のスカラー自己準同型を
+戻した値である．$x$ 矢印の変位の重みには target と source の重み差に一を加える．
+Lemma~\ref{ptd:petri} の単射性は各重みで
+$A_k\le\sum_j(c_j-r_j)(f_{j+k}-r_{j+k})$ を要求する．
+
+上の範囲内で $m$，$b$，$d$ を走らせ，各 $j$ の下限から上限までの整数を選び，
+和が二十の $r$ についてこの不等式を検査する．次の表は $h$ ごとの
+$(m,b,d,r)$ の個数である．右列は全ての重みで不等式を満たす個数を示す．
+\[
+\begin{array}{c|r|r}
+ h & \text{階数条件} & \text{Petri 次元条件も満たすもの}\\\hline
+ (1,1,1,1,1,1)&2840&0\\
+ (1,1,1,1,2)&670&0\\
+ (1,1,1,2,1)&540&0\\
+ (1,1,2,1,1)&443&0\\
+ (1,1,2,2)&147&0\\
+ (1,2,1,1,1)&508&0\\
+ (1,2,1,2)&212&0\\
+ (1,2,2,1)&102&0\\
+ (1,2,3)&31&0
+\end{array}
+\]
+有限整数列挙は \texttt{scripts/verify\_regular\_jordanian.py} で検算できる．
+よってすべての候補が排除される．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

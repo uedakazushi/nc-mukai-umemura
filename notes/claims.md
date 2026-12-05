@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v0.60 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v0.61 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -116,4 +116,4 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 形式証明器、外部査読、独立した人手による全体確認は未実施である。
 
 
-第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。末端条件の判定は未了。主稿 `loc:jordanian-boundary-three-lines-two-lines`。
+第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。この表示から階数20の全5493配分を列挙し、全てで重み別末端Petri単射性が破れるため、この分岐を排除した。主稿 `loc:jordanian-boundary-three-lines-two-lines-excluded`。

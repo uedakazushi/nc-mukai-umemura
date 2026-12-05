@@ -287,4 +287,4 @@ python3 scripts/verify_ga_schur.py --scan
 
 `loc:jordanian-boundary-four-lines-two-lines-excluded`。二生成元型の六次元代数のHilbert函数は(1,2,3),(1,2,2,1),(1,2,1,1,1)。第一の重みとXの各成分の階数を五形に整理し、第二の重みは正則加群のHilbert函数と商zで決まる。各縮約階数ブロックに、X⊗Iのpivotと商zの階数から下界、行列サイズから上界を入れる。総階数20の整数配分43通りを列挙すると、全て重み一のPetriの始域次元が終域次元を超える。従って第一が相異なる四直線・第二がM⁶M′の組は全排除。第一の直線が少ない場合、第二が七重直線・零の場合は残る。
 
-第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。末端条件の判定は未了。主稿 `loc:jordanian-boundary-three-lines-two-lines`。
+第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。この表示から階数20の全5493配分を列挙し、全てで重み別末端Petri単射性が破れるため、この分岐を排除した。主稿 `loc:jordanian-boundary-three-lines-two-lines-excluded`。

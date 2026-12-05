@@ -1,6 +1,6 @@
 # 主題別研究ノート（索引）
 
-2026-12-05 / 数学 v0.60・構成 v1
+2026-12-05 / 数学 v0.61・構成 v1
 
 必読ではない。[課題別入口](task_map.md) で選んだ課題だけ参照する。以下は旧来の節番号に対応する現行の正本であり、詳細本文は一か所だけに置く。
 
@@ -35,4 +35,4 @@
 
 幾何的threadへの認識は [apolar_geometry.md](apolar_geometry.md) に整理した。束条件からTor定階数6、滑らかさを加えると全点CM twisted cubic対応・基本完全列・full very strong例外列・元のq,βとの積の一致を得て、canonical AS性まで認識する。全ASの網羅と同じ第一関係上の別completion排除は未解決。
 
-第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。末端条件の判定は未了。主稿 `loc:jordanian-boundary-three-lines-two-lines`。
+第一が三直線、第二が M⁶M′ の場合は、M′ の双対点が第一の重複直線上にある。特異な第一矢印 D と第二の六次元巡回部分を得て、全縮約階数を rank K + rank D + rank(ker D → coker K) に還元した。この表示から階数20の全5493配分を列挙し、全てで重み別末端Petri単射性が破れるため、この分岐を排除した。主稿 `loc:jordanian-boundary-three-lines-two-lines-excluded`。
