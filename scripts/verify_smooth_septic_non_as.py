@@ -12,6 +12,8 @@ import argparse
 import json
 from itertools import combinations_with_replacement, product
 from random import Random
+
+import numpy as np
 import sympy as sp
 from sympy.polys.matrices import DomainMatrix
 
@@ -156,7 +158,7 @@ def check_rank_three_extension_witness():
 
 
 def check_maximal_double_embedding_fibers():
-    """Certify the maximal strata and a rank-120 tangent minor in each."""
+    """Certify ranks and projective lines avoiding the tangent rank-drop scheme."""
     def partitions(total, length):
         return [parts for parts in combinations_with_replacement(range(total + 1), length)
                 if sum(parts) == total]
@@ -179,46 +181,118 @@ def check_maximal_double_embedding_fibers():
                 dimension = (132 + count_a + count_b - hom_dimension(k, k) - hom_dimension(l, l)
                              + 3*hom_dimension(k, l) + source_length + 10*target_length - torsion_end)
                 assert dimension <= 178
-                if dimension == 178:
-                    maximal.add((types, lengths, k, l))
+                if dimension >= 177:
+                    maximal.add((dimension, types, lengths, k, l))
 
-    def pencil(degrees, roots):
+    def pencil(degrees, torsion):
         first = [sp.eye(d).col_join(sp.zeros(1, d)) for d in degrees]
         second = [sp.zeros(1, d).col_join(sp.eye(d)) for d in degrees]
-        return (sp.diag(*first, *[sp.eye(1) for t in roots]),
-                sp.diag(*second, *[t*sp.eye(1) for t in roots]))
+        for root, size in torsion:
+            first.append(sp.eye(size))
+            second.append(sp.Matrix(size, size, lambda i, j: root*int(i == j) + int(j == i+1)))
+        return sp.diag(*first), sp.diag(*second)
 
-    expected = set()
-    ranks = []
-    for count in range(3):
-        k = (0,)*(count+1) + (1,)*(3-count)
-        l = (2-count, 3-count)
-        expected.add((((1, 1, 1),)*count, (), k, l))
-        source = pencil(k, list(range(count)))
-        target = pencil(l, [t for t in range(count) for repeat in range(2)])
+    def reduced_tangents(source, target):
         constraints = sp.BlockMatrix([
             [sp.kronecker_product(p.T, sp.eye(7)), -sp.kronecker_product(sp.eye(3), q)]
             for p, q in zip(source, target)
         ]).as_explicit()
         basis = constraints.nullspace()
-        tangent = sp.zeros(126, 157)
-        rng = Random(81)
-        for arrow in range(3):
-            vector = sum((rng.randrange(-3, 4)*b for b in basis), sp.zeros(64, 1))
-            assert all(coefficient.is_Integer for coefficient in vector)
-            beta = sp.Matrix(7, 7, list(vector[:49])).T
-            first = sp.Matrix(3, 5, list(vector[49:])).T
-            for index in range(2):
-                row = 21*(2*arrow+index)
-                col = 56*index
-                tangent[row:row+21, col:col+21] = sp.kronecker_product(sp.eye(3), beta)
-                tangent[row:row+21, col+21:col+56] = -sp.kronecker_product(first.T, sp.eye(7))
-                tangent[row:row+21, 112+15*arrow:127+15*arrow] = -sp.kronecker_product(sp.eye(3), target[index])
-        tangent_rank = DomainMatrix.from_Matrix(tangent).convert_to(sp.GF(101)).rank()
-        assert tangent_rank == 120
-        ranks.append(tangent_rank)
+        fixed_columns = sp.Matrix.vstack(*(sp.kronecker_product(sp.eye(3), q) for q in target))
+        projection = sp.Matrix.hstack(*fixed_columns.T.nullspace()).T
+        assert projection.shape == (27, 42)
+
+        for seed in (81, 82):
+            rng = Random(seed)
+            blocks = []
+            for _ in range(3):
+                vector = sum((rng.randrange(-3, 4)*b for b in basis), sp.zeros(64, 1))
+                beta = sp.Matrix(7, 7, list(vector[:49])).T
+                first = sp.Matrix(3, 5, list(vector[49:])).T
+                block = sp.kronecker_product(sp.eye(3), beta).row_join(
+                    -sp.kronecker_product(first.T, sp.eye(7))
+                )
+                blocks.append(projection * sp.diag(block, block))
+            tangent = sp.Matrix.vstack(*blocks)
+            assert all(coefficient.is_Integer for coefficient in tangent)
+            yield np.array(tangent, dtype=np.int64)
+
+    prime = 101
+
+    def modular_elimination(matrix):
+        work = matrix.copy() % prime
+        rows = list(range(work.shape[0]))
+        columns = []
+        determinant = 1
+        for column in range(work.shape[1]):
+            row = len(columns)
+            candidates = np.flatnonzero(work[row:, column])
+            if not len(candidates):
+                continue
+            pivot_row = row + candidates[0]
+            if pivot_row != row:
+                work[[row, pivot_row]] = work[[pivot_row, row]]
+                rows[row], rows[pivot_row] = rows[pivot_row], rows[row]
+                determinant = -determinant
+            pivot = int(work[row, column])
+            determinant = determinant * pivot % prime
+            work[row] = work[row] * pow(pivot, -1, prime) % prime
+            work[row+1:] = (work[row+1:] - work[row+1:, column, None]*work[row]) % prime
+            columns.append(column)
+            if len(columns) == work.shape[0]:
+                break
+        return rows[:len(columns)], columns, determinant
+
+    parameter = sp.Symbol("t")
+    # A 75-minor of a linear pencil has degree at most 75.
+    factors = [sp.Poly(parameter-i, parameter, modulus=prime) for i in range(75)]
+
+    def minor_polynomial(constant, linear):
+        values = []
+        for i in range(76):
+            _, pivots, determinant = modular_elimination(constant + i*linear)
+            values.append(determinant if len(pivots) == 75 else 0)
+        result = sp.Poly(0, parameter, modulus=prime)
+        falling = sp.Poly(1, parameter, modulus=prime)
+        inverse_factorial = 1
+        for i in range(76):
+            result += values[0]*inverse_factorial*falling
+            if i < 75:
+                falling *= factors[i]
+                inverse_factorial = inverse_factorial * pow(i+1, -1, prime) % prime
+                values = [(b-a) % prime for a, b in zip(values, values[1:])]
+        return result
+
+    expected = set()
+    ranks = []
+    gcd_degrees = []
+    for count in range(3):
+        k = (0,)*(count+1) + (1,)*(3-count)
+        l = (2-count, 3-count)
+        expected.add((178, ((1, 1, 1),)*count, (), k, l))
+        source = pencil(k, [(root, 1) for root in range(count)])
+        target = pencil(l, [(root, 1) for root in range(count) for _ in range(2)])
+        constant, linear = reduced_tangents(source, target)
+        assert len(modular_elimination(constant)[1]) == len(modular_elimination(linear)[1]) == 75
+        ranks.append(120)
+        gcd = sp.Poly(0, parameter, modulus=prime)
+        for i in range(2):
+            row_order = np.random.default_rng(i).permutation(81)
+            column_order = np.random.default_rng(i+10).permutation(112)
+            rows, columns, _ = modular_elimination((constant+i*linear)[np.ix_(row_order, column_order)])
+            assert len(columns) == 75
+            selection = np.ix_(row_order[rows], column_order[columns])
+            gcd = gcd.gcd(minor_polynomial(constant[selection], linear[selection]))
+        assert gcd.degree() == 0
+        gcd_degrees.append(gcd.degree())
+
+    k, l = (0, 0, 0, 1), (0, 1)
+    expected.add((177, ((2, 2, 2),), (), k, l))
+    constant = next(reduced_tangents(pencil(k, [(0, 2)]), pencil(l, [(0, 2), (0, 2)])))
+    assert len(modular_elimination(constant)[1]) == 75
+    ranks.append(120)
     assert maximal == expected
-    return ranks
+    return {"ranks": ranks, "affine_minor_gcd_degrees": gcd_degrees}
 
 
 def check_positive_two_three_flag_tangents():
