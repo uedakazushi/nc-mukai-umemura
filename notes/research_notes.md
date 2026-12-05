@@ -1,6 +1,6 @@
 # 主題別研究ノート
 
-2026-12-05 / v0.5
+2026-12-05 / v0.6
 
 研究の再開は [現行方針](../00_research_plan.md) と [AGENTS.md](../AGENTS.md) から行う。本書は現在有効な知識を整理し、主稿の証明を全文重複しない。
 
@@ -28,13 +28,15 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 全 AS 型の有限 thread への復元 | `cls:global-bijection`、BP / ELO / HIO | 同型類上の全単射。strict 自己同型群の一致は含めない |
 | I8・最小解消・非 AS 反例 | `cla:incidence`, `cla:koszul-thread`, `cla:counterexample` | 本文に証明。有限二次 Koszul と無限 AS を区別 |
 | I8 の92次元非AS成分 | `cmp:non-as-component`、flag模型と有理数上の接空間rank38 | 本文に証明、独立点検、再現計算。全点でC-support≤4。 |
+| 固定第一関係の有限性 | `rec:schur-tangent`, `rec:finite-completions` | 末端Ext複体と接空間を同定。任意のRで有限開軌道、相対商は非分岐・準有限。N(R)は非有効な存在。 |
+| MU第一関係の全AS completion | `mug:global-uniqueness` | 同変性を仮定しない大域的一意性。SL2を強制する手証明、整数fusion225組の独立検算。 |
 | トーラス同変completionの一意性 | `tor:chart-classification`、木による正規化と六変数ideal | 指定した非消滅chart全域の分類。21-minor idealとのscheme上の一致も点検。 |
 | 可換枝の長さ4とnilradical指数3 | `sq:normal-cartan`, `sq:punctured-square-zero`, `nil:mu-index-three` | 本文に証明、独立点検。1155×1755整数行列の非零minor411 mod1009を再実行。 |
 | 古典的認識の境界 | `cnb:apolar`, `cnb:symmetric-boundary`, `cnb:node` | 自前の初等証明とQ上の検算。全AS排除とは区別。 |
 | MU の被約形式 hull | `loc:reduced-hull`、Keller / LVdB / VdB / Yekutieli / LPT | 本文に完全証明、複数AIの独立監査。9次元と2次元の二成分、full hull は非被約 |
 | 法則空間と I8 の完成局所環 | `loc:law-scheme`, `loc:transverse-a1`, `loc:incidence-scheme` | 軌道の滑らかな因子245 / 68。全域の成分分類ではない |
 | 非可換成分と可換 locus の集合としての交点 | `mod:geometric-intersection`、KPS / Polishchuk | 指定数値型では MU 軌道だけ。局所の被約交差は上の局所定理で別途決定 |
-| 第一関係の net と completion | `net:jordanian`, `cla:relative-rigidity`, `cla:symmetrizable-smooth` | Q 上の厳密計算と幾何的証明。遠方の網羅は未証明 |
+| 第一関係の net と completion | `net:jordanian`, `cla:relative-rigidity`, `cla:symmetrizable-smooth` | Q 上の厳密計算と幾何的証明。MU fiber の全AS点は別途大域的一意性で決定。Jordanian・一般netの網羅は未証明 |
 | 内在的 Serre 反標準環の Hilbert 級数 | 主稿 `hel:serre-ring` | 全次数で通常の反標準環と一致。明示的 Euler 補正模型との同型は未証明 |
 | 非零 B_t の Hochschild 剛性 | 主稿 `der:rigidity`、[コード](../scripts/compute_hochschild.py)、[証明書](../certificates/hochschild_t1_mod1009.json) | 計算機補助証明。有理数による結合律・導分性、mod1009 の二つの非零小行列式を実行確認 |
 | 非零 Cartan 微分 `d₂:V₈→V₁₂` | 主稿の混合障害の節、`der:rigidity`, `der:outer-derivation` | 重み、実際の導分の持上げ、局所化したスペクトル系列による証明。全局所変形空間は含まない |
@@ -90,6 +92,16 @@ helix の `a_τ` と有限 thread の形式変形は DDL Theorem 5.15 で同値�
 
 各有限 N までの 3RI 条件は有限 perfect complex の exactness という開条件 U_N。全条件は下降交叉 ∩U_N。Noetherian 性から下降開列の安定化は従わない。一方、既知の AS 点の Artin 変形では derived Nakayama により各反復の集中性を保つ。この形式保存性と有限型の開性を混同しない。
 
+### 逆 Serre 検査と有限 completion
+
+主稿 `rec:first-serre` の複体の項の次元は `(195,2104,4550,3864)`、最初の逆 Serre 条件は三つの階数 `(195,1909,2641)` に等しい。末端ブロック `k→End C→Hom(S,F)→Hom(K,Q)` の次元は `(1,49,98,64)`。Ext1=0 が Schur 性、Ext2=0 が固定Rの接空間と軌道方向の一致を与える。有限型 fiber の開軌道は有限個であり、一般の AS completion に適用できる。
+
+各Rの有限判定段数N(R)は有限軌道集合の下降列が安定することによる。**一度 `U_N(R)=U_{N+1}(R)` を観察しても、その後の安定は結論できない。** 段数の計算可能な上界や全R共通の段数はまだない。準有限商の存在は粗い大域モジュライの分離性を意味しない。
+
+MU 第一関係の fiber は `U1(R0)=PGL7·S_MU`。SL2の連結性が各開軌道を保ち、スカラー安定化群の中央拡大をsl2基底の修正で分裂させる。7次元Schur表現の中心parityと五型の排除によりβ=T1になる。係数零境界・別指標・非同変という場合分けは、この AS fiber の分類には不要となった。第二関係だけを変えて新しい AS 点を得ることはできない。
+
+次の具体的な候補は、非零Jordanian第一関係の連結安定化群から同様に作用を持ち上げる方法である。非簡約群では完全可約性や上の五型分類を流用できない。一般Rでは `U1/PGL7` の像の方程式と有限fiberの同型判定が中心課題になる。
+
 ### 第一 net への射影に現れる余分な成分
 
 `κ=ΣN_b⊗β_b:R4⊗C7→A4⊗F7` のrank20条件が全completionを記述する。RがA側でconciseなら、X_R=(R*,coker(A*→R*⊗B)) は次元(4,8)の3-Kronecker表現で、completionは次元(7,7)のT_βに対するHom=Ext1=8という条件である。
@@ -133,7 +145,7 @@ MU では二重二次曲線で共通可逆 symmetrizer が一次元。非零点�
 
 fiber の接次元と PGL7 軌道の次元が48で一致するため、fiber は両点で滑らかで軌道は開。従って固定第一 net の completion は局所的に一意。48方向を除いた slice は第一 Grassmann の形式近傍へ閉埋込みになる。MU の接像32が全接空間に等しいことだけでは、すべての net が高次に completion を持つと結論できない。
 
-MU第一関係のトーラス同変completionについて、C,Fの指標をV6型とし、u1…u6 h0h1h2h4h5h6 ℓ2≠0のchartを分類した。14本の基底直線を結ぶ13辺が木なので対角基底変更で正規化できる。κの各weight blockはcorank≤1で、rank20条件のidealは八個のdeterminantのidealに等しい。そのGroebner基底は `(h,f0+12,f1+10,f3+6,f4+4,f5+2)`、従ってMU一点である。係数零のchartと異なる指標、非同変completionの分類は残る。
+MU第一関係のトーラス同変completionについて、C,Fの指標をV6型とし、u1…u6 h0h1h2h4h5h6 ℓ2≠0のchartを分類した。14本の基底直線を結ぶ13辺が木なので対角基底変更で正規化できる。κの各weight blockはcorank≤1で、rank20条件のidealは八個のdeterminantのidealに等しい。そのGroebner基底は `(h,f0+12,f1+10,f3+6,f4+4,f5+2)`、従ってMU一点である。この計算が扱わないchart外も含め、AS completionは主稿 `mug:global-uniqueness` の別証明でMU一軌道と決定した。有限incidenceの非AS点の分類とは区別する。
 
 古典的な net では、apolar二次生成の有限判定（cubic multiplication rank20）を導入した。対称化可能なS29に属してもrank-one quadricを含めばこのrankは下がる。交代netの全形式rank6という条件も、等方三様体のJacobian rank9を保証しない。明示例ではrank8、四変数二次項のHessian det−4でnodeとなる。Mukai02の非退化性はN∧V*がdecomposable 3-formを含まないという別の条件なので、用語を入れ替えない。
 

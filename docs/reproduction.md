@@ -1,6 +1,6 @@
 # 再現手順と確認範囲
 
-2026-12-05 / v0.5
+2026-12-05 / v0.6
 
 ## 1. 数学・計算の状態
 
@@ -15,6 +15,8 @@
 
 さらに、28×28のκ／3-Kronecker Homによる全completionの表示、92次元の非AS既約成分、MUのトーラス同変開chartの全分類、apolar二次生成判定と古典的境界例を統合した。相対Schouten写像の法方向微分を非零Cartan積と比較し、punctured可換枝の長さ4のsquare-zero構造と、原点のnilradicalの指数3を証明した。flag模型、scheme上のdeterminantal条件、MCの二次係数への非依存性、Nakayamaへの移行を独立に点検した。
 
+最初の逆 Serre 条件の十六ブロックの複体を構成し、末端ブロックのExt1・Ext2をSchur性と固定第一関係の相対接空間に同定した。有限開軌道・準有限非分岐商・各Rごとの有限判定段数の存在を独立監査した。MU第一関係の全AS completion の一意性は、SL2作用の持上げと五つの表現型の手証明による。別の整数fusion225組の計算も一致した。
+
 既知の復元・量子化定理そのものを本研究の新規成果として扱わない。全域の軌道の網羅、一様な有限 AS 判定、full hull の全冪零係数、Pym の切断環との有限パラメーター比較、Noether 性は確認していない。MU 点の被約形式成分の総数は二つと決定したが、全域の成分総数は未決定である。
 
 独立した複数の AI による論理点検を行ったが、人手の全体確認、査読、形式証明器による検証は未実施である。包括的な先行性確認も未完了であり、既知の構成と新規成果候補は文献比較ノートで区別する。
@@ -27,6 +29,8 @@ python3 scripts/verify_structure.py
 python3 scripts/verify_classification.py
 python3 scripts/verify_completion_obstruction.py
 python3 scripts/verify_torus_completion.py
+python3 scripts/verify_inverse_serre.py
+python3 scripts/verify_sl2_completions.py
 python3 scripts/verify_classical_net_boundaries.py
 python3 scripts/verify_cartan_nilpotence.py
 python3 scripts/compute_hochschild.py
@@ -56,6 +60,8 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | コード | 確認結果と証明への使い方 |
 | --- | --- |
 | `verify_completion_obstruction.py` | 両第一netでκの二ブロックrank8,12、C-support4。Q上の接写像rank38からI8接次元92・固定R接次元60、GL7軌道41。flag模型の次元92は本文の幾何学的証明と組み合わせる。 |
+| `verify_inverse_serre.py` | 全十六ブロックでQ上のd²=0を確認。MU/Jordanianはmod1009の階数下界と複体の上界の一致からExt次元(0,0,0,1223)。既存の非AS completionはQ上の消去で(0,162,941,2002)。一般の全反復の検査ではない。 |
+| `verify_sl2_completions.py` | 7次元SL2表現15種の225組にEuler指標のSchur必要条件を課すと(V6,V6)だけ。整数算術のみ。本文の手証明を独立に検算。 |
 | `verify_torus_completion.py` | 正規化の13辺が木であること、定数のcorank-bound minors、八determinantのidealがMU一点のmaximal idealになることをQ上で確認。任意のトーラス型は扱わない。 |
 | `verify_classical_net_boundaries.py` | 対称例のsymmetrizer次元1、apolar cubic rank19。交代例の六例外点でrank6、Jacobian rank8、Hessian det−4をQ上で確認。全非零parameterのrank6は四つのminorと本文の有限ケース分けによる。 |
 | `verify_cartan_nilpotence.py` | 1155×1755整数Cartan行列のrank1155 mod1009、選んだminorの独立determinant再計算411。標数零の全射性と本文のNakayamaからN³=0。N²≠0は225−117の証明による。 |
@@ -84,7 +90,7 @@ latexmk papers/nc-mukai-umemura.tex
 
 出力は `build/nc-mukai-umemura.pdf` と `build/nc-mukai-umemura.synctex.gz`。主原稿の位置は `papers/`、分割原稿は `papers/sections/`、参照は主原稿から相対指定する。VS Code ではリポジトリ全体を開き、LaTeX Workshop のレシピを使う。program magic comment によるレシピの迂回はしない。
 
-**現行版の組版確認：** v0.5 を実際の repo の `.latexmkrc` で LuaLaTeX・latexmk により組版し、66頁のPDFとSyncTeXの生成、exit 0 を確認した。最終ログに未解決引用・参照、欠字、overfull / underfull box、LaTeX warning はない。全66頁を一覧画像で点検し、追加した同変分類と冪零性の証明の主要頁を拡大して、余白・数式・表・行列を確認した。実行環境の不完全な TeX 配布に不足していた標準パッケージと format は repo 外で補った。SyncTeX の主入力は repo 内の主原稿を指す。LuaTeX-ja の array patch の互換性通知は残るが、表・行列は正常に表示されている。VS Code の設定とレシピ相当コマンドは確認済み、UI の操作は未実施。
+**組版確認の状態：** v0.5では66頁のPDFとSyncTeXをLuaLaTeX・latexmkで生成し、全頁を確認済み。v0.6の追加節の組版は現在の編集内容に対して再実行する。現行稿の検証完了とはまだ記さない。VS Codeの設定とレシピ相当コマンドは確認済み、UIの操作は未実施。
 
 ## 3. 保存と再開可能性
 

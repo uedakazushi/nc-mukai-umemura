@@ -1,0 +1,230 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{逆 Serre 検査と固定第一関係の有限分類}
+\label{rec:section}
+
+\subsection{最初の逆 Serre 検査}
+
+$\mathcal I_8$ の有限 thread を $\Lambda$ と書く．
+本節では右加群の規約を用い，
+$P_t=e_t\Lambda$，$I_s=D(\Lambda e_s)$ とする．
+左右の規約は $D$ によって交換できるので，以下の全 Ext の消滅条件は
+左加群で定義した第\ref{cls:section}節の条件とも一致する．
+単に tensor の支持次元を検査するだけでなく，
+逆 Serre 関手の最初の反復に対する障害を実際の行列にする．
+
+$L_i^{(0)}=\kk$，$L_i^{(1)}=A_i$ $(A_0,A_1,A_2)=(A,B,C)$，
+$L_0^{(2)}=R$，$L_1^{(2)}=S$，$L_0^{(3)}=K$ と置く．
+これらは長さ $n$ の経路空間の部分空間であり，
+最初または最後の矢印を分離する包含
+\[
+ L_i^{(n+1)}\longrightarrow A_i\otimes L_{i+1}^{(n)},\qquad
+ L_i^{(n+1)}\longrightarrow L_i^{(n)}\otimes A_{i+n}
+\]
+を持つ．添字はこの有限 thread の範囲だけを動く．
+
+\begin{proposition}\label{rec:first-serre}
+$\operatorname{Ext}^q_\Lambda(D\Lambda,\Lambda)$ は，
+次の四項の複体のコホモロジーで計算できる．
+\begin{equation}\label{rec:complex}
+ \kk^{195}\xrightarrow{d^0}\kk^{2104}
+ \xrightarrow{d^1}\kk^{4550}\xrightarrow{d^2}\kk^{3864}.
+\end{equation}
+これは $0\le s,t\le3$ に対する十六個の複体の直和であり，その項は
+\[
+ C^n_{s,t}
+ =\bigoplus_{i=0}^{3-n}
+ \operatorname{Hom}_{\kk}
+ \bigl(D(e_i\Lambda e_s)\otimes L_i^{(n)},\ e_t\Lambda e_{i+n}\bigr).
+\]
+微分は $\Lambda$ の積と上の二つの包含だけで定まる．
+最初の $3$RI 条件
+$S_\Lambda^{-1}[3](\Lambda)\in\mathrm{mod}\text{-}\Lambda$
+は，厳密に
+\begin{equation}\label{rec:rank-test}
+ (\rank d^0,\rank d^1,\rank d^2)=(195,1909,2641)
+\end{equation}
+と同値である．成立するとき
+$\dim\operatorname{Ext}^3_\Lambda(D\Lambda,\Lambda)=1223$ である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{cla:koszul-thread} により $\Lambda$ は Koszul である．
+半単純代数 $\kk^4$ は分離的なので，Koszul 両側加群複体は
+$\Lambda$ の射影両側加群解消になる
+\cite[Theorem 2.7]{GrantIyama20}．
+これに $I_s$ を左から tensor すると，
+\[
+ \bigoplus_i D(e_i\Lambda e_s)\otimes L_i^{(n)}\otimes e_{i+n}\Lambda
+\]
+を第 $n$ 項とする右射影解消を得る．両側解消は左射影加群の
+解消として split exact なので，この tensor は exactness を保つ．
+これに $\operatorname{Hom}_\Lambda(-,P_t)$ を施せば表示を得る．
+
+微分の符号も明記する．$\omega\in L_i^{(n+1)}$ を左端と右端でそれぞれ
+$\sum x\otimes\omega'$，$\sum\omega''\otimes y$ と分解すると，
+$f\in C^n_{s,t}$ に対し
+\[
+ (d^nf)(m\otimes\omega)
+ =\sum f(mx\otimes\omega')
+  +(-1)^{n+1}\sum f(m\otimes\omega'')y.
+\]
+ここで $m\in I_s e_i$ とし，存在しない頂点成分は零と読む．
+
+各項の次元は
+\[
+ \dim C^n_{s,t}
+ =\sum_{i=0}^{3-n}G_{is}\,\dim L_i^{(n)}\,G_{t,i+n}
+\]
+である．これを $s,t$ について加えると式\eqref{rec:complex}となる．
+$S_\Lambda^{-1}[3](\Lambda)=
+\operatorname{RHom}_\Lambda(D\Lambda,\Lambda)[3]$ なので，
+次数零への集中は $q=0,1,2$ の Ext の消滅と同値である．
+複体の関係 $d^{q+1}d^q=0$ より，この消滅は順に
+$195$，$2104-195$，$4550-(2104-195)$ という階数条件になる．
+最後の余核次元は $3864-2641=1223$ である．
+\end{proof}
+
+再現コード \path{scripts/verify_inverse_serre.py} は，
+第一・第二の積の全射を入力とし，関係核，三次 overlap，商，
+すべての合成を有理数上で再構成する．
+十六ブロックに分けるので巨大な直和行列を保存する必要はない．
+各ブロックで $d^2=0$ を有理数上で確認し，
+階数も厳密消去，または有限体の階数下界と複体の階数上界の一致によって
+標数零で確定する．
+この検査は $U_1$ を具体化したものであり，
+すべての逆 Serre 反復に対する消滅の代用とはしない．
+
+\subsection{Schur 性と completion の接空間}
+
+$p:\mathcal I_8\to\operatorname{Gr}(4,A\otimes B)$ を第一関係を忘れない射影とし，
+$Y_R=p^{-1}(R)$ と書く．$U_N$ は
+Proposition~\ref{cls:open-approximations} の開集合を
+$\mathcal I_8$ へ引き戻したものとする．
+特に $U_1$ は Proposition~\ref{rec:first-serre} の階数条件で定まる．
+$F=(B\otimes C)/S$，$Q=(A\otimes B\otimes C)/(R\otimes C+A\otimes S)$，
+$\beta:B\otimes C\twoheadrightarrow F$ と置く．
+$T_\beta=(C,F;(\beta_b)_{b=0}^2)$ は
+Proposition~\ref{cmp:kronecker} の三本矢印 Kronecker 表現である．
+
+\begin{proposition}[Schur 性と相対接空間]\label{rec:schur-tangent}
+任意の $(R,S)\in\mathcal I_8$ で，$I_3$ から $P_3$ への Ext 複体は
+\begin{equation}\label{rec:small-complex}
+ \kk\longrightarrow\End(C)\longrightarrow\Hom(S,F)
+       \longrightarrow\Hom(K,Q)
+\end{equation}
+となり，その項の次元は $(1,49,98,64)$ である．さらに
+\begin{align*}
+ \Ext^1_\Lambda(I_3,P_3)
+   &\simeq\End_{\mathrm{Kr}_3}(T_\beta)/\kk,\\
+ \Ext^2_\Lambda(I_3,P_3)
+   &\simeq T_SY_R\big/T_S\bigl(\PGL(C)\cdot S\bigr).
+\end{align*}
+従って $U_1$ 上では $T_\beta$ は Schur 表現であり，
+$\PGL(C)$ の作用は自由である．各 $S\in U_1\cap Y_R$ において
+$Y_R$ は滑らかで次元 $48$，その $\PGL(C)$ 軌道は $Y_R$ の開集合である．
+\end{proposition}
+\begin{proof}
+式\eqref{rec:complex}の $s=t=3$ ブロックだけを取る．
+$e_3\Lambda e_j$ は $j=3$ のときだけ非零なので，
+各 cochain 次数で末端が頂点 $3$ の経路だけが残り，
+式\eqref{rec:small-complex}を得る．最初の微分はスカラー恒等写像である．
+次の二つの微分は，符号を除いて
+\[
+ g\longmapsto\beta(1_B\otimes g)|_S,
+ \qquad
+ v\longmapsto q_{AF}(1_A\otimes v)\kappa_S
+\]
+である．ここで $\kappa_S:K\hookrightarrow A\otimes S$，
+$q_{AF}:A\otimes F\twoheadrightarrow Q$ は自然な写像である．
+第一の写像は $\operatorname{GL}(C)$ の軌道写像の微分である．
+その核の元 $g$ に対しては，$\beta$ が全射なので一意に $h\in\End(F)$ が存在して
+$h\beta=\beta(1_B\otimes g)$ となる．従ってこの核は
+$\End_{\mathrm{Kr}_3}(T_\beta)$ と同型である．
+第二の写像は式\eqref{cla:tangent-map}で第一関係の変位を零にした写像であり，
+その核は exact-rank incidence fiber $Y_R$ の Zariski 接空間である．
+これで二つの Ext の表示を得る．
+
+$U_1$ 上ではこれらの Ext が零なので，三つの微分の階数は $(1,48,50)$ である．
+特に $\End_{\mathrm{Kr}_3}(T_\beta)=\kk$ である．
+$\operatorname{GL}(C)$ における $S$ の安定化群は，
+上で記述した線型核の可逆元なのでスカラー群に等しい．
+これは Lie 代数だけの主張ではない．族の上でも核は
+恒等写像が生成する rank $1$ の部分束であり，$\PGL(C)$ のスキーム論的安定化群は自明である．
+軌道の次元と $T_SY_R$ の次元はいずれも $48$ である．
+局所次元は軌道次元以上かつ接空間次元以下なので $48$ となり，$Y_R$ は $S$ で滑らかである．
+軌道は局所閉で同じ次元を持つため，その各点の近傍で開である．
+従って軌道全体が $Y_R$ の開集合となる．
+\end{proof}
+
+\begin{theorem}[固定第一関係の有限性]\label{rec:finite-completions}
+任意の $R\in\operatorname{Gr}(4,A\otimes B)$ に対し，
+$U_1\cap Y_R$ は有限個の $\PGL(C)$ 軌道の非交和である．
+各軌道は滑らかで次元 $48$，安定化群は自明である．
+特に第一関係 $R$ を固定した Faenzi 型 AS-regular completion の
+同型類は有限個である．さらに次が成立する．
+\begin{enumerate}
+ \item 有限型の代数空間 $\mathcal Q_1=U_1/\PGL(C)$ が存在し，
+ 自然な射 $\mathcal Q_1\to\operatorname{Gr}(4,A\otimes B)$ は非分岐かつ準有限である．
+ \item 各 $R$ に対して有限の整数 $N(R)$ が存在し，この fiber 内では
+ $U_{N(R)}\cap Y_R=\mathcal I_8^{\mathrm{3RI}}\cap Y_R$ となる．
+ これは有限判定段数の存在であり，その計算可能な上界や $R$ に依存しない一様な上界ではない．
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+前命題により各軌道は $Y_R$ の開集合である．
+$Y_R$ は有限型なので既約成分は有限個である．異なる二つの開軌道が
+同じ既約成分に稠密ならば交わることになるため，各軌道には異なる既約成分が対応する．
+よって軌道数は有限である．AS completion はすべて $U_1$ に属するので，その有限性も従う．
+
+群作用は自由で，$\PGL(C)$ は滑らかな有限型群である．
+従って fppf 商は代数空間で，$U_1\to\mathcal Q_1$ は torsor である
+\cite[Tag 06PH]{StacksProject}．有限型性はこの被覆から降下する．
+前命題の相対接空間の表示により，$\mathcal Q_1$ の第一関係空間に対する
+相対接空間はすべて零である．従って相対微分層も零となり，有限型性と合わせて
+非分岐性を得る\cite[Tag 04GA]{StacksProject}．
+非分岐射は局所準有限なので，ここでは準有限である
+\cite[Tag 03ZG]{StacksProject}．
+
+最後に $U_N\cap Y_R$ は $U_1\cap Y_R$ の有限個の軌道の部分集合であり，
+$N$ に関して減少する．この有限集合の減少列はある $N(R)$ で安定する．
+その交叉は Proposition~\ref{cls:open-approximations} により $3$RI locus である．
+\end{proof}
+
+この結果は商の分離性や有限射であることを含まない．
+また一般の第一関係における $U_1$ の全点が AS であるとも主張しない．
+分類は，第一関係空間上の準有限な候補空間を求め，その有限の fiber の中で
+すべての逆 Serre 反復を満たす軌道を識別する問題へ進む．
+
+\subsection{表現有限の場合の数値的排除}
+
+次の帰結は本数値型の全域で成立する．
+\begin{proposition}\label{rec:no-representation-finite}
+Euler 行列が $G$ である ordered 四頂点代数は，
+$3$-representation-finite ではない．
+従って，この型で $3$-hereditary 性が分かれば，
+$3$-representation-infinite 性も従う．
+\end{proposition}
+\begin{proof}
+ここでは第\ref{cls:section}節と同じ左射影基底を用いる．
+$r=(2,3,4,1)^t$ とし，$K_0$ 上の整数値線型形式を
+$\rho([P_i])=r_i$ と定める．
+$T=S_\Lambda^{-1}[3]$ の行列 $C=-(G^t)^{-1}G$ に対して，
+直接計算により $r^tC=r^t$ である．従って
+\[
+ \rho(T^mP_i)=r_i>0\qquad(m\in\mathbb Z).
+\]
+一方，非分解入射加群は $I_j=S_\Lambda P_j$ であり，
+$[S_\Lambda]=-C^{-1}$ だから $\rho(I_j)=-r_j<0$ である．
+従って $T^mP_i$ が入射加群になることはない．
+
+$3$-representation-finite な代数では，各非分解射影の
+$\nu_3^{-1}$ 軌道は非分解入射に到達する．これは
+\cite[Proposition 4.6(a)]{GrantIyama20} に記された
+preprojective と preinjective の一致による標準的性質である．
+上の符号の相違に反するため，本型は $3$-representation-finite ではない．
+矢印空間の次元がすべて正なので代数は ring-indecomposable であり，
+$3$-hereditary の場合の二分法
+\cite[Theorem 3.4]{HIO14} から後半が従う．
+\end{proof}
+
+この命題は $3$-hereditary 性自体の有限認識を与えない．
+その仮定を確認する段階は，分類問題の未解決部分として残る．

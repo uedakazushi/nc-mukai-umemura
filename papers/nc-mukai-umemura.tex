@@ -47,8 +47,8 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.5}
-\title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }大域分類への還元と Mukai--Umemura 点の局所構造}
+\newcommand{\PaperVersion}{0.6}
+\title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定第一関係の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
 
@@ -64,6 +64,10 @@ Bondal--Polishchuk の復元定理と高次表現論を用い，この分類を
 有限 thread の Koszul 性だけでは無限の AS 延長を保証しないことを示す．
 特に第一関係の Grassmann 多様体を支配する九十二次元の既約成分を構成し，
 その全点が AS 延長を持たないことを証明する．
+最初の逆 Serre 条件から completion の Schur 性と固定第一関係での局所剛性を導き，
+任意の第一関係に対する AS completion の同型類が有限個であることを示す．
+特に MU の第一関係では，開軌道から同変性を強制することで，
+同変性を仮定しないすべての AS completion を MU の一同型類に分類する．
 Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を組み合わせ，
 被約形式 hull が滑らかな9次元の可換枝と2次元の nilpotent cone の
 原点での接合であることを示す．full hull は非被約であり，原点を除く可換枝では
@@ -73,10 +77,10 @@ Mukai--Umemura 点では変形量子化と Poisson 構造の既知の分類を�
 $(1,1,0,4)$ を厳密な有限計算で求め，その剛的な軌道閉包を非可換枝と同定する．
 第一関係の行列 net の判別曲線と対称化可能性を計算し，
 第一関係を固定した completion の局所一意性も示す．
-さらに MU 型のトーラス指標と明示的な非消滅条件を満たす completion を全域で分類する．
+MU 型トーラスの開 chart では，incidence ideal の明示的な消去も与える．
 さらに非零 Cartan 型混合障害と，Euler 補正した切断環の二十面体 $E_8$ 中心を記述する．
 一般の helix 復元・量子化定理と本数値型での具体的帰結を区別する．
-全域における AS 条件の有限認識，軌道の網羅，full hull の全係数と原点の詳細構造，
+全域における AS 条件の一様で有効な有限認識，第一関係の軌道の網羅，full hull の全係数と原点の詳細構造，
 明示的切断環と導来模型の比較は未解決である．
 \end{abstract}
 \tableofcontents
@@ -145,6 +149,12 @@ Grant--Iyama\cite[Theorem 3.13, Corollary 4.3, Theorem 4.21]{GrantIyama20}
 の高次 preprojective algebra と superpotential の記述を用いて，
 第\ref{cla:section}節で四階 tensor による認識と反例を与える．
 一般の復元定理や superpotential 定理そのものを本研究の新規成果とはしない．
+同じ文献の Koszul 両側解消\cite[Theorem 2.7]{GrantIyama20} から，
+第\ref{rec:section}節では最初の逆 Serre 条件を明示的な複体で検査する．
+末端の一ブロックを Kronecker 自己準同型と completion の接空間に同定すると，
+任意の第一関係での有限性を得る．さらに第\ref{mug:section}節では，
+この有限性と MU の $\SL_2$ 作用から，固定 MU 第一関係の全 AS completion の一意性を証明する．
+これらの本数値型における分類結果の先行性は，既知の解消定理とは別に確認を要する．
 Schreyer\cite{Schreyer01} の apolar 構成と，Mukai\cite{Mukai02Survey}，
 Bayer--Kuznetsov--Macr\`i\cite{BKMModels26} の交代 net の条件を区別し，
 第\ref{cnb:section}節で対称化可能性・二次生成性・滑らかさの境界を明示する．
@@ -194,6 +204,11 @@ $\Db(\qgr A_t)\simeq\Perf_{\mathrm l}(B_t)$ とは結論しない。
 一対一に対応する．大域次元と AS index が等しいことから Koszul 性が従う．
 分類は式\eqref{cla:incidence}の $\mathcal I_8^{\mathrm{3RI}}$ の軌道問題へ帰着するが，
 追加の無限消滅条件を有限の incidence 条件だけへ置き換えてはいない．
+\item 任意の第一関係を固定すると，最初の逆 Serre 条件を満たす completion は
+有限個の自由な $\PGL_7$ 開軌道に分かれる．その相対商は第一 Grassmann 多様体上で
+非分岐かつ準有限である．各第一関係で AS 条件を判定する有限の段数は存在するが，
+一様で計算可能な段数は未決定である．MU の第一関係に限れば候補は MU の一軌道だけであり，
+最初の逆 Serre 条件が AS 延長の必要十分条件となる．
 \item $\mathcal I_8$ には第一関係の Grassmann 多様体を支配する
 九十二次元の既約成分があり，その全点が AS 延長を持たない．
 completion 全体を $28\times28$ 行列の階数条件と Kronecker 表現の Hom で記述し，
@@ -213,8 +228,8 @@ R_{\mathrm{red}}\simeq
 判別式は一点で交点数4を持つ二つの滑らかな二次曲線になる．
 両点で第一関係を固定した completion は，残る矢印空間の基底変更を除いて
 局所的に一意である．これらは大域分類の具体的な不変量と局所認識条件を与える．
-さらに指定した MU 型トーラス指標と非消滅条件の下では，
-completion を全域で MU の一同型類に分類する．
+MU の第一関係に対する大域的一意性は第\ref{mug:section}節で同変性を仮定せず証明する．
+第\ref{tor:section}節の指定トーラス chart は，その明示的な ideal 計算を与える．
 \item $B_t$ は全 $\Aone$ 上で smooth proper であり，各ファイバーは
 geometric helix を持つ Euler 次数22の非可換 Fano minifold を与える．
 非零ファイバーでは $\dim\HH^\bullet(B_t)=(1,1,0,4)$ となる．
@@ -247,6 +262,8 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/first-net}
 \input{sections/classical-net}
 \input{sections/completion-obstruction}
+\input{sections/recognition}
+\input{sections/mu-completion}
 \input{sections/equivariant-completion}
 \input{sections/local-poisson}
 \input{sections/mixed-obstruction}
@@ -278,7 +295,10 @@ Calabi--Yau の定理を直接適用することはできない。
 最優先課題は $\mathcal I_8^{\mathrm{3RI}}$ の全軌道と全成分を求めることである．
 第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
 $3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
-有限個の段階で判定できるか，第一 net の幾何で必要十分条件を与えられるかを問う．
+第\ref{rec:section}節により，第一関係を固定すれば AS completion は有限個で，
+その fiber ごとの有限判定段数は存在する．MU の第一関係では第1段で必要十分となる．
+一般の第一関係に対する有効な上界，準有限な候補空間の像と全軌道，
+第一 net の幾何による必要十分条件が次の課題である．
 Example~\ref{cla:counterexample} は有限 thread の Koszul 性だけでは不十分なことを示す．
 MU に接続しない成分や，既知の剛的軌道以外の非可換対象を排除する証明はまだない．
 

@@ -1,0 +1,194 @@
+% !TeX root = ../nc-mukai-umemura.tex
+\section{MU の第一関係を固定した AS completion の大域的一意性}
+\label{mug:section}
+
+この節では第一関係を MU の
+$R_0\subset A\otimes B$ に固定する．$A=V_3$，$B=V_2$ とし，
+$R_0\simeq V_3$ の包含には既存の $\operatorname{SL}_2$ 同変構造を用いる．
+completion 自身の同変性や，MU 点への特殊化は仮定しない．
+$C\simeq\mathbb C^7$ を固定し，
+\[
+ \mathcal F_{R_0}=p^{-1}(R_0)\subset\operatorname{Gr}(14,B\otimes C)
+\]
+を有限 incidence の fiber とする．
+前節の最初の逆 Serre 条件を満たす開部分を
+$\mathcal U_1(R_0)\subset\mathcal F_{R_0}$ と書く．
+
+\begin{theorem}[MU 第一関係の全 completion の認識]
+\label{mug:global-uniqueness}
+$S_{\mathrm{MU}}$ を可換 MU の Faenzi thread の第二関係とする．
+このとき
+\[
+ \mathcal U_1(R_0)=\operatorname{PGL}(C)\cdot S_{\mathrm{MU}}
+\]
+である．特に，$R_0$ を固定した completion が本稿の Faenzi 型
+AS-regular $\mathbb Z$ 代数へ延長されるための必要十分条件は，
+最初の逆 Serre 条件を満たすことである．その同型類は MU の一つだけである．
+\end{theorem}
+
+証明の中心は，開軌道と Schur 性から同変性を強制することにある．
+Theorem~\ref{rec:finite-completions} と
+Proposition~\ref{rec:schur-tangent} により，
+$\mathcal U_1(R_0)$ は有限個の開 $\operatorname{PGL}(C)$ 軌道の和であり，
+各点に対応する Kronecker 表現は Schur である．
+以下でこの入力からの議論をすべて明示する．
+
+\begin{lemma}[開軌道からの同変化]\label{mug:equivariance}
+$S\in\mathcal U_1(R_0)$ と置き，
+$F=(B\otimes C)/S$，$\beta:B\otimes C\twoheadrightarrow F$ とする．
+この $C,F$ には $\beta$ を同変にする代数的
+$\operatorname{SL}_2$ 表現の構造が存在する．
+\end{lemma}
+\begin{proof}
+$G=\operatorname{SL}_2$ は $A,B$ の作用によって $R_0$ を保つので，
+\[
+ S\longmapsto (\rho_B(g)\otimes1_C)S
+\]
+により $\mathcal F_{R_0}$ に作用する．この作用は
+$\operatorname{GL}(C)$ の作用と可換で，$\mathcal U_1(R_0)$ を保つ．
+軌道写像 $G\to\mathcal U_1(R_0)$ における各開
+$\operatorname{PGL}(C)$ 軌道の逆像は開であり，その補集合も開である．
+$G$ は連結なので，像は $S$ の属する一つの軌道に含まれる．
+
+従って代数群
+\[
+ H=\{(g,c)\in G\times\operatorname{GL}(C)
+       \mid(\rho_B(g)\otimes c)S=S\}
+\]
+の射影 $H\to G$ は全射である．Schur 性により
+$\operatorname{GL}(C)$ における $S$ の安定化群はスカラー群だけなので，
+核は中心部分群 $\mathbb G_m$ である．標数零では Lie algebra の完全列
+\[
+ 0\longrightarrow\mathbb Cz\longrightarrow\mathfrak h
+       \longrightarrow\mathfrak{sl}_2\longrightarrow0,
+ \qquad z=(0,1_C)
+\]
+を得る．この列の分裂を具体的に作る．
+
+$[H,E]=2E$，$[H,F]=-2F$，$[E,F]=H$ を満たす標準基底の
+任意の lift を $e_0,f_0,h_0\in\mathfrak h$ とする．
+中心性から，ある $a,b,c\in\mathbb C$ を用いて
+\[
+ [h_0,e_0]=2e_0+az,\qquad
+ [h_0,f_0]=-2f_0+bz,\qquad
+ [e_0,f_0]=h_0+cz
+\]
+と書ける．ここで
+\[
+ e=e_0+\frac a2z,\qquad
+ f=f_0-\frac b2z,\qquad
+ h=h_0+cz
+\]
+と直すと，$[h,e]=2e$，$[h,f]=-2f$，$[e,f]=h$ が厳密に成立する．
+従って $C$ 上の有限次元 $\mathfrak{sl}_2$ 表現を得る．
+
+有限次元 $\mathfrak{sl}_2$ 表現は
+$\operatorname{Sym}^n\mathbb C^2$ $(n\ge0)$ の直和なので，
+これは真の代数的 $G$ 表現へ積分できる．
+$B\otimes C$ のこの Lie algebra 作用は $S$ を保つ．
+従って $E,F$ の冪零作用の指数写像も $S$ を保ち，
+それらの一径数部分群が $G$ を生成することから $S$ は $G$ 不変である．
+$F=(B\otimes C)/S$ に商表現を入れれば，$\beta$ は同変となる．
+\end{proof}
+
+\begin{lemma}[七次元 Schur 表現の同変分類]\label{mug:schur-sl2}
+$C,F$ を七次元の代数的 $\operatorname{SL}_2$ 表現とし，
+$\beta:V_2\otimes C\to F$ を同変な三本矢印 Kronecker 表現とする．
+その通常の自己準同型環が $\mathbb C$ ならば，
+\[
+ C\simeq F\simeq V_6,
+ \qquad\beta\in\mathbb C^*\mathsf T_1
+\]
+である．
+\end{lemma}
+\begin{proof}
+まず Schur 性から，$\beta$ は全射で，三つの成分写像に共通する核は零である．
+実際，像の補空間があれば sink の単純表現が直和因子となり，
+共通核があれば source の単純表現が直和因子となる．
+どちらも非スカラーな射影を与える．
+
+中心元 $-I\in\operatorname{SL}_2$ は $V_2$ 上で自明に作用する．
+従って $\bigl(\rho_C(-I),\rho_F(-I)\bigr)$ は Kronecker 表現の自己準同型であり，
+両者は共通のスカラー $\lambda\in\{1,-1\}$ である．
+$\lambda=-1$ なら，$C$ は奇数最高重みの既約表現だけの直和となるが，
+それらの次元はすべて偶数である．これは $\dim C=7$ に反する．
+従って $C,F$ に現れる最高重みはすべて偶数であり，可能な型は
+\begin{equation}\label{mug:five-types}
+ V_6,\quad V_4\oplus2V_0,\quad 2V_2\oplus V_0,\quad
+ V_2\oplus4V_0,\quad7V_0
+\end{equation}
+の五つに限られる．
+
+Clebsch--Gordan 則
+\[
+ V_2\otimes V_n=V_{n+2}\oplus V_n\oplus V_{n-2}\quad(n\ge2),
+ \qquad V_2\otimes V_0=V_2
+\]
+を用いる．$C=V_6$ なら，全射性により $F=V_6$ である．
+逆に $F=V_6$ への非零成分を与えられる source は $V_6$ または $V_4$ だけだが，
+$C=V_4\oplus2V_0$ では $2V_0$ が共通核となる．従ってこの場合も $C=V_6$ である．
+
+以後 $V_6$ の場合を除く．$C=V_4\oplus2V_0$ なら
+$V_2\otimes C$ は $V_0$ を含まないのに，残るすべての $F$ は $V_0$ を含むので，
+全射性に反する．$F=V_4\oplus2V_0$ なら，残るすべての $C$ の $V_0$ 成分が
+共通核になるので，やはり不可能である．同様に $C=7V_0$ は全射性に反し，
+$F=7V_0$ は source の $V_0$ 成分を共通核に含むので不可能である．
+
+従って残る候補は
+\[
+ C=mV_2\oplus nV_0,\qquad F=pV_2\oplus qV_0,
+ \quad(m,n),(p,q)\in\{(2,1),(1,4)\}
+\]
+だけである．$F$ の $V_0$ 成分への全射性から $q\le m$，
+$C$ の $V_0$ 成分上で共通核が零であることから $n\le p$ である．
+従って $C=F=2V_2\oplus V_0$ でなければならない．
+
+しかしこの型では
+\[
+ \dim\End_G(C)+\dim\End_G(F)=5+5=10,
+ \qquad\dim\Hom_G(V_2\otimes C,F)=8.
+\]
+自己準同型を定める線型写像
+\[
+ \End_G(C)\oplus\End_G(F)\longrightarrow\Hom_G(V_2\otimes C,F),
+ \qquad(x,y)\longmapsto y\beta-\beta(1\otimes x)
+\]
+の核は次元 $2$ 以上となり，Schur 性に反する．
+
+以上により $C=F=V_6$ だけが残る．
+$V_2\otimes V_6=V_8\oplus V_6\oplus V_4$ なので同変写像の空間は一次元であり，
+全射性から $\beta$ は非零な第一 transvectant $\mathsf T_1$ の定数倍となる．
+\end{proof}
+
+\begin{proof}[Theorem~\ref{mug:global-uniqueness} の証明]
+任意の $S\in\mathcal U_1(R_0)$ に Lemma~\ref{mug:equivariance} を適用する．
+得られる同変 Kronecker 表現は Proposition~\ref{rec:schur-tangent} により Schur なので，
+Lemma~\ref{mug:schur-sl2} から $C=F=V_6$，$\beta\in\mathbb C^*\mathsf T_1$ となる．
+$C,F$ の同変な基底を取り直すと，これは第\ref{der:section}節で構成した
+MU の積そのものである．$F$ 上の非零スカラーは核を変えないので，
+$S$ は $S_{\mathrm{MU}}$ の $\operatorname{PGL}(C)$ 軌道に属する．
+
+逆に MU の completion は既に geometric helix を持ち，AS 延長を持つ．
+従ってその軌道は $\mathcal U_1(R_0)$ に含まれる．
+AS 延長を持つ点が最初の逆 Serre 条件を満たすことと合わせれば，
+この fiber ではその条件が必要十分である．
+\end{proof}
+
+\begin{remark}[有限な独立検算と適用範囲]\label{mug:scope}
+Lemma~\ref{mug:schur-sl2} は上の手証明だけで成立する．
+別の検算として，七次元 $\operatorname{SL}_2$ 表現の十五種類をすべて列挙できる．
+Schur 表現に対する通常の Kronecker の Hom--Ext 複体は $G$ 同変なので，
+表現環で
+\[
+ [C^*\otimes C]+[F^*\otimes F]
+       -[V_2^*\otimes C^*\otimes F]
+ =[V_0]-[\Ext^1_{\mathrm{Kr}_3}(T_\beta,T_\beta)]
+\]
+を満たす．従って各 $V_k$ の係数は $\delta_{k0}$ 以下でなければならない．
+\path{scripts/verify_sl2_completions.py} は $15^2=225$ 組を整数の fusion 則で調べ，
+この必要条件を満たす組が $(V_6,V_6)$ だけであることを再現する．
+
+本定理は MU の第一関係を固定した fiber 全体の認識である．
+第一関係そのものが変わる全 Faenzi 型 AS-regular $\mathbb Z$ 代数の分類，
+または全 moduli の成分数の決定は含まない．
+\end{remark}

@@ -1,6 +1,6 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.5
+2026-12-05 / v0.6
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
 
@@ -233,6 +233,12 @@ Grant–Iyama, *Higher preprojective algebras, Koszul algebras, and superpotenti
 
 Faenzi04 Definition 3.2、Lemma 6.1、Remark 6.5、Corollary 6.8 は、対称 net Ψ から第一関係 ψ(A_F) を与える。MU の具体例は §8.2 / Proposition 8.3。従って可換 V22 の第一関係は対称化可能であり、本稿の明示的 MU net と整合する。既存の対称 net の幾何と、本稿で計算した非対称な Jordanian net・completion の局所一意性を区別する。
 
+### 逆 Serre 検査・商空間の標準入力
+
+Grant–Iyama20 Theorem 2.7 の Koszul 両側解消を一次本文で確認し、`Ext(DΛ,Λ)` の有限複体に使用した。Definitions 4.2、Theorem 4.5、Proposition 4.6 の n-hereditary 二分法と表現有限軌道の性質も確認した。本数値型の固定第一関係の有限性・MU completion の大域的一意性は、この解消と具体的な次元 `(1,49,98,64)` による帰結として区別する。
+
+The Stacks project の [Tag 06PH](https://stacks.math.columbia.edu/tag/06PH)（自由な平坦・局所有限表示群作用の fppf 商と torsor）、[Tag 04GA](https://stacks.math.columbia.edu/tag/04GA)（有限型かつ相対微分零と非分岐性）、[Tag 03ZG](https://stacks.math.columbia.edu/tag/03ZG)（非分岐射の局所準有限性）を2026-12-05に一次本文で確認した。商 `U1/PGL7` の存在・非分岐性に使う。MU の同変性強制は商空間の存在に依存せず、開軌道と具体的な Lie algebra の分裂で証明した。
+
 ### 全結合変形と Poisson pair
 
 | 一次資料 | 確認した箇所と適用 |
@@ -325,7 +331,8 @@ DOI: https://doi.org/10.1017/S0010437X26102917
 | 非零 $B_t$ の Hochschild 次元 $(1,1,0,4)$ | [導来節](../papers/sections/derived.tex)に証明と有限計算の根拠。実行範囲は再現資料を参照 | 本書で独立に階数計算を実行したとはしない。先行性は未確認 |
 | MU の被約形式 hull の二成分と A1 横断特異点 | [局所Poisson節](../papers/sections/local-poisson.tex)に変形 functor 比較・代数的 slice・LPT に基づく証明 | full hull の全係数・原点の詳細、大域分類、先行性は未確定。指数3は別節で決定 |
 | 92次元の全点非AS成分・Kronecker表示 | [completion節](../papers/sections/completion-obstruction.tex)にflag構成・接空間計算・排除の証明 | この成分はASモジュライの追加成分ではない。先行性未確認 |
-| トーラス同変completionの部分分類 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | 境界・異なる指標・非同変な全completionは未分類 |
+| 固定第一関係の有限性・MU fiberの全AS分類 | [逆Serre節](../papers/sections/recognition.tex)と[MU completion節](../papers/sections/mu-completion.tex)。有限開軌道から同変性を強制しMU一軌道を証明 | 一般Rの全軌道・一様な有限判定は未解決。具体的分類定理の先行性未確認 |
+| トーラス同変chartの明示計算 | [同変completion節](../papers/sections/equivariant-completion.tex)の指定開chartはMU一点 | AS fiber全体は上の大域的一意性で決定。incidenceの非AS点とは区別 |
 | 相対Schouten微分・nilradical指数3 | [Schouten節](../papers/sections/schouten.tex)にd2比較・Cartan行列・Nakayamaの証明 | full idealの全係数、原点の詳細、先行性は未確定 |
 | 古典的netの境界 | [古典的net節](../papers/sections/classical-net.tex)にapolar補題と二つの反例 | 初等的整理の新規性は主張しない。全AS排除には用いない |
 | 全 AS 型の四頂点3RIへの復元 | [分類節](../papers/sections/classification.tex)に正逆構成 | BP/ELO/HIO の一般定理の適用。有限認識・全軌道は未解決 |
