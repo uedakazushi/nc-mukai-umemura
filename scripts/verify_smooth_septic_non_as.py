@@ -1182,7 +1182,11 @@ def check_three_five_quotient_first_row():
          [[-1,0,0,0, 0,1,0,0, 0,0,0,0], [t,0,1,0, 0,0,0,1, 1,0,0,0]],
          [[0,0,0,1,0], [0,0,0,0,1]], sp.diag(a,-2*a)),
     )
-    for dual, directions, kernel_rows, cokernel_rows, expected in cases:
+    p = sp.Matrix(2, 4, sp.symbols("p:8"))
+    q = sp.Matrix(2, 4, sp.symbols("q:8"))
+    h0, h1, h2 = (sp.Matrix(1, 2, sp.symbols(f"h{i}_:2")) for i in range(3))
+    xi = sp.Matrix([[1, 0]])
+    for case_index, (dual, directions, kernel_rows, cokernel_rows, expected) in enumerate(cases):
         arrow_p, arrow_x, arrow_y = (
             dual.T.subs(dict(zip((x,y,z), direction)), simultaneous=True)
             for direction in directions)
@@ -1196,6 +1200,20 @@ def check_three_five_quotient_first_row():
         assert (cokernel*arrow_p).applyfunc(sp.expand).is_zero_matrix
         row = (a*arrow_x+b*arrow_y)*kernel[4:8,:] + c*arrow_y*kernel[8:12,:]
         assert (cokernel*row-expected).applyfunc(sp.expand).is_zero_matrix
+        v0, v1, v2 = kernel[:4,:], kernel[4:8,:], kernel[8:12,:]
+        obstacle = (a*xi*p*v1+h0*p*v2-h2*p*v0
+                    +(b*xi-h0)*q*v1+c*xi*q*v2+h1*q*v0)
+        parameters = [*h0, *h1, *h2, b, c]
+        if case_index == 0:
+            obstacle = obstacle[:, :1].subs(c, 0)
+            parameters = [*h0, *h1, *h2]
+        else:
+            obstacle = obstacle.subs(a, 0)
+        coefficients = sp.Matrix(list(obstacle)).jacobian([*p, *q])
+        equations = sp.Matrix(list(coefficients)).jacobian(parameters)
+        assert rank(equations) == len(parameters)
+        if case_index == 1:
+            assert rank(equations.subs(k, 0)) == len(parameters)
     return len(cases)
 
 

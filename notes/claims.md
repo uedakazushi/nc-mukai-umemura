@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.58 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.59 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -155,6 +155,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 両二次核の張り(3,3)を全排除 | `sep:schur-net-evaluation-ext-bound`、`sep:both-zero-rank-four-quadratic-three-three-excluded`、`sep:both-zero-rank-four-quadratic-saturated-spans` | 外側の同時階数低下は評価拡大全射とEuler形式によりSchur性に反する。残る張りは転置を除き(3,4),(3,5),(4,4)。和が8なら部分・商の縮約階数は2u,2wで，(3,5)では指定評価の階数は部分1、商2または3。 |
 | 両二次核の張り(3,5)の商標準形 | `sep:both-zero-rank-four-quadratic-three-five-quotient` | 商の右双対核が張る二次式超平面の消滅子を階数1または2に限定し，商と階数低下直線を表示。階数2では直線上の二点，階数1では核の基点で商評価の階数2。 |
 | 両二次の張り(3,5)では第一の一次因子が部分、商評価が階数3 | `sep:both-zero-rank-four-quadratic-three-five-orientation` | 他の向きと商指定階数2では，商を固定して部分を動かせるため固定第一関係の有限性に反する。残る第一拡大行を商へ射影すると階数二型で c=0，階数一型で a=0。 |
+| 両二次核の張り(3,5)を全排除 | `sep:both-zero-rank-four-quadratic-three-five-excluded` | 評価を保つ第二拡大空間は一次元で，非分裂なら残余線形式の全消滅が必要。商の縮約核から原始性または第一拡大類の非零性に反する。残る張りは転置を除き (3,4),(4,4)。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
