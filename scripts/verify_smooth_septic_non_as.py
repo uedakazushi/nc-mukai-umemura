@@ -670,6 +670,27 @@ def check_jordan_projection_away_from_socle_line():
     return rank(projection)
 
 
+def check_long_jordan_commutator_entry():
+    """Check the obstructing entry for all relevant block and flag sizes."""
+    cases = ((3, 1), (4, 1), (5, 2))
+    checked = 0
+    for size, height in cases:
+        # Build the Jordan shift on a basis numbered from its bottom.
+        jordan = sp.eye(size)[:, :-1].col_insert(0, sp.zeros(size, 1))
+        for first_support in range(height, size):
+            image = sp.Matrix([*sp.symbols(f"u:{first_support}"),
+                               *([0]*(size-first_support))])
+            covector = sp.Matrix([[*([0]*first_support),
+                                   *sp.symbols(f"l:{size-first_support}")]])
+            for degree in range(size-first_support, size):
+                commutator = sp.zeros(size)
+                for index in range(degree):
+                    commutator += (jordan**index)*image*covector*(jordan**(degree-1-index))
+                assert commutator[0, height] == 0
+                checked += 1
+    return checked
+
+
 def main(rational=False):
     beta, n2, point, other, n4 = data()
     x, y, z = sp.symbols('x y z')
@@ -751,6 +772,7 @@ def main(rational=False):
         'fixed_tensor_symmetric_deformation_dimensions_Q': check_fixed_tensor_symmetric_deformations(),
         'index_two_operator_graph_evaluation_kernel_dimension_Q': check_index_two_operator_graph(),
         'jordan_projection_away_from_socle_line_rank_Q': check_jordan_projection_away_from_socle_line(),
+        'long_jordan_commutator_entry_checks_Q': check_long_jordan_commutator_entry(),
         'AS': False,
     }, indent=2))
 
