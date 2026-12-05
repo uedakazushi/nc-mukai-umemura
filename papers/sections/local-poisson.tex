@@ -3062,6 +3062,76 @@ Lemma~\ref{ptd:petri} の単射性は重み一でも成立するので，
 最大値は各行で $a_1$ 未満なので，いずれも単射性に反する．
 \end{proof}
 
+\begin{proposition}[第一が三直線で第二が二直線の場合の縮約]
+\label{loc:jordanian-boundary-three-lines-two-lines}
+第一判別式が相異なる三直線を持ち，第二判別式が $M^6M'$，$M'\ne M$
+である Jordanian AS 境界点を考える．第一の共通交点を $x$，
+$M'$ の双対点を $z$ とする．第一 net は $(X,I_4,D)$ と書け，
+$D$ の固有値は $0,0,a,b$（$a,b$ は相異なる非零元）である．
+同時転置を許せば，第二 net は
+\[
+ \beta_x=\operatorname{diag}(I_6,0),\qquad
+ \beta_y=\begin{pmatrix}Y&u\\0&0\end{pmatrix},\qquad
+ \beta_z=\operatorname{diag}(Z,1)
+\]
+と書ける．六次元空間 $V$ には $u$ を次数零とする非負次数分解があり，
+$Y,Z$ は次数一で，$u$ は巡回生成元である．
+$K=X\otimes I_6+I_4\otimes Y+D\otimes Z$ と置くと
+\[
+ \rank K+\rank D+
+ \rank\bigl(\ker D\longrightarrow\operatorname{coker} K,\ v\longmapsto[v\otimes u]\bigr)=20.
+\]
+特に $16\le\rank K\le20-\rank D$ である．
+$V$ の次数一部分が一次元なら，$Y=\alpha J_6$，$Z=\beta J_6$ とでき，
+$[\alpha:\beta]$ は $[0:1],[{-a}:1],[{-b}:1]$ のいずれかである．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{loc:jordanian-boundary-many-lines} の付値計算と記号を使う．
+ここだけ $D_0$ を同証明の非退化な二次 block とする．
+$t$ が非単元なら $q$ は単元であり，第二の線型因子も全二次因子も $M$ に
+特殊化する．$t,q$ が共に単元なら，第二の線型因子はやはり $M$ となるため，
+$M'\ne M$ の出現には例外二次因子が必要である．
+基準の第一因子が $c=0$ なら例外の条件は $tq=4/d$，
+$c=12$ なら $tq=4/(d+48)$ である
+（Corollary~\ref{loc:jordanian-boundary-dual-discriminants} の逆形式の恒等式）．
+もう一つの第一因子はそれぞれ $D_0+12tuu^{\mathsf T}$，
+$D_0-12tuu^{\mathsf T}$ の特殊化であり，行列式の比は
+$1+48/d$，$d/(d+48)$ となる．いずれも非零である．
+また $q$ が単元なら，二つの二次式に共通根があるとすれば
+$u^{\mathsf T}$ の零点でなければならないが，これは $D_0$ の等方点ではない．
+従って四直線となり矛盾する．
+
+ゆえに $t$ は単元，$q$ は非単元である．第二の二次因子は全て $M^2$ に
+特殊化するから，$M'$ は $[A^{-1}l]$ の特殊化である．
+その共通交点からの射影は $[D_0^{-1}u]$ の特殊化であり，
+$q$ の特殊化が零なので，両方の第一二次因子に属する．
+したがって $z$ は第一の重複直線上にある．
+単位成分は三つの pencil の根と二点 $x,z$ を固定する．
+Proposition~\ref{loc:jordanian-boundary-symmetry} の次元下界と
+四直線の場合と同じ二次元群の記述により，
+$x$ の重みが一で重み零平面が $z$ を含むトーラスが作用する．
+その平面で可逆な $y$ を選んで恒等行列にすると，$X$ は次数一，
+$D$ は次数零で，第一の根の重複度が $D$ の固有値の主張を与える．
+
+第二の行列式は $x^6z$ であるから，
+Corollary~\ref{loc:jordanian-boundary-four-lines-two-lines-second-weights}
+および Proposition~\ref{loc:jordanian-boundary-four-lines-two-lines-cyclic}
+の証明のうち，縮約階数を計算する前の重みと Schur 性の議論がそのまま適用され，
+表示を得る．$u$ による巡回性は，同命題の証明と同じく，
+$u$ が生成する部分表現が真なら，その商から一次因子 $x$ への射と
+$x$ から六次元部分への射の合成が $u$ を殺す非零自己準同型を与えることから従う．
+最後に全縮約は $\bigl(\begin{smallmatrix}K&I_4\otimes u\\0&D\end{smallmatrix}\bigr)$
+であり，まず下段への射影を取り，その核を上段で計算すれば階数式を得る．
+付加項は $0$ 以上 $\dim\ker D$ 以下である．
+$V$ の次数一部分が一次元なら，次数一の二作用は比例し，巡回性により
+長さ六の Jordan 鎖を得る．$\alpha I_4+\beta D$ が可逆なら，
+第一重みで三角な $X+t(\alpha I_4+\beta D)$ の行列式は
+非零定数倍の $t^4$ となる．従って四つの Smith 指数の和は四で，
+$\mathbb C[t]/(t^6)$ 上に落とした縮約の複素階数は二十となる．
+これは上界 $20-\rank D$ に反するので $\alpha I_4+\beta D$ は特異である．
+固有値の表示から三つの比が従う．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，
