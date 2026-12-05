@@ -4274,6 +4274,90 @@ $r=16$ なら不等式は $\dim\End(M)\ge6$ を要求し，一次因子では不
 非分裂の場合は五以下なので分裂する．
 \end{proof}
 
+\begin{proposition}[分割 $3+1+1+1+1$ における一次因子商]
+\label{loc:jordanian-boundary-sevenfold-three-factor-quotient}
+Corollary~\ref{loc:jordanian-boundary-sevenfold-extension-low-ranks} の分割
+$3+1+1+1+1$ とし，$0\to A\to T\to M\to0$ と向きを取る．
+このとき $M=N\oplus x$ で，$N$ の可逆矢印を恒等とすると残りの二矢印は
+三次元空間で $E_{01},E_{02}$ と書ける．また第一の表示 $X=[ab,D]$ において
+$a$ の支持は四である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{loc:jordanian-boundary-sevenfold-stable-constituents} の
+三次元因子 $A$ の記号を使う．その $x$ 矢印の $(L,R)$ 成分 $K$ は可逆な交代行列である．
+$(R,R)$ 成分を行 $r$，$(L,L)$ 成分を列 $c$ とすると，
+二つの冪単方程式の $(R,L)$ 成分は $pc=rp^{\mathsf T}$ を与える．
+二つの $p$ が基底なので $c=r^{\mathsf T}$ である．
+pencil の自己同型の $(R,L)$ 成分を終点で行 $u$，始点で列 $u^{\mathsf T}$ とし，
+$uK=-r$ を選ぶと，$r,c$ を同時に消せる．
+さらに $K$ のスカラーを正規化して，$A$ の三矢印を次の形に取る．
+\[
+ B_A=\begin{pmatrix}0&0&\lambda\\0&1&0\\-1&0&0\end{pmatrix},
+ \qquad
+ Y_A=\begin{pmatrix}1&0&0\\0&0&1\\0&0&0\end{pmatrix},
+ \qquad
+ Z_A=\begin{pmatrix}0&1&0\\0&0&0\\0&0&1\end{pmatrix},
+ \qquad \lambda\ne0 .
+\]
+縮約の左核を三成分 $(u_0,u_1,w)$ で書くと，
+$u_0=X^{\mathsf T}w$，$u_1=-Dw-\lambda X^{\mathsf T}u_0$，
+$[D,X^{\mathsf T}]w=0$ である．最後の式では $X^3=0$ を使った．
+この交換子の成分は符号を除いて $b_i a_j(d_i-d_j)^2$ であり，
+$b$ の支持は三以上なので，
+$\sum_j a_j d_j^k w_j=0$ ($k=0,1,2$) と同値である．
+特に $X^{\mathsf T}w=0$ であり，余核は $(0,-Dw,w)$ で記述できる．
+
+拡大 $x$ から $A$ への connecting map を
+$\Gamma:\Ext^1(x,A)\to\Hom(\ker X,\operatorname{coker}\kappa_A)$ とする．
+$x$ 矢印の拡大成分を零に取ると，残り二矢印の成分は任意の列であるから，
+$\Gamma$ の像は $w,Dw,D^2w$ に対応する線型汎函数を $\ker X$ に制限した張る空間である．
+この空間は一次元である．実際，$a$ の支持が三なら $w$ は残る一座標に支えられ，
+$b$ は四座標に支えられるので，その汎函数は $\ker X=\ker b\cap\ker(bD)$ 上で非零である．
+$a$ の支持が四なら $w$ の全成分は非零で，$w,Dw,D^2w$ は独立である．
+二つの moment 条件から $b^{\mathsf T}$ は $w,Dw$ の張る空間に属するため，
+$b^{\mathsf T},Db^{\mathsf T}$ で割れば一次元になる．
+従って $\rank\Gamma=1$，$\dim\ker\Gamma=2$ である．
+
+$M$ の一次因子の socle の次元を $t$ とする．
+$\Hom(x,T)=0$ により，拡大類が与える $\Hom(x,M)\to\Ext^1(x,A)$ は単射である．
+また全縮約階数は $11+9=20$ なので connecting map は零であり，
+この単射の像は $\ker\Gamma$ に入る．従って $t\le2$ である．
+$\ker X$ 内で $\Gamma$ のすべての値が消える直線を $K_0$ とすると，
+任意の拡大の connecting map は $K_0\otimes\operatorname{soc} M$ 上で零となる．
+そのため階数を保つ拡大空間の次元は $12-(7-t)=5+t$ 以上であり，
+Proposition~\ref{loc:jordanian-boundary-sevenfold-extension-dimension} と同じ
+軌道次元比較から $\dim\End(M)\ge5+t$ となる．
+
+$t=1$ なら双対加群は巡回である．実際，二つの冪零矢印の生成する局所代数上で
+双対の top は一次元であり，Nakayama により巡回になる．
+従って $\dim\End(M)\le4$ となり矛盾する．
+$t=2$ なら $\dim\End(M)\ge7$ なので，四次の冪零行列の中心化代数の次元から，
+pencil の全行列は平方零である（Jordan 型 $(4),(3,1)$ の中心化代数は四，六次元）．
+ある行列が階数二なら，一般の行列の像と核はともに socle に等しく，
+従って二矢印の像はともに socle に入る．
+二つの作用を商から socle への写像と見ると，一方を恒等に取れるので，
+$\End(M)$ の次元は四にもう一方の二次行列の中心化代数の次元を加えた値である．
+それが七以上ならもう一方はスカラーであり，$M$ は同型な二次元加群二つの直和となる．
+縮約階数は偶数になり矛盾する．
+従って pencil の全行列は階数一以下である．二矢印の共通核が二次元なので，
+二つの行汎函数は独立であり，階数一条件から像は同一直線である．
+平方零条件によりこの像は socle に入り，基底を選べば $M=N\oplus x$ の表示が得られる．
+この形の自己準同型の次元は七である．実際，socle を保つ行列の商から socle への
+成分は四次元任意で，socle 上の成分は共通像直線を保つ三次元の空間をなし，
+商上の成分は共通像直線への作用スカラーと同じスカラーに定まる．
+
+最後に $a$ の支持が三と仮定し，その支持の座標超平面を $U$ とする．
+$w,Dw,D^2w$ の汎函数は $U$ 上で零である．
+$N$ の縮約核は $(v_0,v_1,v_2)$ で
+$Xv_1=Xv_2=0$，$Xv_0+v_1+Dv_2=0$ を満たす．
+$U$ 内で $X$ の核は一次元，像は $\langle a,Da\rangle\subset U$ なので，
+$U$ 内の組 $(v_1,v_2)$ に最後の式の可解性を課しても条件は高々一つである．
+従って $U$ だけに支えられた縮約核の次元は少なくとも二である．
+任意の拡大の connecting map はここを殺し，さらに直和因子 $x$ で $K_0$ を殺す．
+よってその階数は高々 $7-3=4$ で，階数を保つ拡大空間は八次元以上となる．
+これは $\dim\End(M)=7$ に反するので，$a$ の支持は四である．
+\end{proof}
+
 \begin{proposition}[閉残余の一般点への条件付き還元]
 \label{loc:residual-generic-reduction}
 $Y=W_{\mathrm{in}}\cap W\subset\mathcal I_8$ とし，

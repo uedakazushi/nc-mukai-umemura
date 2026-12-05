@@ -324,3 +324,5 @@ python3 scripts/verify_ga_schur.py --scan
 四直線と七重直線の第二netで安定因子の次元二は排除。因子次元1,3,4,5,6の縮約階数は順に2,11,≥11,≥14,≥16。組成分割は6+1、5+1+1、4+1+1+1、3+1+1+1+1に限られる。主稿 `loc:jordanian-boundary-sevenfold-stable-constituents`。
 
 四直線と七重直線で非一次因子と一次因子商を固定した拡大に、末端有限性から次元不等式を得た。3+1⁴では商の縮約階数9かつEnd次元≥5、6+1では六次元因子の階数17または18。4+1³で因子階数11・商階数6なら商は分裂。主稿 `loc:jordanian-boundary-sevenfold-extension-low-ranks`。
+
+四直線と七重直線の3+1⁴では、三次元因子の縮約余核から一次因子のconnecting mapは階数一と判明。商は(E₀₁,E₀₂)の三次元加群とxの直和に限られ、三次元安定因子を部分に取った向きでaの支持三を排除。主稿 `loc:jordanian-boundary-sevenfold-three-factor-quotient`。
