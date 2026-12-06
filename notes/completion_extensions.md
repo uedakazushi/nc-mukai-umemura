@@ -1215,3 +1215,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 `sep:septic-hankel-four-point-pairing-polynomial`。長さ六の $2p+F$ への次数四形式の制限は留数和の一関係を持つ。対称準同型を二次行列多項式 $P$ として $Pq=hb+Fd$ および原点の二式で表示する。
 
 `ex:septic-hankel-ramification-first-moment-family`。中央三矢印を固定し第一モーメントを独立に動かす三変数族で，補正と分岐が同じ四次鉛筆の点を指定することを標数零で検証。
+
+### 11.228. 分岐点での四次元旗の係数表示
+
+`sep:septic-hankel-ramified-pairing-normal-form`。第二の評価方向を無限遠に置き，$Lw=e_2$ に規格化すると，旗の九列を四つの生成元で表示できる。対称準同型は三つの残る係数に対する線型系に帰着し，その行列式は $\omega_0\omega_1 f_0^2$。非零なら $V\tau$ が対称準同型を一意に定める。 系 `sep:septic-hankel-ramified-correction-residue` では、点評価が階数三となり、補正値を四根での留数和に簡約する。
