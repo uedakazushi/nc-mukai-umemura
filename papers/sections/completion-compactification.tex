@@ -22404,3 +22404,88 @@ $\mathcal K$ の二列を残す．続けて $F$ の四つの単位成分を消�
 同じ次数は，全行列式の展開で上右ブロックから
 ちょうど二成分が現れることからも分かる．
 \end{proof}
+
+\begin{proposition}[自己拡大の二層に沿う末端検査]
+\label{sep:septic-self-extension-filtered-petri}
+命題~\ref{sep:septic-self-extension-plucker} の配置で
+$0\to H\to G\to J\to0$ の類を $\eta$ とし，
+$L=\operatorname{Ext}^1(J,H)$，$E=\operatorname{Ext}^1(J,F)$ と置く．
+$K$ を $G$ の縮約連結の核，$Q_H=\operatorname{coker}\kappa_{N,H}$，
+$Q_G=\operatorname{coker}\kappa_{N,G}$ とする．
+すると $\dim L=18$，$\dim K=6$，$\dim Q_H=5$，$\dim Q_G=3$ であり，
+$0\to L\to E\to L\to0$ は完全である．
+
+$A:L\to\operatorname{Hom}(K,Q_H)$ を拡大の縮約連結を $K$ に制限した写像とし，
+$B:L\to\operatorname{Hom}(K,Q_G)$ をその商への合成とする．
+末端条件が成り立つなら $\ker A=\mathbb C\eta$ である．
+この場合，$\dim \operatorname{coker}A=13$ であり，
+持ち上げを経由する標準写像
+\[
+ D:\ker B\longrightarrow\operatorname{coker}A
+\]
+が定まる．固定 $F,J$ の拡大変位のうち末端微分で消えるものが
+すべて基底変更であるための条件は，
+$\ker A=\mathbb C\eta$ の下では
+\[
+ \dim\ker D=\dim\operatorname{End}(J)=
+ \begin{cases}
+ 4 & \text{商の係数階数が二},\\
+ 1 & \text{商の係数階数が三}
+ \end{cases}
+\]
+である．
+\end{proposition}
+\begin{proof}
+傾きから $\operatorname{Hom}(J,H)=0$ である
+（命題~\ref{sep:septic-self-extension-plucker} と同様）．
+Euler 形式から $\dim L=18$ となり，
+自己拡大の完全列を第一引数 $J$ の Ext に適用して
+$0\to L\to E\to L\to0$ を得る．
+$\rank\kappa_{N,G}=13$，$\rank\kappa_{N,H}=7$，
+$\rank\kappa_{N,J}=4$ なので $G$ の連結は階数二である．
+$F$ の連結から $G$ の連結への射は
+$\operatorname{coker}\kappa_{N,F}\to\operatorname{coker}\kappa_{N,H}$ による．
+全体 $\beta$ の連結も階数二なので，両連結の核は同じ $K$ である．
+自己拡大内部の連結が零であることと，二つの階数二の像が同型となることから，
+全体の余核 $Q$ は $0\to Q_H\to Q\to Q_G\to0$ を満たす．
+
+$L\to\operatorname{Ext}^1(G,H)$ の核は $\mathbb C\eta$ である．
+これは $\operatorname{Hom}(H,H)$ からの境界像であり，
+$G$ の安定性から $\eta\ne0$ である．
+さらに像は $\operatorname{Ext}^1(G,H)\to\operatorname{Ext}^1(H,H)$ の核であり，
+$\beta$ の拡大類 $e$ はそこに属さない（その引き戻しは非分裂）．
+$\ker\kappa_{N,G}\to\ker\kappa_{N,J}$ の像は $K$ なので，
+$L$ から引き戻した末端写像は $A$ をこの射と合成したものである．
+従って命題~\ref{sep:septic-small-flag-extension-test} の単射性により
+$\ker A=\mathbb C\eta$ となる．
+
+全体の固定拡大変位の写像を
+$\Phi:E\to\operatorname{Hom}(K,Q)$ とする．
+上左の $L$ への制限は $A$，下右の商に誘導する写像は $B$ である．
+$b\in\ker B$ を $E$ へ持ち上げると，
+$\Phi$ の値は $\operatorname{Hom}(K,Q_H)$ に入る．
+持ち上げの不定性は $\operatorname{im}A$ であるから
+この値の商類が $D(b)$ を定める．
+従って $0\to\ker A\to\ker\Phi\to\ker D\to0$ は完全である．
+
+最後に，固定 $F,J$ の拡大変位が全体の基底変更で自明なら，
+その基底変更は旗 $F$ を保つ．
+実際，固定した抽象 $F$ の内部には $H$ の包含が像旗として一意である
+（$\operatorname{Hom}(H,F)\subset\operatorname{Hom}(H,\beta)$ は一次元）．
+双対数上でも定数な $F$ のこの部分は定数である．
+固定 $\beta$ の中では抽象 $H$ から旗 $H$ が復元され
+（命題~\ref{sep:septic-small-flag-extension-test}），
+商 $G$ の中の抽象 $H$ の包含も $\operatorname{Hom}(H,G)$ が一次元なので一意である．
+その逆像として $F$ も動かない．
+$\operatorname{End}(F)$ は二次元である．すなわち自己拡大の上下の
+$H$ 上に誘導するスカラーは非分裂性により等しく，
+残る写像は商 $H$ から部分 $H$ へのスカラー倍である．
+よって拡大空間上の $\operatorname{Aut}(F)\times\operatorname{Aut}(J)$ 軌道の
+接次元は $2+\dim\operatorname{End}(J)-1$ である．
+実際その安定化群は全体の自己同型から来て，
+$\beta$ は Schur，かつ $\operatorname{Hom}(J,F)=0$ である．
+$J$ の係数階数を $r$ とすれば，その自己準同型は共通核を保ち，
+商と終点では同じスカラーなので次元は $1+3(3-r)$ となる．
+軌道の接空間は $\ker\Phi$ に含まれるから，
+完全列と $\dim\ker A=1$ を合わせると判定を得る．
+\end{proof}
