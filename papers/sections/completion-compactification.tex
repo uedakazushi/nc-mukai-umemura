@@ -14376,6 +14376,61 @@ $sJ_2\cap\langle sg,tg\rangle=\mathbb C sg$ である．
 これで点と接空間での単射性が従う．
 \end{proof}
 
+\begin{proposition}[有限旗の Hankel 核の双対性と最小自由分解]
+\label{sep:septic-hankel-kernel-resolution}
+命題~\ref{sep:septic-hankel-quadratic-kernel} の仮定を課し，
+$\beta$ とその転置の $(3,4)$ 旗がともに有限であるとする．
+固定した同じ Hankel 表示で，転置第二 net に対する二次核も一次元である．
+元の二次核とこの双対側の二次核は，それぞれの $(3,4)$ 旗を復元する．
+
+$S=\mathbb C[s,t]$ とし，元の $J_i$ と $i\ge7$ の全成分を合わせた
+$S\otimes C_0$ の次数付き部分加群を $J$ とする．
+$M=(S\otimes C_0)/J$ の Hilbert 関数は次数 $0$ から $6$ で
+\[
+ (7,14,20,20,20,14,7)
+\]
+である．最小自由分解は
+\[
+ 0\longrightarrow S(-8)^7\longrightarrow
+ S(-2)\oplus S(-3)^6\oplus S(-5)^6\oplus S(-6)
+ \longrightarrow S^7\longrightarrow M\longrightarrow0
+\]
+の形を持つ．特に $J_4=sJ_3+tJ_3$ である．
+\end{proposition}
+\begin{proof}
+$\beta$ の転置に対応して $J'_i$ を定める．
+第一 net の Hankel 行列は対称なので，同じ二変数，同じ汎関数で定義できる．
+積 $S_i\otimes S_{6-i}\to S_6$ と $\mathcal B$ の合成は
+$S_i\otimes C_0$ と $S_{6-i}\otimes F_0^*$ の双線型対を与える．
+その左核と右核はそれぞれ $J_i,J'_{6-i}$ である．
+従って商には完全対が得られる．
+
+命題~\ref{sep:septic-hankel-quadratic-kernel} により $\dim J_2=1$，
+また $\dim J_3=8$ である．
+もし $s a=t b$（$a,b\in J_3$）なら，互いに素性から $a=t g,b=s g$ と書ける．
+$sg,tg\in J_3$ は $g\in J_2$ と同値なので，
+$sJ_3\cap tJ_3=stJ_2$ である．
+従って $\dim J_4\ge\dim(sJ_3+tJ_3)=15$ で，$\dim M_4\le35-15=20$ となる．
+完全対から $\dim J'_2\ge21-20=1$ を得る．
+二次核が非零であれば，同じ Hankel 表示で命題~\ref{sep:septic-hankel-quadratic-kernel} の
+旗復元の証明を適用できる．実際，非零二次の元 $g'$ の二つの倍数は
+ともに双対縮約核に入り，そこから旗が復元され，射影二次核から旗への写像は点上単射である．
+双対側でも旗は有限なので $\dim J'_2=1$ である．
+従って $\dim M_4=20$，$\dim J_4=15$ となり，等号 $J_4=sJ_3+tJ_3$ を得る．
+
+$J_0,J_1$ はともに零である．実際，その非零元を適当なモノミアルで三次にすれば，
+係数の張りが高々二次元である非零元が $J_3$ に入るが，$(2,3)$ 旗の不存在に反する．
+双対側も同様である．以上と完全対から Hilbert 関数が従う．
+また次数 $i<6$ の非零な商の元は，$s,t$ の双方で殺されることはない．
+もし殺されれば，次数 $6-i$ の全単項式との積が零になり，$J_i$ の定義に反する．
+従って socle は次数六の七次元成分のみである．
+二変数の Koszul 複体から最小分解の第二自由項は $S(-8)^7$ となる．
+Hilbert 級数の分子を計算すると
+$7-t^2-6t^3-6t^5-t^6+7t^8$
+（二変数の一方と区別して，ここでは $t$ を次数の形式変数とする）なので，
+残りの自由項の次数と多重度が従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
