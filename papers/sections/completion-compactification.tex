@@ -22703,3 +22703,64 @@ $\delta_{F_S}$ の像の射影に等しく，階数は $r-1$ 以下である．
 これに $G$ の縮約階数十三と $J_0$ の縮約階数四を合わせると，
 最後の二つの主張が従う．
 \end{proof}
+
+\begin{proposition}[被約な退化三点における第一評価の階数]
+\label{sep:septic-common-kernel-reduced-triangle}
+命題~\ref{sep:septic-common-kernel-first-connecting} の階数一分岐を考える．
+中間三次判別 $\det R_S=0$ は $Z_H$ の台の各点で滑らかである．
+さらに $Z_H$ が被約なら，その三点での第一評価の階数は
+順序を除いて $(3,3,3)$ または $(2,3,3)$ である．
+階数二となる点があれば，その対辺は中間三次判別の直線成分である．
+特に中間三次判別が既約なら，三点での第一評価は全て階数三で，
+それらの核直線は第一始点の同じ二平面を張る．
+\end{proposition}
+\begin{proof}
+$\xi\in V_S$ により，命題~\ref{sep:septic-self-extension-simple-contact} の
+局所表示を使う．$Z_H$ の台の点で，元の旗の残る一列を $(b,c)^{\mathsf T}$，
+$R_S$ の追加列の残りを $(v_1,v_2)^{\mathsf T}$ とすると，
+$\det R_S$ は単元倍を除いて $bv_2-cv_1$ である．
+自己拡大の極大小行列式はこの元の単元倍と
+$(b,c)^2$ の元で生成される
+（命題~\ref{sep:septic-self-extension-double-divisor}）．
+$\det\beta$ はこれらの生成元の線型結合で，滑らかさから一次微分は零でない．
+従って $d(bv_2-cv_1)$ も零でなく，三次判別はそこで滑らかである．
+
+被約な場合は三点を座標点に取る．
+三点は非共線で，そのイデアルの Hilbert--Burch 行列は
+定数の基底変更によって
+\[
+ H(x,y,z)=\begin{pmatrix}x&0\\0&y\\z&z\end{pmatrix}
+\]
+と書ける．実際，極大小行列式は $xy,xz,yz$ を張り，
+これらの最小一次関係行列は上の行列で与えられる．
+$R_S=[H\ \ w]$，$w=(w_1,w_2,w_3)^{\mathsf T}$ とし，
+三座標点での第一評価を $N_1,N_2,N_3$ とする．
+$Q_H=\operatorname{coker}\kappa_{N,H}$ から
+$\bigoplus_i\operatorname{coker}N_i$ への各行の射影は，
+$H$ の三行の形により定義される．
+$R_S$ の縮約連結をこれらに合成した各成分は
+\[
+ v\longmapsto [N(w_i)v]\quad\text{in }\operatorname{coker}N_i
+\]
+である．ここで $N(w_i)$ は $w_i$ の係数を用いた第一評価である．
+$\rank\kappa_{N,R_S}=8$，$\rank\kappa_{N,H}=7$ で
+$S$ の縮約が零なので，この連結は階数一である．
+
+もし $N_i$ の階数が二で $w_i$ が対応する座標一次式と独立なら，
+$\operatorname{im} N_i+\operatorname{im}N(w_i)$ は全終点を張る．
+実際，共通左核があればその直線の転置第一 net での全矢印像は
+高々一次元であり，安定性に反する．
+従って上の合成は二次元余核への全射となり矛盾する．
+ゆえに $w_i$ は対応する座標一次式に比例し，
+$R_S$ のその行全体がこの一次式で割れるので，対辺が直線成分となる．
+二つの対辺が直線成分ならその交点である退化三点の一つで
+三次判別が特異となる．従って階数二は高々一つである．
+
+各 $N_i$ は階数二以上である
+（命題~\ref{sep:stable-four-low-rank}）．
+一方，階数二の核テンソルを $(r_1,r_2)\in R\oplus R$ と書けば，
+$r_1,r_2$ は独立で，
+$N_1r_1=N_2r_2=N_3(r_1+r_2)=0$ である．
+従ってどの $N_i$ も可逆ではない．三つとも階数三の場合，
+各核直線は $r_1,r_2,r_1+r_2$ の張る直線なので主張を得る．
+\end{proof}
