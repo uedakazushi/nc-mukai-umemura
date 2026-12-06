@@ -15657,7 +15657,7 @@ $\ker D_1$ に送る．右下固定の包含条件によってこの差は双線
 このとき方程式は $ab=1$ なので，解は単元の逆同士の対であり，一つの軌道をなす．
 \end{proof}
 
-\begin{proposition}[二次元自己準同型を持つ右下ブロックの形]
+\begin{proposition}[二次元自己準同型を持つ右下ブロックの形式的な候補]
 \label{sep:septic-hankel-bottom-end-two-normal-form}
 階数対 $(9,9)$ の配置で $\dim\operatorname{End}(Q)=2$ とする．
 右下 net $Q$ は次の二型のいずれかに属する．
@@ -15761,6 +15761,53 @@ $\ker D\to\operatorname{coker}A$ となり，表示の階数公式を得る．
 第一 net は対称なので，$A,D$ の核直線をそれぞれ $\mathbb C u,\mathbb C v$ とすれば
 $u^{\mathsf T}Bv=0$ となる．$u^{\mathsf T}Av=u^{\mathsf T}Dv=0$ と
 $m,h,n$ の独立性を合わせれば主張を得る．
+\end{proof}
+
+\begin{proposition}[階数九の右下 net の安定性]
+\label{sep:septic-hankel-rank-nine-bottom-stable}
+命題~\ref{sep:septic-dual-small-flags-hankel} の仮定の下で，
+命題~\ref{sep:septic-hankel-two-cubics} の正規形を取る．$Q=E_{11}$ の縮約階数が九なら，
+$Q$ は安定である．特に $\operatorname{End}(Q)=\mathbb C$ である．
+\end{proposition}
+\begin{proof}
+$Q$ の始点を $D$，終点を $D'$ とし，右・左縮約核を $K_R,K_L$ とする．
+両者は三次元である．$Q$ に付随する二つの $(3,4)$ 旗の縮約核は，
+それぞれ $K_R,K_L$ の中の二次元部分空間 $\Pi_R,\Pi_L$ である．
+命題~\ref{sep:septic-dual-small-flags-hankel} の証明により，
+これらの部分空間の非零テンソルはすべて階数三である．
+
+$D$ の真部分空間 $U$ に支持される $K_R$ の部分空間は，
+$\Pi_R$ と零でしか交わらないので高々一次元である．
+同様に $(D')^*$ の真部分空間に支持される $K_L$ の部分空間も高々一次元である．
+従って $Q$ が次元型 $(d,d)$，$0<d<3$，の部分表現 $S$ を持つなら，
+$S$ の縮約核は高々一次元で，商 $Q/S$ の縮約余核も高々一次元である．
+後者は双対に移せば，$K_L$ のうち $S$ の終点の消去空間に支持される部分となるからである．
+それゆえブロック上三角な縮約の階数は
+\[
+ \rank\kappa_{N,Q}\ \ge \rank\kappa_{N,S}+\rank\kappa_{N,Q/S}
+ \ \ge\ (4d-1)+(4(3-d)-1)=10
+\]
+となり，矛盾する．最後に，$\det Q$ は非零なので可逆評価が存在し，
+任意の部分表現の始点次元は終点次元以下である．従って真の正方部分表現の不存在は安定性を意味する．
+安定表現の自己準同型はスカラーである．
+\end{proof}
+
+\begin{corollary}[右下の縮約核の階数二スキーム]
+\label{sep:septic-hankel-rank-nine-bottom-six}
+前命題の左右それぞれの縮約核の射影平面において，テンソル階数が二以下の部分スキームは
+長さ六であり，旗の核が与える射影直線と交わらない．その全点でテンソル階数は二である．
+\end{corollary}
+\begin{proof}
+右核を考える．階数一テンソル $x\otimes y$ が縮約核にあれば，
+$\sum_b N_bx\otimes Q_by=0$ である．$Q$ の安定性により
+$\langle Q_by:b\rangle$ の次元は二以上である．三矢印なので上式は
+$\langle N_bx:b\rangle$ の次元が一以下であることを要求する．
+これは $N$ の安定性に反する．左核も転置によって同じである．
+階数二以下の部分スキームは旗の核の射影直線を避けるので零次元以下である．
+各射影平面上で普遍テンソルは $3\mathcal O(-1)\to4\mathcal O$ を与える．
+その極大小行列式の退化 locus は期待余次元二であり，Thom--Porteous 公式により
+類は $c_2(4\mathcal O-3\mathcal O(-1))=6H^2$ である．
+空なら余核が直線束となり同じ第二 Chern 類が零となるため，空の場合もない．
 \end{proof}
 
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
