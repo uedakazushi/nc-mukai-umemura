@@ -14610,6 +14610,59 @@ $P=Q$ と置くと，各 $b$ で三次正方行列 $\lambda_b(fP(u))$ が対称�
 このとき $\rank T_2=24$ なので，前命題の階数公式から最後の主張が従う．
 \end{proof}
 
+\begin{proposition}[Hankel 型の相補な旗の一般係数での排除]
+\label{sep:septic-hankel-complementary-flags-excluded}
+命題~\ref{sep:septic-hankel-terminal-overlap-apolar} の仮定を課す．
+二つの旗が相補，すなわち $H'=G^*$（$G=\beta/H$）であるとする．
+第一 Hankel 係数のある非空 Zariski 開集合上では，
+この配置は滑らかな七次第二判別曲線と両立しない．
+\end{proposition}
+\begin{proof}
+両旗は同じ $\Lambda(S_4)\subset\bigoplus_b S_2^*$ を核とする商として復元されるため，
+$H'\simeq H$ である．従って相補性から $G\simeq H^*$ として，
+第二 net の矢印を
+\[
+ \begin{pmatrix}H_b&E_b\\0&H_b^{\mathsf T}\end{pmatrix}
+\]
+と書ける．$E_b$ は四次正方行列である．
+$H$ と $G$ は安定で，$\Hom(G,H)=0$ である
+（命題~\ref{sep:septic-three-four-terminal-extension}）．
+分裂変更は $H_bS+T H_b^{\mathsf T}$ の形であり，
+転置によって $S,T^{\mathsf T}$ が交換される．
+従って対称な分裂変更は十二次元である．
+実際，それらは $H_bS+S^{\mathsf T}H_b^{\mathsf T}$ の形をなし，
+この写像の核は $\Hom(G,H)$ の消滅から零である．
+
+第一 net は対称なので，$\kappa_{N,G}=\kappa_{N,H}^{\mathsf T}$ である．
+命題~\ref{sep:septic-dual-small-flags-hankel} により両階数は十で，
+拡大の縮約連結は零である．$P$ を $\ker\kappa_{N,H}^{\mathsf T}$ の六列の基底行列とすれば，
+拡大の連結は
+\[
+ (E_b)_b\longmapsto
+ P^{\mathsf T}\Bigl(\sum_b N_b\otimes E_b\Bigr)P
+\]
+である．特に対称成分と交代成分を別々に検査できる．
+三つの対称行列 $E_b$ の空間は三十次元で，
+対称な分裂変更を含むため，この写像の対称部分の階数は高々十八である．
+
+命題~\ref{sep:septic-hankel-terminal-overlap-apolar} で用いた
+整数 Hankel 係数を取り，$H$ を $\Lambda(S_4)$ による商から作る．
+このとき $\kappa_{N,H}$ の階数は十であり，
+対称拡大の連結行列の階数は有理数上で十八である（再現スクリプト参照）．
+縮約階数十の範囲では核・余核は局所自由なので，階数十八は非空開条件となる．
+対称拡大の連結核の次元はこの開集合で十二であり，
+AS 候補では上で述べた対称な分裂変更の空間と一致する．
+従って連結が零の拡大は，分裂変更によって各 $E_b$ が交代行列となるように取れる．
+
+始点の二ブロックを交換し，終点の下段を $-1$ 倍すれば，
+各矢印は
+\[
+ \begin{pmatrix}E_b&H_b\\-H_b^{\mathsf T}&0\end{pmatrix}
+\]
+となる．これは七次の交代行列なので，すべての評価の行列式が零となる．
+従って滑らかな七次第二判別曲線にはなり得ない．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
