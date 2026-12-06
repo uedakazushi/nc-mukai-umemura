@@ -14263,6 +14263,62 @@ $H,G$ の安定性によりそれぞれスカラーである．
 従って $23\le7(s-4)$，すなわち $s\ge8$ が従う．
 \end{proof}
 
+\begin{proposition}[小旗の双対制約と Hankel 表示]
+\label{sep:septic-dual-small-flags-hankel}
+滑らかな七次判別曲線を持つ第二 net $\beta$ に対し，
+安定四次第一 net $N$ が $\rank\kappa_{N,\beta}=20$ を満たすとする．
+$\beta$ とその転置がともに $(2,3)$ 旗を持たないと仮定する．
+このとき $(3,4)$ 旗が存在し，その任意の旗 $H=(D,L)$ と商 $G=\beta/H$ に対して
+\[
+ \rank\kappa_{N,H}=\rank\kappa_{N,G}=10
+\]
+であり，拡大の縮約連結は零である．さらに第一 net の三矢印は，
+共通の始点・終点基底で同時に四次 Hankel 行列に取れる．
+従って，$(3,4)$ 旗が一つでもその支持上の縮約核の次元が一以下なら，
+$\beta$ またはその転置は $(2,3)$ 旗を持つ．
+\end{proposition}
+\begin{proof}
+定理~\ref{sep:septic-small-flag-necessary} により $(3,4)$ 旗が存在する．
+$K_D=\ker\kappa_{N,\beta}\cap(R\otimes D)$ とする．
+$(2,3)$ 旗がないので，非零の $K_D$ の元はすべて階数三である．
+各元が与える $A^*\to W_D=\ker(B\otimes D\to L)$ は階数四である．
+実際，$k:R^*\to D$ の双対で得た第一側の超平面の全矢印像は
+安定性により $A$ を張る．従ってこの線型写像族は定階数四であり，
+$\dim W_D=5$ と行列式 locus の余次元二から $\dim K_D\le2$ を得る
+（定理~\ref{sep:generic-three-four-excluded} の同じ議論を参照）．
+従って $\rank\kappa_{N,H}\ge10$ である．
+転置第二 net の $(3,4)$ 旗 $G^*$ と転置第一 net に同じことを適用する．
+転置縮約の核は $\kappa_{N,G}$ の余核の双対だから，
+その次元が高々二であり，$\rank\kappa_{N,G}\ge10$ となる．
+全縮約の階数二十と階数加法から，両階数は十で連結は零である．
+特に $\dim K_D=2$ である．
+
+$K_D$ の基底を $k_0,k_1$ とし，任意の $(s:t)\in\mathbb P^1$ に対し
+\[
+ k(s,t):R^*\longrightarrow D,qquad
+ \iota(s,t):A^*\longrightarrow W_D
+\]
+をそれぞれテンソルと，それが定める単射とする．
+$k(s,t)$ は全点全射，$\iota(s,t)$ は全点単射である．
+従って Kronecker の行列束標準形により，$R^*,D$ と $A^*,W_D$ の
+基底を独立に取れば，それぞれ
+\[
+ k(s,t)=s[,I_3\ \ 0\,]+t[\,0\ \ I_3\,],
+ \qquad
+ \iota(s,t)=s\binom{I_4}{0}+t\binom{0}{I_4}
+\]
+となる．実際，これらの長方形行列束には正則部分がなく，
+長方形の差が一なので特異ブロックが一つだけである．
+
+各矢印成分への射影を $P_b:W_D\to D$ と書く．
+縮約核の定義により $P_b\iota(s,t)=k(s,t)N_b^*$ である．
+$s$ と $t$ の係数を比較すると，$N_b^*$ の上三行は $P_b$ の初めの四列，
+下三行は $P_b$ の最後の四列である．
+重複する二行の一致により，$P_b$ の成分は行と列の添字の和だけに依存する．
+このとき $N_b^*$ の全成分も行と列の添字の和だけに依存するため，
+三矢印は同時に Hankel 行列となる．最後の主張は $\dim K_D=2$ から従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
