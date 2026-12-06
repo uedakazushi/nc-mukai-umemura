@@ -279,3 +279,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 第一商の係数直線の三次以上の接触点は第一商の階数低下スキームの外。二次接触点で階数が落ちるなら被約。従って (1,3) 型の小旗三重点が要求する高次接触は三重点とは異なる点で起こる（`sep:septic-first-quotient-contact-separation`）。
 
 - 第一商の係数直線外の階数低下は，その点と直線切断の一意な長さ二の部分因子が左核像で同一直線に入ることと同値。その直線の引き戻しは長さ三であり，Serre 双対により明示的な次数十の直線束の切断の存在へ帰着する（`sep:septic-first-quotient-trisecants`）。
+
+- 第一商の係数直線外の小旗三重点では，三割線の長さ二部分は商退化と交わらない。小旗終点への射影から三重点を四重に通る平面二次曲線が一意に定まり，滑らかな場合と二重接線の場合に限られる（`sep:septic-first-quotient-triple-flag-conic`）。
