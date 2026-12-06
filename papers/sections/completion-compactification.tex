@@ -26108,3 +26108,53 @@ $C$ の左核像は既約で，$H^0(M)=B_t$ により全双対空間を張る．
 $C\setminus Z_G$ では $\Phi(K_H)$ が $L$ を張るので，
 $\Phi$ は一般に階数四となる．
 \end{proof}
+
+\begin{proposition}[第一商の階数低下点と鉛筆の不変二平面]
+\label{sep:septic-first-quotient-rank-drop-planes}
+命題~\ref{sep:septic-first-quotient-generic-rank} の配置で，
+第一商の全切断の評価 $H^0(Q)\otimes\mathcal O_C\to Q$ の
+階数低下因子を $T_Q$ とする．その台は高々二十一点である．
+第一商の係数直線 $\mathbb P\langle a,b\rangle$ が $C$ と横断するなら，
+$T_Q$ は被約である．特にこの場合は $Z_H$ が被約で，
+元の転置射影の階数低下因子 $T$ は $\deg T\le28$ を満たす．
+\end{proposition}
+\begin{proof}
+前命題の基底で $S_0=\beta(c)$ と置く．Euler 束への包含を用いた
+全切断の評価の行空間は，全点で
+\[
+   \langle\lambda,\lambda T_0,\lambda S_0,\lambda T_0^2,
+                     \lambda S_0T_0\rangle
+\]
+である．この表示は局所環上でも成り立つ．
+最初の三行は，左核の矢印行の係数であるから，全点で二次元を張る
+（命題~\ref{sep:septic-opposite-kernel-bundle}）．
+従って階数低下点ではそれらの張る二平面 $W$ は右からの
+$T_0$ の作用で不変であり，逆も成り立つ．
+
+$T_0$ は巡回行列なので，その不変二平面は最小多項式の
+次数二のモニック因子に対応する．その数は高々 $\binom72=21$
+である．各 $W$ について，$W\to B_t^*/W$，$\lambda\mapsto
+\lambda S_0\bmod W$ は零でない．零なら $W$ は三つの評価すべてで
+不変となり，七次判別に次数二の因子が出るからである．
+その核は高々一次元なので，$W$ に対応する左核直線は高々一つ．
+各左核直線の矢印行は階数二を持ち，その係数方向の核は一点なので，
+対応する $p\in C$ も高々一つである．
+
+係数直線が横断する場合，$T_0$ は相異なる七固有値を持つ．
+階数低下スキームに非零接方向があれば，双対数上で上の行空間は
+階数二の部分束となり，初めの三行がこれを張る．
+従ってこれは $T_0$ 不変二平面の一次変形である．
+しかし相異なる固有値を持つ場合，このような変形は自明である．
+実際，接変位は $W\to B_t^*/W$ の $T_0$ と可換な写像であり，
+両側に共通の固有値がない．
+従って変形した $\lambda$ と $\lambda S_0$ はともに固定した
+$W$ に入る．前段の核は一次元なので $\lambda$ の射影変位も零である．
+対応する係数点は固定した矢印行の核から復元されるため
+変位しない．これは非零接方向に反し，$T_Q$ の被約性を得る．
+
+命題~\ref{sep:septic-opposite-flag-kernel-quotient} により
+$T_Q=\overline T+Z_H$ であるから，$Z_H$ は被約で
+$\deg\overline T\le21-3=18$ である．
+命題~\ref{sep:septic-opposite-flag-kernel-line} より
+$T\le\overline T+Z_G$ であり，$\deg Z_G=10$ なので上界を得る．
+\end{proof}
