@@ -16695,10 +16695,10 @@ Hankel 係数空間は既約で，滑らかな第一四次も非空開条件で�
 
 \begin{theorem}[右下が同じ旗の商となる非対称階数九の排除]
 \label{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded}
-命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の仮定を満たす
-非対称な $(9,9)$ の末端候補において，
+右下が対称化でき，その縮約核が共通核元を $M_\ell^{\mathsf T}$ とする規格化で
+$\mathcal A_{M_\ell}$ に含まれる非対称な $(9,9)$ の末端候補において，
 上側の Hankel 表示で右下縮約核は $\langle M_s^{\mathsf T},M_t^{\mathsf T}\rangle$ を含まない．
-特に $\dim\mathcal A_{M_\ell}=4$ が必要である．
+特に $\dim\mathcal A_{M_\ell}\ge4$ が必要である．
 \end{theorem}
 \begin{proof}
 その pencil を右下縮約核が含むと仮定する．右下を対称化し，
@@ -17324,6 +17324,51 @@ $N(c)M_\ell$ は階数一であり，その核を像とする非零交代行列�
 従って復元空間は四次元で，双対核は一次元となる．
 既に階数一の解があるため，これと独立な可逆解は存在できない．
 以上から双対核は階数一の一方向だけであり，復元空間は四次元である．
+\end{proof}
+
+\begin{proposition}[整特異第一四次の右下候補の二つの計算形]
+\label{sep:septic-hankel-rank-nine-integral-residual-charts}
+系~\ref{sep:septic-hankel-rank-nine-integral-residual-linear-kernel} の残余候補を考える．
+上側の Hankel 変数で中央一次式を $s$ とし，中央核を与える階数二評価を第一矢印に取る．
+第一矢印の係数列は，核二次形式の第二根が中央評価点と異なるか一致するかに応じて
+\[
+ (A,0,0,0,0,0,D)\quad(AD\ne0),\qquad
+ (0,0,0,0,0,B,D)\quad(B\ne0)
+\]
+のいずれかに取れる．復元元 $F$ に対する第一矢印の対称条件は，
+前者で $Fe_0\in\mathbb C e_0$，後者で $Fe_3\in\mathbb C e_2$ である
+（右辺の $e_i$ は三次元の標準基底である）．
+さらに右下縮約核の候補は，固定第一データと中央三平面に対して
+\[
+ K(u,v)=\left\langle M_s^{\mathsf T},                  F_1+uM_t^{\mathsf T},                  F_2+vM_t^{\mathsf T}\right\rangle ,
+ \qquad (u,v)\in\mathbb A^2
+\]
+に限られる．ここで $M_s^{\mathsf T},M_t^{\mathsf T},F_1,F_2$ は
+四次元復元空間の任意の延長基底である．
+右下関係空間は，固定四次元空間 $\operatorname{im}\iota_{M_s^{\mathsf T}}$ に
+二つの明示元
+\[
+ \iota_{F_1}(e_3)+u\iota_{M_t^{\mathsf T}}(e_3),\qquad
+ \iota_{F_2}(e_3)+v\iota_{M_t^{\mathsf T}}(e_3)
+\]
+を加えて得られる．
+\end{proposition}
+\begin{proof}
+核二次形式は $s$ で割れる．二根が異なる場合はもう一つの一次因子を $t$ に選び，
+$f=st$ とする．第一矢印の汎関数は $stS_4$ を殺し，階数二なので
+両端の係数はともに非零である．二根が一致する場合は $f=s^2$ であり，
+汎関数は $s^2S_4$ を殺す．階数二なら $st^5$ の係数が非零である．
+これで第一の二形を得る．それぞれの $N_0M_s$ で非零となる列は
+最初の列または最後の列だけなので，$FN_0M_s$ の対称条件は表示の通りである．
+
+$K$ は $M_s^{\mathsf T}$ を含む．一方，
+定理~\ref{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded} により
+$M_t^{\mathsf T}$ は $K$ に入らない．従って四次元空間を $M_s^{\mathsf T}$ で割ると，
+$K$ の像は $M_t^{\mathsf T}$ の像を含まない二平面である．
+これは固定した補二平面からその直線への写像のグラフとなり，表示を得る．
+各 $F\in\mathcal A_{M_s}$ に対し
+$\iota_F(W_0)\subset\operatorname{im}\iota_{M_s^{\mathsf T}}$ なので，
+残る関係は $e_3$ での二つの像だけで与えられる．
 \end{proof}
 
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
