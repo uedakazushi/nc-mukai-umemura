@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.183 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.184 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -283,6 +283,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数九の非対角空間に対する Hankel 線型検査 | `sep:septic-hankel-nine-border-linear-test` | (9,9) の適合 Hankel 係数の非空開集合で各非対角商の次元は高々2。交代系は全射影点で単射、同時対称系の解は2次元。 |
 | 第一判別四次曲線が既約な場合の非対角次元 | `sep:septic-hankel-nine-border-irreducible` | 安定 Hankel で同時対称空間は常に二次元。非零交代解なら第一判別式に一次または二次因子。既約四次の場合は全係数で (9,9) の両非対角商が高々2次元。 |
 | 可約四次を含む階数九の非対角次元 | `sep:septic-hankel-nine-border-all-coefficients` | 安定な第一四次 net は各判別成分の一般点で評価階数3。交代解が存在する一次形式は有限なので、(9,9) の両非対角商は全係数で各次元2以下。 |
+| 右下固定の解の個数と微分判定 | `sep:septic-hankel-fixed-bottom-finite-fibers` | 右下自己準同型は高々2次元。Schurなら階数一テンソル錐の線型切断で合格点は高々2。自己準同型2次元なら代数の積を介し、微分合格時の軌道は一つ。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

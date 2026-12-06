@@ -15604,6 +15604,59 @@ $k_2N_bM_\ell=M_\ell^{\mathsf T}N_bT_\ell$ を得る．
 転置側で同じ議論を適用すれば右側の上界も従う．
 \end{proof}
 
+\begin{proposition}[右下固定の解の個数と微分判定]
+\label{sep:septic-hankel-fixed-bottom-finite-fibers}
+階数対 $(9,9)$ または $(10,10)$ の配置で，上側の旗のブロックと $Q=E_{11}$ を固定する．
+滑らかな第二判別曲線を持つ解が存在するなら，
+$e=\dim\operatorname{End}(Q)\le\min(\dim\mathcal U_L,\dim\mathcal U_R)\le2$ である．
+以下，$\mathcal N$ は三次元で $[S]\ne0$ とする．
+\begin{enumerate}
+\item $e=1$ のとき，線型化
+$\widehat\Phi:\mathcal U_L\otimes\mathcal U_R\to
+\operatorname{Bil}(W_0,W_0)/\mathcal N$ を取る．
+固定右下の微分条件に合格する解は，
+$\widehat\Phi^{-1}(-[S])$ と階数一テンソル錐の交わりの被約孤立点に対応する．
+一方の商が一次元なら高々一点である．両方が二次元なら高々二点であり，
+合格するためには $\rank\widehat\Phi\ge3$ が必要である．
+\item $e=2$ のとき，両商は二次元で，実際の解を基点に取ると，
+双線型方程式は $\mathcal A=\operatorname{End}(Q)$ の積を用いて
+$\theta(ab)=\theta(1)$ と書ける．ここで $\theta$ は線型写像である．
+固定右下の微分条件は $\theta$ の単射性と同値であり，成立時には右下自己同型を除き解は一つである．
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+実際の非対角成分を $l,r_1$ とし，$Q$ の自己準同型を $(X,Y)$ とする．
+命題~\ref{sep:septic-hankel-bottom-endomorphisms} の計算により
+$[lX]\in\mathcal U_L$，$[Yr_1]\in\mathcal U_R$ が得られる．
+$[lX]=0$ なら $lX=yQ$ なので $lX\operatorname{adj}(Q)r_1$ は $q$ で割り切れる．
+巡回余核の議論により $X=Y=0$ となる．
+$[Yr_1]=0$ の場合も，$X\operatorname{adj}(Q)=\operatorname{adj}(Q)Y$ を使って同様に従う．
+従って両写像は単射である．命題~\ref{sep:septic-hankel-bottom-kernel-border} と
+命題~\ref{sep:septic-hankel-nine-border-all-coefficients} の次元上界を合わせれば $e\le2$ となる．
+
+$e=1$ なら右下自己同型はスカラーであり，対 $(l,r_1)$ に逆スカラーで作用する．
+非零階数一テンソルへの積写像はこの作用を除いた同型を与える．
+従って微分核が軌道接空間だけという条件は，テンソル錐の線型切断において
+接空間が零であること，すなわち被約孤立点であることと同値である．
+一方の商が一次元なら錐には線型条件しか残らず，高々一点となる．
+両方が二次元なら錐は $2\times2$ 行列式一式で定まる．
+線型方程式の解空間が二次元以上なら，行列式を加えても接空間の次元は一以上である．
+従って合格には線型写像が階数三以上であることが必要である．
+階数四なら解空間は高々一点，階数三なら解空間はアフィン直線であり，
+行列式の制限の単根だけが合格するので高々二点となる．
+
+$e=2$ なら，冒頭の単射は両方とも線型同型であり，$\mathcal A$ は二次元単位的代数なので可換である．
+$[lX]$ と $[Y'r_1]$ を与える元を $a,b\in\mathcal A$ とする．
+$\widetilde X'=I_4\otimes X'$，$\widetilde Y'=I_4\otimes Y'$ とすると，
+$D_1\widetilde X'=\widetilde Y'D_1$ であるから，
+$D_1^{-}\widetilde Y'-\widetilde X'D_1^{-}$ は $\operatorname{im}D_1$ を
+$\ker D_1$ に送る．右下固定の包含条件によってこの差は双線型写像に寄与しない．
+従って $\Phi([lX],[Y'r_1])=\theta(ab)$，ただし $\theta(a)=\Phi([lX],[r_1])$ となる．
+基点では $a=b=1$ であり，積の微分 $\dot a+\dot b$ は全射である．
+右下自己同型の軌道はその核を与えるため，残る微分条件は $\theta$ の単射性に等しい．
+このとき方程式は $ab=1$ なので，解は単元の逆同士の対であり，一つの軌道をなす．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
