@@ -25357,3 +25357,70 @@ $\mu_e=0$ なので全縮約核から $K_G$ への射影は全射であり，
 最後の主張は，曲線の局所環で三つの単位を消去した後に残る行の
 最小消滅次数が捩れ余核の長さであることによる．
 \end{proof}
+
+\begin{proposition}[商の退化の高次持ち上げと縮約小行列式]
+\label{sep:septic-quotient-higher-jets}
+命題~\ref{sep:septic-quotient-jet-rank} の非被約点 $p$ で
+$Z_G$ の局所長を $m$ とし，$G$ を $D,J$ に沿って
+$G_b=\left(\begin{smallmatrix}D_b&E_b\\0&J_b\end{smallmatrix}\right)$
+と書く．線型写像
+\[
+ \Delta(S,T)=(J_bS-TD_b)_b
+\]
+の核と余核はともに一次元である．
+非零の一次接方向から出発し，
+$S(w)=\sum_{i\ge1}w^i S_i$，$T(w)=\sum_{i\ge1}w^i T_i$
+と書くと，第 $j$ 次の旗の持ち上げ条件は
+\[
+         \Delta(S_j,T_j)=
+                 \left(\sum_{a+b=j, a,b\ge1} T_aE_cS_b\right)_c
+qquad(j\ge2)
+\]
+である．右辺の余核への像は，$j<m$ では零，
+$j=m$ では非零である．特に二次障害 $[(T_1E_bS_1)_b]$ が
+零であることと $m\ge3$ は同値である．
+
+$(t,u)=(0,4)$ または $(1,3)$ とし，
+$\Phi$ が一般に階数四，$p$ で階数三とする．
+その捩れ余核の $p$ での長さを $\ell_p$ とする．
+$\min(\ell_p,m)$ は，上の旗の $m$ 次未満の持ち上げから計算できる．
+実際，$\mathbb C[w]/(w^m)$ 上で
+\[
+           L(w)=(1\otimes(\operatorname{pr}_J-S(w)\operatorname{pr}_D))|_{K_G}
+\]
+を作り，定数項を階数三の標準形に取る．
+三つの単位を含むブロックで消去した残りのブロックの成分の
+最小消滅次数が $\min(\ell_p,m)$ である（全成分が零なら $m$ と数える）．
+特に $m\ge3$ で一次の縮約微分が零なら，
+$L(w)=\left(\begin{smallmatrix}A(w)&B(w)\\C(w)&F(w)\end{smallmatrix}\right)$，
+$A(0)=I_3$ とする表示において，
+$F_2-C_1B_1\ne0$ と $\ell_p=2$ は同値である（添字は係数の次数）．
+\end{proposition}
+\begin{proof}
+旗の接空間は $\ker\Delta=\operatorname{Hom}(D,J)$ であり，
+命題~\ref{sep:septic-opposite-square-subbundle} によって $T_pZ_G$ と等しい．
+これは非被約点で一次元である．$\Delta$ の始点と終点はともに
+九次元なので，余核も一次元である．
+グラフの矢印条件は
+$J_c S(w)=T(w)(D_c+E_c S(w))$ であり，係数比較から再帰式を得る．
+$Z_G$ は滑らかな曲線の有限部分スキームなので，
+$p$ の完備局所環は $\mathbb C[[s]]/(s^m)$ である．
+$\mathbb C[w]/(w^j)$ における非零接方向を持つ写像は，
+$j<m$ なら任意の持ち上げた $s$ の像で次の次数へ延ばせるが，
+$j=m$ なら $s^m$ の像が消えないため延ばせない．
+よって初めて消えない余核障害は第 $m$ 次に現れる．
+
+$w^m=0$ の近傍で $\Phi$ の構成に使う第二 net の左核は
+商 $G$ の左核から得られるので，$\Phi$ は全縮約核から
+$K_G$ への全射を経由する．変形した $J$ の始点を固定補空間で
+自明化すると，その射影は $\operatorname{pr}_J-S(w)\operatorname{pr}_D$
+である．従って $L(w)$ は縮約核束を $R\otimes J_{\rm source}$
+に含めた $\Phi$ の表示である．この包含は局所直和因子であり，
+前合成の全射も分裂するので，四次小行列式の生成イデアルは変わらない．
+階数三の定数ブロックを消去すると，このイデアルは
+$F(w)-C(w)A(w)^{-1}B(w)$ の成分で生成される．
+曲線の局所環上ではそのイデアルの消滅次数は捩れ余核長であり，
+$w^m=0$ に移すと $\min(\ell_p,m)$ が得られる．
+残余ブロックの一次係数は $F_1$，二次係数は $F_2-C_1B_1$ なので，
+最後の判定が従う．
+\end{proof}
