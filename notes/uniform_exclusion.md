@@ -267,3 +267,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - (1,3) 型では旗の一次元の縮約核が転置射影の値域に定める切断の零因子は正確に商退化 \(Z_G\)。飽和直線 \(\mathcal O_C(Z_G)\) で割る前後の階数低下因子の差は \(Z_G\) 以下（`sep:septic-opposite-flag-kernel-line`）。
 
 - (1,3) 型で縮約核の階数二テンソルは第一の (2,3) 旗を定める。直線で割った束から第一商の縮約核束への包含の余核は小旗退化の上の可逆加群。第一商への合成の階数低下因子には小旗退化がその重複度で加わる（`sep:septic-opposite-flag-kernel-quotient`）。
+
+- (1,3) 型の第一商の縮約核束の全切断は縮約核を旗の核で割った七次元空間。第一商の鉛筆の固有空間は各固有値で一次元なので，係数直線外で左核行とその一次・二次反復は一般に独立。商退化の被約性を仮定せず転置射影の一般階数四を得る（`sep:septic-first-quotient-generic-rank`）。

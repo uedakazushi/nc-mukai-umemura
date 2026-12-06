@@ -26047,3 +26047,64 @@ $E\to Q$ の核は階数一の部分束であり，$\Phi(K_H)$ を含む．
 $\rank Q=3$，$\deg Q=3\deg M-2\deg\mathcal O_C(1)=49$ である．
 最後の等式は $E/L$ の像で割る完全列の捩れ長を加えると従う．
 \end{proof}
+
+\begin{proposition}[$(1,3)$ 型の転置射影の一般階数]
+\label{sep:septic-first-quotient-generic-rank}
+命題~\ref{sep:septic-opposite-flag-kernel-quotient} の配置で，
+$K_\beta/K_H\to H^0(C,Q)$ は同型である．
+対応する切断の評価写像は一般に階数三であり，
+従って元の転置射影 $\Phi$ は一般に階数四である．
+商退化の被約性は仮定しない．
+\end{proposition}
+\begin{proof}
+第一商は二次元始点，一次元終点を持ち，二つの独立な係数ベクトル
+$a,b\in V$ によってその縮約を表せる．独立でなければ，
+係数ベクトルを含む点で Euler 束から第一商への評価が全射にならず，
+命題~\ref{sep:septic-opposite-flag-kernel-quotient} の全射性に反する
+（同じ全射性は平面上で成り立つ）．
+$a,b$ の張る直線は七次曲線の成分ではないので，
+$a$ を取り直して $\beta(a)$ を可逆にできる．
+第一商と第二 net の縮約は $[\beta(a)\ \beta(b)]$ であり，
+その核は七次元である．
+第二 net の行列式解消と Euler 列を比較する
+命題~\ref{sep:septic-opposite-complete-sections} の議論を
+この第一商に適用すると，この核が $H^0(Q)$ に等しい．
+
+$h^0(L)=h^0(\mathcal O_C(Z_G))=1$ である．
+実際，三次式は $Z_G$ に独立な十条件を課される
+（命題~\ref{sep:septic-square-subnet-cubic-interpolation}）．
+$Z_G$ に零点を持たない一次式を掛ければ，
+四次式も同じ十条件を課される．従って $K_C=\mathcal O_C(4)$
+より $h^0(K_C(-Z_G))=15-10=5$ であり，
+Riemann--Roch から主張が従う．
+$K_\beta=H^0(E)$ から $H^0(Q)$ への写像の核は
+$H^0(L)$ に等しく，$K_H$ はこの核を張る．
+両辺の次元は七なので，誘導写像は同型である．
+
+$\beta(a)$ で第二の始点と終点を同定して
+$\beta(a)=1$，$\beta(b)=T_0$ とし，$a,b$ を $a,b,c$ に延ばす．
+第一商の縮約核は $(-T_0u,u)$ で表される．
+$\lambda=\lambda_p$ を第二評価の左核とすると，
+その切断の評価を Euler 束の中で書いた行は
+$-\lambda\beta(v)T_0$ と $\lambda\beta(v)$ である．
+$p$ が $a,b$ を結ぶ直線の外にあれば，
+$\lambda\beta(p)=0$ によって $\lambda\beta(c)$ は
+$\lambda,\lambda T_0$ の線型結合となる．
+従って評価の階数は
+\[
+        \dim\langle\lambda,\lambda T_0,\lambda T_0^2\rangle
+\]
+に等しい．
+
+任意の固有値で $T_0$ の固有空間は一次元である．
+対応する鉛筆上の特異評価が滑らかな行列式表示の余階数一の点だからである．
+従って $T_0$ の最小多項式は次数七である．
+上の三行が従属となる $\lambda$ は，最小多項式の次数二以下の
+モニック因子のいずれかで殺される行に限られる．
+実際，各行の消去多項式は最小多項式を割る．
+この条件は有限個の真の線型部分空間の和であるが，
+$C$ の左核像は既約で，$H^0(M)=B_t$ により全双対空間を張る．
+従って一般の $p$ で三行は独立である．
+$C\setminus Z_G$ では $\Phi(K_H)$ が $L$ を張るので，
+$\Phi$ は一般に階数四となる．
+\end{proof}
