@@ -14319,6 +14319,63 @@ $s$ と $t$ の係数を比較すると，$N_b^*$ の上三行は $P_b$ の初�
 三矢印は同時に Hankel 行列となる．最後の主張は $\dim K_D=2$ から従う．
 \end{proof}
 
+\begin{proposition}[Hankel 表示から二次形式で旗を復元]
+\label{sep:septic-hankel-quadratic-kernel}
+命題~\ref{sep:septic-dual-small-flags-hankel} の仮定を課し，
+一つの $(3,4)$ 旗に付随する Hankel 表示を固定する．
+二変数を $s,t$ とし，$S_j=\mathbb C[s,t]_j$ と置く．
+各 $N_b$ を
+$N_b(f,g)=\lambda_b(fg)$（$f,g\in S_3$）と与える
+線型汎関数 $\lambda_b\in S_6^*$ を取り，
+\[
+ \mathcal B:S_6\otimes C_0\to F_0,\qquad
+ f\otimes v\longmapsto\sum_b\lambda_b(f)\beta_b(v)
+\]
+とする．$0\le i\le6$ に対し
+$J_i=\{g\in S_i\otimes C_0\mid \mathcal B(S_{6-i}g)=0\}$ と置く．
+このとき $J_3=K_0$ で，$1\le\dim J_2\le4$ である．
+非零 $g\in J_2$ の係数の張り $D$ は $(3,4)$ 旗の source であり，
+$K_0\cap(R\otimes D)=\langle sg,tg\rangle$ である．
+$[g]\mapsto D$ は点上でも接空間上でも単射である．
+特に $(3,4)$ 旗が有限なら $\dim J_2=1$ であり，
+$S_2\otimes C_0\to\operatorname{Hom}(S_4,F_0)$ の $35\times21$ 行列の階数は二十である．
+\end{proposition}
+\begin{proof}
+Hankel 性により $\kappa_{N,\beta}$ の核条件は，
+すべての $f\in S_3$ に対し $\mathcal B(fg)=0$ と書けるので $J_3=K_0$ となる．
+$S_4=sS_3+tS_3$ だから，二次形式 $g$ について
+\[
+ g\in J_2\quad\Longleftrightarrow\quad sg,tg\in K_0
+\]
+である．Hankel 表示を与えた旗の核 pencil は
+$k(s,t)=s[\,I_3\ \ 0\,]+t[\,0\ \ I_3\,]$ に取っている．
+従って同じモノミアル基底で二つの係数テンソルは，
+$g$ の二つの倍数 $sg,tg$ である．これで $J_2\ne0$ となる．
+非零 $g\in J_2$ の係数の張りは三次元である．
+実際，$sg$ は同じ係数の張りを持つ非零の $K_0$ の元であり，
+$(2,3)$ 旗がないためその階数は三以上である．
+もし $0\ne sg=th$（$g,h\in J_2$）なら，$g$ は $t$ で割れ，
+その係数の張りは高々二次元となって矛盾する．
+従って $sJ_2\cap tJ_2=0$ であり，$2\dim J_2\le\dim K_0=8$ となる．
+
+$D$ を $g$ の係数の張りとする．$sg,tg$ は同じ第二側支持 $D$ を持つ二つの独立な核テンソルである．
+安定性と縮約の階数不等式により $\dim\beta(B\otimes D)$ は四または五である．
+五なら，この支持上の各非零テンソルが与える $A^*\to W_D$ は
+四次正方の同型となる．しかし $sg,tg$ の射影直線上でその行列式は四次であり，零点を持つ．
+従って像の和は四次元である．
+命題~\ref{sep:septic-dual-small-flags-hankel} によりこの支持上の核はちょうど二次元なので，
+$\langle sg,tg\rangle$ に等しい．
+
+$[g]\mapsto D$ は係数の像を取る正則写像であり，
+旗スキームの五次小行列式条件は各点で成り立つため，被約な $\mathbb P(J_2)$ 上で恒等的に成り立つ．
+$sJ_2\cap tJ_2=0$ であることから
+$sJ_2\cap\langle sg,tg\rangle=\mathbb C sg$ である．
+従って同じ $D$ を持つ $h\in J_2$ は $sh\in\mathbb C sg$，従って $h\in\mathbb C g$ となる．
+また $D$ の変位が零となる接ベクトル $\dot g$ の全係数は $D$ に入るため，
+同じ議論で $\dot g\in\mathbb C g$ となり，射影接ベクトルは零である．
+これで点と接空間での単射性が従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
