@@ -598,3 +598,82 @@ $\tau\cap L_f=\{p\}$ は $Z_G$ の外にあるので，
 残余操作は $\tau$ 上の $Z_G$ の交叉を変えない．
 よって $Z_G\cap\tau$ も長さ三である．
 \end{proof}
+
+\begin{proposition}[可約な像判別の二直線における末端階数制約]
+\label{sep:septic-triple-flag-reducible-terminal-ranks}
+系~\ref{sep:septic-triple-flag-rank-two-reducible} の可約な場合を考え，
+$J=G/U_f$ とする．接線 $\tau$ と他方の直線 $L_f$ の方程式に対応する
+第一評価の階数を $r_\tau,r_f$ とする．末端条件の下で
+\[
+ r_\tau\ge2,\qquad r_f\ge3,\qquad
+ 5\le\rank\kappa_{N,U_f}\le6,qquad
+ r_\tau+r_f\le\rank\kappa_{N,U_f}.
+\]
+さらに $Z_H$ と $Z_J$ をともに含む平面二次曲線が存在しなければ，
+$\rank\kappa_{N,U_f}=5$，$(r_\tau,r_f)=(2,3)$ である．
+この場合，上三角表示での非対角第一評価を $N_E$ とすると，
+$N_E(\ker N(\tau))\subset\operatorname{im}N(L_f)$ である．
+\end{proposition}
+\begin{proof}
+第一の旗を $F_0$，商を $P$ とする．
+$H$ の標準形から反射した $F_0$ の係数行列は，第一側の双対座標
+$(X,Y,Z)$ を使うと，関係空間の三行を並べた
+\[
+                \begin{pmatrix}-X&Y\\Z&-X\\0&Z\end{pmatrix}
+\]
+となる．従って接線 $y=0$ に対応する $F_0$ の評価は階数一，
+$L_f$ に対応する評価は階数二である．
+第一商の二係数方向の直線 $\ell$ は $p$ を通らない
+（定理~\ref{sep:septic-first-quotient-on-pencil-triple-excluded}）から，
+$p$ を通るこれら二直線に対応する $P$ の評価はいずれも階数一である．
+第一の上三角表示で $r_\tau\ge2$，$r_f\ge3$ となる．
+$U_f$ の三角表示の対角縮約は $N(\tau)$ と $N(L_f)$ であるから，
+縮約階数はそれらの和以上である．
+
+第二 net の中で $U_f$ の逆像を $B_f$ とする．
+元の $H,G$ 間の縮約連結が零なので，その制限から
+$\rank\kappa_{N,B_f}=7+\rank\kappa_{N,U_f}$ である．
+$\beta/B_f=J$ は $(3,2)$ 型なので，
+転置側の $(2,3)$ 旗に
+定理~\ref{sep:septic-fixed-quotient-terminal-bound} を適用すると，
+$16-\rank\kappa_{N,B_f}$ は三または四である．
+これで五と六の上界・下界を得る．
+
+一方 $\ker\kappa_{F_0,U_f}=\operatorname{Hom}(H,U_f)$ は一次元であり，
+$F_0$ 側の縮約階数は三である．
+$\ell$ は像の二次判別の成分ではないから，$\ell$ 上で可逆な
+$U_f$ の評価があり，$\kappa_{P,U_f}$ は階数二である．
+従って $\rank\kappa_{N,U_f}=5+\rank\delta_{U_f}$ である．
+ここで $\delta_{U_f}$ は第一拡大の縮約連結である．
+$\delta_G=0$ と自然性によりその像は
+$\operatorname{coker}\kappa_{F_0,U_f}\to\operatorname{coker}\kappa_{F_0,G}$
+の核に入り，その核は $\operatorname{Hom}(H,J)$ と同型である．
+これは $\operatorname{Hom}(H,U_f)\to\operatorname{Hom}(H,G)$ が
+同型であることと長完全列による．
+
+$J$ の評価退化 $Z_J$ は $Z_G$ に含まれるので，$J$ の右核は
+$Z_H$ 上で極大小行列式から得られる．もし $H\to J$ が非零なら，
+その始点像は高々二次元であり，$Z_H$ 上の右核直線を含む．
+実際，$H$ の右核ジェットは $(-x,1)$ であり，
+非零の始点写像はその像を恒等的に零にしない．
+その像が閉点 $p$ で非零なら $Z_H$ 上で右核を生成するので，
+このジェットは始点像に入る．閉点で零の場合は，始点写像は第二列を殺す．
+$H$ の第二列の矢印条件から終点写像の第二・第三列も零であり，
+$H$ の第一列の矢印条件から第一始点の非零像 $w$ は
+$Jw=yw'$ を満たす．
+一般に $J$ の三つの極大小行列式の $Z_H$ 上の係数を並べて得る
+右核ジェットを $v_0+xv_1+x^2v_2$ とする．
+始点像が閉点で零のケースでは，$Jw=yw'$ により
+$J(p)w=0$，従って $w$ は $v_0$ に比例する．
+また $J_xw=0$ なので右核の一次係数も $v_0$ に比例する．
+従ってこの場合を含め，右核ジェットは高々二次元を張る．
+よって三つの極大小行列式のある非零線型結合が $Z_H$ 上で消える．
+この結合は，もとより $Z_J$ 上で消える二次式である．
+行列式の独立性は $J$ の Hilbert--Burch 解消から従う．
+
+以上より共通の二次曲線がなければ $\delta_{U_f}=0$ である．
+従って像の縮約階数は五であり，先の下界から階数対は $(2,3)$ に限る．
+このとき上三角ブロックの二つの対角階数の和が全階数に等しいから，
+非対角行が誘導する $\ker N(\tau)\to\operatorname{coker}N(L_f)$
+は零である．
+\end{proof}

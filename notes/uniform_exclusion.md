@@ -295,3 +295,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - (1,3) 型で小旗退化が三重点なら，商の右核の二次ジェットが張る空間は二次元。一次係数が定数係数と従属なら準同型の階数対は (1,1)，独立なら二次係数を消すと始点像・終点像が明示できる（`sep:septic-triple-flag-quotient-kernel-jet`）。
 
 - 小旗三重点で唯一の射が階数対 (2,2) なら，像の二次判別が二重接線となる場合を排除。可約な場合は接線と別の直線の和であり，二直線は商退化を長さ3・4に分ける（`sep:septic-triple-flag-rank-two-reducible`）。
+
+- 可約な (2,2) 像の縮約階数は5または6。小旗退化と像で割った商の退化を含む共通二次曲線がなければ階数5で，二直線の第一評価階数は2・3，非対角連結は零（`sep:septic-triple-flag-reducible-terminal-ranks`）。
