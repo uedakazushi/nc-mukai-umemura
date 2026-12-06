@@ -20400,3 +20400,67 @@ $V$ と命題~\ref{sep:septic-hankel-ten-mixed-kernel-lines} の $Q$ を与え�
 以上の操作はすべて双対数上で成り立つので，
 変位の軌道商は補正方向の一致スキームの接空間 $\ker(ds-dt)$ である．
 \end{proof}
+
+\begin{proposition}[固定表示における交差ブロックの末端微分]
+\label{sep:septic-hankel-ten-cross-terminal}
+命題~\ref{sep:septic-hankel-ten-fixed-incidence-tangent} の配置で，
+四つの二次核直線を固定表示の中で持ち上げるが，
+上下の交差二ブロックの零条件は課さない一次変位を考える．
+交差矢印 $X$（上側終点，下側始点）と $Y$（下側終点，上側始点）の空間を
+$M_X,M_Y$ とする．それぞれの空間は，矢印とその転置が対応する
+二つの抽象旗を経由するという線型条件で定める．
+その縮約を固定十次元商と像の間の写像 $X_1,Y_1$ と書く．
+中央成分の第一矢印空間 $\mathcal N$ と上側補正 $S$ を用い，
+\[
+    Z=\operatorname{Bil}(S_3,S_3)/(\mathcal N+\mathbb C S)
+\]
+と置く．この範囲の階数二十の接空間の軌道商は，次の写像の核である．
+\[
+\begin{split}
+ T_{[V]}\mathbb P(\mathcal H)\oplus T_{[Q]}\mathbb P(M)\oplus M_X\oplus M_Y
+ &\longrightarrow Z,\\
+ (\dot V,\dot Q,X,Y)&\longmapsto
+ \bigl[-\dot S-\dot T+
+ B_*A^{-1}X_1D^{-1}R_0+
+ L_0D^{-1}Y_1 A^{-1} B_*^{\mathsf T}\bigr].
+\end{split}
+\]
+ここで $A,D$ は対角の十次正方縮約である．
+特に末端条件はこの写像の単射性を要し，
+$\dim M_X+\dim M_Y\le 11-\dim M$ が必要である．
+\end{proposition}
+\begin{proof}
+左右各二つの二次核の三係数を基底に選び，
+四つの二次核直線を双対数上で固定する．
+各始点からの矢印と転置側の矢印が抽象旗を経由する条件は線型である．
+対角ブロックでは従来の $\mathcal H,M$ の条件，
+交差ブロックでは $M_X,M_Y$ の条件となる．
+交差ブロックは基点で零なので，中央補ベクトルの加算や
+各ブロックのスカラー規格化は，その一次変位を変えない．
+対角と補行の規格化は命題~\ref{sep:septic-hankel-ten-fixed-incidence-tangent}
+と同じで，中央三成分と下側補行の積の変位だけが残る．
+
+固定した二つずつの核 pencil のため，
+全縮約は各側の四次元の和を殺し，行列計算を二十と四の分解で行える．
+中央を最後に並べると，この二十次ブロックと
+中央行・列の基点の値は
+\[
+ P=\operatorname{diag}(A,D),\qquad
+ L=(B_*,L_0),\qquad R=(B_*^{\mathsf T},R_0)
+\]
+である．$P$ は可逆なので，階数二十の接条件は
+$C_0-LP^{-1}R=0$ の微分の消滅である．
+$\dot P$ の交差成分 $X_1,Y_1$ は $LP^{-1}\dot P P^{-1}R$ に
+主張の二項を与える．対角と補行の変位は $-\dot S-\dot T$ を与える．
+消去した中央三成分の変位は $\mathcal N$ を張り，
+下側補行の積の変位は商で非零な $[T]=-[S]$ を張る．
+従って $Z$ における消滅と，この四つの変位を選んで
+Schur 補元の全微分を零にすることは同値である．
+
+残る基底変位は四つの核直線を保つので，各三次元始点上ではスカラーであり，
+交差ブロックに作用する一次変位は零である．
+対角の射影変位も同様に不変である．
+よって表示した核は正確に軌道商を与える．
+$\dim Z=16-4=12$，$\dim\mathcal H=3$ なので，
+単射性は $(2+\dim M-1)+\dim M_X+\dim M_Y\le12$ を強制する．
+\end{proof}
