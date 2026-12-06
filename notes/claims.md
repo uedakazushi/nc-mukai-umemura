@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.164 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.165 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -265,6 +265,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | Hankel 二次核条件の重複と商の二次核 | `sep:septic-hankel-terminal-overlap` | 二次核条件の二成分の階数は各15、重複は両支持上にあり次元は3以上、3+商の二次核次元の最小値以下。一方の商の二次核が零なら残りの末端階数は23が必要十分。 |
 | Hankel 二次核条件の重複を第一係数で決定 | `sep:septic-hankel-terminal-overlap-apolar` | 重複は第一 Hankel 係数だけで決まり、常に6以上、一般に6。両商の二次核は一般に3、残る末端写像は一般係数で階数26が必要十分。 |
 | Hankel 型の相補な旗の一般係数での排除 | `sep:septic-hankel-complementary-flags-excluded` | 相補旗なら G≅H*。対称拡大の縮約連結は一般に階数18なのでその核は分裂変更のみ。残る交代拡大では七次第二判別式が恒等零。 |
+| 七次曲線での旗と商の階数低下点および相補旗の全排除 | `sep:septic-three-four-disjoint-drop`, `sep:septic-hankel-complementary-flags-all-excluded` | 第二行列式は旗と商の極大小行列式イデアルの積に入るため、双方の長さ6の階数低下は互いに素。相補旗を全排除し、残る二旗の交わりは (1,2) または (0,1)。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

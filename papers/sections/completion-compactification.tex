@@ -14663,6 +14663,57 @@ AS 候補では上で述べた対称な分裂変更の空間と一致する．
 従って滑らかな七次第二判別曲線にはなり得ない．
 \end{proof}
 
+\begin{proposition}[滑らかな七次曲線での旗と商の階数低下点]
+\label{sep:septic-three-four-disjoint-drop}
+滑らかな七次判別曲線を持つ第二 net $\beta$ の $(3,4)$ 旗を $H$，商を $G$ とする．
+$H,G$ の評価階数低下スキームはともに長さ六で，互いに交わらない．
+特に $G\simeq H^*$ となる旗は存在しない．
+\end{proposition}
+\begin{proof}
+$\beta(p)$ をブロック形
+$\begin{psmallmatrix}H(p)&E(p)\\0&G(p)\end{psmallmatrix}$
+で書く．下三行について展開し，次に上四行の残る一列について展開すると，
+$\det\beta$ は $E$ の成分と，$H,G$ の三次小行列式を各一つ掛けた項の符号付き和となる．
+従って $H,G$ の極大小行列式のイデアルをそれぞれ $I_H,I_G$ とすると，
+$\det\beta\in I_H I_G$ である．
+両者の階数が同一点で低下すれば，その点の極大イデアルを $\mathfrak m$ として
+$\det\beta\in\mathfrak m^2$ となり，滑らかさに反する．
+
+また $\det\beta$ は $I_H,I_G$ の双方に含まれる．
+双方とも非零の三次小行列式を持つため，階数低下 locus が
+既約七次曲線の全体となることはない．従って双方の階数低下スキームは有限である．
+$H$ および $G^*$ の評価はともに $3\mathcal O\to4\mathcal O(1)$ なので，
+Porteous 公式から長さは $c_2(4\mathcal O(1))=6$ である．
+従って $G\simeq H^*$ なら両スキームが一致し，矛盾する．
+\end{proof}
+
+\begin{corollary}[Hankel 型の相補な旗の全排除と非相補な交わり]
+\label{sep:septic-hankel-complementary-flags-all-excluded}
+命題~\ref{sep:septic-hankel-complementary-flags-excluded} の配置において，
+相補な旗は第一係数に関わらず排除される．
+さらに $H'\subset\beta^*$ に双対な商を $G''=H'^*$，
+その核である $\beta$ の $(3,4)$ 旗を $H''$ とする．
+このとき $H\ne H''$ であり，$H,H''$ の階数低下スキームは互いに交わらない．
+$H\cap H''$ の次元対は $(1,2)$ または $(0,1)$ である．
+\end{corollary}
+\begin{proof}
+同じ Hankel 係数に対して $H'\simeq H$ である．
+従って $G''\simeq H^*$ であり，前命題を $H''$ と $G''$ に適用すると，
+$H''$ の階数低下スキームは $H$ の階数低下スキームと交わらない．
+特に $H\ne H''$ であり，相補配置は排除される．
+
+合成 $H\hookrightarrow\beta\twoheadrightarrow G''$ は非零である．
+実際，零なら $H$ は同じ次元の $H''$ に含まれ，一致する．
+$H$ と $G''$ はそれぞれ傾き $4/3$ と $3/4$ で安定である
+（命題~\ref{sep:septic-three-four-terminal-extension} の傾きの議論）．
+非零合成の像の source 次元を $c$，target 次元を $f$ とする．
+$c=0$ なら $H$ の全矢印像が終点を張ることに反する．
+従って $1\le c\le3$ である．像は $H$ の真の商であり $G''$ の真の部分なので，
+$3c/4<f<4c/3$ となり，$f=c$ である．
+$c=1$ ならその核 $H\cap H''$ は $(2,3)$ 旗となり仮定に反する．
+$c=2,3$ がそれぞれ主張の次元対を与える．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
