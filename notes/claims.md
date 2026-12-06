@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.173 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.174 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -273,6 +273,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 中央成分の末端検査と縮約階数七の排除 | `sep:septic-hankel-central-entry` | 判別式の変位 pqℓ は軌道方向を避けるので中央三変位は末端写像で単射。a=7 を排除。a=8 では右下縮約階数も8で、中央二平面上で三対称形式が独立。 |
 | 中央補正の独立性と縮約階数八の排除 | `sep:septic-hankel-central-correction` | 中央補正は左右核射影上で三矢印の張る空間から独立。非対角ブロックの拡大縮小が非軌道接方向を与えるため a=8 を全排除。a=9 なら右下縮約階数≥7。 |
 | 縮約階数九の最小右下ブロックと中央補正の検算 | `sep:septic-hankel-rank-nine-bottom-seven` | (a,右下階数)=(9,7) なら消去後の両非対角は階数一、中央射影は相異なる二平面。抽象旗の整数係数で a=10 の中央補正の独立例、a=9 の十単純点を有理数上で検算。 |
+| 右下の三次曲線の切断因子 | `sep:septic-hankel-bottom-cubic-divisor` | q の切断因子は二つの旗の長さ6の階数低下因子と p=q の交点の和。E11 は階数0を持たず、階数1点は p の零点を避ける。直和三一次因子なら三角形。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
