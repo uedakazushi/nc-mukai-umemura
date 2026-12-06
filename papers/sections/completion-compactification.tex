@@ -16909,6 +16909,78 @@ $x_0+x_1z+x_2z^2$ の $A$ 上の乗法行列式の定数倍となり，一次式
 階数一なら両下側旗の階数低下が生じる．
 \end{proof}
 
+\begin{theorem}[中央評価点を避ける四次因子の例外排除]
+\label{sep:septic-hankel-rank-nine-exceptional-disjoint-excluded}
+第一判別四次が滑らかな非対称 $(9,9)$ の末端候補において，
+四次元復元空間の四次因子は中央評価点を含む．
+すなわち命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra}
+の正規形では $h(0,1)=0$ が必要である．
+\end{theorem}
+\begin{proof}
+$h(0,1)\ne0$ と仮定し，
+命題~\ref{sep:septic-hankel-rank-nine-exceptional-rank-one-arrow} の $w$ を取る．
+上側の抽象旗 $H$ の五次元関係空間は，その核 pencil の二元
+$M_s^{\mathsf T},M_t^{\mathsf T}$ が与える $\iota$ の像の和である．
+これは命題~\ref{sep:septic-dual-small-flags-hankel} の標準形から従う．
+$M_s^{\mathsf T}$ が与える像は $\mathcal W$ である．
+一方 $M_t^{\mathsf T}$ について命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra}
+の $C(F)$ を取ると，命題~\ref{sep:septic-hankel-rank-nine-exceptional-rank-one-arrow} の漸化式により
+\[
+ C(M_t^{\mathsf T})\equiv (M_t^{\mathsf T}e_3) w^{\mathsf T}
+                   = e_2w^{\mathsf T}\pmod{\mathcal W}.
+\]
+ここで $e_2$ は三次元始点の第三基底ベクトルである．
+従って $w\otimes e_2$ は $H$ の関係空間に入り，$H(w)e_2=0$ である．
+上側の対角 net は $VH$ なので，その三次判別式 $p$ は $p(w)=0$ を満たす．
+
+他方，同じ $w$ で右下 $Q$ の評価階数は一である．
+命題~\ref{sep:septic-hankel-bottom-cubic-divisor} によれば，
+滑らかな第二七次の下で右下の階数一評価点は $p=0$ 上にない．
+実際，$q=\det Q$ もその偏微分もそこで零であり，
+中央を加えた右下四次行列の行列式も零なので，
+$p$ まで零なら第二判別式の全偏微分が消える．
+これが矛盾である．
+\end{proof}
+
+\begin{theorem}[滑らかな第一四次での階数九分岐の排除]
+\label{sep:septic-hankel-rank-nine-smooth-first-fully-excluded}
+第二判別七次曲線が滑らかで，両側に $(2,3)$ 旗がなく，$(3,4)$ 旗が有限な安定第一 net の分岐を考える．
+第一判別四次曲線が滑らかなら，階数対 $(9,9)$ の末端候補は存在しない．
+\end{theorem}
+\begin{proof}
+対称な第二 net は定理~\ref{sep:septic-hankel-symmetric-nine-fully-excluded} で排除される．
+非対称なら定理~\ref{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded} および
+定理~\ref{sep:septic-hankel-rank-nine-exceptional-disjoint-excluded} により，
+四次元復元空間で $h_4=0$ の場合を扱えばよい．
+以下，命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra} の記号を用いる．
+
+$\sum_{j=0}^3 h_j n_{j+1}=L e_3$ と書ける．
+実際，最初の三成分は $\sum h_j n_j=0$ の後ろ三成分と一致する．
+また $L\ne0$ である．もし零なら，五列 $n_0,\ldots,n_4$ に
+$h$ の係数列とそれを一つずらした係数列の二つの独立な関係が生じる．
+
+任意の $F\in\mathcal A_{M_s}$ の行を $f_i$ とし，対応する配列を $d_k$ とする．
+$f_i(L e_3)=\sum_{j=0}^3 h_jd_{i+1+j}$ である．$i=0,1$ なら右辺は零なので，
+$Fe_3$ は第三成分だけを持つ．従って三次元の右下縮約核 $K$ には，
+$M_s^{\mathsf T}$ と独立で $Fe_3=0$ となる $F$ が存在する．
+この $F$ について $i=2$ の式も零となるから，$\sum_{j=0}^3h_jd_{3+j}=0$ である．
+従って最初の四係数を $(d_3,d_4,d_5,d_6)$ とする Hankel 行列は，
+最後の係数を任意に取っても $\mathcal W$ に属する．
+$Fe_3=0$ より $C(F)$ の最初の二列はこの Hankel 行列の最初の二列に等しい．
+よって $C(F)$ は $\mathcal W$ を法として第三矢印方向にだけ支持される．
+
+$h_4=0$ なので，第三矢印方向と第三始点ベクトルの単純テンソルは
+既に $\mathcal W$ に属する．右下の関係空間にはこれに加えて
+$C(F)$ があり，その $\mathcal W$ を法とする類は非零である
+（同命題における二つの追加関係の独立性）．
+従って第三矢印方向で右下評価は階数一以下であり，
+命題~\ref{sep:septic-hankel-bottom-cubic-divisor} により実際には階数一である．
+他方，$\mathcal W$ は上側旗 $H$ の関係空間にも入るため，
+第三矢印の評価で $H$ は第三始点ベクトルを殺す．
+従って上側対角の三次判別式は同じ点で零となり，
+第二判別七次曲線の滑らかさに反する．
+\end{proof}
+
 \begin{proposition}[共通評価点での補正障害の有理数例]
 \label{sep:septic-hankel-common-point-obstruction}
 相異なる二つの Hankel 表示を持つ安定な第一 net で，

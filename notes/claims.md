@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.233 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.234 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -336,6 +336,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四次元復元空間の係数正規形 | `sep:septic-hankel-rank-nine-exceptional-normal-form` | 10係数のずれたHankel列に正規化。例外射影の閉包は余次元2で、全評価点が例外となる滑らかな第一四次の実例もある。 |
 | 例外右下復元の四次因子表示 | `sep:septic-hankel-rank-nine-exceptional-quartic-algebra` | 復元空間は長さ4の四次代数の双対。右下関係空間は固定Hankel四平面に明示二元を追加して得る。 |
 | 例外右下の階数一評価 | `sep:septic-hankel-rank-nine-exceptional-rank-one-arrow` | 四次因子が中央評価点を避ける場合、右下の追加関係は共通矢印方向と二平面のテンソル積。右下はそこで階数一。 |
+| 中央評価点を避ける四次因子の排除 | `sep:septic-hankel-rank-nine-exceptional-disjoint-excluded` | 共通矢印で上旗が階数低下し上対角判別式が零、右下は階数一。第二七次の滑らかさに反する。 |
+| 滑らかな第一四次での階数九の全排除 | `sep:septic-hankel-rank-nine-smooth-first-fully-excluded` | 四次因子の境界でも第三矢印で右下階数一と上側判別式零が重なる。第一四次が滑らかな(9,9)は全排除。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
