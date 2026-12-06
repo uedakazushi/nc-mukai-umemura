@@ -2618,6 +2618,14 @@ def check_rank_nine_common_point_gluing():
         (12, 56, -65, -20, -12, 36, -12),
     )
     change = sp.Matrix([[1, 0, 0, 0], [-2, 0, -2, 2], [2, 2, 0, 0], [1, -1, 1, -2]])
+    entries = sp.symbols('marked_hankel:7')
+    universal = sp.Matrix(4, 4, lambda i, j: entries[i+j])
+    transformed = change.T*universal*change
+    constraints = [transformed[0, 2]-transformed[1, 1],
+                   transformed[0, 3]-transformed[1, 2],
+                   transformed[1, 3]-transformed[2, 2]]
+    constraint_matrix, _ = sp.linear_eq_to_matrix(constraints, entries)
+    assert rank(constraint_matrix) == 3
     first = [sp.Matrix([[m[i+j] for j in range(4)] for i in range(4)]) for m in moments]
     other = [change.T*n*change for n in first]
     other_moments = [list(n[0, :])+[n[1, 3], n[2, 3], n[3, 3]] for n in other]
@@ -2667,6 +2675,10 @@ def check_rank_nine_common_point_gluing():
 
     left = correction(moments)
     right = correction(other_moments)
+    central_change = change[1:, 1:]
+    left_in_other = central_change.T*left*central_change
+    assert left_in_other[0, 2] != left_in_other[1, 1]
+    assert right[0, 2] != right[1, 1]
     span = sp.Matrix.hstack(*(n[1:, 1:].reshape(9, 1) for n in first))
     assert rank(span) == 3 and rank(span.row_join(left.reshape(9, 1)).row_join(right.reshape(9, 1))) == 5
 
