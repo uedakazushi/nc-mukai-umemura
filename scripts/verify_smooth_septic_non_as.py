@@ -2692,6 +2692,80 @@ def check_rank_nine_common_point_gluing():
     return [common.degree(), rank(span), 5]
 
 
+def check_rank_nine_lift_line():
+    """Compute constant correction directions over the rational function field."""
+    from sympy.polys.matrices import DomainMatrix
+
+    u = sp.Symbol('u')
+    moments = (
+        (12+u, 16, -55, -28, -12, 12, -36),
+        (12, -24, 51, 60, 36, 36, 36),
+        (12, 56, -65, -20, -12, 36, -12),
+    )
+    change = sp.Matrix([[1, 0, 0, 0], [-2, 0, -2, 2], [2, 2, 0, 0], [1, -1, 1, -2]])
+    first = [sp.Matrix([[m[i+j] for j in range(4)] for i in range(4)]) for m in moments]
+    other = [change.T*n*change for n in first]
+    other_moments = [list(n[0, :])+[n[1, 3], n[2, 3], n[3, 3]] for n in other]
+    field = sp.QQ.frac_field(u)
+
+    def over_field(matrix):
+        return DomainMatrix.from_Matrix(matrix).convert_to(field)
+
+    def polynomial_kernel(matrix):
+        result = []
+        for row in over_field(matrix).nullspace().to_Matrix().tolist():
+            fractions = [sp.fraction(sp.cancel(value)) for value in row]
+            denominator = sp.lcm_list([b for _, b in fractions])
+            cleared = [sp.cancel(denominator*a/b) for a, b in fractions]
+            divisor = sp.gcd_list(cleared)
+            result.append([sp.cancel(value/divisor) for value in cleared])
+        return result
+
+    def correction(rows):
+        relations = sp.Matrix([[m[i+j] for j in range(5)] for m in rows for i in range(3)])
+        quotient = sp.Matrix(polynomial_kernel(relations.T))
+        assert quotient.shape == (4, 9)
+        flag = [quotient[:, 3*b:3*b+3] for b in range(3)]
+        catalecticants = [sp.Matrix([[m[i+j] for j in range(3)] for i in range(5)]) for m in rows]
+        degree_two = sum((sp.kronecker_product(a, h.T) for a, h in zip(catalecticants, flag)),
+                         sp.zeros(15, 12))
+        evaluated = sp.Matrix([v[:4] for v in polynomial_kernel(degree_two)])
+        assert evaluated.shape == (3, 4)
+        line, = polynomial_kernel(evaluated)
+
+        entries = sp.symbols('lift_pairing:12')
+        operator = sp.Matrix(3, 4, entries)
+        equations = list(operator*sp.Matrix(line))
+        for h in flag:
+            equations.extend(operator*h-(operator*h).T)
+        system, _ = sp.linear_eq_to_matrix(equations, entries)
+        vector, = polynomial_kernel(system)
+        pairing = sp.Matrix(3, 4, vector)
+        at_origin = pairing.subs(u, 0)
+        row = next(sp.eye(4)[i, :] for i in range(4)
+                   if at_origin.col_join(sp.eye(4)[i, :]).det())
+        diagonal = sum((sp.kronecker_product(n, pairing*h) for n, h in zip(first, flag)),
+                       sp.zeros(12))
+        border = sum((sp.kronecker_product(n, row*h) for n, h in zip(first, flag)), sp.zeros(4, 12))
+        pivots = list(diagonal.subs(u, 0).rref()[1])
+        assert len(pivots) == 9 and over_field(diagonal).rank() == 9
+        assert over_field(diagonal.col_join(border)).rank() == 10
+        assert over_field(diagonal.col_join(border[1:, :])).rank() == 9
+        reduced_border = over_field(border[1:, pivots])
+        inverse = over_field(diagonal.extract(pivots, pivots)).inv()
+        return (reduced_border*inverse*reduced_border.transpose()).to_Matrix()
+
+    span = sp.Matrix.hstack(*(n[1:, 1:].reshape(9, 1) for n in first))
+    annihilator = sp.Matrix.vstack(*(v.T for v in span.T.nullspace()))
+    directions = []
+    for rows in (moments, other_moments):
+        image = annihilator*correction(rows).reshape(9, 1)
+        pivot = next(value for value in image if value)
+        directions.append([sp.cancel(value/pivot) for value in image])
+    assert directions == [[0, 0, 1, 0, 1, 0], [0, 1, -1, 0, -1, -4]]
+    return directions
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -3195,6 +3269,7 @@ def main(rational=False):
         'hankel_nine_border_linear_test': check_hankel_nine_border_linear_test(),
         'hankel_two_cross_overlap_Q': check_two_hankel_cross_overlap(),
         'hankel_common_point_gluing_Q': check_rank_nine_common_point_gluing(),
+        'hankel_lift_line_correction_directions_Q': check_rank_nine_lift_line(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
