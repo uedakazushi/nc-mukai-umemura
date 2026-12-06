@@ -2727,6 +2727,36 @@ def check_rank_nine_common_point_gluing():
     span = sp.Matrix.hstack(*(n[1:, 1:].reshape(9, 1) for n in first))
     assert rank(span) == 3 and rank(span.row_join(left.reshape(9, 1)).row_join(right.reshape(9, 1))) == 5
 
+    # The correction-annihilating quartic is the ramification member in this example.
+    central_moments = sp.Matrix([m[2:] for m in other_moments])
+    adapted_right = central_change.T*right*central_change
+    correction_moments = sp.Matrix([[adapted_right[0, 0], adapted_right[0, 1], adapted_right[0, 2],
+                                     adapted_right[1, 2], adapted_right[2, 2]]])
+    g_vector, = central_moments.col_join(correction_moments).nullspace()
+    g = sum(k*t**i for i, k in enumerate(g_vector))
+    h_vector = next(v for v in central_moments.nullspace() if sp.Matrix.hstack(g_vector, v).rank() == 2)
+    h = sum(k*t**i for i, k in enumerate(h_vector))
+    h += 2*g
+    assert sp.degree(g, t) == sp.degree(h, t) == 4 and g.subs(t, 0) and h.subs(t, 0)
+    assert all(sp.degree(sp.gcd(f, sp.diff(f, t)), t) == 0 for f in (g, h, g+h))
+    assert sp.degree(sp.gcd(g, h), t) == 0
+    u, free = central_moments.gauss_jordan_solve(sp.Matrix([m[1] for m in other_moments]))
+    u = sum(k.subs(dict.fromkeys(free, 0))*t**i for i, k in enumerate(u))
+
+    def residue_sum(numerator, denominator):
+        reduced = sp.rem(numerator*sp.invert(denominator, h, t), h, t)
+        return sp.Poly(reduced, t).nth(3)/sp.Poly(h, t).LC()
+
+    a0, a1, a2 = [-residue_sum((t*u-1)*t**max(k-1, 0), g*t**int(k == 0))
+                  for k in range(3)]
+    for quartic in (g, g+h):
+        reduced = sp.rem((t*u-1)*sp.invert(t*h, quartic, t), quartic, t)
+        b0, b1, b2 = [sp.Poly(sp.rem(t**k*reduced, quartic, t), t).nth(3)/sp.Poly(quartic, t).LC()
+                      for k in range(3)]
+        linear_test = quartic.subs(t, 0)*(a0*a2-a1*a1)+a2/h.subs(t, 0)
+        assert quartic.subs(t, 0)*(b0*b2-b1*b1) == linear_test
+        assert (linear_test == 0) == (quartic == g)
+
     coordinates = sp.symbols('x y z')
     determinant = sum((x*n for x, n in zip(coordinates, first)), sp.zeros(4)).det()
     for x in coordinates:
