@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.261 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.262 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -314,6 +314,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数十の右下の片側核直線復元 | `sep:septic-hankel-ten-single-kernel-line` | 固定二表示で右下の線型解空間は高々四次元。片側核直線だけで双対数上まで一意復元。 |
 | 固定表示の補正方向の接条件 | `sep:septic-hankel-ten-correction-tangent` | 上下の射影補正方向の差の微分は末端合格のため単射を要する。始域は高々五次元。 |
 | 固定三表示の貼合せ方程式と孤立解の上界 | `sep:septic-hankel-ten-fixed-gluing-bound` | 双次数 (9,9) の式で中央貼合せを判定。末端合格の射影対は高々 590490。 |
+| 固定四旗の交叉を保つ接空間 | `sep:septic-hankel-ten-fixed-incidence-tangent` | 表示と交叉条件を保つ階数保存接空間の軌道商は補正方向の差の微分核に一致。 |
 | 点評価退化の剰余環表示と第二共通点 | `sep:septic-hankel-rank-nine-evaluation-secant` | 最大公約式が一次の階数二退化は第二共通点を与える。逆に二共通点なら両点・両表示の評価階数は二。消去多項式が単元なら退化は第一モーメントのアフィン直線。 |
 | 二共通点を持つ対称階数九配置の末端排除 | `sep:septic-hankel-rank-nine-two-common-points-excluded` | 最大公約式が一次の場合、評価核の準同型は階数一で、その核は禁じられた(2,3)旗。二共通点を排除し、固定二表示で末端候補は高々一つ。 |
 | 二旗の共通商と同時階数低下の射影判定 | `sep:septic-hankel-common-five-quotient` | 両旗は共通五次元商を直線で割って得る。階数低下は次数六のSegre射影のファイバー。同時階数低下を起こす結線の族はGrassmannianで余次元二。 |
