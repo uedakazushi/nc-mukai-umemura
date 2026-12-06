@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.322・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.323・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -307,6 +307,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 同じ反射退化三角形を持つ二旗の必要条件 | `sep:septic-reflected-triangle-coincidence` | 第一始点二平面が交わると双対評価に共通核が生じる。従って二平面は補空間で、第一判別は整な有理四次。 |
 | 三列の階数二評価による排除 | `sep:septic-three-linear-columns-rank-two` | 残る二列に支持された拡大は次元11以上、連結の階数は8以下。二つの被約反射旗を排除。 |
 | 非被約反射退化のジェット検査 | `sep:septic-reflected-nonreduced-jets` | Hom 次元3以上なら退化は有限。非被約なら曲線的で商退化に含まれる。全行で Hom 次元3に等しく商に一次部分が生じる。 |
+| 反射退化が与える接線と割線 | `sep:septic-reflected-tangent-secant` | 重複点の接線と二重点・単点の割線は商の一次部分を強制。相異なる直線は三本以下で三重交点なし。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
