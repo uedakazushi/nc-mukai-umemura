@@ -297,3 +297,7 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 小旗三重点で唯一の射が階数対 (2,2) なら，像の二次判別が二重接線となる場合を排除。可約な場合は接線と別の直線の和であり，二直線は商退化を長さ3・4に分ける（`sep:septic-triple-flag-rank-two-reducible`）。
 
 - 可約な (2,2) 像の縮約階数は5または6。小旗退化と像で割った商の退化を含む共通二次曲線がなければ階数5で，二直線の第一評価階数は2・3，非対角連結は零（`sep:septic-triple-flag-reducible-terminal-ranks`）。
+
+- 三重点で階数対 (2,2) の像を持つ場合，転置商の退化の像判別による残余は元の小旗三重点に等しい。転置商は三重点で長さ6以上。可約なら接線の接触次数 n は2・3・4，転置商退化の長さは三重点で n+4，その外で接線上4−n，他方の直線上2（`sep:septic-triple-flag-transposed-residual`）。
+
+- 像の二次判別上の七次交叉は，元の商と転置商の退化の和。可約なら各成分上で成立（`sep:septic-triple-flag-conic-splitting`）。

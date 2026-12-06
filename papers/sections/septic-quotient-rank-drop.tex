@@ -677,3 +677,90 @@ $J(p)w=0$，従って $w$ は $v_0$ に比例する．
 非対角行が誘導する $\ker N(\tau)\to\operatorname{coker}N(L_f)$
 は零である．
 \end{proof}
+
+\begin{proposition}[階数対 $(2,2)$ の像から得られる転置側の高重複退化]
+\label{sep:septic-triple-flag-transposed-residual}
+命題~\ref{sep:septic-triple-flag-quotient-kernel-jet} の配置で，
+唯一の射の像が $(2,2)$ 部分 $U_f$ であるとする．
+$B_f$ を $U_f$ の $\beta$ への逆像，
+$J=G/U_f$ とし，転置側の商 $G'=B_f^{\mathsf t}$ の退化因子を $Z'$ とする．
+$Q=\{\det U_f=0\}$ とすると
+\[
+   \operatorname{Res}_{Q}Z'=3p,\qquad
+   \operatorname{length}(Z'\cap Q)=7 .
+\]
+従って $Z'$ は $Q$ 上に支持され，
+$p$ における長さは $3+\operatorname{ord}_p(Q|_C)\ge6$ である．
+
+$Q=\tau\cup L_f$ が可約な場合，
+$n=I_p(C,\tau)$ は $2\le n\le4$ を満たし，
+\[
+    Z'=(n+4)p+D_\tau+D_f,\qquad
+    \deg D_\tau=4-n,\quad \deg D_f=2 ,
+\]
+ただし $D_\tau$ と $D_f$ はそれぞれ $\tau\setminus\{p\}$ と
+$L_f\setminus\{p\}$ に支持される．
+\end{proposition}
+\begin{proof}
+転置すると $J^{\mathsf t}$ は滑らかな七次判別を持つ
+$\beta^{\mathsf t}$ の $(2,3)$ 旗となり，その商は $G'$ である．
+$G'$ の正方部分 $U_f^{\mathsf t}$ で割った商は $H^{\mathsf t}$ であり，
+この退化因子は $Z_H=3p$ に等しい．
+従って正方部分による残余の公式
+（命題~\ref{sep:septic-square-subnet-residual-scheme}）を転置側に適用して
+$\operatorname{Res}_{Q}Z'=3p$ と交叉長七を得る．
+滑らかな曲線の局所環では，残余の長さは
+元の長さから $Q|_C$ の消滅次数を引き，零未満を零に置き換えた値である．
+$p$ では残余の長さが三なので局所長は正確に
+$3+\operatorname{ord}_p(Q|_C)$ となる．
+$3p\subset Q$ だからこれは六以上である．
+また $Q$ の外では $Z'$ は残余そのものであり，台は生じない．
+
+可約な場合，系~\ref{sep:septic-triple-flag-rank-two-reducible} により
+$\tau$ と $L_f$ は $p$ で交わる異なる直線であり，
+$U_f^{\mathsf t}$ は係数 $\tau$ の $(1,1)$ 部分を持つ．
+これを $S_\tau$ と書くと，残余の公式から
+$\operatorname{length}(Z'\cap\tau)=4$ である．
+また $L_f$ は $p$ で横断するので $\operatorname{ord}_p(Q|_C)=n+1$，
+従って $\operatorname{length}_p Z'=n+4$ となる．
+この値は $n$ より大きいため，$Z'\cap\tau$ の $p$ における長さは
+正確に $n$ であり，$2\le n\le4$ かつ $\deg D_\tau=4-n$ を得る．
+最後に全長十と $Q$ 上への支持から $\deg D_f=2$ が従う．
+\end{proof}
+
+\begin{corollary}[像の二次判別上での七次交叉の分解]
+\label{sep:septic-triple-flag-conic-splitting}
+命題~\ref{sep:septic-triple-flag-transposed-residual} の配置で，
+$Q$ が滑らかなら，$Q$ 上の有効因子として
+\[
+                       C|_Q=(Z'\cap Q)+(Z_G\cap Q)
+\]
+が成り立つ．$Q$ が可約な場合も，その各直線成分 $L$ 上で
+$C|_L=(Z'\cap L)+(Z_G\cap L)$ が成り立つ．
+特に可約分岐では，接線上の交叉七は転置商の四と元の商の三，
+別の直線上の交叉七は転置商の三と元の商の四に分かれる．
+\end{corollary}
+\begin{proof}
+$Q$ 上で $U_f$ の評価階数は常に一である．滑らかな場合は
+階数零の点で二次判別が特異になることから従い，
+可約な場合は系~\ref{sep:septic-triple-flag-rank-two-reducible}
+の三角表示で確認できる．
+$H,U_f,J$ に沿った行列を $Q$ 上で見て，
+$U_f$ の単位成分を一つ消去する．残る行列は分割を示すと
+\[
+ \begin{pmatrix}
+ H_{3\times2}&u_{3\times1}&E_{3\times3}\\
+ 0&0&v_{1\times3}\\
+ 0&0&J_{2\times3}
+ \end{pmatrix}.
+\]
+従って $\det\beta|_Q$ は単位倍を除き，
+$[H\ u]$ と $[v;J]$ の二つの三次正方行列の行列式の積である．
+前者は $B_f$ の退化イデアルの $Q$ への制限を生成し，
+後者は $G$ の退化イデアルの $Q$ への制限を生成する．
+実際，同じ単位成分をそれぞれで消去すると，前者では
+零の一行，後者では零の一列が付くからである．
+滑らかな $Q$，またはその直線成分の上では，このイデアルの積は
+有効因子の和に対応する．可約時の各長さは
+系~\ref{sep:septic-triple-flag-rank-two-reducible} と前命題から従う．
+\end{proof}
