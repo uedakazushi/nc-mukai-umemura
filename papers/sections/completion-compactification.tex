@@ -18651,6 +18651,78 @@ $(2d+1)-(d+2)=d-1\le1$ である．
 共通評価点は命題~\ref{sep:septic-hankel-common-quadric-excluded} により高々二つである．
 \end{proof}
 
+\begin{proposition}[階数十の旗の核直線と二次持ち上げ]
+\label{sep:septic-hankel-ten-kernel-cubic}
+命題~\ref{sep:septic-hankel-one-line-reduction} の抽象 Hankel 旗 $H$ の
+終点を $T$ とする．$E=J_2(H^{\mathsf T})$ は対称準同型の空間
+$\mathcal H$ と同型で，三次元である．核直線を取る写像は，
+射影準同型 $[V]\in\mathbb P(\mathcal H)$ のうち $V$ が全射で
+$\kappa_{N,VH}$ の階数が十である開部分を，
+射影三次曲面
+\[
+ \det(\rho_v)=0,\qquad
+ \rho_v:E\longrightarrow S_2,\quad e\longmapsto e(v),
+ \qquad [v]\in\mathbb P(T)
+\]
+の次の開部分と同型にする．$\rho_v$ の像は共通根を持たない二次形式の鉛筆で，
+その核の生成元 $V$ は全射である．この部分が非空なら，行列式は非零で，
+三次曲面はこの部分で滑らかである．
+
+補行 $r$ を選び $H=\binom{VH}{rH}$ と座標表示し，中央射影の像の基底を
+$f_1,f_2\in S_2$，その $E$ への持ち上げを $(z_i,f_i)$ とする．
+$S$ を命題~\ref{sep:septic-hankel-central-correction-hankel} の中央補正，
+$\sigma\in S_6^*$ をその Hankel 汎関数とすると，
+\[
+ \sigma(f_i q)=-\mu_{z_i}(q)\quad(q\in S_4),
+ \qquad
+ \mu_{z}(q)=\sum_{b,j}\lambda_b(z_j q)(rH_b)_j .
+\]
+これらの式は $\sigma$ を一意に定める．両右辺の整合条件は
+$\mu_{z_1}(f_2 q)=\mu_{z_2}(f_1 q)$（$q\in S_2$）である．
+\end{proposition}
+\begin{proof}
+命題~\ref{sep:septic-hankel-rank-nine-fixed-evaluation-drop} の
+三行列表示を用いる．$D=S_2^*$ とし，$e\in S_2\otimes T^*$ を
+$V:T\to D^*$ と見る．三行列は $K_b=VH_b$ である．
+旗の終点表示 $\bigoplus_b D\twoheadrightarrow T$ の核は $\Lambda(S_4)$ である．
+第二の添字の条件は $K_b^{\mathsf T}$ を連結した写像もこの商を経由することを意味する．
+従って一意な $U:D\to T^*$ に対し $K_b=H_b^{\mathsf T}U$ となり，
+$E$ は全準同型空間と同型である．
+命題~\ref{sep:septic-hankel-noncomplementary-contact} の交代準同型排除を適用すると
+この全空間が対称である．同じ三行列表示の対称性から
+命題~\ref{sep:septic-hankel-rank-nine-evaluation-pencil} の冒頭の計算により
+$sE\cap tE=0$ である．$J_3(H^{\mathsf T})$ は $16-10=6$ 次元なので
+$\dim E\le3$ となる．命題~\ref{sep:septic-hankel-central-correction-hankel} の
+双対性による下界から $\dim E=3$，かつ $J_3(H^{\mathsf T})=sE+tE$ を得る．
+
+全射 $V$ の核を $\mathbb C v$ とすると，$\kappa_{N,VH}$ の核は，
+$J_3(H^{\mathsf T})$ の中で $v$ における評価が零の部分に一致する．
+これは $VH$ が対称で，$V^{\mathsf T}$ の像が $v$ の消去超平面であることによる．
+$U_v=\im\rho_v$ と置けば，次数三での評価像は $sU_v+tU_v$ であるから，
+縮約階数十は $sU_v+tU_v=S_3$ と同値である．
+$V\in\ker\rho_v$ なので $\dim U_v\le2$ であり，等号条件は
+$U_v$ が共通根を持たない鉛筆であることに等しい．
+逆にそのような鉛筆の評価核の生成元が全射なら，その核直線は $\mathbb C v$ であり，
+同じ計算で縮約階数十となる．
+
+二つの逆写像はそれぞれ極大小行列式と階数二の小行列式で局所表示される．
+スキーム上でも，単位な二次小行列式で $\rho_v$ を消去すれば，
+残りの係数は単元倍の $\det\rho_v$ であり，生成した $V$ は $v$ を殺す．
+一方，全射 $V$ の上ではその極大小行列式が生成する核直線上で
+$\rho_v$ は $V$ を殺すので $\det\rho_v=0$ となる．
+従ってこの同型はスキームとして成り立つ．
+行列式が恒等的に零なら非空な開部分は三次元となり，
+$\mathbb P(\mathcal H)$ の開部分と同型であることに反する．
+同型により当該部分は滑らかである．
+
+最後に $B_*$ を中央行の縮約とする．$\ell\in S_1$ について
+$A(\ell z_i)=-B_*^{\mathsf T}(\ell f_i)$ だから，
+$S(\ell f_i,f')=-B_*(\ell z_i)(f')=-\mu_{z_i}(\ell f')$ が
+すべての $f'\in S_3$ に対して成り立つ．積 $\ell f'$ は $S_4$ を張る．
+$f_1,f_2$ は互いに素なので $f_1 S_4\cap f_2 S_4=f_1 f_2 S_2$ で，
+$f_1S_4+f_2S_4=S_6$ となる．これが整合条件と一意性を与える．
+\end{proof}
+
 \begin{proposition}[点評価退化の剰余環表示と第二共通点]
 \label{sep:septic-hankel-rank-nine-evaluation-secant}
 命題~\ref{sep:septic-hankel-rank-nine-fixed-evaluation-drop} の記号を使い，
