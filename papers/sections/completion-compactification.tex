@@ -16799,6 +16799,63 @@ $s^2,st,t^2$ 倍への制限である．
 やはり標数百一で単位イデアルとなる．従って滑らかな第一四次を持つ例である．
 \end{proof}
 
+\begin{proposition}[例外右下復元の四次因子表示]
+\label{sep:septic-hankel-rank-nine-exceptional-quartic-algebra}
+命題~\ref{sep:septic-hankel-rank-nine-exceptional-normal-form} の正規形を取る．
+$a_7=c$ と置き，
+\[
+ n_j=(a_j,a_{j+1},a_{j+2},a_{j+3})^{\mathsf T}
+ \quad(0\le j\le4),\qquad n_5=(a_5,a_6,c,d)^{\mathsf T}
+\]
+とする．$n_0,\ldots,n_4$ の唯一の関係を $h=\sum_{j=0}^4 h_j s^{4-j}t^j$ とする．
+復元空間 $\mathcal A_{M_s}$ は $(S_6/hS_2)^*$ と同型である．
+さらに $B\otimes D$ を矢印添字と始点添字を持つ三次行列空間と同定すると，
+共通四次元関係空間 $\operatorname{im}\iota_{M_s^{\mathsf T}}$ は
+\[
+ \mathcal W=\{(w_{i+j})_{0\le i,j\le2}\mid \textstyle\sum_{j=0}^4h_jw_j=0\}
+\]
+である．$F\in\mathcal A_{M_s}$ に対し
+\[
+ C(F)=\bigl[,F n_3\quad F n_4+(b-c)F e_3\quad F n_5\,\bigr]
+ \quad(e_3=(0,0,0,1)^{\mathsf T})
+\]
+と置く．右下縮約核の基底を $M_s^{\mathsf T},F_1,F_2$ とすれば，右下 net は
+$B\otimes D$ を $\mathcal W+\langle C(F_1),C(F_2)\rangle$ で割った商から得られる．
+許容非対角行の空間は $\mathcal W$ の消去空間であり，
+商 $\mathcal U_L$ はそこから右下の三行を除いた二次元空間である．
+ここで消去空間の次元は五であり，交代行列三方向と対称行列二方向に分かれる．
+\end{proposition}
+\begin{proof}
+$N_iM_s$ の列は $(n_i,n_{i+1},n_{i+2})$ である．
+$n_0,\ldots,n_4$ が四次元を張らないと，
+第一 net の安定性に反して三次元始点 $\operatorname{im} M_s$ の全矢印像が高々三次元になる．
+従って関係 $h$ はスカラーを除き一意である．
+
+$F$ の行を $f_0,f_1,f_2$ とする．
+$FN_iM_s$ の対称性は $f_i(n_{b+j})=f_j(n_{b+i})$ を全 $b,i,j$ に対し課す．
+添字 $i+j+b$ を固定してこれらの等式を順に用いると，
+$f_i(n_j)=d_{i+j}$ ($0\le i\le2,\ 0\le j\le4$) と書ける．
+逆向きは直接成り立つ．配列 $(d_k)_{k=0}^6$ がこのような三行を定める条件は
+$\sum_j h_jd_{i+j}=0$ ($0\le i\le2$) であり，これは $hS_2$ を殺す条件である．
+従って最初の同型を得る．無限遠を避ける座標では，この表示は
+長さ四の代数 $\mathbb C[z]/(h(1,z))$ の双対表示に等しい．
+
+$\iota_{M_s^{\mathsf T}}$ の像を行列化すると，その $(i,j)$ 成分は
+$n_{i+j}$ と第一側の入力との対である．従って像はちょうど $\mathcal W$ である．
+任意の $F\in\mathcal A_{M_s}$ について，
+$\iota_F(\operatorname{im} M_s)\subset\mathcal W$ である．
+残る $e_3$ の像は三矢印の最後の列を用いて計算すると，表示の $C(F)$ に等しい．
+従って右下関係空間の和を得る．
+候補では $C(F_1),C(F_2)$ の類は二つとも独立である．
+また $\sum_{F\in K}\iota_F(W_0)=\mathcal W$ である．
+包含は既に示した通りであり，等号は下側の旗の一方の Hankel 基底で
+$\ell_0^2 S_2+\ell_0\ell_1 S_2=\ell_0S_3$ となることから従う
+（命題~\ref{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom} の共通核を用いる）．
+よって許容行は $\mathcal W$ を殺すものに等しい．
+$\mathcal W$ は対称行列の六次元空間に含まれる四次元部分空間なので，
+その消去空間は交代三次元と対称二次元の直和である．この空間を右下の三行で割れば二次元となる．
+\end{proof}
+
 \begin{proposition}[共通評価点での補正障害の有理数例]
 \label{sep:septic-hankel-common-point-obstruction}
 相異なる二つの Hankel 表示を持つ安定な第一 net で，
