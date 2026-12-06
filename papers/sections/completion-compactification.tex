@@ -22593,3 +22593,63 @@ $\det R_S$ は単元を除いて $bv_2-cv_1$ となる．
 命題~\ref{sep:septic-self-extension-double-divisor} により
 $C$ 上では $2Z_H$ に沿って消える．
 \end{proof}
+
+\begin{proposition}[共通核の逆像を固定した七次線型系と残余三次曲線]
+\label{sep:septic-common-kernel-residual-cubic}
+命題~\ref{sep:septic-self-extension-simple-summand} の係数階数二の場合，
+$F_S$ を共通核 $S$ の $\beta$ への逆像，$J_0=\beta/F_S$ とする．
+$Z_{F_S}$ を $F_S$ の評価退化スキーム，$q$ を $J_0$ の零評価点とする．
+すると $Z_{F_S}$ は $C$ 上の長さ十五の有効因子で，$q$ を含まず，
+$F_S,J_0$ を固定したときの拡大空間は
+\[
+ \operatorname{Ext}^1(J_0,F_S)\simeq H^0(\mathcal I_{Z_{F_S}\sqcup\{q\}}(7))
+\]
+となる．$T=Z_{F_S}-2Z_H$ は長さ九の有効因子であり，
+\[
+ Z_H+(Z_G-q)+T
+\]
+は $C$ と $R_S$ の三次判別曲線のスキームとしての交叉である．
+共通核への連結の制限階数が一なら，さらに $Z_{F_S}\ge3Z_H$ である．
+
+末端条件のもとで，共通核への連結の制限階数が一なら，
+この七次線型系は縮約連結に単射で写り，候補はその射影像と
+階数一行列の Segre 多様体との交叉で被約孤立である．
+制限階数が二なら，線型系における連結の核は候補の判別式直線に等しい．
+\end{proposition}
+\begin{proof}
+同時転置すると $J_0^{\mathsf T}$ は次元 $(1,2)$ の旗であり，
+商は $F_S^{\mathsf T}$ である．
+定理~\ref{sep:septic-small-flag-determinant-system} を $d=1$ に適用する．
+零評価点 $q$ と $Z_{F_S}$ は互いに素であり，後者は長さ十五である．
+拡大空間と七次線型系の同型はこの定理を転置して得られる．
+また $F_S$ の極大小行列式を $F$ に加わった一列で展開すると，
+$\mathcal I_{Z_{F_S}}\subset\mathcal I_{2Z_H}$ である
+（命題~\ref{sep:septic-self-extension-double-divisor}）．
+よって $T$ は有効で，長さは $15-6=9$ である．
+
+$C$ 上の $\beta$ の核直線を $G$ の始点へ射影すると，
+$G$ の一般核の飽和直線束に値を取り，その零因子は $Z_H$ である
+（評価の単位小行列式による消去）．
+$G$ の一般核は符号付き極大小行列式ベクトルから共通因子 $Z_G$ を除いて得られる．
+このベクトルの $J_0$ への射影は，共通因子を除く前には
+$\det R_S$ と $J_0$ の二つの一次成分との積である．
+実際，二つの $J_0$ 列のどちらかを除く各極大小行列式を最後の行で展開すればよい．
+$J_0$ の成分の $C$ 上での共通零因子は $q$ である．
+よって $G$ の飽和核直線から $J_0$ への射影の零因子は
+$\operatorname{div}_C(\det R_S)+q-Z_G$ である．
+一方，同じ射影を $\beta$ の核直線から直接取ったときの零因子は
+$Z_{F_S}$ であり，二つの射影を合成すると零因子は加算される．
+従って
+$\operatorname{div}_C(\det R_S)=Z_{F_S}-Z_H+Z_G-q=Z_H+T+(Z_G-q)$
+となる．$Z_G-q$ は $Z_H$ と互いに素なので，
+命題~\ref{sep:septic-self-extension-simple-contact} の階数一の場合には
+$T\ge Z_H$，従って $Z_{F_S}\ge3Z_H$ が従う．
+
+最後に転置側の $(1,2)$ 旗の縮約は単射で階数四である．
+共通核への制限階数が一または二であることに応じて，
+$F_S$ の縮約階数は十五または十六となる．
+したがって固定貼合せの連結階数は一または零である．
+命題~\ref{sep:septic-small-flag-extension-test} の末端検査により，
+連結階数一なら線型写像に核はなく，階数一 locus との射影交叉で
+接空間は零となる．連結階数零なら写像の核は拡大類直線に一致する．
+\end{proof}
