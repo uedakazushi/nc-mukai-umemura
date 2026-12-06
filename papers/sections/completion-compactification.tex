@@ -15191,7 +15191,8 @@ $v_X\equiv hv\pmod{f^m}$ である．
 
 \begin{proposition}[階数対 $(9,7)$ における固定旗の末端写像]
 \label{sep:septic-hankel-nine-seven-cross-ranks}
-左上縮約階数九・右下縮約階数七とし，
+以下は後の命題~\ref{sep:septic-hankel-four-flags-equal-ranks} で排除する階数対の
+線型代数的検査である．左上縮約階数九・右下縮約階数七とし，
 命題~\ref{sep:septic-hankel-rank-nine-bottom-seven} の二平面 $P_L,P_R$，
 命題~\ref{sep:septic-hankel-central-entry} と
 命題~\ref{sep:septic-hankel-central-correction} の四形式の独立性，
@@ -15237,6 +15238,43 @@ $E_{01}=yE_{11}$ と仮定すると $v=E_{01}\operatorname{adj}(E_{11})E_{10}$
 従って固定旗の変位の階数が二十四となるのは，
 前半が十四，後半が十となる場合と同値であり，これが表示した二条件である．
 各非対角写像が階数五なら，既に得た独立な四変位で核全体を張る．
+\end{proof}
+
+\begin{proposition}[四つの旗による対角縮約階数の一致]
+\label{sep:septic-hankel-four-flags-equal-ranks}
+命題~\ref{sep:septic-hankel-one-line-reduction} の仮定を課し，
+$D_1=\kappa_{N,E_{11}}$ と置く．全縮約階数が二十なら
+$\rank D_1=a$ である．従って末端候補の対角縮約階数対は $(9,9),(10,10)$ に限られる．
+また残余行列の両核の中央射影はともに $W_0$ 全体であり，
+$M=\begin{psmallmatrix}C_0-S&L_0\\R_0&D_1\end{psmallmatrix}$ と書くと，階数二十の条件は
+\[
+ L_0\ker D_1=0,\qquad
+ \operatorname{im}R_0\subset\operatorname{im}D_1,\qquad
+ C_0-S=L_0D_1^{-}R_0
+\]
+と，$\rank D_1=a$ とを合わせた条件に等しい．
+ここで $D_1^{-}$ は $D_1$ の像上の右逆の延長である．
+\end{proposition}
+\begin{proof}
+判別曲線の滑らかさと $(2,3)$ 旗の不存在の仮定により，
+命題~\ref{sep:septic-dual-small-flags-hankel} の階数十の結論は
+最初の旗とその双対側の旗のほか，最後の三座標から作る両側の $(3,4)$ 旗にも適用できる．
+後二者の縮約は $D_1$ に中央四行を追加したものと，その転置側で中央四行を追加したものである
+（命題~\ref{sep:septic-hankel-bottom-cubic-divisor} の旗）．
+$d=\rank D_1$ と置くと，それらの追加四行の $\ker D_1$，
+$\ker D_1^{\mathsf T}$ 上の階数はともに $10-d$ である．
+
+この中央四座標から $W_0^*$ への制限の核は $10-a$ 次元であるから，
+$M$ の最後の十二列が張る空間の階数は少なくとも
+$d+(10-d)-(10-a)=a$ である．同じ議論で，最後の十二行の階数も少なくとも $a$ となる．
+$\rank M=a$ のため，いずれも実際に階数 $a$ である．
+従って最後の十二列は $M$ の全列を張り，最後の十二行は全行を張る．
+特にその共通の小行列 $D_1$ は $M$ と同じ階数を持つ．
+またこのとき，任意の中央座標を右核・左核にそれぞれ持ち上げられるので，
+両中央射影は $W_0$ 全体である．
+最後に $D_1$ の非退化な $a$ 次部分をピボットに取ると，
+$\rank M=a$ であることは残りの成分がすべて零となることと同値であり，
+これをブロックで書くと表示された三条件となる．
 \end{proof}
 
 \begin{proposition}[復元部分を固定した拡大と始点検査]
