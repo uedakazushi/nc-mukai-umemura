@@ -15858,6 +15858,80 @@ $h$ からも $x$ が一意に復元される．これらの核は階数一定�
 滑らかな場合には旗スキームと第一判別曲線の同型を得る．
 \end{proof}
 
+\begin{proposition}[左右の階数二因子と中央三平面]
+\label{sep:septic-hankel-rank-nine-bottom-central-divisor}
+階数対 $(9,9)$ の一線交叉正規形を取り，第一判別四次曲線 $X$ は滑らかとする．
+第一 net の対称表示で $N_b:R\to R^*$ と書き，中央三平面を $W_0\subset R$ とする．
+直線束 $\mathcal L$ を
+\[
+ 0\longrightarrow R\otimes\mathcal O_{\mathbb P^2}(-1)
+ \xrightarrow{N} R^*\otimes\mathcal O_{\mathbb P^2}
+ \longrightarrow i_*\mathcal L\longrightarrow0,
+ \qquad i:X\hookrightarrow\mathbb P^2
+\]
+で定める．$0\ne\xi\in R^*$ を $W_0$ の消去元とすると，
+前命題の左右の長さ六のスキームの $X$ 上の像はともに
+$\xi\in H^0(X,\mathcal L)$ の零因子に等しい．
+この一致は第二 net の対称性を仮定しない．
+\end{proposition}
+\begin{proof}
+右側の旗の第四行を $l=(l_b)_b$ とする．
+その縮約を $K_R$ に制限した写像
+\[
+ K_R\longrightarrow R^*,\qquad
+ k\longmapsto (x\mapsto\textstyle\sum_b l_b(k^{\mathsf T}N_b x))
+\]
+は階数一で，核は旗の縮約核 $\Pi_R$ である．
+命題~\ref{sep:septic-hankel-four-flags-equal-ranks} の包含条件により，
+制限写像の像は $W_0$ を殺す．従って像は $\mathbb C\xi$ である．
+
+右側の階数二スキーム上では $k$ の像 $U$ から前命題の旗を作る．
+対応する $X$ 上の点を $h$ とし，$x$ を $\ker N(h)^{\mathsf T}$ の局所生成元とする．
+この $x$ は $\sum_b N_bU$ を殺すので，全 $b$ に対して
+$k^{\mathsf T}N_bx=0$ である．従って制限写像の値は $x$ を殺す．
+階数二スキームは $\mathbb P(\Pi_R)$ を避けるため，その上では
+局所的にこの値が $\xi$ の単元倍である．よって $\xi(x)=0$ が
+スキーム上で成立する．これは $\xi$ の余核束 $\mathcal L$ への像が
+長さ六の埋込みスキーム上で消えることに等しい．
+
+表示のコホモロジーから $R^*\simeq H^0(X,\mathcal L)$ であり，
+Hilbert 多項式は $4(n+1)$ である．平面四次の種数は三なので，
+Riemann--Roch により $\deg\mathcal L=6$ となる．
+従って非零切断 $\xi$ の零因子の長さも六であり，包含は等号である．
+左側の旗には転置して同じ議論を適用する．第一 net が対称で，
+両残余核の中央射影は同じ $W_0$ であるため，左側からも同じ切断が得られる．
+\end{proof}
+
+\begin{corollary}[滑らかな第一四次の場合の右下 net の対称化]
+\label{sep:septic-hankel-rank-nine-bottom-forced-symmetric}
+前命題の仮定の下で，右下 net $Q$ は対称表示を持つ．
+\end{corollary}
+\begin{proof}
+共通の長さ六の因子の一点を取り，左右の階数二テンソルを
+$P:D^*\to U$，$P':D'\to U$ と書く．第一 net が対称なので，
+対応する第一旗の始点 $U$ は共通である．
+$E=\ker(\bigoplus_b U\xrightarrow{(N_b)_b}R^*)$ とし，
+$I_b:E\to U$ を各成分への射影とする．
+命題~\ref{sep:septic-hankel-rank-nine-bottom-first-flags} の単射と次元の一致から
+同型 $f:(D')^*\to E$，$g:D\to E$ があり，
+\[
+ P Q_b^{\mathsf T}=I_b f,\qquad P'Q_b=I_b g .
+\]
+$S=f(P')^{\mathsf T}$，$T=gP^{\mathsf T}:U^*\to E$ と置くと，
+$I_bS=(I_bT)^{\mathsf T}$ である．従って $I_b(S-T)$ は交代形式である．
+$\dim U=2$ なので，非零交代同型 $J:U^*\to U$ を固定すると，
+ある係数ベクトル $c=(c_b)_b$ について $I_b(S-T)=c_bJ$ となる．
+$S-T$ の像は $E$ に入るから $N(c)J=0$ である．
+$c\ne0$ なら $N(c)$ は階数二以下となり，第一判別四次の滑らかさに反する．
+よって $S=T$ である．
+
+$B_b=(g^{\mathsf T})^{-1}Q_b^{\mathsf T}f^{-1}:E\to E^*$ とすると，
+$B_bS=I_b^{\mathsf T}$，$T^{\mathsf T} B_b=I_b$ である．
+従って $S=T$ より $(B_b-B_b^{\mathsf T})S=0$ となる．
+$S$ の像は二次元なので，三次交代行列 $B_b-B_b^{\mathsf T}$ の階数は高々一である．
+交代行列の階数は偶数なので，この差は零である．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．

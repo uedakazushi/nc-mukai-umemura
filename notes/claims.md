@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.222 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.223 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -324,6 +324,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数九の右下 net の安定性 | `sep:septic-hankel-rank-nine-bottom-stable` | 正方部分表現と商の縮約階数下界の和は10以上。階数九では厳密半安定型を全排除。 |
 | 右下の左右縮約核の階数二スキーム | `sep:septic-hankel-rank-nine-bottom-six` | 左右各長さ6。旗の核直線と離れ、階数一は両 net の安定性で排除。 |
 | 階数二スキームの第一旗への埋込み | `sep:septic-hankel-rank-nine-bottom-first-flags` | 左右の長さ6を第一(2,3)旗スキームへ閉埋込み。第一判別四次が滑らかならその有効因子。 |
+| 左右の階数二因子と中央三平面 | `sep:septic-hankel-rank-nine-bottom-central-divisor` | 滑らかな第一四次では左右の像は中央消去元が定める余核束切断の同一零因子。第二netの対称性は不要。 |
+| 滑らかな第一四次での右下対称化 | `sep:septic-hankel-rank-nine-bottom-forced-symmetric` | 共通因子の一点から同じ第一旗の関係空間を復元し、階数二以下の第一評価の不存在で右下netを対称化。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
