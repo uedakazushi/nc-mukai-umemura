@@ -291,3 +291,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 滑らかな七次曲線上で，係数直線外の小旗三重点と同じ点で長さ三の評価階数低下が共存する明示例を得た。七次曲線・小旗・鉛筆だけではこの分岐を排除できず，第一 net 全体との両端条件が必要（`sep:septic-off-pencil-triple-example`，`scripts/verify_septic_off_pencil_triple.py`）。
 
 この例の第一旗・第一商の対角縮約はそれぞれ階数十・四で，商全体には階数十四以上を強制するため，(1,3) 型の末端候補から除外される。
+
+- (1,3) 型で小旗退化が三重点なら，商の右核の二次ジェットが張る空間は二次元。一次係数が定数係数と従属なら準同型の階数対は (1,1)，独立なら二次係数を消すと始点像・終点像が明示できる（`sep:septic-triple-flag-quotient-kernel-jet`）。
