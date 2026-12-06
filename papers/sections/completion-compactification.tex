@@ -24764,3 +24764,45 @@ $A/\langle A_1,A_2,B\rangle$ への線型射影との積である
 後者は $[s_3]$ で消え，$[s_3]$ は階数三，
 $[y]$ は階数二なので相異なる．従って主張した零点と重複度が従う．
 \end{proof}
+
+\begin{theorem}[三つの階数三評価を持つ被約小旗の排除]
+\label{sep:septic-zero-kernel-three-rank-three-excluded}
+滑らかな七次判別の $(0,4)$ 型で，$(2,3)$ 旗の退化が
+被約三点であり，その三対辺に対応する第一評価が
+すべて階数三である場合は末端条件に反する．
+\end{theorem}
+\begin{proof}
+命題~\ref{sep:septic-reflected-mixed-excluded} により残る反射退化は，
+共通割線型二旗と被約三角形一旗である．
+命題~\ref{sep:septic-reflected-common-secant-transpose} により
+割線評価は階数二，二つの接線評価の階数は $(2,3)$ である．
+方程式をこの順で $y,z,z'$ と書く．
+商 $G$ の四列を割線部分の二列と二つの接線部分に取り，
+残余列を最後に置くと，商の行列は
+\[
+ G=
+ \begin{pmatrix}
+ y&x&0&0&\ell_1\\
+ 0&y&0&0&\ell_2\\
+ 0&0&z&0&\ell_3\\
+ 0&0&0&z'&\ell_4
+ \end{pmatrix}.
+\]
+残余列への商縮約核の射影は二次元である
+（命題~\ref{sep:septic-reflected-common-secant-transpose}）．
+
+$G$ の第二・第三行への商 $Q$ は第二・第三・残余列に支持され，
+その転置は $(2,3)$ 旗になる．
+転置側の商は $F^{\mathsf T}$ であり，
+$F$ は元の旗 $H$ と第一・第四列の一次部分の直和との拡大である．
+元の縮約連結が零なので，この拡大の縮約連結も零であり，
+$\rank\kappa_{N,F}=8+2+3=13$ となる．
+よって転置側の商縮約余核は三次元である．
+命題~\ref{sep:septic-fixed-quotient-terminal-bound} の必要型により
+転置旗の縮約核は一次元，従って $\rank\kappa_{N,Q}=7$ を要する．
+
+しかし $Q$ の残余列以外の縮約階数は $2+2=4$ である．
+残余列の値は $\kappa_{N,G}$ の核からの二次元の射影に属する限り，
+$Q$ の他の二列で補正できる．従って残余列が加える階数は
+高々 $4-2=2$ であり，$\rank\kappa_{N,Q}\le6$ となって矛盾する．
+\end{proof}
