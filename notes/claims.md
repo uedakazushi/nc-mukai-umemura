@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.292・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.293・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -276,6 +276,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一次元の旗上縮約核と第一拡大の連結条件 | `sep:septic-two-three-single-kernel` | 第一の (2,3) 部分と (2,1) 商の連結は零。第二側の旗から商への射の次元を h、第一商の係数直線の欠損を ε とすると h≥1+ε、0≤2+h−u≤ε。始点条件で第一拡大の零化空間は一次元。 |
 | 小旗の拡大空間と判別線型系 | `sep:septic-small-flag-determinant-system`, `sep:septic-two-three-zero-kernel-system`, `sep:septic-small-flag-difference-petri` | 退化スキームは互いに素で、判別式が拡大を全復元する。核が零の二組は線型の零条件と Segre 交叉に帰着。曲線上の二因子の差写像の微分欠損を旗から商への Hom で測る。 |
 | 商固定の変形による余核次元五の排除 | `sep:septic-fixed-quotient-terminal-bound` | 商を固定した変位の末端像は商余核の消去空間に入る。旗の移動次元を Hom(H,G) で抑え、u≥5 を排除。(2,3) では商の極大小行列式の評価により Hom 次元も高々1で、(0,4),(1,3) が残る。 |
+| 一意な旗の射と退化因子の割線 | `sep:septic-two-three-image-geometry` | 縮約型 (1,3) の一意な射の階数は (1,1),(2,2),(2,3)。(1,1) は退化因子を長さ2,4で切る共通直線と同値。(2,2) で像判別が滑らかな二次曲線なら旗退化全体と商退化の長さ7を含む。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
