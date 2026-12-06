@@ -23301,3 +23301,80 @@ $L_k\cap\ker a^*=0$ である．
 $L_k$ の平行移動であり，$v\mapsto v+\lambda w$ は基底変更である．
 従って $F_S$ も一意となる．
 \end{proof}
+
+\begin{proposition}[零評価点を動かす末端候補の一様個数上界]
+\label{sep:septic-common-kernel-moving-point-degree}
+命題~\ref{sep:septic-common-kernel-moving-point} の固定 $N,F_S$ に対し，
+零評価点 $q$ と射影拡大類を合わせた末端候補の個数は
+\[
+   27042\binom{29}{8}
+\]
+以下である．この上界は，退化スキーム上にない動く $q$ を含めたものである．
+\end{proposition}
+\begin{proof}
+零評価点の平面を $Y=\mathbb P^2$ とし，その超平面類を $h$ とする．
+$\mathcal L\subset B\otimes\mathcal O_Y$ を $q$ を消す一次式の普遍二平面，
+すなわち $0\to\mathcal L\to\mathcal O_Y^3\to\mathcal O_Y(1)\to0$
+で定める．商 $J_0(q)$ は始点 $\mathcal L_q$，終点一次元の普遍行である．
+$\operatorname{Hom}(J_0(q),F_S)=0$ は全点で成り立つ．
+実際，これらの転置は滑らかな七次の $(1,2)$ 旗と商から得た安定な次元型であり，
+$J_0(q)^{\mathsf T}$ は全ての $q$ で同じ次元の安定型である．
+傾きの不等式で $\operatorname{Hom}(F_S^{\mathsf T},J_0(q)^{\mathsf T})=0$ を得る．
+従って拡大束 $\mathcal E$ は
+\[
+ 0\to (\mathcal L^*)^{\oplus5}\oplus\mathcal O_Y^6
+   \to(\mathcal L^*)^{\oplus18}\to\mathcal E\to0
+\]
+で与えられ，階数二十，$c_1(\mathcal E)=13h$，$c_2(\mathcal E)=91h^2$ である．
+
+$\mathcal K_q=\ker\kappa_{N,J_0(q)}$ を束にした $\mathcal K$ は
+階数四で，$0\to\mathcal K\to\mathcal O_Y^8\to\mathcal O_Y(1)^4\to0$
+と書ける．実際，固定した全矢印の写像 $R\otimes B\to A$ の核の次元は八で，
+その核から $R\otimes(B/\mathcal L_q)$ への写像は
+$R\otimes\mathcal L_q\to A$ の全射性により全射である．
+$Q=\operatorname{coker}\kappa_{N,F_S}$ は九次元であり
+連結は束写像 $\mathcal E\to\operatorname{Hom}(\mathcal K,Q)$ となる．
+
+直線をパラメーター化する規約で $X=\mathbb P_Y(\mathcal E)\times\mathbb P(Q)$ と置く．
+$\zeta,\theta$ を二つの射影束の $\mathcal O(1)$ の類とし，
+$\mathcal Q_8$ を $\mathbb P(Q)$ の普遍八次元商束とする．
+$X$ の次元は二十九であり，連結の像が指定された直線に入る条件は
+\[
+ \mathcal W=\mathcal O(\zeta)\otimes\mathcal K^*\otimes\mathcal Q_8
+\]
+の切断の零条件である．末端候補では連結は階数一なので像直線は一意で，
+この零スキームは階数一 locus と局所的に同型である．
+命題~\ref{sep:septic-common-kernel-moving-point} により各候補の接空間は零である．
+
+$\mathcal M=\mathcal O(\zeta+\theta+12h)$ と置くと，
+$\mathcal M$ と $\mathcal W^*\otimes\mathcal M$ は大域生成される．
+まず $\mathcal E^*(12)$ の大域生成を確認する．
+双対した拡大束の列を次数一で捻ると，
+右の全射は大域生成な $\mathcal L(1)^{18}$ から
+$\mathcal L(1)^5\oplus\mathcal O(1)^6$ への全射であり，
+後者の行列式は $\mathcal O(11)$ である．
+一般に大域生成束から階数 $r$ の束 $T$ への全射では，
+核を $\det T$ で捻ると大域生成される．
+実際，$r+1$ 本の切断を取り，その像の $r$ 次行列式を係数にして
+交代和を作れば，像が全射である各点で核を張る．
+これで $\mathcal E^*(12)$ が大域生成となる．
+同じ議論で $\mathcal K(4)$ も大域生成され，
+$\mathcal Q_8^*(1)$ は Euler 列の一次関係から大域生成される．
+従って $\mathcal W^*\otimes\mathcal M=
+\mathcal K(12)\otimes\mathcal Q_8^*(1)$ と $\mathcal M$ の主張が従う．
+
+$\mathcal W$ の切断を $\mathcal W^*\otimes\mathcal M$ の切断と対に取り，
+$\mathcal M$ の切断を作る．各候補では元の切断の微分が単射なので，
+二十九個の一般の対を選べば，有限個の候補の各点で独立な微分を得る．
+これらを $\mathcal M$ の一般の切断へ微小に変位させると，各候補の近傍に
+交点が残る．大域生成な直線束の一般切断の交点数は
+$\int_X c_1(\mathcal M)^{29}$ なので，これが候補の上界となる．
+射影束公式により
+\[
+ \int_X(\zeta+\theta+12h)^{29}
+ =\binom{29}{8}\bigl(78-21\cdot12\cdot13+\tbinom{21}{2}12^2\bigr)
+ =27042\binom{29}{8}.
+\]
+ここで $\zeta^{19},\zeta^{20},\zeta^{21}$ の $Y$ への押し下げは
+それぞれ $1,-13h,78h^2$ である．
+\end{proof}
