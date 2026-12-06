@@ -20464,3 +20464,43 @@ Schur 補元の全微分を零にすることは同値である．
 $\dim Z=16-4=12$，$\dim\mathcal H=3$ なので，
 単射性は $(2+\dim M-1)+\dim M_X+\dim M_Y\le12$ を強制する．
 \end{proof}
+
+\begin{proposition}[対称階数十の交差変位による排除]
+\label{sep:septic-hankel-ten-symmetric-cross-dimension}
+対称第二 net の一線交叉 $(10,10)$ 配置を考える．
+異なる上側と下側の二表示の関係空間を
+$\Lambda_i(S_4^{(i)})\subset B\otimes D_i$ とし，
+\[
+ w=\dim\bigl((\Lambda_0(S_4^{(0)})\otimes D_1)
+             \cap(D_0\otimes\Lambda_1(S_4^{(1)}))\bigr)
+\]
+と置く．両項の矢印成分の順序は揃える．
+末端条件が成り立つなら $w=4$ または $5$ である．
+$w=5$ のとき，四つの二次核を保つ対称変位に対する
+末端微分は軌道商上で六次元空間どうしの同型でなければならない．
+\end{proposition}
+\begin{proof}
+共通テンソルが少なくとも四つ独立であることは，
+命題~\ref{sep:septic-hankel-two-flags-skew-overlap} の証明を，
+同じ側の上・下の旗に適用すれば従う．従って $w\ge4$ である．
+交差矢印の両側の線型条件は，上の二つの十五次元部分空間の消去条件である．
+全空間は二十七次元なので一方の交差変位の空間 $M_X$ は
+$27-(15+15-w)=w-3$ 次元である．
+
+対称性により反対側の交差変位と同一視でき，対称変位では $Y=X^{\mathsf T}$，
+交代変位では $Y=-X^{\mathsf T}$ となる．
+下側の両表示が一致するため，下側の線型解空間 $M$ は
+対称準同型の三次元空間である
+（命題~\ref{sep:septic-hankel-ten-kernel-cubic}）．
+従って上下の対角射影変位はすべて対称側に属し，合わせて四次元である．
+命題~\ref{sep:septic-hankel-ten-cross-terminal} の中央微分では，
+交差変位の二項は互いに転置となり，対称側と交代側は独立である．
+対称側の終域は
+\[
+ \operatorname{Sym}^2(S_3^*)/(\mathcal N+\mathbb C S)
+\]
+で，次元は $10-4=6$ である．
+対称側の始域次元は $4+(w-3)=w+1$ である．
+末端条件にはこの写像の単射性が必要なので $w\le5$ となり，
+等号の場合は単射性と同型性が一致する．
+\end{proof}
