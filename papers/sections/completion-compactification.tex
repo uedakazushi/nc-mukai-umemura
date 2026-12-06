@@ -23766,3 +23766,61 @@ $\det(xyI_2+yzA+xzD)$ に等しい．
 全逆像の方程式に余分な座標直線成分はない．
 この四次曲線は二次曲線と双有理なので有理である．
 \end{proof}
+
+\begin{proposition}[一列に支持された拡大による末端排除]
+\label{sep:septic-zero-kernel-column-support}
+滑らかな七次判別の $(2,3)$ 旗 $H$ と商 $G$ について，
+対角縮約の型を $(t,u)=(0,4)$ または $(1,3)$ とする．
+$G$ の始点を任意に $C_G=\mathbb C c\oplus C'$ と分解する．
+末端条件が成り立つなら，$K_G=\ker\kappa_{N,G}$ の
+$B\otimes\mathbb C c$ への射影の次元は二以上である
+（$B$ は第一 net の始点）．
+
+従って $(0,4)$ では命題~\ref{sep:septic-five-linear-columns} の五列型は全て排除される．
+特に命題~\ref{sep:septic-zero-kernel-row-reflection} の配置で，
+二つの被約な反射退化三角形の対辺が合わせて五本以上となることはない．
+さらに $G$ に終点でも直和となる四つの $(1,1)$ 部分があり，
+その矢印を $\alpha_1,\dots,\alpha_4$ とすれば，
+それらでの第一評価の階数和は $10+t$ 以上を要する．
+\[
+   \sum_{j=1}^{4}\rank N(\alpha_j)\ge10+t .
+\]
+\end{proposition}
+\begin{proof}
+拡大の上右ブロックのうち $C'$ 上で零のものは九次元をなす．
+この空間と分裂変更の空間の交わりを求める．
+分裂変更は三矢印について $H_bX+YG_b$ と書ける．
+その $C'$ 上の消滅は $(X|_{C'},-Y)$ が
+$G$ の $C'$ と終点全体からなる部分 net から $H$ への射であることを意味する．
+この射の始点と終点での階数をそれぞれ $r,s$ とする．
+$G$ の安定性により，$C'$ 内の次元 $4-r$ の核の矢印像は
+次元 $4-r$ 以上であり，次元 $4-s$ の終点核に含まれる．
+従って $s\le r$ である．一方，$H$ の安定性により $r>0$ なら $s>r$ である．
+従って $r=s=0$ を得る．
+よって $X|_{C'}=0$，$Y=0$ であり，分裂変更との交わりは
+$X(c)$ の二次元だけである．
+
+よって一列に支持された拡大類は $E=\operatorname{Ext}^1(G,H)$ の
+七次元部分空間をなす．
+$\mu_a$ はその列への $K_G$ の射影を経由し，
+値域は $(4+t)$ 次元の $\operatorname{coker}\kappa_{N,H}$ である．
+射影の次元が高々一なら，この七次元から連結への写像の核は
+少なくとも $(3-t)$ 次元となる．
+しかし両方の型で $\mu_e=0$ なので，
+命題~\ref{sep:septic-small-flag-extension-test} は
+$a\mapsto\mu_a$ の核が $\mathbb C e$ であることを要請する．
+
+五列型で $c$ を第一評価の階数三の列に取る．
+残る四つの終点ベクトルは独立である．
+命題~\ref{sep:septic-five-linear-columns} の共通像の消滅により
+$K_G=\bigoplus_j\ker N(\alpha_j)\otimes\mathbb C c_j$ となり，
+選んだ列への射影は一次元である．
+反射退化三角形については命題~\ref{sep:septic-zero-kernel-row-reflection}
+で得た一次部分の始点独立性を使う．
+
+四列の場合，四つの始点の和を $C'$ とする．
+$K_G$ から残る列への射影の核は，四つの終点の独立性により，
+四つの $\ker N(\alpha_j)$ の直和である．
+$\dim K_G=8-t$ なので射影次元は
+$8-t-\sum_j(4-\rank N(\alpha_j))$ であり，これが二以上である．
+\end{proof}
