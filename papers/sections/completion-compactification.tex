@@ -15810,6 +15810,54 @@ $\langle N_bx:b\rangle$ の次元が一以下であることを要求する．
 空なら余核が直線束となり同じ第二 Chern 類が零となるため，空の場合もない．
 \end{proof}
 
+\begin{proposition}[階数二スキームの第一旗への埋込み]
+\label{sep:septic-hankel-rank-nine-bottom-first-flags}
+前系の右側の長さ六のスキームを $Z_R$ とする．
+$N_b:R\to A$，$Q_b:D\to D'$ と書く．
+$[k]\in Z_R$ に対し $k:D^*\to R$ の像を $U$ とすると，
+$U\subset R$ と $V=\sum_b N_b U\subset A$ は第一 net の $(2,3)$ 旗をなす．
+この対応は第一 net の旗スキーム $F_{2,3}(N)$ への閉埋込みである．
+像は $F_{2,3}(N)$ の上で，普遍始点部分束 $\mathcal U$ を用いた写像
+\[
+ K_R\otimes\mathcal O\longrightarrow (R/\mathcal U)\otimes D
+\]
+の階数二以下の退化スキームであり，その核直線から $[k]$ を復元する．
+左側については転置して同じことが成り立つ．
+第一判別四次曲線が滑らかなら，像はその四次曲線上の長さ六の有効因子と見なせる．
+\end{proposition}
+\begin{proof}
+$Y=\operatorname{im}(k^{\mathsf T})\subset D$ とすると，
+$k$ は $Y^*\simeq U$ を与える．縮約核条件は合成
+\[
+ (D')^*\xrightarrow{\ (kQ_b^{\mathsf T})_b\ }\bigoplus_b U
+       \xrightarrow{\ (N_b)_b\ } A
+\]
+が零となることである．$Q$ は安定なので
+$\sum_b Q_bY=D'$ であり，第一写像は単射である．
+第二写像の階数は従って三以下であり，$N$ の安定性から三以上である．
+同じ議論は $Z_R$ 上の束でも成り立つ．
+実際，第一写像は全点で階数三なので局所直和因子をなし，
+第二写像はその商を通り，商からの写像も全点で階数三なので局所直和因子への同型となる．
+ここで普遍テンソルの射影直線束による捩りは，
+第一写像の始域に吸収している．従って非被約な基底上でも像は旗を定める．
+
+任意の二平面 $U\subset R$ に対し，$K_R\cap (U\otimes D)$ は高々一次元である．
+実際，そこに入るテンソルは階数二以下なので，旗の定階数三の二次元核と交わらない．
+従って表示の写像は退化スキーム上で階数ちょうど二であり，
+局所的に非零な二次小行列式で消去すれば核は直線束となる．
+この核直線から得るテンソルは $U$ に支持され，
+階数一のテンソルが $K_R$ にないので，像は $U$ に等しい．
+これらの構成は底変換と両立し互いに逆である．
+
+最後に $V$ の消去直線 $\mathbb C x\subset A^*$ を取ると，
+$U$ は写像 $R\to B^*$，$u\mapsto(xN_bu)_b$ の核に等しい．
+実際，$N^{\mathsf T}$ の安定性からこの写像は階数二以上である．
+その転置の核は非零の矢印係数 $h$ を一意に定め，$N(h)^{\mathsf T}x=0$ となる．
+一方，滑らかな第一判別曲線上では $N(h)$ は階数三なので，
+$h$ からも $x$ が一意に復元される．これらの核は階数一定の束として形成できるので，
+滑らかな場合には旗スキームと第一判別曲線の同型を得る．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．
