@@ -21826,3 +21826,69 @@ $W=\ker(B\otimes D\to L)$ は三次元であり，
 階数二以下の $3\times4$ 行列の余次元は二なので $t\le2$ である．
 これと二つの不等式から表の七組を得る．
 \end{proof}
+
+\begin{theorem}[二次元の旗上縮約核の排除]
+\label{sep:septic-two-three-double-kernel-excluded}
+滑らかな七次判別曲線を持つ第二 net $\beta$ と安定四次第一 net $N$ が
+$\rank\kappa_{N,\beta}=20$ を満たすとする．
+任意の $(2,3)$ 旗 $H=(D,L)$ に対し $\dim\ker\kappa_{N,H}\le1$ である．
+従って命題~\ref{sep:septic-small-flag-extension-test} の末端候補は
+$(t,u)=(0,4),(0,5),(1,3),(1,4)$ に限られる．
+\end{theorem}
+\begin{proof}
+$t=2$ と仮定し，二つの独立な核テンソルを取る．
+$W=\ker(B\otimes D\to L)$ とし，
+$U$ を $D^*\to W^*$ の矢印 $U_b$ が $W\hookrightarrow B\otimes D$ の
+成分射影の双対である net とする．
+二つの核テンソルは $U\to N$ の二つの包含を与え，
+その pencil は両頂点で全点単射である
+（定理~\ref{sep:generic-two-three-excluded} の証明の二重埋め込み）．
+係数直線上の始点と終点の余核束はそれぞれ
+$\mathcal O(2)\oplus\mathcal O$ または $2\mathcal O(1)$ と，$\mathcal O(3)$ である．
+前者の非均衡型では，$H^0(\mathcal O(2))$ 上の第一矢印は一次式による乗法である．
+その一次式は安定性から二次元を張り，対応する第二矢印の pencil は
+判別曲線が直線を含まないため有理関数体上で可逆である．
+従ってこの三次元始点上の縮約は単射で階数二十一となり，矛盾する．
+
+余核束の各矢印は $2\mathcal O(1)\to\mathcal O(3)$ の射となる．
+$S_i=H^0(\mathbb P^1,\mathcal O(i))$ とすると，
+大域切断により $N_b:D^*\otimes S_1\to S_3$ は
+二成分の二次式 $(q_{b,1},q_{b,2})$ による乗法となる．
+この二次式は $W^*\simeq S_2$ による $U_b$ の表示である．
+実際，余核束の大域評価列の核を取ると
+$D^*\otimes\mathcal O(-1)$ と $W^*\otimes\mathcal O(-1)$ への射が
+元の $U_b$ を与える．標準評価列において
+$\mathcal O(1)$ から $\mathcal O(3)$ への二次式による乗法は，
+評価核の間でも $S_0\to S_2$ の同じ二次式による乗法を誘導する．
+
+各 $z\in\mathbb P^1$ に対し，
+$v_j(z)=(q_{b,j}(z))_b$（$j=1,2$）は独立である．
+従属なら $N^{\mathsf T}$ の始点の評価直線 $\mathbb C\operatorname{ev}_z\subset S_3^*$ の
+全矢印像は一次元以下となり，安定性に反する．
+従って
+\[
+ C_0^{\oplus2}\otimes\mathcal O
+ \xrightarrow{(\beta(v_1),\,\beta(v_2))}
+ F_0\otimes\mathcal O(2)
+\]
+は全点全射である．ある点で全射でなければ，
+二つの評価 $\beta(v_j)$ に共通の左核が存在し，
+それらの張る射影直線が七次判別曲線に含まれるからである．
+核束 $\mathcal K$ は階数七，次数 $-14$ である．
+大域切断上の写像は $\kappa_{U,\beta}$ であり，
+$H^0(\mathcal K)\simeq\operatorname{Hom}(H,\beta)$ である．
+実際，$D\to C_0$ の写像がその核に入る条件は，
+矢印像の合成が $W$ を殺し $L$ 上の写像へ延びることに等しい．
+
+$H\to\beta$ の非零射は包含である．始点像が一次元なら，
+$H$ の安定性からその終点像は高々一次元であり $\beta$ の安定性に反する．
+始点像が零なら終点像も零，始点で単射なら安定性から終点でも単射である．
+命題~\ref{sep:septic-small-flag-extension-test} の復元により抽象 $H$ の像旗は一意で，
+$H$ の自己準同型はスカラーなので $h^0(\mathcal K)=1$ である．
+$\mathcal K$ は自明束の部分束であるから，
+分裂型は $\mathcal O\oplus\bigoplus_{i=1}^6\mathcal O(-a_i)$，
+$a_i\ge1$，$\sum a_i=14$ となる．
+少なくとも一つの $a_i$ は二以上なので $h^0(\mathcal K(1))\le7$ である．
+一方，一次捻りの大域切断上の写像は $\kappa_{N,\beta}$ であり，
+核次元は八でなければならない．この矛盾で $t=2$ を排除する．
+\end{proof}

@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.288・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.289・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -265,6 +265,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四次 target の旗を固定した第二拡大の末端検査 | `sep:septic-three-four-terminal-extension` | (3,4)旗の支持上の核次元1なら、24次元の拡大空間の射影接写像が単射。商の縮約階数は8または9。 |
 | 小旗の双対制約と Hankel 表示 | `sep:septic-dual-small-flags-hankel` | 第二とその転置に (2,3) 旗がないなら、各 (3,4) 旗と商の縮約階数はともに10。支持上の核の二次元束から第一矢印は同時に Hankel。 |
 | 小旗の評価退化スキームによる復元と拡大の末端検査 | `sep:septic-small-flag-extension-test` | 核直線像から (2,3)・(3,4) 旗の始点を復元し、固定部分と商の射影拡大方向を末端 Petri 検査に単射で写す。(2,3) 旗に対する対角縮約の核・余核次元は七組。 |
+| 二次元の旗上縮約核の排除 | `sep:septic-two-three-double-kernel-excluded` | 二重埋め込みの均衡型で二次式による全射の核束は階数7・次数−14・切断1。一次捻りの切断数は7以下で縮約階数20に反する。(t,u) は四組に限る。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
