@@ -16024,6 +16024,66 @@ $C_3=0$ とできる．第一・第二列の式から $N_1Me_3=N_2Me_3=0$ とな
 でパラメータ付けられる．
 \end{proof}
 
+\begin{proposition}[固定旗における右下の一次復元]
+\label{sep:septic-hankel-rank-nine-bottom-infinitesimal-reconstruction}
+命題~\ref{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom} の非対角類が独立で，
+固定右下の微分条件に合格する貼合せを考える．
+第一 net と上側の旗データを固定し，全縮約階数二十の条件を双対数上で課す．
+$\dim\mathcal A_M=3$ なら，この固定旗の一次変位はすべて基底変換から生じる．
+従って固定旗の末端変位写像は階数二十四である．
+$\dim\mathcal A_M=4$ なら，同じ一次変位の基底変換を除いた空間の次元は高々二である．
+\end{proposition}
+\begin{proof}
+$A=\mathbb C[\epsilon]/(\epsilon^2)$ とする．
+上側の旗を固定した消去において，右下縮約の九次の単元小行列式をピボットに取る．
+残余縮約を階数九に保つ条件は残る Schur 補元が零であることなので，
+右下縮約も階数九であり，両核は自由階数三，中央との両包含条件も成立する．
+付加した左右の行はそれぞれこの核を固定した中央消去直線へ全射に写す．
+従って二つの旗の核は自由階数二である．
+
+左右の核射影平面の階数二スキームは $A$ 上有限平坦である．
+実際，特殊繊維上で階数一の点はなく，各階数二点の近くでは単元な二次小行列式による消去から
+退化イデアルは二元で生成される．特殊繊維では零次元なので二元は正則列であり，
+局所平坦性判定によりその持ち上げで定まる商は $A$ 上平坦となる．
+従っていずれも長さ六の平坦族である．
+命題~\ref{sep:septic-hankel-rank-nine-bottom-first-flags} の局所的な逆構成と
+命題~\ref{sep:septic-hankel-rank-nine-bottom-central-divisor} の切断の消滅は
+単元小行列式による階数一定の束の操作なので $A$ 上でも成立する．
+両スキームは固定零因子の自明な $A$ への拡大に閉埋込みされる．
+両辺とも有限自由階数六なので閉埋込みは同型である．
+
+この固定因子の閉点を定数切断として選ぶと，両側の階数二テンソルと共通の第一旗を
+$A$ 上で得る．系~\ref{sep:septic-hankel-rank-nine-bottom-forced-symmetric} の対称化が適用できる．
+そこでの式 $N(c)J=0$ を満たす $c$ は，特殊繊維で単射な線型写像の核に入るので
+$A$ 上でも零である．その他の同型や階数二の像は単元小行列式で得られる．
+従って $Q$ は双対数上で対称表示を持つ．
+
+二つの独立な行が共通の縮約核に定める二つの核平面の交わりは自由階数一である．
+この生成元を $k_0$ とすると，命題~\ref{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom}
+の共通関係空間の計算を $A$ 上で行える．
+ここで用いる $3\times4$ および $5\times4$ の二つの pencil は，
+特殊繊維ではそれぞれ単一の Kronecker 特異ブロックであり，いずれも基底変換の開軌道に属する．
+標数零ではこの軌道写像は滑らかなので，$A$ 上でも
+$k_0$ と同じ補元を使った二つの標準形を取れる．
+実際，pencil の係数基底を固定しても各標準形の軌道は開である．
+二つの標準形から係数比較で得る第一 net は対称 Hankel 形である．
+元の対称表示との変換は，第一 net の自己準同型が $A$ 上でもスカラーに限るため，
+共通スカラーを除いて合同変換である．
+従って一次形式の割り切りの議論から $\operatorname{im}k_0^{\mathsf T}=W_0\otimes A$ を得て，
+右下始点の基底変換で $k_0=M^{\mathsf T}$ と規格化できる．
+命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の交代解消滅も
+特殊繊維での単射から $A$ 上に移る．従って右下の縮約核は
+$\mathcal A_M\otimes A$ の中の $M^{\mathsf T}$ を含む階数三の直和因子となる．
+関係空間からの商による右下の復元も，同じ階数六の単元小行列式で行える．
+
+規格化 $k_0=M^{\mathsf T}$ を保つ右下の始点基底変換は，共通スカラーを除いて恒等である．
+従って核三平面が動かない変位では $Q$ の変位を基底変換で除ける．
+残る固定右下の一次変位は，仮定した微分条件により基底変換に限られる．
+これにより固定旗の変位の軌道接空間による商は，上記の核三平面をパラメータ付ける
+Grassmann 多様体の接空間へ単射する．その次元は $\dim\mathcal A_M=3$ なら零，四なら二である．
+零の場合の階数の主張は命題~\ref{sep:septic-hankel-one-line-reduction} の軌道次元から従う．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．
