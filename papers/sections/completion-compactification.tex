@@ -22653,3 +22653,53 @@ $F_S$ の縮約階数は十五または十六となる．
 連結階数一なら線型写像に核はなく，階数一 locus との射影交叉で
 接空間は零となる．連結階数零なら写像の核は拡大類直線に一致する．
 \end{proof}
+
+\begin{proposition}[共通核の二つの逆像における第一連結]
+\label{sep:septic-common-kernel-first-connecting}
+命題~\ref{sep:septic-common-kernel-residual-cubic} の配置で，
+共通核 $S$ への縮約連結の制限階数を $r\in\{1,2\}$ とする．
+$R_S\subset G$ と $F_S\subset\beta$ をそれぞれ $S$ の逆像とする．
+第一の拡大 $0\to U\to N\to P\to0$ の各第二 net $X$ に対する
+縮約連結を $\delta_X$ とすると，
+\[
+ \begin{array}{c|cc}
+ X & \rank\kappa_{U,X} & \rank\kappa_{P,X} \\ \hline
+ R_S&5&3\\
+ F_S&9&6
+ \end{array}
+ \qquad
+ \rank\delta_{F_S}=r-1,\quad
+ \rank\delta_{R_S}\le r-1 .
+\]
+従って階数一分岐では $\rank\kappa_{N,R_S}=8$ であり，
+$0\to R_S\to G\to J_0\to0$ の $N$ による縮約連結は階数一である．
+階数二分岐では $\rank\kappa_{N,R_S}$ は八または九で，
+同じ連結はそれに応じて階数一または零である．
+\end{proposition}
+\begin{proof}
+$\ker\kappa_{U,X}=\operatorname{Hom}(H,X)$ を用いる．
+$H\to R_S\to G$ と $H\to F_S\to\beta$ はいずれも
+包含の合成であり，$\operatorname{Hom}(H,G)$ と
+$\operatorname{Hom}(H,\beta)$ はそれぞれ一次元である．
+従って $X=R_S,F_S$ でもこの核は一次元で，
+始点の次元六または十から階数五または九を得る．
+
+$\kappa_{P,H}$ は全射である（命題~\ref{sep:septic-two-three-single-kernel}
+および定理~\ref{sep:septic-fixed-quotient-terminal-bound} の $\varepsilon=0$）．
+$F$ は $H$ の自己拡大なので $\kappa_{P,F}$ も全射である．
+$S$ の矢印は零であり，$R_S/H=F_S/F=S$ だから，
+$\operatorname{coker}\kappa_{P,R_S}$ と
+$\operatorname{coker}\kappa_{P,F_S}$ はともに
+$\operatorname{coker}\kappa_{P,S}$ に同型である．
+この余核は一次元であり，それぞれの終点次元は四と七なので，
+階数三と六が従う．
+
+$\rank\kappa_{N,F_S}=14+r$ と上の二つの対角階数から
+$\rank\delta_{F_S}=r-1$ である．
+一方 $F_S/H=R_S$ であり，$\kappa_{P,H}$ の全射性により
+$\ker\kappa_{P,F_S}\to\ker\kappa_{P,R_S}$ は全射である．
+従って連結の自然性から $\delta_{R_S}$ の像は
+$\delta_{F_S}$ の像の射影に等しく，階数は $r-1$ 以下である．
+これに $G$ の縮約階数十三と $J_0$ の縮約階数四を合わせると，
+最後の二つの主張が従う．
+\end{proof}
