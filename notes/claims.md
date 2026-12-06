@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.169 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.170 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -269,6 +269,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 非相補な Hankel 旗の対称性と三次接触条件 | `sep:septic-hankel-noncomplementary-contact` | 交代準同型は旗の有限な階数低下に反するため全係数で消え、(1,2) 型は滑らかさに反する。残る (0,1) 型では三次曲線切断が階数低下因子の二倍を含む。 |
 | 交わり (0,1) の縮約と固定旗の末端検査 | `sep:septic-hankel-one-line-reduction` | 縮約階数20を (6+a) 次残余行列の階数 a に還元 (6≤a≤10)。末端合格なら固定旗の変位写像の階数は24。 |
 | 両旗を含む末端条件の必要十分判定 | `sep:septic-hankel-one-line-full-terminal` | 固定旗48変位に h 次元の対称準同型変位を加えると、末端条件は階数23+hと同値。二次核条件の重複は3+h。 |
+| 二つの三次曲線と最小縮約階数の排除 | `sep:septic-hankel-two-cubics` | 第二行列式は pd−uq。C 上の p の零因子は 2Z と三次曲線 p=q=0 の交点の和。a=6 では固定旗の末端階数が高々18なので全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
