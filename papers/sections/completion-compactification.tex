@@ -25483,3 +25483,69 @@ $\det D$ と $\ell_1,\ell_2$ の積である．
 その次数は $1+3\cdot7-10=12$ であり，
 最初の局所長等式によって $p$ での係数は零である．
 \end{proof}
+
+\begin{proposition}[正方部分の判別式による三次式のジェット補間]
+\label{sep:septic-square-subnet-cubic-interpolation}
+命題~\ref{sep:septic-opposite-square-subbundle} の配置を考える．
+各 $p\in |Z_G|$ で $m_p=\operatorname{length}_p Z_G$ とし，
+$\mathbb C[u]/(u^{m_p})$ 上の対応する正方部分の族を $D(u)$ とする．
+始点・終点の基底を選び，その判別式を
+\[
+        \det D(u)=\sum_{i=0}^{m_p-1}u^i f_{p,i},
+        \qquad f_{p,i}\in H^0(\mathbb P^2,\mathcal O(3))
+\]
+と書く．全ての $p,i$ にわたる十個の $f_{p,i}$ は三次式空間の基底となる．
+具体的には，これらは $Z_G$ の $p$ 以外の局所成分で零となり，
+$p$ の局所成分における同じ局所座標 $v$ での制限は
+\[
+ \det D(u)(v)=a(u)\sum_{i=0}^{m_p-1}u^i v^{m_p-1-i}
+ \quad\text{in}\quad \mathbb C[u,v]/(u^{m_p},v^{m_p})
+\]
+となる．ここで $a(u)$ は単位で，評価側の $\mathcal O(3)$ の自明化を選んでいる．
+特に $\det D_p$ は $Z_G$ から $p$ を一重分除いた部分スキーム上で
+消える三次式を，定数倍を除いて一意に与える．
+\end{proposition}
+\begin{proof}
+$Z_G$ の長さは十であり，Hilbert--Burch 解消により
+$H^0(\mathcal I_{Z_G}(3))=0$ である．
+従って三次式の $Z_G$ への制限は十次元同士の同型である．
+以下ではこの制限を計算する．
+
+パラメーター $u$ に対応する旗の終点を $D_{\rm target}(u)$ とし，
+評価パラメーター $v$ に対応する $G$ の評価左核を $\lambda(v)$ とする．
+$\lambda(v)G(v)=0$ なので，
+\[
+      \lambda(v)|_{D_{\rm target}(u)}\,D(u)(v)=0.
+\]
+二つの局所成分の支持が異なる場合，左辺に現れる行
+$\lambda(v)|_{D_{\rm target}(u)}$ の成分の一つは単位である．
+実際，異なる退化点が同じ消去直線を持つことは，
+命題~\ref{sep:septic-opposite-square-subbundle} の一意性に反する．
+余因子行列を掛ければ，この場合 $\det D(u)(v)=0$ である．
+
+同じ支持 $p$ の場合は $m=m_p$ と書く．$m=1$ なら，
+$\det D_p(p)\ne0$ により主張は明らかである．
+$m\ge2$ なら上の行は対角 $u=v$ 上で零であり，
+各成分は $v-u$ で割れる．しかも一成分の商は単位である．
+実際，$u=0$ に制限したときの $v$ の一次係数は，
+命題~\ref{sep:septic-quotient-jet-rank} の非零終点接写像 $T$ に
+符号を除いて等しい．
+従って余因子行列を掛けると
+$(v-u)\det D(u)(v)=0$ となる．
+環 $R_0=\mathbb C[u,v]/(u^m,v^m)$ で $v-u$ を消す部分は
+\[
+           \sum_{i=0}^{m-1}u^i v^{m-1-i}
+\]
+の $\mathbb C[u]/(u^m)$ 倍である．
+実際，この元は $v-u$ に殺され，その最初の $m$ 個の $u$ 倍は独立である．
+一方 $R_0/(v-u)$ の次元が $m$ なので，核の次元も $m$ である．
+これで表示を得る．
+命題~\ref{sep:septic-square-subnet-contact} により，
+$\det D(0)(v)$ の消滅次数はちょうど $m-1$ なので，$a(0)\ne0$ である．
+
+この表示の $u$ の係数は，先頭項の次数がそれぞれ
+$m-1,m-2,\ldots,0$ である．従って $p$ の局所成分を張る基底となり，
+他の局所成分では零なので，三次式全体についても主張が従う．
+$p$ の長さを一だけ減らす条件で残る評価空間は一次元であり，
+それが $f_{p,0}=\det D_p$ の一意性を与える．
+\end{proof}
