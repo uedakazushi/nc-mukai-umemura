@@ -16619,6 +16619,77 @@ $t_1^2[S_1]+t_2^2[S_2]=0$ であり，$t_1,t_2\ne0$ である．
 これで上界を得る．
 \end{proof}
 
+\begin{theorem}[一般 Hankel 係数での非対称階数九の排除]
+\label{sep:septic-hankel-rank-nine-nonsymmetric-generic-excluded}
+滑らかな第一判別四次を持つ非対称な $(9,9)$ の末端候補について，
+上側の Hankel 表示から得る抽象旗を $H$，中央評価点を $\alpha=(\ell=0)$ とする．
+次の三条件が同時に成り立つことはない．
+\begin{enumerate}
+\item $M_\ell:S_2\to S_3$ を $\ell$ による乗法とすると，$\dim\mathcal A_{M_\ell}=3$．
+\item 命題~\ref{sep:septic-hankel-rank-nine-evaluation-param} の評価
+$J_2(H^{\mathsf T})\to T^*$ が $\alpha$ で階数三．
+\item この評価の消去直線 $\mathbb C v$ に対し，
+$\mathcal H\to D^*$，$V'\mapsto V'v$ の核が一次元．
+\end{enumerate}
+従って第一 Hankel 係数の非空開集合上では，非対称な $(9,9)$ の末端候補は存在しない．
+\end{theorem}
+\begin{proof}
+上側の表示で $W_0=\ell S_2$ である．
+右下を対称化した後，命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction}
+により，右下縮約核は $\mathcal A_{M_\ell}$ 全体であり，その関係空間は
+$\sum_{F\in\mathcal A_{M_\ell}}\operatorname{im}\iota_F$ である．
+$M_s^{\mathsf T},M_t^{\mathsf T}$ はともに $\mathcal A_{M_\ell}$ に入る．
+実際，$M_s^{\mathsf T}N_bM_\ell$ と $M_t^{\mathsf T}N_bM_\ell$ は Hankel 係数の積の式から対称である．
+この二元が生成する通常の核 pencil の像の和は $H$ の関係空間なので，
+右下 net は $H$ の終点をさらに一次元で割った商となる．
+
+この商を $V'$ とする．右下を対称にする終点基底を取れば，
+$V'$ は $\mathcal H$ に属する階数三の準同型である．
+ここでは上側の Hankel 表示に従って右下の始点を同定しており，
+任意の始点基底変換は終点基底変換に移して同じ始点基底のまま対称化できる．
+この商が定める中央三平面が $W_0$ であることは，次のように直接確認できる．
+$F$ を $M_s^{\mathsf T},M_t^{\mathsf T}$ の張る平面の補元とすると，
+$F\in\mathcal A_{M_\ell}$ なので
+$\iota_F(W_0)\subset\operatorname{im}\iota_{M_\ell^{\mathsf T}}$ は $H$ の関係空間に含まれる．
+一方 $\iota_F(R)$ 全体がそこに入るなら $F$ は $H$ の縮約核に属し，矛盾する．
+従って $H$ の付加一次元への写像は $F$ 上で，正確に $W_0$ を核とする．
+
+従って上側の $V$ と右下の $V'$ は同じ Hankel 表示の同じ中央評価点を持つ．
+命題~\ref{sep:septic-hankel-rank-nine-osculating} の証明により，
+$J_2(H^{\mathsf T})$ の各元をそれぞれの核直線で評価した二次式は $\ell S_1$ に属する．
+従って第二条件により両者の核直線は $\mathbb C v$ で一致し，
+第三条件により $V'$ は $V$ のスカラー倍である．
+すると二つの三次判別式 $p$ と $q$ は比例し，
+命題~\ref{sep:septic-hankel-two-cubics} の互いに素という条件に反する．
+
+最後に，評価についての二条件は全評価点で成立する非空開集合を持つ
+（命題~\ref{sep:septic-hankel-rank-nine-evaluation-param} と
+命題~\ref{sep:septic-hankel-rank-nine-open-param}）．
+第一条件も全 $[\ell]$ で成立する非空開条件である．
+開性は $\mathbb P^1$ 上の階数低下 locus の射影の固有性による．
+非空性は Hankel 係数
+\[
+ (1,2,3,5,7,11,13),\qquad
+ (2,-1,4,1,3,-2,6),\qquad
+ (5,3,-2,6,-1,2,-3)
+\]
+で検査できる．$\ell=s+zt$ とし，$FN_bM_\ell$ の上三角成分から
+対応する下三角成分を引いた九条件を，矢印順・添字の辞書順に並べる．
+$F$ の成分を行順で零から番号付けすると，
+列集合 $(0,1,2,3,4,5,6,7,8)$ と $(0,1,2,3,4,5,6,7,9)$ の小行列式は，
+標数百一でそれぞれ
+\[
+\begin{split}
+&27z^9-3z^8-21z^7-37z^6-24z^5-24z^4-26z^3-12z^2-36z+30,\\
+&39z^9-25z^8+50z^7+31z^6+12z^5-44z^4-24z^3-12z^2-48z+33
+\end{split}
+\]
+となる．Euclid の互除法で最大公約式は一であり，無限遠でも両最高次係数が非零である．
+従って標数零の同じ係数でも全点で階数九である．
+Hankel 係数空間は既約で，滑らかな第一四次も非空開条件であるため，
+三つの非空開条件の共通部分は非空である．
+\end{proof}
+
 \begin{proposition}[共通評価点での補正障害の有理数例]
 \label{sep:septic-hankel-common-point-obstruction}
 相異なる二つの Hankel 表示を持つ安定な第一 net で，
