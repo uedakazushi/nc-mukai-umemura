@@ -23232,3 +23232,72 @@ $\partial_\eta$ の像に一致する．
 非零接方向が $t^3$ を法として持ち上がり，$t^4$ を法として持ち上がらないなら，
 その定義イデアルは $(t^3)$ に等しい．
 \end{proof}
+
+\begin{proposition}[被約な退化三点での三次障害の定数性]
+\label{sep:septic-common-kernel-flag-jet-linear}
+命題~\ref{sep:septic-common-kernel-flag-jet} の階数一分岐で
+$Z_H$ が被約とする．$N,H$，中間三次 net の追加列 $w$ と
+$\xi=a^*\eta_S$ の代表を固定する．
+上側の追加列の拡大空間
+$\operatorname{Ext}^1(S,H)$ から
+$\operatorname{Ext}^1(H,H)$ への引き戻し $a^*$ は全射で，核は一次元である．
+従って $G$ を固定したとき，三次の持ち上げ条件は
+全空間 $\operatorname{Ext}^1(S,H)$ 上で独立な三つの線型条件である．
+
+一方，共通核の逆像の縮約階数を十五に保つ追加列 $v$ を動かす場合，
+\[
+ [a^*\eta_v]\ \in\ \operatorname{Ext}^1(H,H)/\mathbb C\xi
+\]
+は一定である．従って固定 $G$ に対して，
+三次障害はこの階数保存変位でも一定である．
+さらに三点での第一評価が全て階数三なら，固定した $N,H$ および核超平面ごとに，
+中間三次 net $R_S$ と共通核の逆像 $F_S$ は基底変更を除いて高々一つである．
+\end{proposition}
+\begin{proof}
+被約三点を $p_i$ とし，$H(p_i)$ の核を $\mathbb C d_i$ と書く．
+命題~\ref{sep:septic-common-kernel-triangle-cubic} の局所評価の同型
+\[
+ \operatorname{Ext}^1(H,H)\longrightarrow
+ \bigoplus_i\operatorname{Hom}(\ker H(p_i),\operatorname{coker}H(p_i))
+\]
+を用いる．追加列の拡大類を三点で評価して各余核に射影する写像は
+全射である．実際，非共線な三点で一次式の値を独立に指定できるため，
+三成分の一次式の列の値を各点で自由に選べる．
+分裂変更は $H$ の像に入るのでこの射影を変えない．
+引き戻し $a^*$ はこの評価の各成分を $a(d_i)$ 倍する．
+$\xi=a^*\eta_S$ はどの支持点でも非零なので $a(d_i)\ne0$ であり，
+引き戻しも全射である．
+始点は七次元（一次式三成分の九次元から分裂変更の二次元を引く），
+終点は六次元なので核は一次元となる．
+三次障害は三次元の境界像を法として判定する
+（命題~\ref{sep:septic-common-kernel-flag-jet}）から，
+これで最初の主張が従う．
+
+二つの階数保存追加列の差を $z$ とする．
+命題~\ref{sep:septic-common-kernel-reconstruction-bound} により，
+差の縮約連結 $R\to Q_H$ は階数一の中間連結の核超平面を殺す．
+第一の部分 $U$ の始点 $D^*$ に制限すると，
+中間連結は
+$b\mapsto [b^*\eta_S]$ を $\operatorname{Ext}^1(H,H)/\mathbb C\xi$
+に取る写像である
+（命題~\ref{sep:septic-self-extension-simple-contact} の複体比較）．
+この写像は $b=a$ において零となるので，
+$a$ は核超平面に属する．従って $z$ の連結も $a$ を殺す．
+同じ複体比較を $z$ に適用すると $a^*\eta_z\in\mathbb C\xi$ を得る．
+$\mathbb C\xi$ は固定 $G$ における境界像の中にあるため，
+三次障害についても定数性が従う．
+
+最後に第一評価が全て階数三とする．
+固定核超平面を殺す追加列の拡大空間を $L_k$ とする．
+直前と同じ議論で $a^* L_k\subset\mathbb C\xi$ である．
+$\ker a^*$ は被約三点で全余核評価が零である拡大類，
+すなわち非対角成分がすべて零の一次元空間である．
+しかしその方向の非零元の縮約連結は階数二である
+（命題~\ref{sep:septic-common-kernel-triangle-hyperplane}）から，
+$L_k\cap\ker a^*=0$ である．
+よって $L_k$ は高々一次元であり，実際の追加列 $w$ を含むので $L_k=\mathbb C[w]$ である．
+これで固定核に対する中間三次 net の一意性を得る．
+また，共通核の逆像を作る上側の追加列の階数保存族は
+$L_k$ の平行移動であり，$v\mapsto v+\lambda w$ は基底変更である．
+従って $F_S$ も一意となる．
+\end{proof}
