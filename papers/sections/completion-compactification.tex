@@ -16690,6 +16690,62 @@ Hankel 係数空間は既約で，滑らかな第一四次も非空開条件で�
 三つの非空開条件の共通部分は非空である．
 \end{proof}
 
+\begin{theorem}[右下が同じ旗の商となる非対称階数九の排除]
+\label{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded}
+滑らかな第一判別四次を持つ非対称な $(9,9)$ の末端候補において，
+上側の Hankel 表示で右下縮約核は $\langle M_s^{\mathsf T},M_t^{\mathsf T}\rangle$ を含まない．
+特に $\dim\mathcal A_{M_\ell}=4$ が必要である．
+\end{theorem}
+\begin{proof}
+その pencil を右下縮約核が含むと仮定する．右下を対称化し，
+定理~\ref{sep:septic-hankel-rank-nine-nonsymmetric-generic-excluded} の前半と同じく
+上下の二つの対角 net を同じ抽象旗 $H$ の対称商 $V,V'$ として書く．
+同定する際に共通核元を $M_\ell^{\mathsf T}$ と規格化する．
+右下核の各元 $F$ は $\mathcal A_{M_\ell}$ に属するので，
+同定した二つの商は同じ中央三平面 $W_0=\ell S_2$ を持つ．
+
+$E=J_2(H^{\mathsf T})$，$T$ を $H$ の終点とする．
+この階数九配置では $E\simeq\mathcal H$ であり，いずれも三次元である．
+実際，次数二核の二つの添字の関係式は，それぞれの添字で
+$\Lambda(S_4)$ を殺す条件であるから，対称準同型の組 $VH_b$ を $E$ に入れる．
+命題~\ref{sep:septic-hankel-rank-nine-osculating} の次元の一致により同型となる．
+この同型の下で，$E$ を $v\in T$ により中央へ射影する写像は
+$V''\mapsto V''v$ に対応する．
+また $sE\cap tE=0$ である．これは両添字の行列の対称性から従い，
+命題~\ref{sep:septic-hankel-rank-nine-evaluation-pencil} の冒頭の計算は
+この対称性だけを使う．従って三次縮約核は $sE+tE$ である．
+
+$\ker V=\mathbb C v$，$\ker V'=\mathbb C v'$ と取る．
+もし核が同じなら $V'=LV$ であり，対称性から
+$L(VH_b)=(VH_b)L^{\mathsf T}$ となる．従って $(L^{\mathsf T},L)$ は
+上側対角 net の自己準同型である．上側対角 net も安定である．
+実際，命題~\ref{sep:septic-hankel-rank-nine-bottom-stable} の証明は，
+左右の三次元核に定階数三の二次元 pencil があることと判別式が非零であることだけを使うので，
+上側対角にも適用できる．従って $L$ はスカラーである．
+この場合には二つの三次判別式が比例するため，
+命題~\ref{sep:septic-hankel-two-cubics} に反する．ゆえに $v,v'$ は独立である．
+
+$\ell=0$ での点評価の消去空間は $v,v'$ をともに含む．
+そこで双対数上で $v_\epsilon=v+\epsilon v'$ とする．
+その $E$ からの射影は $\ell S_1$ に入り，
+基点で階数二なので $\ell S_1$ への全射である．その核直線は $V$ の一次変形
+$V_\epsilon$ を与え，その階数三は単元小行列式により保たれる．
+$V_\epsilon v_\epsilon=0$ だから，その核直線は実際に動く．
+三次縮約核 $sE+tE$ の中央射影は $s\ell S_1+t\ell S_1=\ell S_2$ となり，
+射影核の次元は三である．従って上側対角縮約は階数九を保ち，$W_0$ は固定される．
+
+右下 $Q$ も固定する．$W_0$ が固定なので許容非対角商とその補正写像は変わらない．
+命題~\ref{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom} により，
+交代部は零で，対称部は同型である．
+従って変位した上側の対称補正に対応する二次形式は一意に決まり，
+基点の独立な二因子は積写像の微分の全射性から一次に持ち上がる．
+最後に中央成分を復元すれば，階数二十の Schur 補元の式をすべて満たす．
+これは上側の $V$ のスカラー倍に由来しない末端接方向であり，
+命題~\ref{sep:septic-hankel-one-line-full-terminal} により末端条件に反する．
+従って右下核は上側の pencil を含まない．三次元の $\mathcal A_{M_\ell}$ は
+その pencil を含むので，右下核がその全体となる場合も排除される．
+\end{proof}
+
 \begin{proposition}[共通評価点での補正障害の有理数例]
 \label{sep:septic-hankel-common-point-obstruction}
 相異なる二つの Hankel 表示を持つ安定な第一 net で，
