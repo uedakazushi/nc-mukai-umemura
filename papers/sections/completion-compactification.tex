@@ -16084,6 +16084,54 @@ Grassmann 多様体の接空間へ単射する．その次元は $\dim\mathcal A
 零の場合の階数の主張は命題~\ref{sep:septic-hankel-one-line-reduction} の軌道次元から従う．
 \end{proof}
 
+\begin{proposition}[対角階数を上げる変位と右下の交代方向]
+\label{sep:septic-hankel-rank-nine-moving-skew}
+滑らかな第一判別四次を持つ非対称 $(9,9)$ 貼合せで，右下 $Q$ は対称表示とし，
+左右の非対角類は独立とする．上側の抽象旗を固定し，その準同型 $V$ と右下を一次に動かす．
+上側・右下の対角縮約の核をそれぞれ $P,K$ とする．
+$W_0$ の消去元 $\xi$ を固定し，中央と結ぶ縮約を核に制限した写像を
+上側では $e\mapsto a(e)\xi$，右下の両側では $k\mapsto u(k)\xi$ と
+$k\mapsto v(k)\xi$ と書く．
+$e_0\in P$ を $a(e_0)=1$ として，$\rho=\dot A(e_0,e_0)$ と置く．
+全縮約の階数二十を一次に保つ変位は，右下縮約の変位について
+\[
+                 \dot D_1|_{K\times K}=-\rho\,v\otimes u
+\]
+を満たす．ここで第一引数は左核，第二引数は右核である．
+特に対角階数が九のままである一次変位では $\rho=0$ であり，
+$\rho\ne0$ なら右下に非零の交代変位が必要である．
+この交代変位は右下基底変換を除けば $\rho$ から一意に決まる．
+\end{proposition}
+\begin{proof}
+上側の抽象旗を固定しているので，二次核の固定 pencil は
+上側の対角縮約の核に一次まで含まれる．その pencil は $P$ 上の $a$ の核であり，
+$\dot A|_{P\times P}=\rho\, a\otimes a$ である．
+従って $\rho$ は上側対角縮約の階数九の接条件に対する唯一の障害である．
+
+$k,k'\in K$ に対し，中央座標を零として全縮約の右核に
+$(-u(k)e_0,0,k)$，左核に $(-v(k')e_0,0,k')$ を取れる．
+実際，中央からの式は選んだ上側成分と右下成分で打ち消される．
+この二つの核元で全縮約の変位を挟むと，上右・下左の零ブロックは固定なので
+$\rho v(k')u(k)+\dot D_1(k',k)=0$ を得る．
+$u,v$ は独立なので，$\rho\ne0$ のとき右辺の交代部分は非零である．
+
+最後に，三矢印の交代変位の九次元空間から
+$\bigwedge^2K^*$ への縮約制限を考える．
+この写像は，右下の基底変位 $\dot Q_b=X^{\mathsf T}Q_b-Q_bX$ の空間を殺す．
+$Q$ は安定なので，この空間は八次元である．従って制限写像の階数は高々一である．
+一方，制限が零なら，任意の $F,G\in K$ について $FN_bG^{\mathsf T}$ が
+全 $b$ で対称になる．実際，その交代部分が $b$ ごとの任意の交代変位との対を与える．
+下側旗の一方の Hankel 座標で $G=M_s^{\mathsf T},M_t^{\mathsf T}$ を取ると，
+$K$ 全体が命題~\ref{sep:septic-hankel-nine-border-irreducible} の
+二次元の同時対称空間に含まれることになり，$\dim K=3$ と矛盾する．
+従ってこの制限の階数は一であり，その核は八次元の右下基底変位と一致する．
+さらに命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} により，
+共通核元 $k_0=M^{\mathsf T}$ を一方の引数に持つ交代制限は零である．
+従って制限の像は $\bigwedge^2(K/\mathbb Ck_0)^*$ 全体である．
+$u,v$ はともに $k_0$ を殺すので，表示の式の交代部分は任意の $\rho$ に対して解け，
+基底変換を除けばその交代変位は一意である．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．
