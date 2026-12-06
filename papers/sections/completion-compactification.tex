@@ -17436,6 +17436,104 @@ $w$ の項は $rH(w)=0$ により消える．残る四根での値は
 最後の主張はモニック四次式での Lagrange 補間による．
 \end{proof}
 
+\begin{theorem}[分岐正規形における補正の消滅]
+\label{sep:septic-hankel-ramified-correction-vanishes}
+命題~\ref{sep:septic-hankel-ramified-pairing-normal-form} と
+系~\ref{sep:septic-hankel-ramified-correction-residue} の仮定の下で，
+$F$ は $D_2-zD_1$ を割る．従って $\sigma(F)=0$ である．
+さらに実際の階数九配置で点評価が階数三なら，$\omega_0\omega_1=0$ でも同じ結論が成り立つ．
+\end{theorem}
+\begin{proof}
+$V_b$ を $V_b\tau=b$ で定まる対称準同型とし，
+点評価の消去直線の生成元 $v$ を $J^*(v)=1$ で規格化する．
+$V_bv=(0,\ell^{\mathsf T}b,m^{\mathsf T}b)^{\mathsf T}$ と書く．
+階数九準同型を与える $b$ の代表は $b_*=\ell\times m$ である．
+$V_{b_*}$ を $V$ と略し，$P(z)=V H(L^{-1}q(z))$ と置く．
+
+まず，$P(z)$ の第一行は $\ell+zm$ を殺す．
+これを正規形の係数から確認する．$d=V_b\delta$，$u=V_bU$，
+$j=V_bJ$ と書けば，命題~\ref{sep:septic-hankel-ramified-pairing-normal-form} の
+係数比較は以下の順に行える．
+\[
+\begin{aligned}
+ d_0&=b_2/f_0,\
+ \omega_1 u_0&=\omega_0(h_0b_0+b_2)+\omega_1(h_1b_0+f_1d_0)
+                   +\omega_2b_0/f_0+b_1/f_0+f_1b_0/f_0^2,\
+ d_1&=(u_0-h_0b_1)/f_0,\
+ B_{02}&=h_3b_0+f_3d_0-b_1/f_0,\
+ \omega_0 f_0 d_2&=-\omega_0h_0b_2-\omega_1B_{02}
+                   -\omega_2b_2/f_0-d_1-f_1b_2/f_0^2,\
+ j_0&=h_0b_2+f_0d_2,\
+ B_{01}&=h_2b_0+f_2d_0-j_0-b_0/f_0,\
+ u_1&=h_1b_1+f_1d_1-B_{01},\
+ j_1=u_2&=h_1b_2+f_1d_2-B_{02},\
+ C_{11}&=-\omega_0u_0-\omega_1B_{01}-\omega_2b_1/f_0-f_1b_1/f_0^2,\
+ j_2&=h_2b_2+f_2d_2-h_3b_1-f_3d_1+C_{11}-b_2/f_0 .
+\end{aligned}
+\]
+ここで $B_{ij},C_{ij}$ はそれぞれ $P_1,P_2$ の成分である．
+この式からなる $V_b=[b,d,u,j]$ の第一行の全てを殺す $v$ を取り，
+$V_bv$ の第二・第三成分を $\ell,m$ として読み取る．
+$b=b_*$ を代入した $d,u$ に対し，多項式演算で
+\[
+ \ell^{\mathsf T}d=0,\qquad
+ f_0m^{\mathsf T}d-\ell^{\mathsf T}u=0,\qquad
+ f_1m^{\mathsf T}d-m^{\mathsf T}u=0
+\]
+を得る（再現スクリプト参照）．
+第一行を転置すると，$b_*$ に比例する項を除き
+$(f_0+zf_1)d-zu$ であるから，この三恒等式で主張が従う．
+
+$F(z_j)=0$ とし，$x=\ell+z_jm$，
+$k=e_2-z_je_1$ と置く．$P(z_j)$ が可逆な稠密開部分でまず議論する．
+$P(z_j)q(z_j)=h(z_j)b_*$ と対称性から
+$q(z_j)^{\mathsf T}P(z_j)x=0$ である．第一成分も零なので，
+$P(z_j)x$ は非零な $k$ の倍である．
+二つの持ち上げを与える $V_0,V_1$ を取り，$V_0v=e_1$，$V_1v=e_2$ とする．
+$D(z)^{\mathsf T}V=q(z)^{\mathsf T}(zV_0-V_1)$ なので，
+$H(z)=H(L^{-1}q(z))$ と略記すれば
+\[
+ D(z_j)^{\mathsf T} P(z_j)x
+   =q(z_j)^{\mathsf T}(z_jV_0-V_1)H(z_j)x
+   =h(z_j)x^{\mathsf T}(z_j V_0\tau-V_1\tau)=0 .
+\]
+最後の等号は $x^{\mathsf T}V_0\tau=1$，
+$x^{\mathsf T}V_1\tau=z_j$ による．従って $D(z_j)^{\mathsf T}k=0$ である．
+
+この計算は正規形の係数空間上で行える．
+$P(z)$ の行列式と $F$ が互いに素となる例は再現スクリプトで確認するので，
+上の可逆な部分は稠密である．$F$ での剰余の係数は，
+$V$ と持ち上げが定義される局所チャートで正則であるから，
+剰余の恒等的な消滅はそこに延長する．
+よって $F\mid D_2-zD_1$ であり，系~\ref{sep:septic-hankel-ramified-correction-residue}
+から $\sigma(F)=0$ が従う．
+$\omega_0\omega_1=0$ の場合も，四次元旗の係数表示は定義される．
+実際の階数九配置では対称準同型空間の次元は三であり，
+これは同じ係数空間上の一般次元でもある．従って独立な関係式を固定して
+近傍でその基底を正則に取れる．点評価階数三と $\rho_v$ の階数二を用いれば，
+$[V]$ および二つの持ち上げも同様に局所的に正則に選べる．
+ゆえに既に得た剰余の恒等式はその点へ特殊化する．
+\end{proof}
+
+\begin{corollary}[四点射影の非退化な分岐を用いた排除]
+\label{sep:septic-hankel-ramification-open-exclusion}
+命題~\ref{sep:septic-hankel-four-point-ramification} の点評価階数三の範囲で，
+分岐四次式 $F_{\rm ram}$ が四単根を持ち，
+その分岐接線方向が四基点と元の接線方向を避けるとする．
+このとき両接線が中央の四基点を避ける対称 $(9,9)$ の末端候補は存在しない．
+\end{corollary}
+\begin{proof}
+前定理により $\sigma$ は $F_{\rm ram}$ を殺す．
+末端候補では $\sigma$ の商類は非零なので，中央三矢印を消す鉛筆で
+$\sigma$ をも殺す点は $F_{\rm ram}$ に限られる．
+従って補正を受け入れる相手の中央円錐曲線があれば，
+その交叉四次式は $F_{\rm ram}$ である．
+しかし命題~\ref{sep:septic-hankel-four-point-ramification} により，
+この分岐ファイバーには元の階数一テンソルしかない．
+両接線が四基点を避ける場合，このことは異なる二接線の復元
+（命題~\ref{sep:septic-hankel-four-central-points-projection}）に反する．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

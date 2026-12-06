@@ -523,3 +523,5 @@ v1.75では命題14.147で両三次核の非零双対式における指定点の
 `check_rank_nine_common_point_gluing()` は中央補正を消す四次式と，四点射影の分岐を与える一次式が，明示した例の第二表示で同じ点を指定することも有理数上で確認する。留数和は多項式の剰余計算で評価する。
 
 同じ `verify_rank_nine_lift_fiber.py` の `check_first_moment_ramification()` は、中央三矢印を固定し (s^5t) の三係数を独立変数とした族で、留数による分岐一次式と次数二持ち上げによる補正値が、四次式の鉛筆上で同じ零点を持つことを標数零の多項式演算で検証する。
+
+`python3 scripts/verify_rank_nine_ramified_identity.py` は SymPy と python-flint 0.9.0 を用い，分岐正規形の十一個の独立係数について三つの多項式恒等式を標数零で検証する。併せて交叉四次式の根で二次行列多項式が可逆となる有理数例を確認する。

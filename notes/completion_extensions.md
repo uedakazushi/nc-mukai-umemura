@@ -1219,3 +1219,7 @@ p2≠0,ℓ(k)≠0の場合はkの巡回性、p2≠0,ℓ(k)=0の場合はkの最�
 ### 11.228. 分岐点での四次元旗の係数表示
 
 `sep:septic-hankel-ramified-pairing-normal-form`。第二の評価方向を無限遠に置き，$Lw=e_2$ に規格化すると，旗の九列を四つの生成元で表示できる。対称準同型は三つの残る係数に対する線型系に帰着し，その行列式は $\omega_0\omega_1 f_0^2$。非零なら $V\tau$ が対称準同型を一意に定める。 系 `sep:septic-hankel-ramified-correction-residue` では、点評価が階数三となり、補正値を四根での留数和に簡約する。
+
+### 11.229. 分岐四次式上の補正の一般消滅
+
+`sep:septic-hankel-ramified-correction-vanishes`。点評価消去直線での準同型の第二・第三成分を用い，二次行列多項式の第一行が特定の一次ベクトルを殺すことを一般係数で厳密に検証する。これから留数分子が交叉四次式で割れる。系 `sep:septic-hankel-ramification-open-exclusion` により，正規形の係数と四点射影が非退化な範囲で対称 $(9,9)$ の末端候補を排除。
