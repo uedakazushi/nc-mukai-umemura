@@ -15277,6 +15277,64 @@ $\rank M=a$ であることは残りの成分がすべて零となることと�
 これをブロックで書くと表示された三条件となる．
 \end{proof}
 
+\begin{proposition}[右下ブロックを固定した双線型方程式]
+\label{sep:septic-hankel-fixed-bottom-bilinear}
+命題~\ref{sep:septic-hankel-four-flags-equal-ranks} の残る階数対で，
+上側の旗のブロックと右下 $Q=E_{11}$ を固定する．
+$\mathcal U_L$ を $L_0\ker D_1=0$ を満たす上側非対角 net の空間を
+$\{yQ\mid y\text{ は定数行}\}$ で割ったものとし，
+$\mathcal U_R$ を $\operatorname{im}R_0\subset\operatorname{im}D_1$ を満たす下側非対角 net の空間を
+$\{Qx\mid x\text{ は定数列}\}$ で割ったものとする．
+$\mathcal N$ を $W_0$ 上の第一三矢印の制限の張る空間と置く．
+縮約階数二十かつ末端条件を満たす候補では $\dim\mathcal N=3$ であり，
+縮約階数の残る条件は
+\[
+ \Phi(l,r_1)=-[S],\qquad
+ \Phi:\mathcal U_L\times\mathcal U_R
+ \longrightarrow \operatorname{Bil}(W_0,W_0)/\mathcal N,
+ \quad ([l],[r_1])\longmapsto [L_0D_1^{-}R_0]
+\]
+である．中央成分は非対角成分の代表を固定すれば一意である．
+さらに末端条件は，この双線型方程式の微分の核が
+$\operatorname{Aut}(Q)$ の軌道接空間に一致することを強制する．
+特に $c=\dim W_0$，$e=\dim\operatorname{End}(Q)$ とすると，
+\[
+ \dim\mathcal U_L+\dim\mathcal U_R\le c^2-3+e .
+\]
+\end{proposition}
+\begin{proof}
+中央からの三変位は末端条件の下で独立であり，
+$P_L=P_R=W_0$ なので $\mathcal N$ は三次元である．
+右逆の選択は $L_0\ker D_1=0$ により式に影響しない．
+上側に $yQ$ を加えたときの $L_0$ の変化は
+$D_1$ と $I_4\otimes y$ の合成を中央に制限したものである．
+従って $L_0D_1^{-}R_0$ の変化は $yr_1$ の縮約の制限であり，$\mathcal N$ に属する．
+下側へ $Qx$ を加える場合も同様である．
+これは基底変更としても実現し，中央成分は対応して一次形式 $yr_1$ または $lx$ だけ変わる．
+従って写像 $\Phi$ は双線型であり，
+前命題の中央の Schur 補元の条件を $\mathcal N$ で割ることで表示式を得る．
+逆に表示式が成り立つなら，$C_0=S+L_0D_1^{-}R_0$ を実現する中央三成分が
+存在し，その三成分は一意である．
+
+右下を固定した縮約階数層では，両側の包含条件は線型で，
+中央成分は同じ式により一次変位でも一意に復元できる．
+従って双線型方程式の微分の核は，右下を固定した固定旗の縮約階数層の接空間から，
+上記の定数行・列による基底変位を除いたものである．
+命題~\ref{sep:septic-hankel-one-line-reduction} で数えた固定旗の軌道変位のうち，
+右下を固定するものは，この二つの基底混合に加えて
+$Q$ の自己準同型 $(X,Y)$ に由来するものに限られる．
+末端条件が成り立つなら全階数層の接方向は軌道方向なので，核は表示した軌道接空間に一致する．
+
+この軌道接空間の次元は $e$ である．
+実際，ある自己準同型が両非対角の商で零の変位を与えるなら，
+定数行・列による基底変位を加えて非対角変位をともに零にできる．
+すると中央変位だけが残るが，中央の縮約条件からその変位も零である．
+基底変位は最初の旗の始点・終点で零となる規格化を取っているので，
+$\beta$ の Schur 性により全基底変位が零であり，$X=Y=0$ である．
+よって微分の階数は $\dim\mathcal U_L+\dim\mathcal U_R-e$ であり，
+標的次元 $c^2-3$ 以下となる．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
