@@ -272,3 +272,50 @@ $q$ に限られる．この $D_2=2q$ に対応する不変二平面は $q$ の
 系~\ref{sep:septic-first-quotient-curvilinear-bound} により
 $q$ の交叉重複度は三以上である．
 \end{proof}
+
+\begin{corollary}[係数直線上の小旗三重点と五次接触二次曲線]
+\label{sep:septic-first-quotient-on-pencil-triple}
+$(1,3)$ 型で $Z_H=3p$ とし，$p$ は第一商の係数直線 $\ell$ 上にあるとする．
+$\ell$ は $p$ で七次曲線と横断する．$p$ の不変二平面に対応する
+もう一つの固有値の係数点を $q\in\ell\cap C$ とすると，
+$q\notin Z_G$ であり，$\ell$ と $C$ の $q$ での交叉重複度は三以上である．
+さらに $5p$ を含む平面二次曲線が一意に定まり，
+これは滑らかで $q$ も通る．
+\end{corollary}
+\begin{proof}
+$Z_H\le T_Q$ により $T_Q$ の $p$ における長さは三以上なので，
+系~\ref{sep:septic-first-quotient-contact-separation} により
+$\ell$ は $p$ で横断する．固有値 $t_p$ は単純で，
+$p$ の不変二平面 $W$ は $p$ と別の係数点 $q$ の
+左固有直線の和である．
+系~\ref{sep:septic-first-quotient-curvilinear-bound} の局所上界から
+$q$ の固有値の重複度は三以上である．
+
+命題~\ref{sep:septic-first-quotient-generic-rank} と同じ規格化で $\beta(a)=I$，$\beta(b)=T_0$，$\beta(c)=S_0$
+とする．$p$ における左核行 $\lambda_p$ の
+$C$ に沿う一次変位を $\dot\lambda_p$ とする．
+$\lambda\beta(v)=0$ を微分したとき，
+係数点の変位に由来する三行は
+$W=\langle\lambda_p,\lambda_pT_0,\lambda_pS_0\rangle$ に入る．
+従って $\dot\lambda_p(T_0-t_p)$ も $W$ に入る．
+$T_0-t_p$ は $B_t^*/W$ 上で可逆なので，
+$\dot\lambda_p\in W$ となる．従って $W$ は左核像の接線を与える．
+
+小旗終点への射影の固定因子を除いた写像を $\eta$ とする．
+系~\ref{sep:septic-first-quotient-triple-flag-conic} と同じ座標で，
+$\eta$ は $yz-x^2,xy,y^2$ を $3p$ で割った値で与えられる．
+$C$ 上の局所座標を $x$ とし，$y=x^2+\gamma x^3+O(x^4)$ とすると，
+$\eta(p)=[\gamma:1:0]$ で，第三座標の一次項は非零である．
+従って $\eta$ は $p$ で接方向を殺さない．
+$p\notin Z_G$ なので，$W$ の $H_t^*$ への射影は
+$\eta(C)$ の接線を張る．$W=\langle\lambda_p,\lambda_q\rangle$ だから
+$\lambda_q$ の射影は非零であり，$q\notin Z_G$ である．
+
+射影された接線の消去形式は，$3p$ を除いた後に $p$ で
+二次以上消える一意な二次式を与える．
+またその消去形式は $\eta(q)$ も殺すので二次曲線は $q$ を通る．
+二次式 $A(yz-x^2)+Bxy+Cy^2$ で $A=0$ なら，
+$\eta(p)$ を殺す条件で $B=0$，さらに接方向を殺す条件で $C=0$
+となる．従って $A\ne0$ であり，対称行列の行列式 $A^3/4$ は
+非零である．これで滑らかさと一意性が従う．
+\end{proof}
