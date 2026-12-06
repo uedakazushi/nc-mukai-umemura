@@ -16416,6 +16416,83 @@ $C_0$ は両 Hankel 空間に属するため，両補正がその交わりに属
 末端候補では補正の類が非零なので，射影類が一意となる．
 \end{proof}
 
+\begin{proposition}[階数十の中央補正に対する三つの Hankel 空間]
+\label{sep:septic-hankel-ten-three-hankel-corrections}
+一線交叉の階数対 $(10,10)$ の末端候補を考える．
+第一 net の対称表示を固定し，上側旗と左右の下側 $(3,4)$ 旗から得られる
+三つの Hankel 空間を $\mathcal M_0,\mathcal M_R,\mathcal M_L$ とする．
+第二 net の対称性を仮定せずに，右下からの中央補正
+$T=L_0D_1^{-}R_0$ は
+\[
+                         T\in\mathcal M_0\cap\mathcal M_R\cap\mathcal M_L
+\]
+を満たす．従ってこの交わりの次元は少なくとも四である．
+次元四なら，補正の非零な射影類は，第一矢印空間 $\mathcal N$ による商で一意である．
+\end{proposition}
+\begin{proof}
+$T=C_0-S$ であり，上側補正 $S$ は対称 Hankel，中央項 $C_0$ は $\mathcal N$ に属する．
+従って $T$ は対称で，$\mathcal M_0$ に属する．
+
+上側非対角行を付けた右下旗 $H_R=\binom Ql$ の Hankel 座標を取る．
+この表示における $H_R^{\mathsf T}$ の次数二核は三次元以上である．
+実際，$H_R$ の次数四核には Hankel 関係空間の隣接対から来る六次元空間が入るので，
+命題~\ref{sep:septic-hankel-central-correction-hankel} と同じ双対性の計算を適用できる．
+この次数二核で中央射影が零の部分は $Q^{\mathsf T}$ の次数二核であり，高々一次元である．
+実際，二つの独立な二次核があれば，それらの一次式倍は高々二次元の三次核に入るが，
+各二次核の $s,t$ 倍は独立なので，二つの張る二平面は同じになる．
+$s g=a s h+b t h$，$t g=c s h+d t h$ と書いて両式を比較すると
+$c=b=0$，$a=d$ となり，$g,h$ の独立性に反する．
+従って中央への射影像 $U\subset S_2$ は二次元以上である．
+
+$f\in U$ の持ち上げを $(z,f)$ とすると，$s,t$ 倍した核条件は
+\[
+ D_1^{\mathsf T}(sz)+L_0^{\mathsf T}(sf)=0,qquad
+ D_1^{\mathsf T}(tz)+L_0^{\mathsf T}(tf)=0 .
+\]
+右下の階数保存条件から $R_0$ の像は $D_1$ の像に入る．
+従ってこれらの式を $D_1^{-}R_0(tf')$ と $D_1^{-}R_0(sf')$ にそれぞれ対置すると，
+任意の $f'\in S_2$ に対し
+\[
+ T(sf,tf')=-\langle sz,R_0(tf')\rangle
+           =-\langle tz,R_0(sf')\rangle=T(tf,sf')
+\]
+となる．中央列 $R_0$ の縮約が第一 Hankel 汎関数による積で与えられるため，中間の等号が成り立つ．
+$T$ の対称性によりこの差は $S_2$ 上の交代形式である．
+二次元以上の $U$ を核に含む三次元交代形式は零なので，$T$ は $\mathcal M_R$ に属する．
+転置して他方の下側旗に同じ議論を行うと，$T\in\mathcal M_L$ を得る．
+また $\mathcal N$ は三次元で，固定右下の貼合せ条件では $[T]=-[S]\ne0$ である．
+これが交わりの次元と射影類の主張を与える．
+\end{proof}
+
+\begin{corollary}[同じ下側 Hankel 空間を持つ階数十貼合せの対称化]
+\label{sep:septic-hankel-ten-same-bottom-hankel-symmetry}
+前命題の配置で $\mathcal M_R=\mathcal M_L$ なら，第二 net は対称表示を持つ．
+従って非対称な末端候補では左右の下側 Hankel 空間は相異なる．
+\end{corollary}
+\begin{proof}
+四次対称 Hankel 空間の射影的階数一 locus は，評価三次曲線の二乗写像による像に等しい．
+実際，行列を $v v^{\mathsf T}$ と書けば，Hankel 条件は
+$v_i v_{j+1}=v_{i+1}v_j$ という有理正規三次曲線の二次方程式である．
+従って Hankel 空間の一致から評価三次曲線が一致する．
+その媒介変数の変更は $\mathbb P^1$ の射影変換であり，
+左右の下側旗を共通の Hankel 表示の同じ抽象旗 $H$ と同定できる．
+
+下側の二つの旗の始点に，それぞれこの抽象旗の始点基底を取る．
+第二の始点と終点の基底を独立に変えられるので，右下は
+$Q_b=V_RH_b$，$Q_b^{\mathsf T}=V_LH_b$ と書ける．
+従って $(V_L^{\mathsf T},V_R)$ は $H\to H^*$ の準同型である．
+抽象旗の評価階数低下は有限なので，
+命題~\ref{sep:septic-hankel-noncomplementary-contact} の交代準同型消滅の議論により
+$V_R=V_L$ となり，$Q$ は対称である．
+
+階数十では両側の許容非対角商は一次元である
+（命題~\ref{sep:septic-hankel-bottom-kernel-border}）．
+右下が対称なので転置でこの二商を同一視でき，実際の二つの非零類は比例する．
+右下のスカラー基底変更と定数行・列混合により実際の行と列を互いの転置にできる．
+これらの基底変更は上側の対称ブロックとその付随行・列を固定し，
+残る中央は一次正方なので，第二 net 全体が対称となる．
+\end{proof}
+
 \begin{proposition}[中央補正の射影写像と階数九での極限]
 \label{sep:septic-hankel-central-projective-map}
 第一 net と一つの抽象旗 $H$ を固定する．
