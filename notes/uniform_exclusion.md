@@ -277,3 +277,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 第一商の階数低下の局所環は一変数なので，局所長は不変二平面が選ぶ固有値の最大重複度以下。同じ二重固有値の成分全体を選ぶ場合は長さ一。三重点の小旗退化は係数直線の三次以上の接触を必要とする（`sep:septic-first-quotient-curvilinear-bound`）。
 
 - 第一商の係数直線の三次以上の接触点は第一商の階数低下スキームの外。二次接触点で階数が落ちるなら被約。従って (1,3) 型の小旗三重点が要求する高次接触は三重点とは異なる点で起こる（`sep:septic-first-quotient-contact-separation`）。
+
+- 第一商の係数直線外の階数低下は，その点と直線切断の一意な長さ二の部分因子が左核像で同一直線に入ることと同値。その直線の引き戻しは長さ三であり，Serre 双対により明示的な次数十の直線束の切断の存在へ帰着する（`sep:septic-first-quotient-trisecants`）。
