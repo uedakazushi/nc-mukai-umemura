@@ -27,7 +27,7 @@ def verify():
             'reverse': check_direction(reverse, reverse_moments, change.inv())}
 
 
-def check_direction(arrows, moments, change):
+def check_direction(arrows, moments, change, *, shared_point=False):
     relations = sp.Matrix([[row[i+j] for j in range(5)] for row in moments for i in range(3)])
     quotient = sp.Matrix.vstack(*(integral_basis_vector(v.T) for v in relations.T.nullspace()))
     flag = [quotient[:, 3*i:3*i+3] for i in range(3)]
@@ -75,9 +75,14 @@ def check_direction(arrows, moments, change):
     assert len(ideal) == 2 and sp.Poly(ideal[0], y).degree() == 1
     assert sp.diff(ideal[0], y) == 1
     eliminant = sp.Poly(ideal[1], z, domain=sp.QQ)
-    assert eliminant.degree() == 6 and sp.gcd(eliminant, eliminant.diff()).degree() == 0
+    expected_points = 7 if shared_point else 6
+    assert eliminant.degree() == expected_points
+    assert sp.gcd(eliminant, eliminant.diff()).degree() == 0
     assert ideal.reduce(det.subs(x, 1))[1] == 0
-    assert all(ideal.reduce(f.subs(x, 1))[1] == 0 for f in minors)
+    rank_two = eliminant
+    for minor in minors:
+        rank_two = sp.gcd(rank_two, sp.Poly(ideal.reduce(minor.subs(x, 1))[1], z, domain=sp.QQ))
+    assert rank_two.degree() == 6
 
     monomials = [(i, j, 3-i-j) for i in range(4) for j in range(4-i)]
 
@@ -99,9 +104,18 @@ def check_direction(arrows, moments, change):
     ])
     assert rank(coefficients_on_minors) == 3
     v = sp.diag(1, -1, 1, -1) * coefficients_on_minors.nullspace()[0]
-    assert rank(sp.Matrix.hstack(*(b*v for b in basis))) == 3
-    return {'reduced_projective_points': 6, 'rank_two_points': 6,
-            'rank_ten_points': 0, 'excluded_kernel_evaluation_rank': 3}
+    evaluation = sp.Matrix.hstack(*(b*v for b in basis))
+    if shared_point:
+        point_evaluation = sp.Matrix.vstack(*(b[0, :] for b in basis))
+        assert rank(point_evaluation) == 3
+        assert rank(evaluation) == 2 and evaluation[0, :] == sp.zeros(1, 3)
+        coefficients = evaluation.nullspace()[0]
+        boundary = sum((a*b for a, b in zip(coefficients, basis)), sp.zeros(3, 4))
+        assert rank(boundary) == 3 and rank(contract(boundary)) == 9
+    else:
+        assert rank(evaluation) == 3
+    return {'reduced_projective_points': expected_points, 'rank_two_points': 6,
+            'rank_ten_points': 0, 'excluded_kernel_evaluation_rank': rank(evaluation)}
 
 
 
