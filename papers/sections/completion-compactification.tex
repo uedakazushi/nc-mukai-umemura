@@ -15976,6 +15976,54 @@ $\ell_1 W_0\subset\ell_0 S_3$ と互いに素であることから $W_0=\ell_0 S
 $W_0$ の消去直線を含むことが分かる．
 \end{proof}
 
+\begin{proposition}[共通評価点からの右下 net の線型復元]
+\label{sep:septic-hankel-rank-nine-bottom-linear-reconstruction}
+前命題の非対称候補に対し，第一 net と中央三平面 $W_0$ を固定する．
+$M:D^*\hookrightarrow R$ を像が $W_0$ となる任意の単射とする．
+右下の始点基底を選ぶと，その縮約核 $K$ は
+\[
+ K\subset\mathcal A_M:=
+ \{F:R^*\to D\mid FN_bM\text{ が全 }b\text{ で対称}\},
+ \qquad M^{\mathsf T}\in K
+\]
+を満たす三平面である．$K$ が与えられれば $Q$ は同型を除き一意に復元される．
+$\dim\mathcal A_M$ は三または四であり，三なら固定した第一 net と $W_0$ に対して
+右下 net は高々一つである．四の場合の $K$ の候補は射影平面内にある．
+\end{proposition}
+\begin{proof}
+前命題の共通核元 $k_0$ は階数三で，その Hankel 表示から
+$\operatorname{im}k_0^{\mathsf T}=W_0$ である．従って始点基底を選んで
+$k_0=M^{\mathsf T}$ とできる．任意の $F\in K$ について
+$\iota_F(W_0)$ は二つの非対角行に殺されるため，
+前命題の共通関係空間 $\iota_{k_0}(R)$ に入る．
+従ってある $T:D^*\to R$ について
+$FN_bM=M^{\mathsf T}N_bT$ が全 $b$ で成り立つ．
+転置を引けば $(F-T^{\mathsf T})N_bM$ がすべて交代となるが，
+命題~\ref{sep:septic-hankel-nine-border-irreducible} によりこの交代解は零である．
+同命題を適用できるのは，両下旗の一方の Hankel 座標で
+$M$ が一次形式による乗法に取れるためである．
+従って $F=T^{\mathsf T}$ となり，$F\in\mathcal A_M$ を得る．
+
+$Q$ の六次元関係空間には $\sum_{k\in K}\operatorname{im}\iota_k$ が含まれる．
+この和は片方の旗の関係空間を含むので次元五以上である．
+次元五なら $K$ のすべての元がその旗の縮約核に入るが，その核は二次元である．
+従って和は六次元であり，$Q$ はこの空間による商から復元される．
+
+最後に $\mathcal A_M$ を定める九本の線型条件の双対核は，
+三つの交代行列 $C_b$ に対する $\sum_b N_bMC_b=0$ の解空間である．
+三次交代行列を外積行列と同一視し，三つの外積ベクトルの張る次元を $d$ とする．
+$d=1$ なら，矢印係数の基底を選ぶと非零評価が
+$M C_1$ の二次元像を殺すため，第一の評価階数は二以下である．
+$d=2$ なら，基底を選んで $C_1,C_2$ を第一・第二基底ベクトルによる外積，
+$C_3=0$ とできる．第一・第二列の式から $N_1Me_3=N_2Me_3=0$ となる．
+従って第一判別曲線は直線を含む．いずれも第一四次の滑らかさに反する．
+ゆえに非零解の外積ベクトル行列はすべて可逆である．
+そのような線型空間は，正方行列束の行列式に零点があるため高々一次元である．
+従って九条件の階数は八または九であり，$\dim\mathcal A_M=4$ または $3$ である．
+四次元の場合，$M^{\mathsf T}$ を含む三平面は $\operatorname{Gr}(2,3)\simeq\mathbb P^2$
+でパラメータ付けられる．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．
