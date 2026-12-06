@@ -15385,6 +15385,58 @@ $E_{11}=K$，$E_{01}=-r$，$E_{10}=r^{\mathsf T}$，$E_{00}=0$ と置く．
 これは階数層の境界例であり，滑らかな七次曲線の仮定を満たさない．
 \end{remark}
 
+\begin{proposition}[右下縮約核による非対角空間の制限]
+\label{sep:septic-hankel-bottom-kernel-border}
+命題~\ref{sep:septic-hankel-fixed-bottom-bilinear} の配置で，
+右下縮約 $D_1$ の階数を $a$ とする．
+$a=10$ なら $\dim\mathcal U_L=\dim\mathcal U_R=1$ であり，
+右下 net $Q$ は Schur である．この場合，末端条件に必要な $[S]\ne0$ を仮定すれば，
+右下を固定した双線型方程式の微分核は右下自己同型の軌道接空間に等しい．
+$a=9$ なら $\mathcal U_L,\mathcal U_R$ はそれぞれ
+$\ker D_1$，$\ker D_1^{\mathsf T}$ の双対へ単射を持ち，従って各次元は三以下である．
+非零類が与える二次元の核 pencil は，対応する双対元の核として復元できる．
+\end{proposition}
+\begin{proof}
+上側だけを考える．右下の始点を $D_0$ とし，実際の上側非対角行 $l$ を付けた
+$(3,4)$ 旗を $H_l$ とする．$\Pi=\ker\kappa_{N,H_l}$ は
+$\ker D_1$ の二次元部分空間である．$k\in\Pi$ に対し，
+第一側から $B\otimes D_0$ への写像 $\iota_k$ を
+その成分が $kN_b^*$ となる写像として取る．
+命題~\ref{sep:septic-dual-small-flags-hankel} の証明により，
+$k\ne0$ なら $\iota_k$ は単射である．
+二つの基底元の像が同じ四次元空間に入るなら，
+その空間への正方 pencil は行列式の零点を持つため，全点単射にはなれない．
+従って $\sum_{k\in\Pi}\operatorname{im}\iota_k$ の次元は五以上である．
+これは旗の関係空間 $\ker(B\otimes D_0\to (H_l)_{\rm target})$ に含まれ，
+その空間の次元は五なので，両者が一致する．
+
+従って縮約が $\Pi$ を殺す非対角行の空間は，この五次元関係空間の消去空間であり，
+$yQ$ の三次元空間と実際の $l$ で張られる．
+実際，$l=yQ$ なら $H_l$ の全矢印像は三次元空間に入るので矛盾する．
+$a=10$ では $\Pi=\ker D_1$ であり，$W_0$ は中央四次元全体なので，
+これがちょうど上側の許容空間である．従って商 $\mathcal U_L$ は一次元となる．
+
+$a=9$ では許容行の縮約を $\ker D_1$ に制限すると，
+像は $W_0$ の消去空間である固定直線に入る．
+定数行による $yQ$ を割ってもこの制限は変わらない．
+その核に入る行は $\Pi$ を殺すので，上で求めた四次元空間に属する．
+ここで実際の $l$ は $\ker D_1$ の全体を殺さない．
+そうなら $\rank\kappa_{N,H_l}=9$ となり，旗の縮約階数十に反するためである．
+よって制限の核は $yQ$ だけであり，固定直線を一次元座標化して所望の単射を得る．
+任意の非零類ではその制限は階数一なので，縮約核は対応する双対元の二次元核となる．
+下側も転置して同じ議論を適用する．
+
+最後に $a=10$ では，$Q$ の自己準同型 $(X,Y)$ は $[lX]\in\mathcal U_L$ を与える．
+この写像は単射である．実際，$lX=yQ$ なら
+$lX\operatorname{adj}(Q)r_1$ は $q=\det Q$ で割り切れるので，
+命題~\ref{sep:septic-hankel-bottom-endomorphisms} の巡回余核の議論により $X=Y=0$ となる．
+従って $Q$ は Schur である．
+滑らかな第二判別曲線の末端候補では命題~\ref{sep:septic-hankel-central-correction} により
+双線型方程式の右辺 $-[S]$ は非零である．
+一次元空間二つの積による非零の値を固定した方程式の微分核は
+互いに逆のスカラー変位の一次元空間であり，右下自己同型の軌道接空間に一致する．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
