@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-06 / 数学 v1.358・統一原理 v2・構成 v1
+2026-12-06 / 数学 v1.359・統一原理 v2・構成 v1
 
 Faenzi/genus12型AS-regular Z代数の完全分類を目指す。正本はmain、主原稿は日本語LuaLaTeXの公開研究草稿。全分類は未完、未投稿。
 
