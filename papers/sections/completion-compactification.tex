@@ -14209,6 +14209,60 @@ $(\dot k,\dot p)\mapsto\Theta_D(a)$ は単射である．
 
 \end{proof}
 
+\begin{proposition}[四次 target の旗を固定した第二拡大の末端検査]
+\label{sep:septic-three-four-terminal-extension}
+滑らかな七次判別曲線を持つ第二 net $\beta$ は $(2,3)$ 旗を持たないとする．
+安定四次第一 net $N$ が $\rank\kappa_{N,\beta}=20$ を満たすとし，
+$H=(D,L)$ を $(3,4)$ 旗，$G=\beta/H$ を商とする．
+$\dim(K_0\cap(R\otimes D))=1$ と仮定する．
+$H,G$ を固定した拡大類を $0\ne e\in E=\operatorname{Ext}^1(G,H)$ と書き，
+$\mu_a:\ker\kappa_{N,G}\to\operatorname{coker}\kappa_{N,H}$ を
+拡大類 $a$ の縮約連結とする．
+$H$ が旗スキームで被約孤立で，末端条件を満たすなら，写像
+\[
+ E/\mathbb C e\longrightarrow
+ \operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e),
+ \qquad
+ a\longmapsto[\mu_a]|_{\ker\mu_e}
+\]
+は単射である．特に $s=\rank\kappa_{N,G}$ は $8$ または $9$ である．
+\end{proposition}
+\begin{proof}
+滑らかな判別曲線から $\beta$ は安定である．
+$H$ の source の真の非零部分空間の像は，
+一次元なら二次元以上，二次元なら $(2,3)$ 旗がないため四次元である．
+従って $H$ は傾き $4/3$ で安定である．
+$G$ の部分 net を $\beta$ に引き戻すと，
+source 次元 $0<c<4$，target 次元 $f$ に対して
+$f+4>c+3$ となるので $f\ge c$ である．
+全 source の像は全 target を張るため，$G$ は傾き $3/4$ で安定である．
+傾きの不等式から $\operatorname{Hom}(G,H)=0$ であり，
+Euler 形式 $\langle(4,3),(3,4)\rangle=12+12-48=-24$ から $\dim E=24$ である．
+拡大が分裂すれば $H$ が直和因子になるため $e\ne0$ である．
+
+$\kappa_{N,H}$ の核は $K_0\cap(R\otimes D)$ であり，source が十二次元なので階数十一である．
+縮約のブロック消去により
+\[
+ 20=11+s+\rank\mu_e .
+\]
+従って $s\le9$ であり，$\ker\mu_e$ は $16-s-(9-s)=7$ 次元，
+$\operatorname{coker}\mu_e$ は $16-11-(9-s)=s-4$ 次元である．
+
+$H,G$ を固定した射影拡大空間で $\rank\mu_e=9-s$ を保つ接空間は，
+表示した線型写像の核である．
+この接空間から，第一 net を固定し縮約階数二十を保つ第二 net の
+変形を基底変更で割った空間への写像は単射である．
+実際，第二 net の変形が基底変更で自明なら，
+その同一視のもとで旗 $H$ の変位は固定 $\beta$ の旗スキームの接ベクトルとなる．
+旗は被約孤立なのでこの変位は零である．
+従って同一視は旗を保ち，部分と商に誘導する自己準同型は
+$H,G$ の安定性によりそれぞれスカラーである．
+残る分裂変更は拡大の coboundary を与えるだけなので，
+もとの射影拡大変位も零である．
+末端条件により忘却先の基底変更商の接空間が零であるから，表示した写像は単射である．
+従って $23\le7(s-4)$，すなわち $s\ge8$ が従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
