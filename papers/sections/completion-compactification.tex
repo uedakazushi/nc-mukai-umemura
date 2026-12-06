@@ -17256,6 +17256,70 @@ $a w^2+b q_0^2$ の直線で，$ab\ne0$ である．
 e(0,0)$ なので，この独立性は自動的である．
 \end{proof}
 
+\begin{proposition}[四点補間による対称準同型の多項式表示]
+\label{sep:septic-hankel-four-point-pairing-polynomial}
+命題~\ref{sep:septic-hankel-four-central-points-projection} の一方の表示を取り，
+$F$ をモニックな中央交叉四次式とし，その単根を $z_j$ とする．
+いずれも $0,\infty$ から異なり，$h$ と $F$ は互いに素とする．
+$h$ は次数三以下の代表元とし，$q(z)=(1,z,z^2)^{\mathsf T}$ とする．
+中央矢印の評価係数列を $c_j\in B$ とし，
+第一 Hankel 汎関数の組を
+\[
+ \lambda(f)=\sum_j\frac{c_j}{z_j^2}f(z_j)+\omega f(0)+w f'(0)
+\]
+と書く．ここで $\omega,w\in B$ である．
+線型同型 $L:B\to S_2^*$ を
+$Lc_j=q(z_j)/(h(z_j)F'(z_j))$ で定める．
+
+対称矢印の組 $K$ に対し，$P(z)=K(L^{-1}q(z))$ は二次以下の対称行列多項式である．
+$K$ が抽象旗 $H$ を通ることと，ある定数列 $b,d$ に対し
+\[
+ \begin{split}
+ P(z)q(z)&=h(z)b+F(z)d,\\
+ K(w)q(0)&=b/F(0),\\
+ K(\omega)q(0)+K(w)q'(0)&=-F'(0)b/F(0)^2
+ \end{split}
+\]
+となることは同値である．
+特に四点射影が分岐し，$Lw$ の評価方向が $q(0)$ と四基点を避ける場合には，
+その方向を無限遠に移して $Lw$ を第三基底ベクトルの倍とできる．
+この場合，第二式は $P$ の二次係数の第一列を指定する．
+\end{proposition}
+\begin{proof}
+四つの $c_j$ の唯一の線型関係は $\sum_j h(z_j)c_j=0$ であり，
+$\sum_j q(z_j)/F'(z_j)=0$ なので $L$ が定まる．
+$2p+F$ に次数四以下の形式を制限した値・ジェット
+$(f(z_1),\ldots,f(z_4),f(0),f'(0))$ の唯一の関係は，
+有理式 $f(z)/(z^2F(z))$ の留数を足すことから
+\[
+ \sum_j\frac{f(z_j)}{z_j^2 F'(z_j)}
+   +\frac{f'(0)}{F(0)}-\frac{F'(0)}{F(0)^2}f(0)=0
+\]
+となる．
+一方 $K$ が旗を通る条件は，任意の次数四以下の $f$ に対して
+$\sum_b K_b\lambda_b(fq)=0$ となることである．
+六つの値・ジェットに対応する三成分の係数が，上の唯一の関係の
+係数の共通ベクトル倍であることに等しい．
+従って $K(c_j)q(z_j)=b/F'(z_j)$ と，表示した二つの $p$ の式を得る．
+前者は $P(z_j)q(z_j)=h(z_j)b$ と同値で，
+両辺の差は次数四以下なので $F(z)d$ となる．逆も同じ計算による．
+最後の主張は $p$ を固定する二変数変換で，異なる接線方向を
+無限遠へ移せることから従う．
+\end{proof}
+
+\begin{example}[第一モーメントの三変数族における補正と分岐の一致]
+\label{ex:septic-hankel-ramification-first-moment-family}
+命題~\ref{sep:septic-hankel-common-point-obstruction} の第一表示の三つの
+$s^5t$ 係数を $(16+u,-24+v,56+w)$ に変え，他のモーメントを固定した族を考える．
+$\mathbb Q(u,v,w)$ 上で，中央補正を消す四次式と，
+命題~\ref{sep:septic-hankel-four-point-ramification} の分岐一次式を
+消す四次式は一致する．
+実際，固定中央三矢印の消去鉛筆の基底を二つ取り，
+その基底で留数による分岐一次式と，次数二持ち上げから得る補正値を計算する．
+それぞれの二成分は零ベクトルでなく，分母を払った二次小行列式は
+$\mathbb Q[u,v,w]$ で恒等的に零となる（再現スクリプト参照）．
+\end{example}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

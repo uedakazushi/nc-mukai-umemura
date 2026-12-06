@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.213 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.214 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -312,6 +312,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 中央補正の交叉四次式上での値 | `sep:septic-hankel-cross-quartic-lift` | 相手のHankel超平面への所属を、二次持ち上げから計算する準同型の一次元核内のベクトルの消滅として判定。 |
 | 四つの中央評価点からの接線方向の復元 | `sep:septic-hankel-four-central-points-projection` | 四点を中心とするSegre射影は一般次数二。接線が四点を避け、消去多項式が単元なら点評価階数二を排除。 |
 | 四点射影の分岐を与える四次式の一次条件 | `sep:septic-hankel-four-point-ramification` | 留数により四次式鉛筆上の分岐条件が一次。評価階数三で基点を避ける分岐ファイバーに第二の階数一テンソルはない。 |
+| 四点補間による対称準同型の多項式表示 | `sep:septic-hankel-four-point-pairing-polynomial` | 四点での補間と原点の二ジェット関係により、対称準同型を二次行列多項式の恒等式で表示。 |
+| 第一モーメントの三変数族における補正と分岐の一致 | `ex:septic-hankel-ramification-first-moment-family` | 固定中央三矢印の上で第一モーメントを独立に変え、二つの一次条件の一致を標数零で検証。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |

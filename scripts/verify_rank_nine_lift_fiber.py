@@ -202,5 +202,49 @@ def main():
         print(expected, flush=True)
 
 
+def check_first_moment_ramification():
+    """Compare the two linear conditions over Q(u, v, w)."""
+    u, v, w = PARAMETERS
+    moments = (
+        (12, 16+u, -55, -28, -12, 12, -36),
+        (12, -24+v, 51, 60, 36, 36, 36),
+        (12, 56+w, -65, -20, -12, 36, -12),
+    )
+    arrows = [sp.Matrix(4, 4, lambda i, j: m[i+j]) for m in moments]
+    central = sp.Matrix([m[2:] for m in moments])
+    z = sp.Symbol("z")
+    g0, h0 = [sum(c*z**k for k, c in enumerate(q)) for q in central.nullspace()]
+    g, h = g0+h0, g0+2*h0
+    assert all(sp.degree(f, z) == 4 and f.subs(z, 0) for f in (g, h))
+    assert sp.degree(sp.gcd(g, h), z) == 0
+    assert sp.degree(sp.gcd(h, sp.diff(h, z)), z) == 0
+
+    representative, free = central.gauss_jordan_solve(sp.Matrix([m[1] for m in moments]))
+    polynomial = sum(c.subs(dict.fromkeys(free, 0))*z**k for k, c in enumerate(representative))
+
+    def residue_sum(numerator, denominator):
+        reduced = sp.rem(numerator*sp.invert(denominator, h, z), h, z)
+        return sp.Poly(reduced, z).nth(3)/sp.Poly(h, z).LC()
+
+    a0, a1, a2 = [
+        -residue_sum((z*polynomial-1)*z**max(k-1, 0), g*z**int(k == 0))
+        for k in range(3)
+    ]
+    ramification = polynomial_matrix(sp.Matrix([[
+        g.subs(z, 0)*(a0*a2-a1*a1) + a2/h.subs(z, 0),
+        h.subs(z, 0)*(a0*a2-a1*a1),
+    ]]))[0]
+    correction = correction_numerator(moments, arrows, sp.eye(4))
+    moments_of_correction = [
+        correction[0][0], correction[0][1], correction[0][2], correction[1][2], correction[2][2],
+    ]
+    pencil = polynomial_matrix(sp.Matrix([[sp.Poly(f, z).nth(j) for j in range(5)] for f in (g, h)]))
+    values = [row[0] for row in multiply(pencil, [[m] for m in moments_of_correction])]
+    assert any(ramification) and any(values)
+    assert values[0]*ramification[1] == values[1]*ramification[0]
+    print("First-moment ramification identity verified over Q(u, v, w)")
+
+
 if __name__ == "__main__":
     main()
+    check_first_moment_ramification()
