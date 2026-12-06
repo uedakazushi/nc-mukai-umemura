@@ -12908,7 +12908,7 @@ $G$ の非零の商の傾きは高々 $4/5$，$H$ の source を持つ非零部�
 少なくとも $3/2$ なので $\operatorname{Hom}(G,H)=0$ である．
 Euler 形式が $\langle (5,4),(2,3)\rangle=-23$ であるから，
 $\operatorname{Ext}^1(G,H)$ は二十三次元である．
-この拡大の変形と末端剛性の関係は未判定である．
+この拡大類に対する末端検査は命題~\ref{sep:septic-small-flag-extension-test} で与える．
 \end{remark}
 
 \begin{remark}[長さ三の部分スキームによる特徴付け]
@@ -14218,7 +14218,7 @@ $\dim(K_0\cap(R\otimes D))=1$ と仮定する．
 $H,G$ を固定した拡大類を $0\ne e\in E=\operatorname{Ext}^1(G,H)$ と書き，
 $\mu_a:\ker\kappa_{N,G}\to\operatorname{coker}\kappa_{N,H}$ を
 拡大類 $a$ の縮約連結とする．
-$H$ が旗スキームで被約孤立で，末端条件を満たすなら，写像
+末端条件を満たすなら，写像
 \[
  E/\mathbb C e\longrightarrow
  \operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e),
@@ -14228,39 +14228,11 @@ $H$ が旗スキームで被約孤立で，末端条件を満たすなら，写�
 は単射である．特に $s=\rank\kappa_{N,G}$ は $8$ または $9$ である．
 \end{proposition}
 \begin{proof}
-滑らかな判別曲線から $\beta$ は安定である．
-$H$ の source の真の非零部分空間の像は，
-一次元なら二次元以上，二次元なら $(2,3)$ 旗がないため四次元である．
-従って $H$ は傾き $4/3$ で安定である．
-$G$ の部分 net を $\beta$ に引き戻すと，
-source 次元 $0<c<4$，target 次元 $f$ に対して
-$f+4>c+3$ となるので $f\ge c$ である．
-全 source の像は全 target を張るため，$G$ は傾き $3/4$ で安定である．
-傾きの不等式から $\operatorname{Hom}(G,H)=0$ であり，
-Euler 形式 $\langle(4,3),(3,4)\rangle=12+12-48=-24$ から $\dim E=24$ である．
-拡大が分裂すれば $H$ が直和因子になるため $e\ne0$ である．
-
-$\kappa_{N,H}$ の核は $K_0\cap(R\otimes D)$ であり，source が十二次元なので階数十一である．
-縮約のブロック消去により
-\[
- 20=11+s+\rank\mu_e .
-\]
-従って $s\le9$ であり，$\ker\mu_e$ は $16-s-(9-s)=7$ 次元，
-$\operatorname{coker}\mu_e$ は $16-11-(9-s)=s-4$ 次元である．
-
-$H,G$ を固定した射影拡大空間で $\rank\mu_e=9-s$ を保つ接空間は，
-表示した線型写像の核である．
-この接空間から，第一 net を固定し縮約階数二十を保つ第二 net の
-変形を基底変更で割った空間への写像は単射である．
-実際，第二 net の変形が基底変更で自明なら，
-その同一視のもとで旗 $H$ の変位は固定 $\beta$ の旗スキームの接ベクトルとなる．
-旗は被約孤立なのでこの変位は零である．
-従って同一視は旗を保ち，部分と商に誘導する自己準同型は
-$H,G$ の安定性によりそれぞれスカラーである．
-残る分裂変更は拡大の coboundary を与えるだけなので，
-もとの射影拡大変位も零である．
-末端条件により忘却先の基底変更商の接空間が零であるから，表示した写像は単射である．
-従って $23\le7(s-4)$，すなわち $s\ge8$ が従う．
+命題~\ref{sep:septic-small-flag-extension-test} を $d=3$，$t=1$，
+$u=12-s$ に適用すると表示した単射を得る．
+階数差は $\rank\mu_e=9-s$ であり，
+$\dim\ker\mu_e=7$，$\dim\operatorname{coker}\mu_e=s-4$ だから
+$23\le7(s-4)$ かつ $s\le9$ となる．
 \end{proof}
 
 \begin{proposition}[小旗の双対制約と Hankel 表示]
@@ -21763,4 +21735,94 @@ $\dim J'_2\ge21-(35-15)=1$ となる．
 同じ Hankel 空間の二つの媒介は二変数の変換と共通スカラーだけ異なる
 （命題~\ref{sep:septic-hankel-ten-upper-lower-distinct} の証明）．
 従って正次元の旗族に対しては Hankel 空間も動く．
+\end{proof}
+
+\begin{proposition}[評価退化スキームによる小旗の復元と拡大の末端検査]
+\label{sep:septic-small-flag-extension-test}
+滑らかな七次判別曲線を持つ第二 net $\beta$ の
+$(d,d+1)$ 旗 $H=(D,L)$ を取り，$d=2$ または $3$ とする．
+$H$ の評価退化スキームを $Z_H$，商を $G=\beta/H$ とする．
+核直線写像 $\gamma$ による $\gamma(Z_H)$ の線型包は $\mathbb P(D)$ である．
+特に固定 $\beta$ の中で抽象部分 net $H$ を固定した旗は一意で，
+この一意性は双対数上の変位にも成り立つ．
+
+安定第一 net $N$ に対して $\rank\kappa_{N,\beta}=20$ とし，
+$t=\dim\ker\kappa_{N,H}$，$u=\dim\operatorname{coker}\kappa_{N,G}$ と置く．
+$e\in E=\operatorname{Ext}^1(G,H)$ を $\beta$ の拡大類とし，
+$\mu_a:\ker\kappa_{N,G}\to\operatorname{coker}\kappa_{N,H}$ を拡大類 $a$ の縮約連結とする．
+末端条件が成り立つなら，線型写像
+\[
+ E/\mathbb C e\longrightarrow\operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e),
+ \qquad a\longmapsto[\mu_a]|_{\ker\mu_e}
+\]
+は単射であり，
+\[
+ t+u\ge4,\qquad
+ (8-t)(8-u)\ge \begin{cases}22&d=2,\\23&d=3.\end{cases}
+\]
+特に $d=2$ では許される $(t,u)$ は
+\[
+ (0,4),(0,5),\quad (1,3),(1,4),\quad (2,2),(2,3),(2,4)
+\]
+に限られる．
+\end{proposition}
+\begin{proof}
+$H(p)$ の極大小行列式は次数 $d$ であり，その生成イデアルは
+$\det\beta$ を含む．七次判別の既約性と $d<7$ から退化は有限である．
+極大小行列式の高さ上界二と Hilbert--Burch 分解により
+$Z_H$ の飽和イデアルは次数 $d$ の極大小行列式で生成され，
+特に次数 $d-1$ の部分は零である．
+曲線上の評価 $\beta(p)$ の階数は六であり，
+$Z_H$ は核直線の $C_0/D$ への合成が消えるスキームである
+（命題~\ref{sep:stable-four-low-rank} の単位小行列式による消去）．
+
+もし $\gamma(Z_H)$ が $\mathbb P(D)$ の超平面 $\mathbb P(D_1)$ に入れば，
+$Z_H$ 上の核直線は $D_1\otimes\mathcal O_{Z_H}$ の局所直和因子となる．
+従って $H(p)|_{D_1}$ の全極大小行列式が $Z_H$ 上で零となる．
+これらは次数 $d-1$ なので恒等的に零となるが，
+$H(p)$ は判別曲線外で単射であり矛盾する．
+この線型包は固定した抽象 $H$ の極大小行列式イデアルと
+固定した $\beta$ の核直線だけで決まる．終点は始点の全矢印像の和である．
+双対数上でも，定数な $H$ の退化スキームは $Z_H$ の基底変換であり，
+定数な $\beta$ の核直線を含む条件はその線型包
+$D\otimes\mathbb C[\epsilon]/(\epsilon^2)$ を含む条件を強制する．
+実際，線型包を定める線型形式の制限写像の核は平坦な基底変換で保たれる．
+よって同じ階数の始点は定数であり，終点も定数となる．
+
+$H,G$ は安定である．$H$ の真の始点次元 $c$ の像は
+$\beta$ の安定性から $c+1$ 次元以上であり，傾きは $(d+1)/d$ より大きい．
+$G$ の真の始点次元 $c$ の部分 net を逆像に取れば，その終点次元は
+$c$ 以上なので，傾きは $(6-d)/(7-d)$ より大きい．
+全始点の像はそれぞれ全終点を張る．
+従って $\operatorname{Hom}(G,H)=0$ であり，Euler 形式から
+$E=\operatorname{Ext}^1(G,H)$ の次元は $d=2,3$ に対しそれぞれ $23,24$ である．
+拡大類 $e$ は非零である．
+
+$H,G$ を固定した拡大類 $a$ の縮約連結を
+$\mu_a:\ker\kappa_{N,G}\to\operatorname{coker}\kappa_{N,H}$ とする．
+ブロック消去により
+\[
+ \rank\mu_e=t+u-4,\qquad
+ \dim\ker\mu_e=8-t,\qquad \dim\operatorname{coker}\mu_e=8-u .
+\]
+末端条件により
+$E/\mathbb C e\to\operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e)$，
+$a\mapsto[\mu_a]|_{\ker\mu_e}$ は単射である．
+実際，その核は固定第一 net の階数二十を保つ変位を与えるので，
+命題~\ref{rec:schur-tangent} により基底変更で自明である．
+その同一視で抽象 $H$ は定数なままであり，先の復元により
+旗の始点と終点も定数である．従って旗を保つ基底変更だけが残り，
+部分と商の自己準同型は安定性によりスカラーである．
+残る分裂変更は coboundary なので射影拡大変位は零となる．
+これで二つの不等式が従う．
+
+$d=2$ なら非零な $k\in\ker\kappa_{N,H}$ は階数二である
+（命題~\ref{sep:stable-four-low-rank}）．
+$W=\ker(B\otimes D\to L)$ は三次元であり，
+核条件は $k$ と第一矢印から作る $A^*\to B\otimes D$ が $W$ に値を取ることに等しい．
+この写像は，第一側の支持二平面の全矢印像が三次元であることから全射である．
+従って核テンソルの空間は $\operatorname{Hom}(A^*,W)$ の
+非零元がすべて階数三の線型部分空間に単射で写る．
+階数二以下の $3\times4$ 行列の余次元は二なので $t\le2$ である．
+これと二つの不等式から表の七組を得る．
 \end{proof}

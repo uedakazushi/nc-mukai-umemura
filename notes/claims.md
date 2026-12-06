@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.287・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.288・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -262,8 +262,9 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 小旗上の核支持と零次元退化の長さ | `sep:septic-small-flag-degeneracy-length` | (2,3)旗がなければ縮約退化は(3,4)旗の評価低下長さ6に集中。有限旗かつ各支持で核次元≤1なら退化スキームの長さ2940。 |
 | 零次元退化点の八次接行列 | `sep:septic-small-flag-degeneracy-tangent`, `sep:septic-small-flag-degeneracy-nontransverse` | 核テンソルと曲線の変位から8×8の接行列を得る。被約な旗と評価低下点では、非零接方向は旗条件を一次で破り、p⊗d は第一双対からの四次元像に属する。 |
 | 非横断点の双対接条件と第一判別式上の点 | `sep:septic-small-flag-dual-tangent` | 八次接行列の余核は縮約双対像と明示部分空間の交わりで判定。旗と評価低下点が被約なら非横断点に第一評価が特異な点 q が対応し、p と q は直交。逆に p⊗d が第一双対の像に入れば接次元≥3。両方が被約なら非被約点の接次元は3。 |
-| 四次 target の旗を固定した第二拡大の末端検査 | `sep:septic-three-four-terminal-extension` | (3,4)旗が被約孤立で支持上の核次元1なら、24次元の拡大空間の射影接写像が単射。商の縮約階数は8または9。 |
+| 四次 target の旗を固定した第二拡大の末端検査 | `sep:septic-three-four-terminal-extension` | (3,4)旗の支持上の核次元1なら、24次元の拡大空間の射影接写像が単射。商の縮約階数は8または9。 |
 | 小旗の双対制約と Hankel 表示 | `sep:septic-dual-small-flags-hankel` | 第二とその転置に (2,3) 旗がないなら、各 (3,4) 旗と商の縮約階数はともに10。支持上の核の二次元束から第一矢印は同時に Hankel。 |
+| 小旗の評価退化スキームによる復元と拡大の末端検査 | `sep:septic-small-flag-extension-test` | 核直線像から (2,3)・(3,4) 旗の始点を復元し、固定部分と商の射影拡大方向を末端 Petri 検査に単射で写す。(2,3) 旗に対する対角縮約の核・余核次元は七組。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
