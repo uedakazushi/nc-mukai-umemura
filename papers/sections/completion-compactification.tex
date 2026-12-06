@@ -22537,3 +22537,59 @@ $\kappa_{N,S}$ は零なので，
 $\rank\kappa_{N,F_S}=14+\rank(\mu|_{\ker\kappa_{N,S}})$ となる．
 従って制限階数は一以上であり，全体の連結階数二が上界を与える．
 \end{proof}
+
+\begin{proposition}[共通核への階数一連結と三次接触]
+\label{sep:septic-self-extension-simple-contact}
+命題~\ref{sep:septic-self-extension-simple-summand} の係数階数二の場合を考える．
+$S$ の $G$ への逆像を $R_S$ とし，拡大 $0\to H\to R_S\to S\to0$ の類を
+$\eta_S$ とする．自己拡大類を $\xi\in\operatorname{Ext}^1(H,H)$ とすると，
+全体の縮約連結の $\ker\kappa_{N,S}$ への制限が階数一なら
+\[
+ \xi\in V_S,qquad
+ V_S=\{a^*\eta_S\mid a\in\operatorname{Hom}(H,S)\}
+      \subset\operatorname{Ext}^1(H,H)
+\]
+であり，$V_S$ は二次元である．
+$R_S$ の行列式は非零な三次式である．階数一の場合には，
+この三次式の $C$ 上の零因子は $2Z_H$ を含む．
+\end{proposition}
+\begin{proof}
+$\eta$ による境界写像は命題~\ref{sep:septic-self-extension-simple-summand} により単射である．
+$\operatorname{Hom}(H,S)$ は始点の双対なので二次元であり，
+その境界像は引き戻しの自然性により $V_S$ である．
+$\kappa_U$ による $R_S$ の連結を取ると，
+その始点は $\ker\kappa_{U,S}=\operatorname{Hom}(H,S)$ であり，
+終点 $\operatorname{coker}\kappa_{U,H}$ は
+$\operatorname{Ext}^1(H,H)$ と同型である．
+実際，$W=\ker(B\otimes D\to L)$ を使って
+$\kappa_U$ の二項複体と $\operatorname{Hom}(H,-)$ の複体を比較すると，
+終点の写像の変数を消去したものが $\kappa_U$ である．
+この同型で連結の像は $V_S$ となる．
+
+次に第一拡大 $0\to U\to N\to P\to0$ を用いる．
+$\operatorname{coker}\kappa_{U,H}\to\operatorname{coker}\kappa_{N,H}$ の核は
+命題~\ref{sep:septic-two-three-self-extension} における
+第一拡大の連結の像 $\mathbb C\xi$ である．
+従って $V_S$ の $\operatorname{coker}\kappa_{N,H}$ への像は
+$R_S$ の $\kappa_N$ に対する連結像の部分空間である．
+後者が階数一なら，$V_S$ は二次元なので $\xi\in V_S$ が必要である．
+
+$R_S$ の第三列を $w$ とすると，$\det R_S$ は
+$H$ の極大小行列式による $w$ の像である．
+$\operatorname{coker}H=\mathcal I_{Z_H}(2)$ なので，
+これが零なら切断の完全列より $w$ は定数ベクトルに $H$ を掛けたものである．
+従って $R_S$ は分裂して $G$ が共通核を持つことになり矛盾する．
+
+$\xi=a^*\eta_S$ のとき，自己拡大の上右ブロックは $w a$ と取れる．
+$Z_H$ の支持点の近傍で $H$ の単位成分を消去し，残りの列を
+$(b,c)^{\mathsf T}$，$w$ の残りを $(v_1,v_2)^{\mathsf T}$ とする．
+$\det R_S$ は単元を除いて $bv_2-cv_1$ となる．
+自己拡大の上右の残りの列は，単位成分を消去した後に
+同じ $(v_1,v_2)^{\mathsf T}$ に一つの局所係数を掛けたものである．
+この係数は各支持点で単元である．そうでなければ
+そこで自己拡大の評価階数が二以下となり，
+命題~\ref{sep:septic-two-three-self-extension} の階数三に反する．
+従って $\det R_S$ は自己拡大の極大小行列式イデアルに属し，
+命題~\ref{sep:septic-self-extension-double-divisor} により
+$C$ 上では $2Z_H$ に沿って消える．
+\end{proof}
