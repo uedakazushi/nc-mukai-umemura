@@ -17526,6 +17526,61 @@ $q'$ の $q$ 成分と $b'$ は非零なので，$q'$ の $p$ 成分は零とな
 従って $q'=q$ である．同じ議論を他方の下側旗にも適用できる．
 \end{proof}
 
+\begin{proposition}[Hankel 旗による第一の階数二評価の排除]
+\label{sep:septic-hankel-first-corank-two-excluded}
+滑らかな第二判別七次，安定第一 net，縮約階数二十，
+両側に $(2,3)$ 旗がないという仮定の下で，第一 net の各非零評価は階数三以上である．
+第一判別四次の整性は仮定しない．
+\end{proposition}
+\begin{proof}
+命題~\ref{sep:septic-dual-small-flags-hankel} により $(3,4)$ 旗 $H$ が存在し，
+それに適合する Hankel 表示を取る．旗の始点は $S_2^*$ で，
+終点 $T$ は $B\otimes S_2^*$ を
+\[
+ \Lambda(S_4),\qquad \Lambda(g)_b(f)=\lambda_b(gf)
+\]
+で割った商である．命題~\ref{sep:stable-four-low-rank} により第一評価の階数一以下は既に排除されている．
+
+階数二評価 $N(c)$ が存在すると仮定し，その二次元核の基底を $u,v\in S_3$ とする．
+評価汎関数 $\lambda_c=\sum_b c_b\lambda_b$ は $uS_3+vS_3$ を殺す．
+$d=\deg\gcd(u,v)$ とすると，この和の次元は $7-d$ である．
+$d=0$ なら $\lambda_c=0$ となり，$d=1$ なら和は $\gcd(u,v)S_5$ なので
+Hankel 形式は一次元商を経由する．いずれも階数二に反する．
+従って $d=2$ であり，$f=\gcd(u,v)$ と書けば，核は $fS_1$ で，
+$uS_3+vS_3=fS_4$ である．
+
+$B\otimes S_2^*$ 上の線型汎関数を，矢印 $b$ の成分で $c_bf$ と定める．
+任意の $g\in S_4$ に対し，この汎関数の $\Lambda(g)$ での値は
+$\sum_b c_b\lambda_b(gf)=0$ である．
+従って非零の終点汎関数 $\eta\in T^*$ を定め，
+各矢印について $\eta H_b=c_b f$ である．
+ゆえに $(\ker f,\ker\eta)$ は $H$ の次元 $(2,3)$ の旗である．
+$H$ は第二 net の部分表現なので，これは仮定に反する．
+\end{proof}
+
+\begin{corollary}[整第一四次での階数九分岐の全排除]
+\label{sep:septic-hankel-integral-first-rank-nine-excluded}
+定理~\ref{sep:septic-hankel-rank-nine-smooth-first-fully-excluded} の対象分岐では，
+第一判別四次が整なら階数対 $(9,9)$ の末端候補は存在しない．
+\end{corollary}
+\begin{proof}
+前命題により，第一判別曲線上で評価階数は常に三である．
+従って定理~\ref{sep:septic-hankel-rank-nine-smooth-first-fully-excluded} が適用される．
+\end{proof}
+
+\begin{corollary}[第一判別式の直線因子の排除]
+\label{sep:septic-hankel-first-line-component-excluded}
+命題~\ref{sep:septic-hankel-first-corank-two-excluded} の分岐では第一判別式に直線因子はない．
+従って第一四次が整でない場合は，相異なる既約二次曲線の和または既約二次曲線の二重化に限られる．
+\end{corollary}
+\begin{proof}
+第一判別式が直線を含むなら，その直線上で対称評価行列は常に階数三である．
+直線に制限した写像を $R\otimes\mathcal O\to R^*\otimes\mathcal O(1)$ と書き，
+核による階数三の商束を $E$ とする．対称性と定階数性により，
+評価は $E\simeq E^*\otimes\mathcal O(1)$ という同型を誘導する．
+次数を取ると $2\deg E=3$ となり矛盾する．最後の主張は四次式の因数分解から従う．
+\end{proof}
+
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
 上の整性と評価階数の仮定は，第一四次の滑らかさより真に弱い．
 例えば，三つの Hankel 係数列を
