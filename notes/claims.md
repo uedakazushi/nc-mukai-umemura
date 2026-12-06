@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.285・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.286・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -343,6 +343,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一点交叉分岐と非対称階数十の全排除 | `sep:septic-hankel-ten-point-all-excluded` | 次数五の評価退化因子が四次基点式を割る矛盾。残る階数十の候補は上下評価曲線が互いに素な対称配置のみ。 |
 | 一線交叉 Hankel 分岐の全排除 | `sep:septic-hankel-ten-disjoint-moving-excluded` | 固定第一 net の下側表示は五次元以上動き、同一曲線の四次元を除いて非剛性。対称互いに素な最後の分岐を排除。 |
 | 同じ Hankel 表示の動く旗の二次元性 | `sep:septic-moving-hankel-two-flags` | 同じ表示の相異なる旗の始点は互いに素、終点交叉は一次元。二次核は高々二次元。 |
+| 固定 Hankel 表示の旗の一意性 | `sep:septic-fixed-hankel-flag-unique` | 同じ抽象旗二個は同一点で階数低下するため不可能。旗全体が無限でも各表示の左右二次核は一次元。 |
 | 点評価退化の剰余環表示と第二共通点 | `sep:septic-hankel-rank-nine-evaluation-secant` | 最大公約式が一次の階数二退化は第二共通点を与える。逆に二共通点なら両点・両表示の評価階数は二。消去多項式が単元なら退化は第一モーメントのアフィン直線。 |
 | 二共通点を持つ対称階数九配置の末端排除 | `sep:septic-hankel-rank-nine-two-common-points-excluded` | 最大公約式が一次の場合、評価核の準同型は階数一で、その核は禁じられた(2,3)旗。二共通点を排除し、固定二表示で末端候補は高々一つ。 |
 | 二旗の共通商と同時階数低下の射影判定 | `sep:septic-hankel-common-five-quotient` | 両旗は共通五次元商を直線で割って得る。階数低下は次数六のSegre射影のファイバー。同時階数低下を起こす結線の族はGrassmannianで余次元二。 |
