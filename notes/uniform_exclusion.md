@@ -125,3 +125,8 @@ D_\beta(\dot\beta)=\operatorname{tr}(\operatorname{adj}\beta\,\dot\beta),
 Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [arXiv:math/9910030](https://arxiv.org/abs/math/9910030), Propositions3.1,3.3 を線型行列式表示の比較に用いる。Hitching–Hoff–Newstead, *Nonemptiness and smoothness of twisted Brill–Noether loci*, Ann. Mat. Pura Appl.200 (2021),685–709, [DOI](https://doi.org/10.1007/s10231-020-01009-x), [arXiv:1804.01260](https://arxiv.org/abs/1804.01260), §3.3・Proposition3.5・Corollary3.6 の cup product/Petri trace 比較を一次本文で確認した。一般曲線・一般束の Petri 単射性を、この特殊な平面曲線・束への全射性の証明に流用しない。
 
 本数値型への適用、非可解対称性認識、障害の分離の独立した新規性は未確認。今回、追加した証明と必要な既存補題を独立に点検し、[verify_uniform_obstructions.py](../scripts/verify_uniform_obstructions.py) により MU/Jordanian の HH 縮約、上記対照例、行列式微分、SL₂ 補助恒等式を有理数上で検算した。形式証明器による確認、既存原稿全体の再監査、全残余の排除は未実施。組版と保存の確認範囲は [再現手順](../docs/reproduction.md) を参照する。
+
+## 9. 個別解析から得た共通の階数障害
+
+- 正方 net の滑らかな判別曲線上では、各評価の核は一次元である。同じ側の複数の旗で、同じ矢印評価点における核の像が二次元以上を張れば、全 net の余階数は二以上となり、余因子公式で判別曲線の特異点が生じる。特に始点が互いに素な二旗では、階数低下スキームの台が交われない。これは末端の微分計算より前に使える。
+- 一線交叉の `(10,10)` Hankel 分岐では、共通二次曲面の長さ四の基点が共通評価空間を与える。その中の第一部分鉛筆を消す評価点は上下で一致し、基点四次式の関係テンソルが各旗の非零核を与える。このため共通二次曲面の対称・非対称分岐が一括して消える（主稿 `sep:septic-hankel-ten-common-quadric-all-excluded`）。共通二次式を持たない表示では、同様に階数低下点を一致させられるかは未決。

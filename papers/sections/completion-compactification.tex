@@ -21354,3 +21354,49 @@ $B_R,B_L$ は対応する補行を $H_{i,b}d_i$ に作用させた縮約なの�
 その個数は高々 $2-e$ である．よって $e=1$ が必要で，
 残る右下点は高々一つ，上側は前命題により高々二つである．
 \end{proof}
+
+\begin{theorem}[滑らかな七次判別における共通二次曲面分岐の排除]
+\label{sep:septic-hankel-ten-common-quadric-all-excluded}
+一線交叉の $(10,10)$ の末端候補では，上側の評価三次曲線は，
+左右のどちらの下側の評価三次曲線とも共通二次式を持たない．
+特に共通滑らかな二次曲面上の鉛筆を持つ対称・非対称の分岐はともに存在しない．
+\end{theorem}
+\begin{proof}
+上側と同じ側の下側の旗を取る．
+命題~\ref{sep:septic-hankel-ten-upper-lower-distinct} により
+その評価三次曲線は相異なる．
+共通二次式があれば
+系~\ref{sep:septic-hankel-ten-evaluation-curve-intersection-dichotomy} により
+滑らかな共通二次曲面上で同じ ruling 型を持ち，
+交叉 $Z$ は長さ四である．
+その評価空間を $W_Z$ とし，第一矢印の共通三次元空間を $\mathcal N$ と置く．
+命題~\ref{sep:septic-hankel-ten-quadric-base-first-pencil} により
+$\mathcal N\cap W_Z$ は二次元である．
+三矢印の係数を固定し，
+この部分鉛筆の方程式を $\sum_b\alpha_b u_b=0$ と書く．
+$\alpha=(\alpha_b)_b$ は非零で，二つの表示に共通に選べる．
+
+各表示の媒介直線で $Z$ を定める四次式を $g_i$ とする．
+各表示で $W_Z$ は $g_iS_2$ の消去空間である．従って
+写像 $(u_b)_b\mapsto \sum_b u_b\lambda_{i,b}(g_i\,{-})$ の核は
+同じ部分鉛筆であり，その値は
+$\lambda_{i,b}(g_i\,{-})=\alpha_b d_i$ と書ける．
+ここで $d_i\in S_2^*=D_i$ は非零である．
+旗の関係写像は
+$\Lambda_i(g_i)=(\alpha_b d_i)_b$ を与えるから，
+その矢印を $H_{i,b}$ とすると
+\[
+                             \sum_b\alpha_b H_{i,b}d_i=0 .
+\]
+従って同じ評価点 $[\alpha]$ において二つの旗が
+それぞれ非零の核ベクトルを持つ．
+
+元の第二 net に戻すと，両ベクトルは同じ $\beta(\alpha)$ の核に属する．
+上側と下側の旗の始点は最初の三座標と最後の三座標で互いに素なので，
+これらのベクトルは独立である．
+従って $\rank\beta(\alpha)\le5$ となる．
+この点では七次行列式の全偏微分が余因子公式により零となり，
+第二判別曲線の滑らかさに反する．
+反対側の下側の旗には転置第二 net に同じ議論を適用できる．
+共通二次曲面上の対称・非対称の鉛筆配置は，いずれもここで排除される．
+\end{proof}
