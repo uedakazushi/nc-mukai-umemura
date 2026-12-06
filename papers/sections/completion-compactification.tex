@@ -15715,6 +15715,54 @@ $\ell,m$ が独立で，両対角評価が階数三なら，縮約階数九は�
 従ってこの汎関数は零である．
 \end{proof}
 
+\begin{proposition}[右下の直和型における二次因子と対称化]
+\label{sep:septic-hankel-split-bottom-two}
+命題~\ref{sep:septic-hankel-bottom-end-two-normal-form} の直和型 $Q=Q_1\oplus Q_2$ を考える．
+二次因子 $Q_2$ は次のいずれかの形に取れる．
+\[
+ \begin{pmatrix}m&h\\h&n\end{pmatrix}
+ \qquad\text{または}\qquad
+ \begin{pmatrix}m&h\\0&n\end{pmatrix},
+ \qquad m,h,n\ \text{は独立な一次式}.
+\]
+前者では第二 net 全体を，第一 net の基底を固定したまま対称に取れる．
+後者では $A=N(m),B=N(h),D=N(n)$ とすると二次因子の縮約階数は
+\[
+ \rank A+\rank D+
+ \rank\bigl(\ker D\xrightarrow{B}\operatorname{coker}A\bigr)
+\]
+である．特に両対角評価が階数三で，二次因子の縮約階数が六なら，
+両核直線は三つの第一矢印すべてに対して直交する．
+\end{proposition}
+\begin{proof}
+$Q_2$ の矢印の張る空間は三次元である．実際，二次元以下なら可逆評価を単位に取った後に
+残る一行列との可換環は少なくとも二次元であり，Schur 性に反する．
+従って三矢印は二次行列空間内の超平面を張る．
+その線型方程式を跡の対により二次行列一つで表すと，
+左・右基底変更でその行列は階数二または階数一の標準形に取れる．
+階数二なら交代な非退化行列を選んで超平面を対称二次行列空間にできる．
+階数一なら下左成分を零にする方程式を選べる．これで表示形を得る．
+
+前者の場合には $Q_1,Q_2$ が両方とも対称である．各因子への上側非対角行と，
+下側非対角列を転置したものは，$D_1$ が対称かつ中央射影が共通の $W_0$ なので，
+同じ許容行の商に属する．この商は各因子で一次元であり，両方の類は非零である
+（命題~\ref{sep:septic-hankel-fixed-bottom-finite-fibers} の自己準同型による単射）．
+従って類は非零スカラー倍で一致する．
+各因子で source と target を同じ非零スカラーで変換すると，
+上側と下側への効果は互いに逆であるから，スカラーの平方根を取って両類を一致させられる．
+さらに定数行・列による基底混合で代表を一致させられる．
+これらの基底変更は最初の三行三列とその付随する $r,r^{\mathsf T}$ を固定し，
+中央成分は一次正方なので自動的に対称である．従って第二 net 全体が対称となる．
+
+後者の場合，縮約は $\begin{psmallmatrix}A&B\\0&D\end{psmallmatrix}$ である．
+$A,D$ の非退化部分を消去すると，残る写像は $B$ が誘導する
+$\ker D\to\operatorname{coker}A$ となり，表示の階数公式を得る．
+両階数が三で全階数が六なら，この写像は零である．
+第一 net は対称なので，$A,D$ の核直線をそれぞれ $\mathbb C u,\mathbb C v$ とすれば
+$u^{\mathsf T}Bv=0$ となる．$u^{\mathsf T}Av=u^{\mathsf T}Dv=0$ と
+$m,h,n$ の独立性を合わせれば主張を得る．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
