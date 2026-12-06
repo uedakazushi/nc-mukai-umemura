@@ -25860,3 +25860,53 @@ $h^1(\det I)\le1$ の場合は種数十五の Riemann--Roch により
 $\deg(\det I)\ge18$ である．従って捩れ余核の長さは
 $56-\deg(\det I)\le48$ となる．
 \end{proof}
+
+\begin{proposition}[係数点で切った転置射影の四次小行列式]
+\label{sep:septic-opposite-sliced-minors}
+命題~\ref{sep:septic-opposite-complete-sections} の配置で，
+第一判別 $\det N$ が恒等的に零でないとする．
+$v\in\mathbb P(V)\setminus C$ を取り，$p\in C$ に対し
+$\alpha_{v,p}\in\mathbb P(V^*)$ を直線 $vp$ の方程式とする．
+$K_\beta\subset R\otimes B_s$ から
+\[
+  \Psi_v(p)=
+  (1_R\otimes\lambda_p\beta(v))|_{K_\beta},
+\]
+ただし $\lambda_p$ は第二評価の左核，で定まる写像
+$\Psi_v:K_\beta\otimes\mathcal O_C\to R\otimes M$ を考える．
+$\det N$ が $v$ を通る直線の双対鉛筆上で恒等的に零でないなら，
+$\Psi_v$ の四次小行列式のイデアルは
+\[
+  I_4(\Psi_v)
+  =\mathcal O_C(-D_v)I_4(\Phi),\qquad
+  D_v=\operatorname{div}_C\bigl(\det N(\alpha_{v,p})\bigr)
+\]
+と分解する．$D_v$ は次数二十八である．
+特に $\Phi$ が一般に階数四なら，$D_v$ を差し引くことで
+階数低下のスキームとその重複度を復元できる．
+$\Psi_v$ の小行列式は左核の座標についての四次式である．
+\end{proposition}
+\begin{proof}
+$C$ 上で Euler 束を $v$ で評価すると
+\[
+  0\to\mathcal O_C(-1)\to\Omega^1(1)|_C
+     \xrightarrow{\operatorname{ev}_v}\mathcal O_C\to0
+\]
+を得る．実際 $p\ne v$ なので評価は全射で，核は $p$ と $v$ を
+ともに消す一次式の直線である．
+$R$ を掛け，$N$ による全射を用いると，
+制限評価 $\mathcal M_N|_C\to R\otimes\mathcal O_C$ の
+余核は $R\otimes\mathcal O_C(-1)\xrightarrow{N(\alpha_{v,p})}
+A\otimes\mathcal O_C$ の余核に等しい．
+後者の写像は一般に可逆なので，二つの写像の余核は捩れであり，
+その零次 Fitting イデアルがともに $\mathcal O_C(-D_v)$ となる．
+$D_v$ の次数は $\deg\mathcal O_C(4)=28$ である．
+
+$M$ で捻った制限評価を $e_v:E\to R\otimes M$ とすると，
+左核による矢印行の記述から $\Psi_v=e_v\Phi$ である．
+四次外冪を取ると各小行列式に $\det e_v$ が掛かるので，
+イデアルの分解が従う．一般階数四の場合，曲線の離散付値環上で
+$\Phi$ の余核長はその極大小行列式イデアルの消滅次数に等しい．
+最後に $\lambda_p$ の座標は $B_t=H^0(M)$ の評価であり，
+$\Psi_v$ の各成分はその一次式である．
+\end{proof}
