@@ -17059,6 +17059,67 @@ $Q\oplus Q$ における二つの平面の六列と $J$ の二列を並べる．
 十五の方向が異なるので直線も相異なる．
 \end{proof}
 
+\begin{proposition}[中央補正の交叉四次式上での値]
+\label{sep:septic-hankel-cross-quartic-lift}
+命題~\ref{sep:septic-hankel-rank-nine-lift-formula} の配置で，
+共通点を $z=t/s=0$ とし，$F(z)$ を相手の中央円錐曲線の方程式の
+第一の中央円錐曲線への引き戻し（次数四以下）とする．
+中央補正の Hankel 汎関数を $\sigma$ とすれば，相手の中央 Hankel 空間に入る条件は
+$\sigma(F)=0$ である．
+
+補行を $r$，各矢印を $H_b$，準同型を $V$ とし，
+$st,t^2$ の次数二持ち上げの非中央成分をアフィン座標で
+$X_0(z),X_1(z)$ とする．$X_i$ は三成分の列多項式で，
+$X_1(z)=\sum_j X_{1j}z^j$ と書く．また $D(z)=zX_0(z)-X_1(z)$ と置く．
+第一 Hankel 汎関数は $s=1$ の記号で使い，列多項式には成分ごとに作用させる．
+このとき
+\[
+ \xi=\sum_b H_b\bigl(
+     \lambda_b(F)X_{10}+\lambda_b(zF)X_{11}+F(0)\lambda_b(D)
+                         \bigr)
+     \in\ker V,qquad
+ \sigma(F)=-r\xi .
+\]
+従って貼合せに必要な片側の条件は $\xi=0$ と同値である．
+\end{proposition}
+\begin{proof}
+中央 Hankel 行列空間は対応する二次 Veronese 円錐曲線の方程式を消す超平面なので，
+相手の超平面への所属は $\sigma(F)=0$ に等しい．
+第一中央三形式がその超平面に属することから
+$\lambda_b(z^2F)=0$ である．
+
+$U_b(z)=rH_bX_0(z)$，$W_b(z)=rH_bX_1(z)$，
+$D_b(z)=rH_bD(z)$ と置く．
+$zX_0-X_1$ は，中央成分が等しい二つの三次持ち上げの差なので，
+対角縮約 $A=\kappa_{N,VH}$ の核に入る．
+従って $k=1,2,3$ では $\sum_b\lambda_b(z^kD_b)=0$ である．
+実際，これは補行縮約を $W_0=tS_2$ に制限した値である．
+$F(z)=\sum_{j=0}^4f_jz^j$ と書けば，次数二持ち上げ公式で
+$\sigma(1),\sigma(z),\sigma(z^2),\sigma(z^3),\sigma(z^4)$ を
+それぞれ $sX_0,tX_0,tX_0,tX_0,tX_1$ の適切な中央行で読むことにより
+\[
+ -\sigma(F)=\sum_b\lambda_b(zF U_b-f_4z^4D_b)
+ =\sum_b\lambda_b\bigl(FW_b+(f_0+f_1z+f_2z^2+f_3z^3)D_b\bigr)
+\]
+を得る．右辺の次数は六以下である．
+$\lambda_b(z^2F)=0$ と上の補行縮約の消滅を用いると，右辺は $r\xi$ となる．
+
+最後に $V\xi=0$ を確認する．
+$X_1$ の係数を行に並べた行列を $P_1$ と書けば，
+次数二持ち上げに対応する対称準同型は $P_1V+e_2r$ である．
+$c_b=(\lambda_b(F),\lambda_b(zF),0)^{\mathsf T}$ と置くと
+$\sum_b H_bc_b=0$ は $\Lambda(F)$ の関係式である．
+$K_b=VH_b$ と書けば対称性により
+\[
+ (P_1K_b+e_2rH_b)c_b
+      = K_bP_1^{\mathsf T}c_b
+\]
+である．和を取れば $\sum_b K_bP_1^{\mathsf T}c_b=0$ となる．
+また $D$ が対角縮約の核にあることから $\sum_b K_b\lambda_b(D)=0$ である．
+よって $V\xi=0$ が従う．$r$ は $\ker V$ 上で非零なので，
+$\sigma(F)=0$ と $\xi=0$ は同値である．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

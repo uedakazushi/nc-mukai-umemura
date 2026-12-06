@@ -2641,7 +2641,7 @@ def check_rank_nine_common_point_gluing():
     assert common.degree() == 1 and common.eval(0) == 0
     assert any(curve_equations(change.T*sp.Matrix([0, 0, 0, 1])))
 
-    def correction(rows, coordinate_basis):
+    def correction(rows, coordinate_basis, other_coordinate_basis):
         relations = sp.Matrix([[m[i+j] for j in range(5)] for m in rows for i in range(3)])
         quotient = sp.Matrix.vstack(*(v.T for v in relations.T.nullspace()))
         assert quotient.shape == (4, 9)
@@ -2689,11 +2689,38 @@ def check_rank_nine_common_point_gluing():
         assert -central_side.T*border[1:, :]*first_side*cubic == (
             central_side.T*inverse_correction*central_side
         )
+        # Evaluate the quartic obstruction without a Schur inverse.
+        other_basis = central_side.inv()*other_coordinate_basis
+        other_points = sp.Matrix([[1, t, t**2]])*other_basis
+        quartic = sp.Poly(other_points[0]*other_points[2]-other_points[1]**2, t)
+        first_lift = sp.Matrix([[1, t, t**2]])*v0.reshape(3, 3)
+        second_lift = sp.Matrix([[1, t, t**2]])*v1.reshape(3, 3)
+        difference = t*first_lift-second_lift
+
+        def evaluate(moment, polynomial):
+            return sum(coefficient*moment[power[0]]
+                       for power, coefficient in sp.Poly(polynomial, t).terms())
+
+        kernel_vector = sp.zeros(4, 1)
+        for moment, h in zip(rows, flag):
+            assert evaluate(moment, t**2*quartic.as_expr()) == 0
+            vector = sp.Matrix([
+                evaluate(moment, quartic.as_expr())*s0
+                + evaluate(moment, t*quartic.as_expr())*sp.expand(lift).coeff(t, 1)
+                + quartic.eval(0)*evaluate(moment, delta)
+                for s0, lift, delta in zip(second_lift.subs(t, 0), second_lift, difference)
+            ])
+            kernel_vector += h*vector
+        assert pairing*kernel_vector == sp.zeros(3, 1)
+        adapted = central_side.T*inverse_correction*central_side
+        assert - (row*kernel_vector)[0] == sum(
+            quartic.nth(i)*adapted[min(i, 2), max(i-2, 0)] for i in range(5)
+        )
         return inverse_correction
 
-    left = correction(moments, sp.eye(4))
-    right = correction(other_moments, change)
     central_change = change[1:, 1:]
+    left = correction(moments, sp.eye(4), central_change)
+    right = correction(other_moments, change, sp.eye(3))
     left_in_other = central_change.T*left*central_change
     assert left_in_other[0, 2] != left_in_other[1, 1]
     assert right[0, 2] != right[1, 1]
