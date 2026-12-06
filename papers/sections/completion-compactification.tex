@@ -14133,6 +14133,82 @@ $\Theta_D(a)\ne0$ なら，その核がちょうど四次元の $\operatorname{i
 前命題をその点に適用する．
 \end{proof}
 
+\begin{corollary}[非横断点の双対接条件と第一判別式上の点]
+\label{sep:septic-small-flag-dual-tangent}
+命題~\ref{sep:septic-small-flag-degeneracy-tangent} の記号を用いる．
+$r_0,r_1$ は $R^*$ のベクトルとし，$D^\perp\subset C_0^*$ を $D$ の零化空間とする．
+$T_zZ$ の次元は
+\[
+ \dim\left(\operatorname{im}\kappa_{N,\beta}^*
+ \cap \left[
+ r_0\otimes D^\perp+
+ r_1\otimes(D+\mathbb C\dot d)^\perp
+ \right]\right)
+\]
+に等しい．ここで $\dot d$ は非零の曲線接ベクトルを選んで求める核直線の変位である．
+評価階数低下点 $p$ が被約なら，方括弧内は
+$k$ を殺す二十七次元の超平面内の七次元空間である．
+
+さらに，旗とその評価階数低下点が被約で，$z$ が非被約なら，
+第一評価が特異となる点 $q$ があり，係数空間の自然な双対性について
+$\langle q,p\rangle=0$ である．より具体的に，
+$N(q)^*$ の核には，$\iota_k$ によって $p\otimes d$ に送られる共変数 $h$ が入る．
+この $h$ に対して $q$ は一意である．
+逆に $p\otimes d\in\operatorname{im}\iota_k$ なら，旗やその評価階数低下点の被約性を仮定せずとも
+$\dim T_zZ\ge3$ となる．
+旗とその評価低下点が被約なら，非被約な $z$ では $\dim T_zZ=3$ である．
+\end{corollary}
+\begin{proof}
+八次接行列の余核を双対化する．余核を殺す二つの共変数を
+$\eta_0,\eta_1\in D^\perp$ とすると，$\dot k$ への値は
+$r_0\otimes\eta_0+r_1\otimes\eta_1$ と $\dot k$ の自然な対であり，
+$\dot p$ への値は $-\eta_1(\dot d)$ である．
+前者が全ての $\dot k$ で零となる条件は，このテンソルが
+$K_0^\perp=\operatorname{im}\kappa_{N,\beta}^*$ に属することと同値である．
+後者の消滅が第二共変数を $(D+\mathbb C\dot d)^\perp$ に制限する．
+また $r_0,r_1$ は独立なので，二つの共変数は和のテンソルから一意に復元される．
+八次接行列は正方であるため，その核と余核の次元は等しく，最初の主張が従う．
+被約な評価階数低下点では $\dot d\notin D$ である．
+実際，そうでなければ固定 $D$ に核直線が含まれる条件の接空間が非零になる．
+従って二つの零化空間は四次元と三次元である．
+
+旗と評価階数低下点が被約で $z$ が非被約なら，
+命題~\ref{sep:septic-small-flag-degeneracy-tangent} により $p\otimes d\in\operatorname{im}\iota_k$ である．
+以下ではこの包含だけを仮定し，$p\otimes d=\iota_k(h)$ と書く．
+これは三矢印の成分で $k N_b^*h=p_b d$ と書ける．
+$k(r_1)=d$，$\ker k=\mathbb C r_0$ なので
+\[
+ N_b^*h=p_b r_1+c_b r_0
+\]
+と表示できる．$c=(c_b)_b$ と $p$ が比例すると，
+双対第一 net の $\mathbb C h$ の矢印像が一次元となり，安定性に反する．
+従って $p,c$ は独立であり，それらをともに殺す係数の直線を $q$ とする．
+このとき $N(q)^*h=0$ である．第一判別式が非零であることは
+系~\ref{sep:first-discriminant-nonzero} により AS 候補について従い，
+その場合 $q$ は第一判別曲線上の点となる．
+
+$L=\beta(B\otimes D)$ とする．任意の $\lambda\in L^\perp\subset F_0^*$ に対して，
+\[
+ \kappa_{N,\beta}^*(h\otimes\lambda)
+ =r_1\otimes\beta(p)^*\lambda+r_0\otimes\beta(c)^*\lambda
+\]
+である．右辺は上の双対接条件を満たす．
+実際，$\beta(c)^*\lambda$ と $\beta(p)^*\lambda$ は $D$ を殺し，
+また $\beta(p)\dot d=-\dot\beta(p)d\in L$ なので後者は $\dot d$ も殺す．
+双対条件空間に入るこの像は三次元である．
+実際，右辺が零なら $\beta(p)^*\lambda=\beta(c)^*\lambda=0$ となり，
+$\lambda\ne0$ なら $p,c$ の張る直線全体で第二判別式が消える．
+滑らかな七次曲線は直線成分を持たないため $\lambda=0$ である．
+
+上界について，旗と評価低下点が被約なら，
+命題~\ref{sep:septic-small-flag-degeneracy-tangent} の写像
+$(\dot k,\dot p)\mapsto\Theta_D(a)$ は単射である．
+その像は $\operatorname{Hom}(W_D/\operatorname{im}\iota_k,F_0/L)$ に入り，
+この空間は $1\cdot3=3$ 次元である．
+従って非被約点では上下界が一致する．
+
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

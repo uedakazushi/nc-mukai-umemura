@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.155 / 2026-12-05。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.156 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -256,6 +256,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 滑らかな七次第二判別曲線の候補は小さい旗を持つ | `sep:septic-small-flag-necessary` | 小旗がなければ階数三核テンソルの支持は判別曲線の核直線を含まない。曲線とGr(2,4)の積上の階数四商束に第五Chern数の矛盾。 |
 | 小旗上の核支持と零次元退化の長さ | `sep:septic-small-flag-degeneracy-length` | (2,3)旗がなければ縮約退化は(3,4)旗の評価低下長さ6に集中。有限旗かつ各支持で核次元≤1なら退化スキームの長さ2940。 |
 | 零次元退化点の八次接行列 | `sep:septic-small-flag-degeneracy-tangent`, `sep:septic-small-flag-degeneracy-nontransverse` | 核テンソルと曲線の変位から8×8の接行列を得る。被約な旗と評価低下点では、非零接方向は旗条件を一次で破り、p⊗d は第一双対からの四次元像に属する。 |
+| 非横断点の双対接条件と第一判別式上の点 | `sep:septic-small-flag-dual-tangent` | 八次接行列の余核は縮約双対像と明示部分空間の交わりで判定。旗と評価低下点が被約なら非横断点に第一評価が特異な点 q が対応し、p と q は直交。逆に p⊗d が第一双対の像に入れば接次元≥3。両方が被約なら非被約点の接次元は3。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
