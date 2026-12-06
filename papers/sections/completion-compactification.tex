@@ -14485,6 +14485,73 @@ $T_3^{\mathrm{red}}$ の階数は高々三十六である．
 （\eqref{rec:terminal-gate}）．従って $r\ge50-36=14$ である．
 \end{proof}
 
+\begin{proposition}[Hankel 二次核条件の重複と商の二次核]
+\label{sep:septic-hankel-terminal-overlap}
+命題~\ref{sep:septic-hankel-terminal-factorization} の仮定を課す．
+$g,g'$ の係数が張る $(3,4)$ 旗を，それぞれ
+$H=(D,L)\subset\beta$，$H'=(D',L')\subset\beta^{\mathsf T}$ とし，
+$G=\beta/H$，$G'=\beta^{\mathsf T}/H'$ とする．
+同じ Hankel 汎関数を使って $J_2(G),J_2(G')$ を定義する．
+二次核条件 $T_2$ の二成分の階数はそれぞれ十五である．
+二つの行空間の交わりの次元を $m$ とすると
+\[
+ \rank T_2=30-m,\qquad
+ 3\le m\le 3+\min(\dim J_2(G),\dim J_2(G')) .
+\]
+特にいずれかの商の二次核が零なら $\rank T_2=27$ であり，
+末端条件は残る $6\times6$ 双線型写像の階数が二十三であることと同値である．
+\end{proposition}
+\begin{proof}
+まず，共通のアポーラー四次式は存在しない．
+実際，非零 $q\in S_4$ が $\lambda_b(qS_2)=0$ を全 $b$ に対して満たすとする．
+無限遠が $q$ の根でない座標を選ぶと，非斉次化により
+$S_3$ と $S_6/qS_2$ はともに四次元代数 $T=\mathbb C[t]/(q(t,1))$ と同定される．
+三つの双線型形式は $T$ 上の積に線型汎関数を合成したものとなる．
+$T$ の各局所因子の socle 直線上で全三つの汎関数が零なら，
+その直線は三形式の共通核になり安定性に反する．
+従って三形式の一般線型結合はすべての局所 socle 上で非零である．
+任意の非零イデアルは少なくとも一つの局所 socle を含むため，
+この積形式は非退化である．
+それを用いて可逆矢印を単位に取ると，他の矢印は $T$ の元による乗法となり，
+可換である．従って共通の固有直線から $(1,1)$ 部分 net が生じ，安定性に反する．
+これで写像
+\[
+ \Lambda:S_4\longrightarrow\bigoplus_{b=0}^2 S_2^*,\qquad
+ u\longmapsto\bigl(f\longmapsto\lambda_b(uf)\bigr)_b
+\]
+は単射となる．
+
+第一成分の行空間は，$g$ の係数による $S_2^*\simeq D$ を用いると，
+$J'_4$ を $\Lambda\otimes1_{F_0^*}$ で送った像である．
+従って次元は十五で，矢印変位の双対空間のうち source 側が $D$ に支持される．
+同様に第二成分の行空間は十五次元で，target 双対側が $D'$ に支持される．
+従って交わりの元は双方の支持 $D,D'$ を持つ．
+$\Lambda$ の単射性を $F_0^*/D'$ への射影と併用すると，
+この交わりは第一成分において $J'_4\cap(S_4\otimes D')$ の像に含まれる．
+同様に第二成分において $J_4\cap(S_4\otimes D)$ の像に含まれる．
+共通積 $S_2gg'$ は第一成分で $S_2g'$ に対応し，
+その像は単射性から三次元なので $m\ge3$ である．
+
+残る二つの交わりの次元を商で表す．
+$J_4=sJ_3+tJ_3$ と $J_3\cap(S_3\otimes D)=S_1g$ を使う．
+縮約の連結が零であるため，$J_3\to J_3(G)$ は全射である．
+$w=s a+t b\in J_4\cap(S_4\otimes D)$ を商へ射影すると
+$s\bar a+t\bar b=0$ であり，
+$\bar a=t h,\bar b=-s h$ となる $h\in S_2\otimes(C_0/D)$ が一意に定まる．
+$sh,th\in J_3(G)$ なので $h\in J_2(G)$ である．
+$w$ の分解の違いは $(a,b)\mapsto(a+t g_0,b-s g_0)$，
+$g_0\in J_2$ であり，$g_0$ は商で零になる．従って $h$ は $w$ によって定まる．
+逆に $h\in J_2(G)$ に対して $th,-sh$ を $J_3$ へ持ち上げれば
+$w$ が得られる．$h=0$ のときは $a,b\in S_1g$ なので，核は $S_2g$ である．
+これで
+\[
+ \dim(J_4\cap(S_4\otimes D))=3+\dim J_2(G)
+\]
+となる．転置側にも同じ議論を適用すれば $m$ の上界を得る．
+残る双線型写像の階数条件は
+命題~\ref{sep:septic-hankel-terminal-factorization} の階数公式から従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
