@@ -15132,6 +15132,63 @@ $q=k_{11}k_{22}-k_{12}k_{21}$，$v\equiv k_{22}\pmod q$ である．
 三直線が共点ならその点で階数零となり，やはり矛盾する．
 \end{proof}
 
+\begin{proposition}[右下ブロックの自己準同型と末端条件]
+\label{sep:septic-hankel-bottom-endomorphisms}
+命題~\ref{sep:septic-hankel-central-entry} の記号を用い，
+$e=\dim\operatorname{End}(E_{11})$ とする．
+末端条件が成り立つなら
+\[
+ 3+e\ \le\ \dim P_L\dim P_R .
+\]
+特に左上縮約階数九・右下縮約階数七では $E_{11}$ は Schur である．
+従ってこの階数対では非自明な直和分解や非スカラー自己準同型を持つ右下ブロックは排除される．
+\end{proposition}
+\begin{proof}
+$D_1=\kappa_{N,E_{11}}$，$L_0,R_0$ を $M$ の右上・左下とし，
+$D_1^{-}$ を $D_1$ の像上の右逆を延長した写像とする．
+右下 net の自己準同型を $(X,Y)$ と書き，$E_{11,b}X=YE_{11,b}$ とする．
+中央成分を一次形式 $\ell$ だけ，上側非対角ブロックを $E_{01}X$ だけ変位させ，
+他のブロックを固定する．$\widetilde X=I_4\otimes X$ とすると，
+この変位の残余行列は中央成分の縮約変位および $L_0\widetilde X$ にだけ支持される．
+$D_1\widetilde X=(I_4\otimes Y)D_1$ なので $\widetilde X$ は $\ker D_1$ を保存する．
+
+$M$ の右核元の中央座標を $w_R$ とすると，その下座標は
+$-D_1^{-}R_0w_R+k$（$k\in\ker D_1$）と書ける．
+左核元の中央座標 $w_L$ は $L_0\ker D_1$ を殺す．
+従って左右核上の変位の値は $k$ に依存せず，中央座標のみに依存する．
+具体的には，$\ell$ の縮約を $N(\ell)$ として
+\[
+ w_L^{\mathsf T}\bigl(N(\ell)-L_0\widetilde X D_1^{-}R_0\bigr)w_R
+\]
+である．ここで $N(\ell)$ は中央部分への制限を表す．
+従ってこの変位写像は $\operatorname{Bil}(P_L,P_R)$ に値を取る．
+
+次に，この $3+e$ 次元のパラメータのうち基底変更に由来する変位は零に限る．
+$Q=E_{11}$，$l=E_{01}$，$r_1=E_{10}$，$q=\det Q$ とし，
+$v=l\operatorname{adj}(Q)r_1$，$v_X=lX\operatorname{adj}(Q)r_1$ と置く．
+第二判別式の微分は $p(q\ell-v_X)$ である．
+軌道方向なら既約七次式 $\det\beta$ のスカラー倍であり，
+非零三次式 $p$ で割り切れるので，微分は零でなければならない．
+
+$q$ の任意の既約因子 $f$ に沿う離散付値環を取り，$f$ の重複度を $m$ とする．
+命題~\ref{sep:septic-hankel-bottom-cubic-divisor} により $Q$ はこの因子の一般点で階数二である．
+従って $Q$ の余核はこの環上で巡回加群 $\mathcal O/(f^m)$ であり，
+$Y$ の誘導写像はある元 $h$ の乗法となる．
+局所的に $Y-hI$ は $Q$ を通って因数分解するので，
+$X\operatorname{adj}(Q)=\operatorname{adj}(Q)Y$ を使うと
+$v_X\equiv hv\pmod{f^m}$ である．
+さらに $\det\beta\equiv-pv\pmod{f}$ の既約性から $f$ は $v$ を割らない．
+よって $q\ell=v_X$ なら $\mathcal O/(f^m)$ において $h=0$ となる．
+このとき $\operatorname{adj}(Q)Y$ の全成分は $f^m$ で割り切れ，
+全因子を合わせると $q$ で割り切れる．
+各成分の次数は二であり $q$ の次数は三なので $\operatorname{adj}(Q)Y=0$，
+従って $Y=X=0$，さらに $\ell=0$ となる．
+
+以上より，末端条件の下で $\operatorname{Bil}(P_L,P_R)$ への写像は単射である．
+左上階数九・右下階数七では命題~\ref{sep:septic-hankel-rank-nine-bottom-seven} により
+両射影は二次元なので $e\le1$ となる．恒等自己準同型があるから $e=1$ である．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
