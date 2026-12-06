@@ -2442,6 +2442,9 @@ def check_hankel_central_correction():
     assert minor0.shape == (10, 10) and minor0.det()
     border = bottom[:, pivots]
     correction = border*minor0.inv()*border.T
+    assert all(correction[i, j] == correction[k, l]
+               for i in range(4) for j in range(4)
+               for k in range(4) for l in range(4) if i+j == k+l)
     span = sp.Matrix.hstack(*(n.reshape(16, 1) for n in first))
     assert rank(span.row_join(correction.reshape(16, 1))) == 4
 
@@ -2516,6 +2519,14 @@ def check_two_hankel_cross_overlap():
     basis = sp.Matrix([[2, 0, 0, -2], [1, 0, 2, 1], [2, 2, -1, -1], [-2, 1, 0, 0]])
     first = [sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)]) for row in moments]
     other = [basis.T*n*basis for n in first]
+    entries_hankel = sp.symbols('hankel_intersection:7')
+    hankel = sp.Matrix(4, 4, lambda i, j: entries_hankel[i+j])
+    transformed = basis.T*hankel*basis
+    constraints = [transformed[i, j]-transformed[k, l]
+                   for i in range(4) for j in range(i, 4)
+                   for k in range(i+1, 4) for l in range(k, 4) if i+j == k+l]
+    space_map, _ = sp.linear_eq_to_matrix(constraints, entries_hankel)
+    assert rank(space_map) == 3
     other_moments = [list(n[0, :])+[n[1, 3], n[2, 3], n[3, 3]] for n in other]
     assert all(n == sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)])
                for n, row in zip(other, other_moments))
