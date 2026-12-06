@@ -16856,6 +16856,59 @@ $\mathcal W$ は対称行列の六次元空間に含まれる四次元部分空�
 その消去空間は交代三次元と対称二次元の直和である．この空間を右下の三行で割れば二次元となる．
 \end{proof}
 
+\begin{proposition}[例外右下の共通矢印方向と階数一評価]
+\label{sep:septic-hankel-rank-nine-exceptional-rank-one-arrow}
+命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra} の表示で，
+$h(0,1)\ne0$ とする．$h$ をモニックとし，
+\[
+ \delta=a_8-\widetilde a_8,qquad a_8=d,
+ \qquad \widetilde a_8=-\sum_{j=0}^3 h_j a_{4+j}
+\]
+と置く．矢印空間のベクトル $w=(0,b-c,\delta)^{\mathsf T}$ は非零である．
+各右下候補の関係空間は
+\[
+                   \mathcal W+(\mathbb Cw\otimes Y),
+ \qquad Y=\{F e_3:F\in K\}\subset D
+\]
+であり，$Y$ は二平面である．さらに $K\mapsto Y$ は
+$M_s^{\mathsf T}$ を含む三平面と $D$ の二平面の間の同型を与える．
+実際の滑らかな第二七次の候補では右下の評価 $Q(w)$ は階数一であり，
+両下側旗が $[w]$ で階数低下する．
+\end{proposition}
+\begin{proof}
+$A=\mathbb C[z]/(h(1,z))$ とする．
+$n_0,\ldots,n_4$ の関係式は，$a_0,\ldots,a_7$ が $h$ の漸化式を
+最初の四つの位置で満たすことを意味する．
+従って $n_5^*=-\sum_{j=0}^3h_j n_{j+1}$ と置くと，
+$n_5-n_5^*=\delta e_3$ である．
+$F$ の配列 $d_k$ を $A$ 上の汎関数とし，その値を漸化式で $d_7$ まで延ばす．
+$C(F)$ において $b-c$ と $\delta$ の補正を除くと，
+得られる行列は $(d_{3+i+j})_{0\le i,j\le2}$ である．
+これは Hankel で，$\sum_j h_jd_{3+j}=0$ より $\mathcal W$ に属する．
+従って $C(F)\equiv (Fe_3)w^{\mathsf T}\pmod{\mathcal W}$ である．
+
+写像 $F\mapsto F e_3$ の核が $\mathbb C M_s^{\mathsf T}$ であることを示す．
+$a_j$ に対応する汎関数を $a:A\to\mathbb C$ とする．
+$n_0,\ldots,n_3$ は $h_4=1$ と五列の階数四から独立である．
+従って $A$ 上の対 $a(xy)$ は非退化である．
+$e_3$ に対応する $p\in A$ は $a(z^i p)=0$ ($i=0,1,2$)，$a(z^3p)=1$ を満たす．
+すなわち $x\mapsto a(px)$ は剰余の三次係数を取る汎関数である．
+この汎関数の積の対も非退化である．実際，非零剰余 $x$ の次数が $r$ なら，
+$z^{3-r}x$ の三次係数は非零である．
+よって $p$ は単元なので，$p,zp,z^2p$ は独立である．
+$F e_3=(d(p),d(zp),d(z^2p))^{\mathsf T}$ から，
+この写像は全射で核は一次元である．$M_s^{\mathsf T}$ が核に入るので主張を得る．
+従って $K\mapsto Y$ は指定した Grassmann 多様体の同型である．
+
+もし $w=0$ なら，三つの第一矢印は $A$ 上で
+$a,za,z^2a$ による積の対である．従って第一判別式は
+$x_0+x_1z+x_2z^2$ の $A$ 上の乗法行列式の定数倍となり，一次式の積である．
+第一四次の滑らかさに反するため $w\ne0$ である．
+右下を定める商において $w\otimes Y=0$ なので $\rank Q(w)\le1$ である．
+命題~\ref{sep:septic-hankel-bottom-cubic-divisor} により，実際の候補で階数零はなく，
+階数一なら両下側旗の階数低下が生じる．
+\end{proof}
+
 \begin{proposition}[共通評価点での補正障害の有理数例]
 \label{sep:septic-hankel-common-point-obstruction}
 相異なる二つの Hankel 表示を持つ安定な第一 net で，
