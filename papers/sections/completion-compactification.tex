@@ -15932,6 +15932,50 @@ $S$ の像は二次元なので，三次交代行列 $B_b-B_b^{\mathsf T}$ の�
 交代行列の階数は偶数なので，この差は零である．
 \end{proof}
 
+\begin{proposition}[対称右下を固定した非対称貼合せの判定]
+\label{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom}
+滑らかな第一判別四次を持つ階数対 $(9,9)$ の配置で，右下 net $Q$ を対称に取る．
+命題~\ref{sep:septic-hankel-fixed-bottom-bilinear} の両非対角商を転置で同一視して $\mathcal U$ とする．
+非対称な末端候補の必要条件は $\dim\mathcal U=2$ であり，
+双線型写像 $\widehat\Phi$ の交代部分が零，対称部分
+\[
+ \operatorname{Sym}^2\mathcal U\longrightarrow
+ \operatorname{SymBil}(W_0)/\mathcal N
+\]
+が同型となることである．この場合，右下と上側の旗データを固定すると，
+非対称貼合せは転置と固定右下の基底変換を除いて高々一つである．
+その候補は $-[S]$ の逆像の二次形式が相異なる二因子を持つ場合に限られる．
+さらに，左右の下側旗の Hankel 表示は $W_0$ の消去直線を共通の評価点として持つ．
+\end{proposition}
+\begin{proof}
+$D_1$ は対称なので対称な一般逆行列を選べる．従って
+$\Phi(v,u)=\Phi(u,v)^{\mathsf T}$ である．また $S$ と $\mathcal N$ は対称である．
+二つの非対角類が比例するなら，右下の共通スカラーによる逆向きの作用と
+定数行・列の混合により両代表を互いの転置にできる．
+中央成分は自動的に対称であるから，全第二 net が対称となり，
+定理~\ref{sep:septic-hankel-symmetric-nine-fully-excluded} が末端合格を排除する．
+従って二つの類 $u,v$ は独立であり，非対角商の上界により $\dim\mathcal U=2$ である．
+$\Phi(u,v)$ が対称なので，一次元空間 $\bigwedge^2\mathcal U$ からの交代部分は零である．
+積写像 $(u,v)\mapsto uv$ の微分は独立な対で三次元の対称平方へ全射であり，
+核は逆スカラー作用の一次元である．固定右下の微分条件は，
+従って三次元間の表示写像の同型性と同値である．
+二次形式の因数分解の一意性から候補数の主張を得る．
+
+最後に $K=\ker D_1$ とし，二つの旗の核を $\Pi_u,\Pi_v\subset K$ と書く．
+この二平面は相異なるので交わりは直線であり，生成元を $k_0$ とする．
+$Q$ の六次元関係空間で，二つの非対角行がともに消える空間は四次元である．
+実際，非対角類はこの関係空間上の独立な線型汎関数である．
+ここに $\iota_{k_0}(R)$ が含まれ，$\iota_{k_0}$ は単射なので等号となる．
+$k_1\in\Pi_u\setminus\Pi_v$ を取ると，
+$\iota_{k_1}(W_0)$ は二つの非対角行に殺される．
+従って $\iota_{k_1}(W_0)\subset\iota_{k_0}(R)$ となる．
+$\Pi_u$ から得る Hankel 座標では $\iota_{k_0},\iota_{k_1}:S_3\to S_4$
+は独立な一次形式 $\ell_0,\ell_1$ による乗法である．
+$\ell_1 W_0\subset\ell_0 S_3$ と互いに素であることから $W_0=\ell_0 S_2$ を得る．
+同じ計算を $\Pi_v$ に行うと，どちらの評価三次曲線も
+$W_0$ の消去直線を含むことが分かる．
+\end{proof}
+
 \begin{proposition}[対称第二 net の末端写像の対称・交代判定]
 \label{sep:septic-hankel-symmetric-terminal-split}
 命題~\ref{sep:septic-hankel-one-line-full-terminal} の配置で第二 net が対称であるとする．
