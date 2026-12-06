@@ -25945,3 +25945,54 @@ $D_v$ からこの因子を除いた残りは有限な台を持つ．
 ちょうど $\sum m_p[p]$ である．曲線の局所環ではイデアルの和は
 二つの消滅次数の最小値を取るので，前命題の積公式から結論を得る．
 \end{proof}
+
+\begin{proposition}[一端の縮約核から得られる商退化因子]
+\label{sep:septic-opposite-flag-kernel-line}
+滑らかな七次判別の $(2,3)$ 旗 $H$ の配置で，
+$K_H=\ker\kappa_{N,H}$ が一次元とする．
+$E=M\otimes\mathcal M_N|_C$ における $\Phi(K_H)$ の零因子は
+スキームとして $Z_G$ に等しい．従ってその飽和は
+$L\simeq\mathcal O_C(Z_G)$ である．
+
+さらに $\Phi$ が一般に階数四なら，
+$\overline\Phi:(K_\beta/K_H)\otimes\mathcal O_C\to E/L$ は
+一般に階数三である．その余核の因子を $\overline T$，
+$\Phi$ の余核の因子を $T$ とすると
+\[
+                         0\le T-\overline T\le Z_G .
+\]
+ここで余核の因子は各点における長さを係数とする．
+\end{proposition}
+\begin{proof}
+$H$ の始点と終点を $H_s,H_t$ と書く．
+非零な $k\in K_H\subset R\otimes H_s$ のテンソル階数は二である．
+実際，階数一で $k=r\otimes b$ なら，三矢印での $b$ の像が
+二次元以上を張ることから，縮約条件は独立な二つの第一評価が
+$r$ を殺すことを意味する．すると $r$ の全矢印像は
+高々一次元となる．前者は小旗の安定性，後者は第一 net の
+安定性により，階数一は許されない．
+
+定理~\ref{sep:septic-small-flag-determinant-system} の証明の
+蛇の補題による包含
+$M(-Z_G)\hookrightarrow M$ は $H_t$ の切断の像から来る．
+$H_t\otimes\mathcal O_C\to M(-Z_G)$ は全射である．
+実際，$\mathcal I_{Z_H}(2)$ は $H_t$ に対応する極大小行列式で
+生成され，$C$ への像 $\mathcal O_C(2)(-Z_H)$ は
+この包含の始点に等しい．
+各点でこの全射の値を非零形式 $\eta$ と表示すると，
+$\Phi(k)$ を $Z_G$ の局所方程式で割った切断は
+三矢印の $\eta H_i$ を $k$ に適用して得られる．
+$k$ はテンソル階数二だから，この切断が零なら全ての
+$\eta H_i$ が零となる．しかし $H$ の全矢印像は $H_t$ を張る．
+そうでなければ同じ二次元始点とその像が安定性に反する．
+従って割った切断は全点で非零であり，零因子は正確に $Z_G$ である．
+
+$I=\operatorname{im}\Phi$，$\overline I=\operatorname{im}\overline\Phi$
+と置く．一般階数四なら $E/L$ への射影は一般に階数三となる．
+余核の列
+\[
+ 0\to L/(L\cap I)\to E/I\to(E/L)/\overline I\to0
+\]
+は完全である．$L(-Z_G)=\Phi(K_H\otimes\mathcal O_C)$ は
+$L\cap I$ に含まれるので，左端の長さは各点で $Z_G$ の係数以下である．
+\end{proof}
