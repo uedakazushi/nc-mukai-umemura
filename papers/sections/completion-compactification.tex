@@ -17001,6 +17001,64 @@ Segre 多様体の次数 $\binom42=6$ が写像の次数となる．
 一方 $\Lambda(s^4)$ には各表示で $u\otimes q_i$ を加えるので，商直線の式を得る．
 \end{proof}
 
+\begin{proposition}[同時階数低下を与える持ち上げ直線の個数]
+\label{sep:septic-hankel-simultaneous-drop-fifteen}
+命題~\ref{sep:septic-hankel-common-five-quotient} の共通商を固定し，
+共通評価平方の全持ち上げ $u\in B$ を考える．
+二旗の商点は $a_i(u)=[a_i^0+J_i u]$，ただし
+$J_i u=\overline{u\otimes q_i}$ とする．
+$\mathbb P(B)$ 上で，平面 $\Pi_c$ のベクトル空間による商束を
+$\mathcal E$，$B\otimes\mathcal O/\mathcal O(-1)$ を $\mathcal R$ とし，
+$J_1,J_2$ の誘導写像を
+\[
+                J:\mathcal R\longrightarrow\mathcal E\oplus\mathcal E
+\]
+とする．$J$ が全点で単射なら，同時階数低下の矢印パラメータは，
+$(a_1^0,a_2^0)$ の $\operatorname{coker}J$ への射影で得る切断の零スキームで判定できる．
+この零スキームが零次元なら長さは十五である．
+各点 $[c]$ に対応する持ち上げは，商点が定義される範囲で，
+方向 $\mathbb C c$ のアフィン直線である．
+
+命題~\ref{sep:septic-hankel-common-point-obstruction} の有理数例を起点とする
+三次元持ち上げ族では，二つの商点は全域で定義され，
+同時階数低下 locus は相異なる十五本のアフィン直線の和である．
+\end{proposition}
+\begin{proof}
+平面の定義によって
+\[
+ 0\to W_0^*\otimes\mathcal O(-1)\to Q\otimes\mathcal O
+   \to\mathcal E\to0
+\]
+である．$J_i(c)$ はその平面に入るので，二つの $J_i$ は $\mathcal R$ を通る．
+同時階数低下の条件は $\mathcal E_c\oplus\mathcal E_c$ における
+$(a_1^0,a_2^0)+J(u\bmod\mathbb Cc)=0$ である．
+$J_c$ が単射だから，解が存在することは切断の消滅と同値で，
+存在すれば $u\bmod\mathbb Cc$ は一意である．
+
+超平面類を $H$ とすれば $c(\mathcal E)=1+3H+6H^2$，
+$c(\mathcal R)=(1-H)^{-1}$ である．従って
+\[
+ c(\operatorname{coker}J)=(1+3H+6H^2)^2(1-H)
+                         =1+5H+15H^2
+\]
+である．射影平面上の階数二束の切断の零スキームが零次元なら，
+局所的に二元で定まる完全交叉であり，その長さは第二 Chern 数の十五となる．
+
+例については，再現スクリプトで標数 $101$ の三つのアフィン chart を検査する．
+各 chart では $\mathcal R$ の二つの代表ベクトルを選び，
+$Q\oplus Q$ における二つの平面の六列と $J$ の二列を並べる．
+八次小行列式のイデアルは単位イデアルである．
+さらに $(a_1^0,a_2^0)$ の一列を加えた行列の九次小行列式のイデアルは，
+一変数を消す一次式と他変数の平方因子を持たない十五次式で生成される．
+従って特殊ファイバーは十五個の被約点を持つ．
+射影平面の固有性により階数条件は有理数上でも保たれ，
+相対零スキームは特殊ファイバーに沿ってエタールなので，
+有理数上でも十五個の幾何学的に相異なる点を持つ．
+また両側で $a_i^0$ は $J_i$ の像に属さないことを同じ素数で確認する．
+従って各方向に対応する持ち上げの直線は全域で定義され，
+十五の方向が異なるので直線も相異なる．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

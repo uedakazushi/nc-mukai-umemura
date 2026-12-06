@@ -515,3 +515,5 @@ v1.75では命題14.147で両三次核の非零双対式における指定点の
 `python3 scripts/verify_rank_nine_lift_fiber.py` は SymPy と python-flint 0.9.0 を用い、三つの評価平方係数を独立に変えた族で両補正の商座標がそれぞれ固定直線に入ることを有理係数多項式の恒等式として検証する。
 
 `check_rank_nine_lift_line()` は同じ共通評価点で第一の $s^6$ 係数一つを変え，補正の二つの商方向が $\mathbb Q(u)$ 上で相異なる固定方向であることを確認する。
+
+`python3 scripts/verify_rank_nine_simultaneous_drops.py` は、共通五次元商から得る同時階数低下の条件を標数101で検証する。三つの射影 chart で誘導写像の単射性と、零スキームが平方因子のない十五次式で与えられることを確認する。
