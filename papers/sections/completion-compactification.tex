@@ -20112,3 +20112,54 @@ $\sum_b\lambda_b(hg)\beta_b=0$ という積の条件であり，
 両下側の空間が一致する場合の対称化は
 系~\ref{sep:septic-hankel-ten-same-bottom-hankel-symmetry} に従う．
 \end{proof}
+
+\begin{proposition}[一点で交わる評価三次曲線の鉛筆]
+\label{sep:septic-hankel-ten-point-pencil}
+一線交叉の $(10,10)$ 候補の評価三次曲線のうち，相異なる二曲線
+$C_1,C_2$ が共通二次式を持たないとする．三曲線が相異なるなら，
+$C_1,C_2$ の交叉は被約一点 $p$ であり，第三曲線は次の鉛筆に属する．
+$p$ を消す一次式の基底を $x=(x_1,x_2,x_3)$ とすると，
+列 $\ell_1,\ell_2$ を一次式で取って，
+\[
+                  I(C_i)_2=\langle x\times\ell_i\rangle
+\]
+と書ける．第三曲線の二次イデアルは
+$\langle x\times(a\ell_1+b\ell_2)\rangle$，$ab\ne0$ である．
+この鉛筆で有理正規三次曲線を与える相異なる二パラメータの曲線は，
+共通二次式を持たず，交叉は $p$ のみである．
+\end{proposition}
+\begin{proof}
+系~\ref{sep:septic-hankel-ten-evaluation-curve-intersection-dichotomy} と
+命題~\ref{sep:septic-hankel-ten-disjoint-pair-no-third} により，
+$C_1,C_2$ の交叉は被約一点である．$I_i=I(C_i)_2$ とし，
+$W=(I_1\oplus I_2)^\perp$ と置く．$W$ は四次元で第一矢印空間を含み，
+階数一 locus は $p$ の評価平方一つである．
+全偏微分が $W$ に属する三次テンソルの空間は，$p$ の評価立方の直線である．
+実際，偏微分空間の次元が二，三または四の場合の排除は
+命題~\ref{sep:septic-hankel-ten-disjoint-pair-no-third} の証明と同じであり，
+その排除には階数一 locus の空性を使わない．
+偏微分空間の次元が一なら立方の平方が $W$ に属するため，点は $p$ に限る．
+
+従って $I_1\oplus I_2$ の一次倍の像は十九次元で，
+一次シジジー空間は $24-19=5$ 次元である．
+各 $I_i$ の二次元一次シジジー空間を $Z_i$ とすると，
+$Z_1\oplus Z_2$ はこの五次元空間内で四次元である．
+第三曲線の二次イデアル $I_3$ は三つの Hankel 空間の交わりの次元下界により
+$I_1\oplus I_2$ に含まれる．その二次元一次シジジー空間は
+$Z_1\oplus Z_2$ と非自明に交わるので，非零元 $z=z_1+z_2$ を取る．
+一方の $z_i$ が零なら，$z$ の三つの二次係数が $I_3$ と他方の $I_i$ の
+両方を張ってしまう．従って両成分とも非零である．
+一次係数の空間は三次元だから，二つの $z_i$ の一次係数空間は一致する．
+Hilbert--Burch の標準行列により各空間の消去点は $C_i$ に属するので，
+一致する消去点は $p$ に限る．
+
+各 $Z_i$ の非零元の一次係数の消去点を取る写像
+$\mathbb P(Z_i)\to C_i$ は標準行列で三次 Veronese 媒介となる．
+従って $p$ に対応する各 $z_i$ はスカラーを除き一意である．
+これを固定基底 $x$ により $z_i=\sum_j x_j\otimes q_{ij}$ と書くと，
+$\sum_j x_jq_{ij}=0$ である．正則列 $x$ の Koszul 関係により
+$(q_{ij})_j=x\times\ell_i$ と書ける．従って $z$ の二次係数が張る $I_3$ は
+表示した鉛筆の元である．任意の異なる二パラメータの三次元二次イデアルは，
+$I_1\oplus I_2$ でこの三つの係数対を使って表示すれば交わりが零となる．
+双方に $p$ が属するので，交叉長の上界から交叉は被約一点 $p$ である．
+\end{proof}

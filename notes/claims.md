@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.256 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.257 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -309,6 +309,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数十の左右核直線と右下の復元 | `sep:septic-hankel-ten-mixed-kernel-lines` | 右下は安定。異なる下側二表示でも両核直線で一意復元。双対数上も成立。 |
 | 異なる下側表示での中央補正の積条件 | `sep:septic-hankel-ten-mixed-lift` | 基点なし二次鉛筆の持ち上げによる三等式が右下補正の Hankel 性と同値。中央貼合せを一般逆行列なしで判定。 |
 | 有限旗を区別する Hankel 空間 | `sep:septic-hankel-ten-upper-lower-distinct` | 同じ側の異なる旗は異なる Hankel 空間を持つ。階数対 (10,10) では上側は両下側と異なる。 |
+| 一点で交わる評価三次曲線の鉛筆 | `sep:septic-hankel-ten-point-pencil` | 三曲線が相異なり一組が共通二次式を持たないなら、三曲線は同一点を通る行列式鉛筆に属する。 |
 | 点評価退化の剰余環表示と第二共通点 | `sep:septic-hankel-rank-nine-evaluation-secant` | 最大公約式が一次の階数二退化は第二共通点を与える。逆に二共通点なら両点・両表示の評価階数は二。消去多項式が単元なら退化は第一モーメントのアフィン直線。 |
 | 二共通点を持つ対称階数九配置の末端排除 | `sep:septic-hankel-rank-nine-two-common-points-excluded` | 最大公約式が一次の場合、評価核の準同型は階数一で、その核は禁じられた(2,3)旗。二共通点を排除し、固定二表示で末端候補は高々一つ。 |
 | 二旗の共通商と同時階数低下の射影判定 | `sep:septic-hankel-common-five-quotient` | 両旗は共通五次元商を直線で割って得る。階数低下は次数六のSegre射影のファイバー。同時階数低下を起こす結線の族はGrassmannianで余次元二。 |
