@@ -2403,6 +2403,59 @@ def check_hankel_flag_symmetry_ranks():
     return result, alternating_rank
 
 
+def check_hankel_central_correction():
+    """Check the correction and the degree-ten rank pencil over Q."""
+    from itertools import combinations
+
+    moments = (
+        (-2, 0, 0, 1, 1, 2, 1),
+        (-2, -2, 1, 1, -2, 2, -1),
+        (-1, 0, 0, -2, 1, 2, -2),
+    )
+    relations = sp.Matrix([
+        [row[i+j] for j in range(5)] for row in moments for i in range(3)
+    ])
+    quotient = sp.Matrix.vstack(*(v.T for v in relations.T.nullspace()))
+    partial = [quotient[:, 3*b:3*b+3] for b in range(3)]
+    first = [sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)]) for row in moments]
+
+    entries = sp.symbols('pairing:12')
+    pairing = sp.Matrix(3, 4, entries)
+    products = [pairing*h for h in partial]
+    equations = [entry for matrix in products for entry in matrix-matrix.T]
+    system, _ = sp.linear_eq_to_matrix(equations, entries)
+    basis = [sp.Matrix(3, 4, list(v)) for v in system.nullspace()]
+    assert len(basis) == 3
+    v0, v1 = basis[:2]
+    assert rank(v0) == 3
+
+    def contraction(block):
+        terms = [sp.kronecker_product(n, block*h) for n, h in zip(first, partial)]
+        return sum(terms, sp.zeros(4*block.rows, 12))
+
+    a0, a1 = contraction(v0), contraction(v1)
+    row = next(sp.eye(4)[i,:] for i in range(4) if v0.col_join(sp.eye(4)[i,:]).det())
+    bottom = contraction(row)
+    assert rank(a0.col_join(bottom)) == 10
+    pivots = list(a0.rref()[1])
+    minor0, minor1 = [a.extract(pivots, pivots) for a in (a0, a1)]
+    assert minor0.shape == (10, 10) and minor0.det()
+    border = bottom[:, pivots]
+    correction = border*minor0.inv()*border.T
+    span = sp.Matrix.hstack(*(n.reshape(16, 1) for n in first))
+    assert rank(span.row_join(correction.reshape(16, 1))) == 4
+
+    t = sp.Symbol('t')
+    samples = [(j, (minor0+j*minor1).det()) for j in range(11)]
+    polynomial = sp.Poly(sp.interpolate(samples, t), t)
+    assert polynomial.degree() == 10
+    assert sp.gcd(polynomial, polynomial.diff()).degree() == 0
+    pencil = v0+t*v1
+    minors = [pencil[:, list(columns)].det() for columns in combinations(range(4), 3)]
+    assert sp.Poly(sp.gcd_list(minors), t).degree() == 0
+    return [rank(a0), rank(span.row_join(correction.reshape(16, 1))), polynomial.degree()]
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -2902,6 +2955,7 @@ def main(rational=False):
         'four_five_quadratic_terminal_petri_rank_Q': check_four_five_quadratic_terminal_petri(),
         'hankel_terminal_overlap_equation_ranks_Q': check_hankel_terminal_overlap(),
         'hankel_symmetric_connection_and_skew_hom_equation_ranks_Q': check_hankel_flag_symmetry_ranks(),
+        'hankel_correction_and_rank_pencil_Q': check_hankel_central_correction(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
