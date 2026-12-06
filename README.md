@@ -1,6 +1,6 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
-2026-12-06 / 数学 v1.207・構成 v1
+2026-12-06 / 数学 v1.208・構成 v1
 
 最優先はFaenzi/genus12型AS-regular Z代数の完全分類。MU/Jordanianだけに限定しない。正本main、公開研究草稿・未投稿、全分類は未完。
 
