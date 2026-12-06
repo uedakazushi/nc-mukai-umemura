@@ -15904,10 +15904,11 @@ Riemann--Roch により $\deg\mathcal L=6$ となる．
 
 \begin{corollary}[評価階数が三の整第一四次における右下 net の対称化]
 \label{sep:septic-hankel-rank-nine-bottom-forced-symmetric}
-前命題の仮定の下で，右下 net $Q$ は対称表示を持つ．
+左右の階数二スキームが第一旗スキーム上で共通の旗 $(U,V)$ を持ち，
+いずれの非零第一評価も $U$ を殺さないなら，右下 net $Q$ は対称表示を持つ．
 \end{corollary}
 \begin{proof}
-共通の長さ六の因子の一点を取り，左右の階数二テンソルを
+その共通旗を取り，左右の階数二テンソルを
 $P:D^*\to U$，$P':D'\to U$ と書く．第一 net が対称なので，
 対応する第一旗の始点 $U$ は共通である．
 $E=\ker(\bigoplus_b U\xrightarrow{(N_b)_b}R^*)$ とし，
@@ -15922,7 +15923,7 @@ $I_bS=(I_bT)^{\mathsf T}$ である．従って $I_b(S-T)$ は交代形式であ
 $\dim U=2$ なので，非零交代同型 $J:U^*\to U$ を固定すると，
 ある係数ベクトル $c=(c_b)_b$ について $I_b(S-T)=c_bJ$ となる．
 $S-T$ の像は $E$ に入るから $N(c)J=0$ である．
-$c\ne0$ なら $N(c)$ は階数二以下となり，第一の全評価の階数が三以上という仮定に反する．
+$c\ne0$ なら $N(c)$ が $U$ を殺すので，仮定に反する．
 よって $S=T$ である．
 
 $B_b=(g^{\mathsf T})^{-1}Q_b^{\mathsf T}f^{-1}:E\to E^*$ とすると，
@@ -15934,7 +15935,7 @@ $S$ の像は二次元なので，三次交代行列 $B_b-B_b^{\mathsf T}$ の�
 
 \begin{proposition}[対称右下を固定した非対称貼合せの判定]
 \label{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom}
-階数対 $(9,9)$ の配置で，第一判別四次は整で各評価の階数は三以上とし，右下 net $Q$ を対称に取る．
+階数対 $(9,9)$ の配置で，第一判別四次は整とし，右下 net $Q$ を対称に取る．
 命題~\ref{sep:septic-hankel-fixed-bottom-bilinear} の両非対角商を転置で同一視して $\mathcal U$ とする．
 非対称な末端候補の必要条件は $\dim\mathcal U=2$ であり，
 双線型写像 $\widehat\Phi$ の交代部分が零，対称部分
@@ -15979,6 +15980,7 @@ $W_0$ の消去直線を含むことが分かる．
 \begin{proposition}[共通評価点からの右下 net の線型復元]
 \label{sep:septic-hankel-rank-nine-bottom-linear-reconstruction}
 前命題の非対称候補に対し，第一 net と中央三平面 $W_0$ を固定する．
+どの非零第一評価も $W_0$ に含まれる二次元部分空間を殺さないと仮定する．
 $M:D^*\hookrightarrow R$ を像が $W_0$ となる任意の単射とする．
 右下の始点基底を選ぶと，その縮約核 $K$ は
 \[
@@ -16621,7 +16623,8 @@ $t_1^2[S_1]+t_2^2[S_2]=0$ であり，$t_1,t_2\ne0$ である．
 
 \begin{theorem}[一般 Hankel 係数での非対称階数九の排除]
 \label{sep:septic-hankel-rank-nine-nonsymmetric-generic-excluded}
-第一判別四次が整で，各評価の階数が三以上の非対称な $(9,9)$ の末端候補について，
+命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の仮定を満たす
+非対称な $(9,9)$ の末端候補について，
 上側の Hankel 表示から得る抽象旗を $H$，中央評価点を $\alpha=(\ell=0)$ とする．
 次の三条件が同時に成り立つことはない．
 \begin{enumerate}
@@ -16692,7 +16695,8 @@ Hankel 係数空間は既約で，滑らかな第一四次も非空開条件で�
 
 \begin{theorem}[右下が同じ旗の商となる非対称階数九の排除]
 \label{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded}
-第一判別四次が整で，各評価の階数が三以上の非対称な $(9,9)$ の末端候補において，
+命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の仮定を満たす
+非対称な $(9,9)$ の末端候補において，
 上側の Hankel 表示で右下縮約核は $\langle M_s^{\mathsf T},M_t^{\mathsf T}\rangle$ を含まない．
 特に $\dim\mathcal A_{M_\ell}=4$ が必要である．
 \end{theorem}
@@ -16748,7 +16752,8 @@ $V_\epsilon v_\epsilon=0$ だから，その核直線は実際に動く．
 
 \begin{proposition}[四次元復元空間の係数正規形]
 \label{sep:septic-hankel-rank-nine-exceptional-normal-form}
-第一判別四次が整で，各評価の階数が三以上の Hankel net を考える．
+第一判別四次が整な Hankel net を考える．
+指定中央三平面に含まれる二次元部分空間を殺す非零評価はないと仮定する．
 指定された $[\ell]\in\mathbb P(S_1)$ を二変数の基底変更で $[s]$ に取る．
 $\dim\mathcal A_{M_s}=4$ となることは，矢印基底を選んで三つの Hankel 係数列を
 \[
@@ -16911,7 +16916,8 @@ $x_0+x_1z+x_2z^2$ の $A$ 上の乗法行列式の定数倍となり，一次式
 
 \begin{theorem}[中央評価点を避ける四次因子の例外排除]
 \label{sep:septic-hankel-rank-nine-exceptional-disjoint-excluded}
-第一判別四次が整で，各評価の階数が三以上の非対称 $(9,9)$ の末端候補において，
+命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の仮定を満たす
+非対称 $(9,9)$ の末端候補において，
 四次元復元空間の四次因子は中央評価点を含む．
 すなわち命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra}
 の正規形では $h(0,1)=0$ が必要である．
@@ -16980,6 +16986,63 @@ $C(F)$ があり，その $\mathcal W$ を法とする類は非零である
 第三矢印の評価で $H$ は第三始点ベクトルを殺す．
 従って上側対角の三次判別式は同じ点で零となり，
 第二判別七次曲線の滑らかさに反する．
+\end{proof}
+
+\begin{theorem}[整第一四次の階数二評価と中央評価点の有限制限]
+\label{sep:septic-hankel-rank-nine-integral-corank-two-finite}
+第一判別四次 $X$ が整で，第二判別七次が滑らかとする．
+両側に $(2,3)$ 旗がなく，$(3,4)$ 旗が有限な分岐の非対称 $(9,9)$ 末端候補では，
+中央三平面 $W_0$ が次のいずれかを満たす．
+\begin{enumerate}
+\item ある階数二評価 $N(c)$ の核二平面を $W_0$ が含む．
+\item ある階数二評価 $N(c)$ の核二平面 $U_c$ が第一の $(2,3)$ 旗
+$(U_c,V_c)$ を与え，$V_c$ の消去直線を $W_0$ が含む．
+ここで第一 net の対称表示により終点の双対を始点と同一視する．
+\end{enumerate}
+第一 net と上側の Hankel 表示を固定すると，許される中央評価点は，
+階数二評価点の個数を $r$ として高々 $6r$ 個である．
+\end{theorem}
+\begin{proof}
+$x\in\mathbb P(R)$ に対し，$[N_0x\ N_1x\ N_2x]$ の階数二以下の軌跡を考える．
+第一の安定性により階数一以下の点はなく，この軌跡は第一旗スキームと同型である．
+実際，三列の像の消去二平面と $x$ の消去三平面が旗を与え，
+逆に旗の終点から $x$ を復元できる．
+三列の一次関係に対応する点 $c\in X$ 上の繊維は
+$\mathbb P(\ker N(c))$ である．この同定はいずれも単元小行列式を使って
+スキームとして行える．
+
+この軌跡を $\mathbb P(W_0)$ に制限する．第一の例外条件が成立しないと仮定すると，
+階数二評価上の繊維との交わりは有限である．
+$X$ の一般点では $N(c)$ は階数三である．その核が一般に $W_0$ に含まれるなら，
+対称性により $\operatorname{adj}(N(c))\xi$ は $X$ 上で恒等的に零となる．
+ここで $\xi$ は $W_0$ の消去元である．
+その成分は三次式なので，整四次の式で割り切れるには恒等的に零でなければならず，
+可逆評価での値に反する．従って階数三評価上の交わりも有限である．
+この有限退化スキームは $\mathbb P(W_0)$ 上の $3\mathcal O(-1)\to4\mathcal O$ の
+階数二 locus なので，Thom--Porteous 公式により長さ六である．
+
+命題~\ref{sep:septic-hankel-rank-nine-bottom-first-flags} の左右の長さ六のスキームは，
+ともにこの退化スキームに閉埋込みされる．
+実際，命題~\ref{sep:septic-hankel-rank-nine-bottom-central-divisor} の証明で用いた
+第四行の値は旗の消去元 $x$ を殺し，旗の核直線を避けるので
+$\xi(x)=0$ がスキーム上で成立する．この段階では第一の余核が直線束である必要はない．
+従って両方の閉埋込みは等号となる．
+
+第二の例外条件も成立しないなら，共通スキーム内の任意の旗の始点二平面は
+どの非零第一評価にも殺されない．
+系~\ref{sep:septic-hankel-rank-nine-bottom-forced-symmetric} により右下は対称化できる．
+第一の例外条件の否定により命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction}
+も適用できる．従って定理~\ref{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded}
+で三次元復元空間を排除し，定理~\ref{sep:septic-hankel-rank-nine-exceptional-disjoint-excluded}
+と定理~\ref{sep:septic-hankel-rank-nine-smooth-first-fully-excluded} の境界計算で
+四次元復元空間も排除できる．両方の例外条件が成立しない場合は従って不可能である．
+
+最後に，第一の例外条件は，固定した一つの核二平面を消す二つの三次式の
+共通零点を，中央評価三次曲線上で取る条件である．高々三点を与える．
+第二の例外条件では，核二平面が旗を持つなら終点は一意であり，
+一つの非零三次式の零点を取るので高々三点である．
+従って一つの階数二評価点につき高々六点となる．
+階数二評価点は特異点であり，整平面四次の算術種数は三なので $r\le3$ である．
 \end{proof}
 
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
