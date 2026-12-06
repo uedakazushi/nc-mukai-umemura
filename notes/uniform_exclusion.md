@@ -285,3 +285,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 第一商の係数直線上の小旗三重点では，同直線は三重点で横断。不変二平面のもう一つの固有値は別の三次以上の接触点に対応し，そこは商退化の外にある。小旗終点へ左核接線を射影すると，三重点の五重分とその別点を含む一意な滑らかな平面二次曲線を得る（`sep:septic-first-quotient-on-pencil-triple`）。
 
 - 第一商の係数直線上にある小旗三重点の分岐を排除。不変二平面の一次変位と高次接触点での余因子微分が両立しない。係数直線上の第一商の局所長は二以下（`sep:septic-first-quotient-on-pencil-triple-excluded`）。直線外は残る。
+
+- 残る係数直線外の三重点候補は，不変二平面の二変数（異なる固有値の一次因子二つ，または一成分の二次因子）を用い，三次未満のジェット上の一行の消去で検査できる。任意の局所長に対する必要十分判定は `sep:septic-first-quotient-off-pencil-jet-test`。
