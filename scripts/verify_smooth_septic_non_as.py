@@ -2456,7 +2456,55 @@ def check_hankel_central_correction():
     pencil = v0+t*v1
     minors = [pencil[:, list(columns)].det() for columns in combinations(range(4), 3)]
     assert sp.Poly(sp.gcd_list(minors), t).degree() == 0
+    check_rank_nine_evaluation_parametrization(moments, first, partial, basis)
     return [rank(a0), rank(span.row_join(correction.reshape(16, 1))), polynomial.degree()]
+
+
+def check_rank_nine_evaluation_parametrization(moments, first, partial, pairings):
+    """Certify both pointwise ranks of the rational rank-nine parametrization."""
+    from itertools import combinations
+
+    def transpose_contraction(degree):
+        catalecticants = [
+            sp.Matrix([[row[i+j] for j in range(degree+1)] for i in range(7-degree)])
+            for row in moments
+        ]
+        terms = [sp.kronecker_product(a, h.T) for a, h in zip(catalecticants, partial)]
+        return sum(terms, sp.zeros(3*(7-degree), 4*(degree+1)))
+
+    assert rank(transpose_contraction(1)) == 8
+    kernel = [sp.Matrix(3, 4, list(v)) for v in transpose_contraction(2).nullspace()]
+    assert len(kernel) == 3
+
+    def evaluation(row):
+        return sp.Matrix.vstack(*(row*operator for operator in kernel))
+
+    def annihilator(matrix):
+        return sp.Matrix([(-1)**j*matrix[:, [i for i in range(4) if i != j]].det()
+                          for j in range(4)])
+
+    t = sp.Symbol('t')
+    pointwise = evaluation(sp.Matrix([[1, t, t**2]]))
+    line = annihilator(pointwise)
+    assert sp.Poly(sp.gcd_list(list(line)), t).degree() == 0
+    infinity = annihilator(evaluation(sp.Matrix([[0, 0, 1]])))
+    assert any(infinity)
+
+    def pairing_evaluation(vector):
+        return sp.Matrix.hstack(*(pairing*vector for pairing in pairings))
+
+    system = pairing_evaluation(line)
+    assert sp.expand(system.det()) == 0
+    pairs = list(combinations(range(3), 2))
+    minors = [system.extract(rows, columns).det() for rows in pairs for columns in pairs]
+    assert sp.Poly(sp.gcd_list(minors), t).degree() == 0
+    assert rank(pairing_evaluation(infinity)) == 2
+
+    parameters, = system.subs(t, 0).nullspace()
+    pairing = sum((c*v for c, v in zip(parameters, pairings)), sp.zeros(3, 4))
+    contraction = sum((sp.kronecker_product(n, pairing*h) for n, h in zip(first, partial)),
+                      sp.zeros(12))
+    assert rank(pairing) == 3 and rank(contraction) == 9
 
 
 def check_hankel_nine_border_linear_test():

@@ -16064,6 +16064,56 @@ $A$ の右逆を使い，$W_0$ への制限なので逆の選択に依存しな�
 無限遠も共通点ではない（再現スクリプト参照）．
 \end{proof}
 
+\begin{proposition}[階数九の対称準同型の評価による復元]
+\label{sep:septic-hankel-rank-nine-evaluation-param}
+抽象旗 $H$ の終点を $T$ とし，$E=J_2(H^{\mathsf T})\subset S_2\otimes T^*$ と置く．
+$\rank\kappa_{N,H}=10$，$\dim E=3$，$J_1(H^{\mathsf T})=0$ を仮定する．
+階数三の対称準同型 $V$ と $0\ne v\in\ker V$ について，
+中央射影 $W_v$ を $E\xrightarrow{\langle -,v\rangle}S_2$ の像とすると，
+\[
+ \rank\kappa_{N,VH}=9
+ \quad\Longleftrightarrow\quad
+ W_v=\ell S_1\quad\text{for some }0\ne\ell\in S_1 .
+\]
+この条件のもとで，$\alpha=(\ell=0)\in\mathbb P^1$ では
+$v$ は $E$ の点評価 $E\to T^*$ の像を消去する．
+従ってこの点評価が階数三なら $\mathbb C v$ は一意である．
+さらに $\mathcal H\to D^*$，$V'\mapsto V'v$ の核が一次元なら，$[V]$ も一意である．
+
+命題~\ref{sep:septic-hankel-rank-nine-bottom-seven} の有理数係数例では，
+上の三仮定が成立し，全 $\alpha$ で点評価の階数は三，
+$\mathcal H\to D^*$ の指定評価の階数は二である．
+この例の $\mathbb P(\mathcal H)$ における階数九・階数三準同型の locus の閉包は，
+$\mathbb P^1$ から上の復元によって双有理にパラメータ化される既約十次曲線である．
+\end{proposition}
+\begin{proof}
+$J_1(H^{\mathsf T})=0$ なので $sE\cap tE=0$ であり，
+$sE+tE$ の次元は六となる．これは $\kappa_{N,H^{\mathsf T}}$ の核全体に等しい．
+その核の $S_3$ への射影は $sW_v+tW_v$ である．
+射影の核は $S_3\otimes\operatorname{im}V^{\mathsf T}$ に含まれ，
+$VH$ の対称性により $\kappa_{N,VH}$ の核に等しい．
+従ってその次元は $6-\dim(sW_v+tW_v)$ であり，
+縮約階数が九である条件は $\dim(sW_v+tW_v)=3$ となる．
+これは $W_v$ が二次元で，$sW_v\cap tW_v$ が一次元である場合に限る．
+$s,t$ の互いに素性から，その場合は $W_v=\ell S_1$ である．
+評価による一意性は $\ell S_1$ が $\alpha$ で消えることから従う．
+
+有理数例の点評価を $3\times4$ 行列とし，その符号付き極大小行列式ベクトルで
+$v(\alpha)$ を表す．小行列式の最大公約式が定数で無限遠の階数が三であること，
+続く $3\times3$ の準同型評価行列の行列式が零で，
+二次小行列式の最大公約式が定数かつ無限遠の階数が二であることを検算する．
+またある点で復元した $V$ は階数三，縮約階数九である（再現スクリプト参照）．
+従って復元は非空開集合で階数三の $V$ を与え，そこで $W_v$ の次元は一般に二である．
+逆に階数九の階数三準同型からは，上の同値条件により $\alpha$ が一意に復元される．
+
+固定核を除いた十次対称行列の行列式は，引用した命題で用いた射影直線上で
+十個の単純根を持ち，その全てで $V$ の階数は三である．
+従って平面行列式は次数十の被約曲線であり，どの成分も一般点で縮約階数九，
+準同型階数三を持つ．実際，成分ごとにこの直線と交わり，
+交点はいずれも単根だからである．その一般点はすべて評価による復元の像に入るので，
+曲線は既約である．これが所望の双有理パラメータ化となる．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

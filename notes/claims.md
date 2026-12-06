@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.191 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.192 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -291,6 +291,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 縮約階数十の中央補正の Hankel 性 | `sep:septic-hankel-central-correction-hankel` | 縮約階数十では中央補正は旗に適合する Hankel 行列。対称 (10,10) では両補正が二つの Hankel 空間の交わりに入り、交わり4次元なら補正の射影類は一意。 |
 | 中央補正の射影写像と階数九での極限 | `sep:septic-hankel-central-projective-map` | 補正の射影写像は次数≤9。対称 (10,10) の末端合格なら両旗で微分単射。階数9への極限の分子は階数1 Hankel で中央三平面はℓS₂。 |
 | 階数九の中央三平面と二旗の評価曲線 | `sep:septic-hankel-rank-nine-osculating` | 階数10への変形なしで中央三平面は ℓS₂、補正は Hankel、h=3。対称 (9,9) なら二旗の評価三次曲線が交わる。 |
+| 階数九の対称準同型の評価による復元 | `sep:septic-hankel-rank-nine-evaluation-param` | 転置次数二核の中央射影で階数9を判定。既存有理数例では全評価点で核直線と準同型を一意復元し、階数9の閉包は既約有理十次曲線。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
