@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.245 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.246 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -351,6 +351,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 残余階数九での重根型排除と第二共通点 | `sep:septic-hankel-rank-nine-residual-second-evaluation` | 重根型では中央形式が従属して排除。二根型では上側と両下側の評価三次曲線が第二評価点を共有。 |
 | 第一階数二評価と整第一の階数九を全排除 | `sep:septic-hankel-first-corank-two-excluded`, `sep:septic-hankel-integral-first-rank-nine-excluded` | 評価の核二次形式からHankel旗の禁じられた(2,3)部分を作る。整第一四次では(9,9)が全て消える。 |
 | 第一判別式の直線因子の排除 | `sep:septic-hankel-first-line-component-excluded` | 直線上の対称階数3束は次数の偶奇に反する。整でない第一は二次曲線二本または二重二次曲線。 |
+| 一線交叉Hankel分岐での階数九の全排除 | `sep:septic-hankel-all-first-rank-nine-excluded` | 二円錐曲線・二重円錐でも左右因子比較と交代解排除が成立し、(10,10)のみ残る。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |

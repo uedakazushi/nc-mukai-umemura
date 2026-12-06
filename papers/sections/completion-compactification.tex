@@ -15860,7 +15860,7 @@ $h$ からも $x$ が一意に復元される．これらの核は階数一定�
 
 \begin{proposition}[左右の階数二因子と中央三平面]
 \label{sep:septic-hankel-rank-nine-bottom-central-divisor}
-階数対 $(9,9)$ の一線交叉正規形を取り，第一判別四次曲線 $X$ は整で，$X$ 上の第一 net の評価階数は常に三とする．
+階数対 $(9,9)$ の一線交叉正規形を取り，第一判別四次曲線 $X$ は直線成分を持たず，$X$ 上の第一 net の評価階数は常に三とする．
 第一 net の対称表示で $N_b:R\to R^*$ と書き，中央三平面を $W_0\subset R$ とする．
 直線束 $\mathcal L$ を
 \[
@@ -15894,15 +15894,23 @@ $k^{\mathsf T}N_bx=0$ である．従って制限写像の値は $x$ を殺す�
 スキーム上で成立する．これは $\xi$ の余核束 $\mathcal L$ への像が
 長さ六の埋込みスキーム上で消えることに等しい．
 
+$X$ が整でないなら，二つの円錐曲線 $C,C'$ の和（重複を許す）である．
+対称表示を $\mathcal O_{\mathbb P^2}(-1)$ に対して双対化すると，
+Cartier 因子の双対性から $\mathcal L^2\simeq\mathcal O_X(3)$ となる．
+従って各円錐曲線への制限は $\mathbb P^1$ 上次数三であり，
+$\mathcal L\to\mathcal L|_C$ の核は $\mathcal L|_{C'}(-C)$ で次数 $3-4=-1$ である．
+従って各円錐曲線への切断の制限は単射である．
+平面 Cartier 因子には埋込み素点がないので，いずれの場合も $\xi$ は非零因子である．
+
 表示のコホモロジーから $R^*\simeq H^0(X,\mathcal L)$ であり，
-Hilbert 多項式は $4(n+1)$ である．整平面四次の算術種数は三なので，
+Hilbert 多項式は $4(n+1)$ である．平面四次の算術種数は三なので，
 Riemann--Roch により $\deg\mathcal L=6$ となる．
 従って非零切断 $\xi$ の零因子の長さも六であり，包含は等号である．
 左側の旗には転置して同じ議論を適用する．第一 net が対称で，
 両残余核の中央射影は同じ $W_0$ であるため，左側からも同じ切断が得られる．
 \end{proof}
 
-\begin{corollary}[評価階数が三の整第一四次における右下 net の対称化]
+\begin{corollary}[共通第一旗からの右下 net の対称化]
 \label{sep:septic-hankel-rank-nine-bottom-forced-symmetric}
 左右の階数二スキームが第一旗スキーム上で共通の旗 $(U,V)$ を持ち，
 いずれの非零第一評価も $U$ を殺さないなら，右下 net $Q$ は対称表示を持つ．
@@ -15933,9 +15941,27 @@ $S$ の像は二次元なので，三次交代行列 $B_b-B_b^{\mathsf T}$ の�
 交代行列の階数は偶数なので，この差は零である．
 \end{proof}
 
+\begin{lemma}[直線成分のない第一四次での交代解]
+\label{sep:septic-hankel-no-alternating-corank-one}
+第一判別四次は直線成分を持たず，各非零評価は階数三以上とする．
+任意の三平面の包含 $M:\mathbb C^3\hookrightarrow R$ に対し，
+$FN_bM$ が全 $b$ で交代となる行列 $F:R^*\to\mathbb C^3$ は零である．
+\end{lemma}
+\begin{proof}
+命題~\ref{sep:septic-hankel-nine-border-irreducible} の極大小行列式の計算により，
+$F$ が階数一なら第一の安定性に反し，階数二なら第一判別式に直線因子が生じる．
+$F$ が階数三なら，同じ計算から非零の二次式が $N(c)M$ のすべての極大小行列式を割る．
+この二次式は第一判別式を割り，一次因子はないので既約円錐曲線を定める．
+その円錐曲線上で $N(c)M$ は階数二以下，$N(c)$ は階数三なので，
+$\ker N(c)$ は $\operatorname{im} M$ に含まれる．
+従って $\operatorname{im}M$ の消去元は，余核直線束の切断としてこの円錐曲線上で恒等的に零となる．
+これは命題~\ref{sep:septic-hankel-rank-nine-bottom-central-divisor} の証明で得た，
+各円錐曲線への切断の制限の単射性に反する．
+\end{proof}
+
 \begin{proposition}[対称右下を固定した非対称貼合せの判定]
 \label{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom}
-階数対 $(9,9)$ の配置で，第一判別四次は整とし，右下 net $Q$ を対称に取る．
+階数対 $(9,9)$ の配置で，第一判別四次に直線成分がなく，各評価は階数三以上とし，右下 net $Q$ を対称に取る．
 命題~\ref{sep:septic-hankel-fixed-bottom-bilinear} の両非対角商を転置で同一視して $\mathcal U$ とする．
 非対称な末端候補の必要条件は $\dim\mathcal U=2$ であり，
 双線型写像 $\widehat\Phi$ の交代部分が零，対称部分
@@ -16001,9 +16027,7 @@ $\iota_F(W_0)$ は二つの非対角行に殺されるため，
 従ってある $T:D^*\to R$ について
 $FN_bM=M^{\mathsf T}N_bT$ が全 $b$ で成り立つ．
 転置を引けば $(F-T^{\mathsf T})N_bM$ がすべて交代となるが，
-命題~\ref{sep:septic-hankel-nine-border-irreducible} によりこの交代解は零である．
-同命題を適用できるのは，両下旗の一方の Hankel 座標で
-$M$ が一次形式による乗法に取れるためである．
+補題~\ref{sep:septic-hankel-no-alternating-corank-one} によりこの交代解は零である．
 従って $F=T^{\mathsf T}$ となり，$F\in\mathcal A_M$ を得る．
 
 $Q$ の六次元関係空間には $\sum_{k\in K}\operatorname{im}\iota_k$ が含まれる．
@@ -16018,7 +16042,7 @@ $d=1$ なら，矢印係数の基底を選ぶと非零評価が
 $M C_1$ の二次元像を殺すため，第一の評価階数は二以下である．
 $d=2$ なら，基底を選んで $C_1,C_2$ を第一・第二基底ベクトルによる外積，
 $C_3=0$ とできる．第一・第二列の式から $N_1Me_3=N_2Me_3=0$ となる．
-従って第一判別曲線は直線を含む．いずれも第一判別四次の整性または評価階数の仮定に反する．
+従って第一判別曲線は直線を含む．いずれも直線成分の不存在または評価階数の仮定に反する．
 ゆえに非零解の外積ベクトル行列はすべて可逆である．
 そのような線型空間は，正方行列束の行列式に零点があるため高々一次元である．
 従って九条件の階数は八または九であり，$\dim\mathcal A_M=4$ または $3$ である．
@@ -16752,7 +16776,7 @@ $V_\epsilon v_\epsilon=0$ だから，その核直線は実際に動く．
 
 \begin{proposition}[四次元復元空間の係数正規形]
 \label{sep:septic-hankel-rank-nine-exceptional-normal-form}
-第一判別四次が整な Hankel net を考える．
+第一判別四次に直線成分がなく，各評価の階数が三以上の Hankel net を考える．
 指定中央三平面に含まれる二次元部分空間を殺す非零評価はないと仮定する．
 指定された $[\ell]\in\mathbb P(S_1)$ を二変数の基底変更で $[s]$ に取る．
 $\dim\mathcal A_{M_s}=4$ となることは，矢印基底を選んで三つの Hankel 係数列を
@@ -16908,7 +16932,7 @@ $F e_3=(d(p),d(zp),d(z^2p))^{\mathsf T}$ から，
 もし $w=0$ なら，三つの第一矢印は $A$ 上で
 $a,za,z^2a$ による積の対である．従って第一判別式は
 $x_0+x_1z+x_2z^2$ の $A$ 上の乗法行列式の定数倍となり，一次式の積である．
-第一四次の整性に反するため $w\ne0$ である．
+第一四次に直線成分がないことに反するため $w\ne0$ である．
 右下を定める商において $w\otimes Y=0$ なので $\rank Q(w)\le1$ である．
 命題~\ref{sep:septic-hankel-bottom-cubic-divisor} により，実際の候補で階数零はなく，
 階数一なら両下側旗の階数低下が生じる．
@@ -16948,10 +16972,10 @@ $p$ まで零なら第二判別式の全偏微分が消える．
 これが矛盾である．
 \end{proof}
 
-\begin{theorem}[評価階数が三の整第一四次での階数九分岐の排除]
+\begin{theorem}[評価階数が三で直線成分のない第一四次での階数九分岐の排除]
 \label{sep:septic-hankel-rank-nine-smooth-first-fully-excluded}
 第二判別七次曲線が滑らかで，両側に $(2,3)$ 旗がなく，$(3,4)$ 旗が有限な安定第一 net の分岐を考える．
-第一判別四次曲線が整で，その上で第一 net の評価階数が常に三なら，
+第一判別四次曲線が直線成分を持たず，その上で第一 net の評価階数が常に三なら，
 階数対 $(9,9)$ の末端候補は存在しない．
 \end{theorem}
 \begin{proof}
@@ -17579,6 +17603,20 @@ $H$ は第二 net の部分表現なので，これは仮定に反する．
 核による階数三の商束を $E$ とする．対称性と定階数性により，
 評価は $E\simeq E^*\otimes\mathcal O(1)$ という同型を誘導する．
 次数を取ると $2\deg E=3$ となり矛盾する．最後の主張は四次式の因数分解から従う．
+\end{proof}
+
+\begin{corollary}[一線交叉 Hankel 分岐での階数九の全排除]
+\label{sep:septic-hankel-all-first-rank-nine-excluded}
+第二判別七次曲線が滑らかで，両側に $(2,3)$ 旗がなく，
+$(3,4)$ 旗が有限な安定第一 net の分岐では，階数対 $(9,9)$ の末端候補は存在しない．
+従って一線交叉配置の末端候補の対角階数対は $(10,10)$ に限られる．
+\end{corollary}
+\begin{proof}
+命題~\ref{sep:septic-hankel-first-corank-two-excluded} と
+系~\ref{sep:septic-hankel-first-line-component-excluded} により，
+第一判別四次上の各評価は階数三であり，直線成分はない．
+従って定理~\ref{sep:septic-hankel-rank-nine-smooth-first-fully-excluded} が適用される．
+残る階数対については命題~\ref{sep:septic-hankel-four-flags-equal-ranks} に従う．
 \end{proof}
 
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
