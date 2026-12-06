@@ -17371,6 +17371,57 @@ $\iota_F(W_0)\subset\operatorname{im}\iota_{M_s^{\mathsf T}}$ なので，
 残る関係は $e_3$ での二つの像だけで与えられる．
 \end{proof}
 
+\begin{proposition}[固定二行による右下の階数と対称化の判定]
+\label{sep:septic-hankel-rank-nine-integral-residual-two-row-test}
+命題~\ref{sep:septic-hankel-rank-nine-integral-residual-charts} の固定第一データを考える．
+$T_5=(B\otimes D)/\operatorname{im}\iota_{M_s^{\mathsf T}}$ とし，
+\[
+ \theta:\mathcal A_{M_s}/\mathbb C M_s^{\mathsf T}\longrightarrow T_5,qquad
+             [F]\longmapsto[\iota_F(e_3)]
+\]
+と置く．このデータに階数九の右下候補があれば，$\theta$ は単射である．
+その像を $L_3$ とすると，候補右下は $T_5/L_3$ による固定二行と
+$[\lambda]\in\mathbb P(L_3^*)$ に依存する一行からなる．
+この表示では次が成立する．
+\begin{enumerate}
+\item 縮約階数九の条件は，高々三次元の始域・終域を持つ一次行列の単射性である．
+\item 三矢印 $Q_b$ を対称化する方程式 $Q_bX=(Q_bX)^{\mathsf T}$ の
+九次係数行列の行列式は $\lambda$ の斉次三次式である．
+その行列式が恒等的に零となる場合も含め，対称化の必要十分条件は
+係数行列の核が可逆な $X$ を含むことである．
+安定な $Q$ が対称化できる点では，その核は一次元である．
+\end{enumerate}
+定理~\ref{sep:septic-hankel-rank-nine-nonsymmetric-same-flag-excluded} により，
+末端候補は $\lambda(\theta([M_t^{\mathsf T}]))\ne0$ のアフィン chart に限られる．
+\end{proposition}
+\begin{proof}
+階数九の実候補の核を $K$ とする．$\theta$ の $K/\mathbb C M_s^{\mathsf T}$ への制限は単射である．
+実際，追加する関係が二次元であるためである．
+もし $\theta([F])=0$ なら，$\iota_F(W_0)$ も $\iota_F(e_3)$ も共通関係空間に入り，
+$F$ はその実候補の縮約核 $K$ に属する．従って $[F]=0$ であり，$\theta$ は単射である．
+右下 net は $T_5$ を $L_3$ 内の二平面 $\ker\lambda$ で割った商なので，
+$T_5$ 内の $L_3$ の補空間を固定すれば，二行は固定，
+第三行は $L_3$ への射影に $\lambda$ を合成したものとなる．
+
+固定二行の縮約核を $K_*$ とする．$\mathcal A_{M_s}\subset K_*$ である．
+第三行の縮約制限は $K_*\to R^*$ であり，$\mathcal A_{M_s}$ 上での像は
+$W_0$ の消去直線 $\mathbb C\xi$ に等しい．
+実際，$W_0$ では関係空間に入り，補元ではその値が $\lambda\theta$ となる．
+従って全縮約核が三次元であることは
+\[
+              K_*/\mathcal A_{M_s}\longrightarrow R^*/\mathbb C\xi
+\]
+が単射であることと同値である．右辺は三次元であり，
+階数九の実候補があるなら左辺の次元も三以下である．
+
+対称化の九本の式のうち，行の組 $(1,2)$ から来る三本は定数係数であり，
+$X$ の第三列を含まない．残る六本で，第三列の係数は定数，
+第一・第二列の係数は $\lambda$ に線型である．
+従って九次行列式の各項は $\lambda$ に三次同次である．
+可逆解 $X$ が一つ存在するとき，任意の他の解との差は対称表示を介して
+右下の自己準同型を与える．右下が安定なら自己準同型はスカラーなので，核は一次元である．
+\end{proof}
+
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
 上の整性と評価階数の仮定は，第一四次の滑らかさより真に弱い．
 例えば，三つの Hankel 係数列を
