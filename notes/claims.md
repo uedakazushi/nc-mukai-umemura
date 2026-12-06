@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.286・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.287・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -265,7 +265,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 四次 target の旗を固定した第二拡大の末端検査 | `sep:septic-three-four-terminal-extension` | (3,4)旗が被約孤立で支持上の核次元1なら、24次元の拡大空間の射影接写像が単射。商の縮約階数は8または9。 |
 | 小旗の双対制約と Hankel 表示 | `sep:septic-dual-small-flags-hankel` | 第二とその転置に (2,3) 旗がないなら、各 (3,4) 旗と商の縮約階数はともに10。支持上の核の二次元束から第一矢印は同時に Hankel。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
-| 有限旗の Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。両有限旗なら商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
+| Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
 | Hankel 二次核条件の重複と商の二次核 | `sep:septic-hankel-terminal-overlap` | 二次核条件の二成分の階数は各15、重複は両支持上にあり次元は3以上、3+商の二次核次元の最小値以下。一方の商の二次核が零なら残りの末端階数は23が必要十分。 |
 | Hankel 二次核条件の重複を第一係数で決定 | `sep:septic-hankel-terminal-overlap-apolar` | 重複は第一 Hankel 係数だけで決まり、常に6以上、一般に6。両商の二次核は一般に3、残る末端写像は一般係数で階数26が必要十分。 |
@@ -313,7 +313,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数十の旗の核直線と二次持ち上げ | `sep:septic-hankel-ten-kernel-cubic` | 対称準同型は三次元。階数十の核直線は三次曲面の滑らかな開部分で一意に復元でき、中央補正は基点なし二次鉛筆の持ち上げから定まる。 |
 | 階数十の左右核直線と右下の復元 | `sep:septic-hankel-ten-mixed-kernel-lines` | 右下は安定。異なる下側二表示でも両核直線で一意復元。双対数上も成立。 |
 | 異なる下側表示での中央補正の積条件 | `sep:septic-hankel-ten-mixed-lift` | 基点なし二次鉛筆の持ち上げによる三等式が右下補正の Hankel 性と同値。中央貼合せを一般逆行列なしで判定。 |
-| 有限旗を区別する Hankel 空間 | `sep:septic-hankel-ten-upper-lower-distinct` | 同じ側の異なる旗は異なる Hankel 空間を持つ。階数対 (10,10) では上側は両下側と異なる。 |
+| 旗を区別する Hankel 空間 | `sep:septic-hankel-ten-upper-lower-distinct` | 同じ側の異なる旗は異なる Hankel 空間を持つ。階数対 (10,10) では上側は両下側と異なる。 |
 | 一点で交わる評価三次曲線の鉛筆 | `sep:septic-hankel-ten-point-pencil` | 三曲線が相異なり一組が共通二次式を持たないなら、三曲線は同一点を通る行列式鉛筆に属する。 |
 | 三組の共通二次曲面の一致 | `sep:septic-hankel-ten-pairwise-quadrics` | 相異なる三曲線が組ごとに共通二次曲面を持てば、全曲面が一致し三曲線は同一鉛筆に属する。 |
 | 階数十の右下の片側核直線復元 | `sep:septic-hankel-ten-single-kernel-line` | 固定二表示で右下の線型解空間は高々四次元。片側核直線だけで双対数上まで一意復元。 |
@@ -341,7 +341,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 一点交叉の評価平方と階数九境界 | `sep:septic-hankel-ten-point-boundary-exclusion` | 階数九の補正分子は共通点の評価平方。一点交叉の一般の上下二表示で階数十を排除。 |
 | 核直線の三次曲面と評価平方の例外条件 | `sep:septic-hankel-ten-point-exceptional-line` | 核評価は全点で階数二以上。評価平方による貼合せには一点評価の極大小行列式の次数五の共通因子が必要。 |
 | 一点交叉分岐と非対称階数十の全排除 | `sep:septic-hankel-ten-point-all-excluded` | 次数五の評価退化因子が四次基点式を割る矛盾。残る階数十の候補は上下評価曲線が互いに素な対称配置のみ。 |
-| 一線交叉 Hankel 分岐の全排除 | `sep:septic-hankel-ten-disjoint-moving-excluded` | 固定第一 net の下側表示は五次元以上動き、同一曲線の四次元を除いて非剛性。対称互いに素な最後の分岐を排除。 |
+| 両側に (2,3) 旗がない滑らかな七次分岐の全排除 | `sep:septic-hankel-ten-disjoint-moving-excluded` | 固定第一 net と固定上側曲線で下側曲線が動く。軌道内では上旗の一意性と反対側の終点の消去空間から下旗が決まり、末端剛性と矛盾する。 |
 | 同じ Hankel 表示の動く旗の二次元性 | `sep:septic-moving-hankel-two-flags` | 同じ表示の相異なる旗の始点は互いに素、終点交叉は一次元。二次核は高々二次元。 |
 | 固定 Hankel 表示の旗の一意性 | `sep:septic-fixed-hankel-flag-unique` | 同じ抽象旗二個は同一点で階数低下するため不可能。旗全体が無限でも各表示の左右二次核は一次元。 |
 | 点評価退化の剰余環表示と第二共通点 | `sep:septic-hankel-rank-nine-evaluation-secant` | 最大公約式が一次の階数二退化は第二共通点を与える。逆に二共通点なら両点・両表示の評価階数は二。消去多項式が単元なら退化は第一モーメントのアフィン直線。 |
