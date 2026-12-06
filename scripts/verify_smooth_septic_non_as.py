@@ -2527,6 +2527,16 @@ def check_two_hankel_cross_overlap():
                    for k in range(i+1, 4) for l in range(k, 4) if i+j == k+l]
     space_map, _ = sp.linear_eq_to_matrix(constraints, entries_hankel)
     assert rank(space_map) == 3
+
+    def twisted_cubic_equations(vector):
+        a, b, c, d = vector
+        return [a*c-b*b, a*d-b*c, b*d-c*c]
+
+    t = sp.Symbol('t')
+    affine_covector = basis.T*sp.Matrix([1, t, t**2, t**3])
+    infinity_covector = basis.T*sp.Matrix([0, 0, 0, 1])
+    assert sp.Poly(sp.gcd_list(twisted_cubic_equations(affine_covector)), t).degree() == 0
+    assert any(twisted_cubic_equations(infinity_covector))
     other_moments = [list(n[0, :])+[n[1, 3], n[2, 3], n[3, 3]] for n in other]
     assert all(n == sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)])
                for n, row in zip(other, other_moments))
