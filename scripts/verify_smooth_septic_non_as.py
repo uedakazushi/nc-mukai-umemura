@@ -2506,6 +2506,41 @@ def check_hankel_nine_border_linear_test():
     return [rank(stacked), common.degree(), 12]
 
 
+def check_two_hankel_cross_overlap():
+    """Check sharpness of the cross-relation dimension on first-net data."""
+    moments = (
+        (-12, -24, 16, 32, 0, 0, 0),
+        (-22, 80, -8, 0, 32, 0, 0),
+        (29, 16, -4, 0, 0, 32, 0),
+    )
+    basis = sp.Matrix([[2, 0, 0, -2], [1, 0, 2, 1], [2, 2, -1, -1], [-2, 1, 0, 0]])
+    first = [sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)]) for row in moments]
+    other = [basis.T*n*basis for n in first]
+    other_moments = [list(n[0, :])+[n[1, 3], n[2, 3], n[3, 3]] for n in other]
+    assert all(n == sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)])
+               for n, row in zip(other, other_moments))
+
+    entries = sp.symbols('cross:30')
+    left, right = sp.Matrix(5, 3, entries[:15]), sp.Matrix(5, 3, entries[15:])
+    equations = []
+    for row, other_row in zip(moments, other_moments):
+        a = sp.Matrix([[row[i+j] for j in range(5)] for i in range(3)])
+        b = sp.Matrix([[other_row[i+j] for j in range(5)] for i in range(3)])
+        equations.extend(a*left-(b*right).T)
+    system, _ = sp.linear_eq_to_matrix(equations, entries)
+    assert rank(system) == 26
+
+    coordinates = sp.symbols('x y z')
+    evaluation = sum((x*n for x, n in zip(coordinates, first)), sp.zeros(4))
+    determinant = evaluation.det()
+    derivatives = [sp.diff(determinant, x) for x in coordinates]
+    for x in coordinates:
+        other_coordinates = [y for y in coordinates if y != x]
+        chart = sp.groebner([d.subs(x, 1) for d in derivatives], *other_coordinates, modulus=101)
+        assert list(chart) == [1]
+    return [rank(system), 30-rank(system)]
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -3007,6 +3042,7 @@ def main(rational=False):
         'hankel_symmetric_connection_and_skew_hom_equation_ranks_Q': check_hankel_flag_symmetry_ranks(),
         'hankel_correction_and_rank_pencil_Q': check_hankel_central_correction(),
         'hankel_nine_border_linear_test': check_hankel_nine_border_linear_test(),
+        'hankel_two_cross_overlap_Q': check_two_hankel_cross_overlap(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
