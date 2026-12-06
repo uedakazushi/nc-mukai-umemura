@@ -22229,3 +22229,62 @@ $Q_f$ 上で極大小行列式は次数八の切断であり，
 
 最後の階数対では $f$ は包含であり，像の逆像を取れば主張を得る．
 \end{proof}
+
+\begin{proposition}[自己拡大の縮約階数と退化因子の変位]
+\label{sep:septic-two-three-self-extension}
+命題~\ref{sep:septic-two-three-image-geometry} の階数対 $(2,3)$ の場合を考える．
+射 $f:H\hookrightarrow G$ の逆像を $F$ とし，
+$\xi=f^*e\in\operatorname{Ext}^1(H,H)$ を自己拡大 $0\to H\to F\to H\to0$ の類とする．
+このとき
+\[
+ \rank\kappa_{N,F}=14 .
+\]
+また $\xi$ は，旗を双対数上で固定 $\beta$ の中で動かすときの
+$H$ の変形類である（全体符号を除く）．
+その評価退化スキームは固定曲線 $C$ 上の長さ三の有効因子の一次変位を与え，
+対応する $\operatorname{Hom}_{\mathcal O_C}(\mathcal I_{Z_H/C},\mathcal O_{Z_H})$ の元は
+$Z_H$ の台のどの点でも零でない．特に自己拡大は非分裂である．
+\end{proposition}
+\begin{proof}
+第一側の部分 $U$ と商 $P$ を命題~\ref{sep:septic-two-three-single-kernel} のものとする．
+$\ker\kappa_{U,H}$ は $\operatorname{Hom}(H,H)$ と同型で，
+$\ker\kappa_{N,H}$ に等しい．
+自己拡大の $\kappa_U$ に対する連結は恒等射を
+$\partial_e(f)\in\operatorname{coker}\kappa_{U,H}$ に送る．
+ここで $\partial_e$ は $0\to H\to\beta\to G\to0$ の $\kappa_U$ に対する連結である．
+これは引き戻しの自然性による．
+その像は，前命題の $h=1$ と $\varepsilon=0$ のもとで，
+第一拡大の連結 $\delta_H:\ker\kappa_{P,H}\to\operatorname{coker}\kappa_{U,H}$
+の像に一致する．実際，後者は前者に含まれ，ともに一次元である．
+$\operatorname{coker}\kappa_{U,H}\to\operatorname{coker}\kappa_{N,H}$
+は $\operatorname{im}\delta_H$ を殺すので，
+自己拡大の $\kappa_N$ に対する連結は零であり，
+$\rank\kappa_{N,F}=2\rank\kappa_{N,H}=14$ となる．
+
+旗を変位させるには，$H$ と $G$ の分裂を選び，
+各頂点で $x\mapsto(x,\epsilon f(x))$ の graph を取ればよい．
+準同型条件によりこれは $\beta$ の部分 net であり，
+上右ブロック $E_b$ に対して誘導矢印は $H_b+\epsilon E_b f_{\rm source}$ である．
+これは自己拡大を双対数上の変形として表したものに一致する．
+この変形の退化スキームは固定判別曲線上にある．
+実際，部分の極大小行列式のイデアルは
+Laplace 展開により $\det\beta$ を含み，双対数上でも同じ展開が成り立つ．
+退化スキームは双対数上で平坦である．
+特殊 fiber の Hilbert--Burch 解消を与える行列と小行列式による複体を持ち上げると，
+特殊 fiber での完全性と各自由項の平坦性により，
+持ち上げた複体も完全でその余核は平坦となる．
+従って滑らかな曲線上の有効因子の変位を与える．
+
+$p\in\operatorname{Supp}(Z_H)$ とする．$H(p)$ の階数は一である
+（全 $\beta(p)$ の核は一次元なので部分始点上で二次元の核を持てない）．
+自己拡大 $F(p)$ の階数は高々三であり，もし二以下なら
+残る三列を加えても全 $\beta(p)$ の階数は五以下となる．
+従って $F(p)$ の階数は三である．
+双対数上の変形行列を評価点 $p$ で単位成分を使って消去すると，
+階数一の単位ブロックと，残る一列 $\epsilon v$ の形になる．
+複素数上の自己拡大表示で階数三であることは $v\ne0$ と同値である．
+従って極大小行列式イデアルを固定した点 $p$ 上の双対数に制限すると
+その像は $(\epsilon)$ である．
+曲線上で因子の局所方程式を $z^m+\epsilon b(z)$ と書けば，
+これは $b(0)\ne0$ を意味する．これが変位の各支持点での非消滅である．
+\end{proof}
