@@ -25996,3 +25996,54 @@ $I=\operatorname{im}\Phi$，$\overline I=\operatorname{im}\overline\Phi$
 は完全である．$L(-Z_G)=\Phi(K_H\otimes\mathcal O_C)$ は
 $L\cap I$ に含まれるので，左端の長さは各点で $Z_G$ の係数以下である．
 \end{proof}
+
+\begin{proposition}[旗の直線で割った束と第一商の縮約核]
+\label{sep:septic-opposite-flag-kernel-quotient}
+命題~\ref{sep:septic-opposite-flag-kernel-line} の配置で，
+非零な $k\in K_H$ が定める第一始点の二平面を $R_0$ とする．
+その全矢印像 $A_0$ は三次元であり，第一 net の $(2,3)$ 旗
+$F=(R_0,A_0)$ を定める．第一商の曲線上の縮約核束を
+\[
+  Q=M\otimes\ker\bigl((R/R_0)\otimes\Omega^1(1)|_C
+                       \longrightarrow (A/A_0)\otimes\mathcal O_C\bigr)
+\]
+と置く．$Q$ は階数三，次数四十九であり，自然な完全列
+\[
+                  0\longrightarrow E/L\longrightarrow Q
+                       \longrightarrow \mathcal T_H\longrightarrow0
+\]
+がある．$\mathcal T_H$ は $Z_H$ 上の可逆加群である．
+従って任意の合成 $(K_\beta/K_H)\otimes\mathcal O_C\to E/L\to Q$ が
+一般に階数三なら，その余核因子は $\overline T+Z_H$ である．
+\end{proposition}
+\begin{proof}
+$k$ は階数二なので $H_s^*\simeq R_0$ を与える．
+この同一視で，$H$ の矢印の双対を重ねた単射
+$H_t^*\to R_0\otimes V^*$ の像は，$k$ の縮約条件により
+$N$ の核に入る．単射性は $H$ の全矢印像が終点を張ることから従う．
+従って $\dim A_0\le6-3=3$ であり，第一 net の安定性から
+$\dim A_0>2$ なので等号である．よって定数束の列
+\[
+   0\to H_t^*\otimes\mathcal O_C\to R_0\otimes V^*\otimes\mathcal O_C
+     \xrightarrow{N} A_0\otimes\mathcal O_C\to0
+\]
+は完全である．
+
+Euler 列による評価 $R_0\otimes V^*\otimes\mathcal O_C\to
+R_0\otimes\mathcal O_C(1)$ をこの列の中央項に制限する．
+左端からの合成は $H$ の評価の転置である．従って
+$R_0\otimes\Omega^1(1)|_C\to A_0\otimes\mathcal O_C$ の余核は，
+$H_t^*\otimes\mathcal O_C\to H_s^*\otimes\mathcal O_C(1)$
+の余核に等しい．$H$ は全点で階数一以上である．実際，階数零なら
+極大小行列式は全て二次以上に消え，七次判別が滑らかであることに反する．
+従って単位成分の消去で，この余核は極大小行列式で定義される
+$Z_H$ 上の可逆加群となる．
+
+全体の $N$ の曲線上の縮約は全射であり，その第一商も全射である．
+旗，全部分，商の縮約を比較する蛇の補題から，
+$E\to Q$ の余核は上の余核を $M$ で捻った $\mathcal T_H$ になる．
+$E\to Q$ の核は階数一の部分束であり，$\Phi(K_H)$ を含む．
+よってその飽和 $L$ に等しい．Euler 列と第一商の全射から
+$\rank Q=3$，$\deg Q=3\deg M-2\deg\mathcal O_C(1)=49$ である．
+最後の等式は $E/L$ の像で割る完全列の捩れ長を加えると従う．
+\end{proof}
