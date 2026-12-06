@@ -25819,3 +25819,44 @@ $Z_G$ の七点があり，その外に三点が残る．
 命題~\ref{sep:septic-opposite-square-subbundle} によって
 その点で $\Phi$ は階数四となり，一般階数についても結論が従う．
 \end{proof}
+
+\begin{proposition}[転置射影の完全切断空間と捩れ長の上界]
+\label{sep:septic-opposite-complete-sections}
+命題~\ref{sep:septic-opposite-kernel-bundle} の配置で，
+$E=M\otimes\mathcal M_N|_C$ と置く．
+$\Phi$ が誘導する写像 $K_\beta\to H^0(C,E)$ は同型である．
+従って末端条件の下で $\Phi$ の一般階数が四なら，
+捩れ余核の長さは高々四十八である．
+\end{proposition}
+\begin{proof}
+第二 net の始点・終点を $B_s,B_t$ と書き，
+$i:C\hookrightarrow\mathbb P(V)$ とする．行列式表示の解消
+\[
+  0\to B_s\otimes\mathcal O(-1)\xrightarrow{\beta}
+     B_t\otimes\mathcal O\to i_*M\to0
+\]
+とその一次捻りから，$H^0(M)=B_t$ であり，
+$B_s$ は積写像 $B_t\otimes V^*\to H^0(M(1))$ の核である．
+Euler 列を $M$ で捻って切断を取れば，
+$H^0(M\otimes\Omega^1(1)|_C)$ は同じ核となる．
+この同一視は各 $b\in B_s$ を，左核直線の元 $\lambda$ に
+矢印行 $v\mapsto\lambda\beta(v)b$ を対応させる切断に送る．
+従って $E$ の定義列の大域切断で誘導される
+$R\otimes B_s\to A\otimes B_t$ は $\kappa_{N,\beta}$ であり，
+その核の同一視は $\Phi$ の大域切断写像に等しい．
+
+一般階数四とし，$I=\operatorname{im}\Phi$ と置く．
+$I$ は大域生成な階数四の束で，
+$H^0(I)\to H^0(E)$ は上の同型を経由するので同型である．
+従って $h^0(I)=8$ である．
+大域生成性により，一般の三切断が全点で独立となる．実際，
+各点で従属となる三つ組の余次元は二なので，曲線全体を動かしても
+そのような三つ組の全体の余次元は一以上である．
+三切断による部分束で割ると $\det I$ が得られるので
+$h^0(\det I)\ge8-3=5$ となる．
+$h^1(\det I)\ge2$ なら Clifford の不等式より
+$\deg(\det I)\ge8$ である．
+$h^1(\det I)\le1$ の場合は種数十五の Riemann--Roch により
+$\deg(\det I)\ge18$ である．従って捩れ余核の長さは
+$56-\deg(\det I)\le48$ となる．
+\end{proof}
