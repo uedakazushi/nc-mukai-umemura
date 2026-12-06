@@ -16690,6 +16690,62 @@ $\deg\gcd(h,F)\le1$ と同値であり，重根にも適用できる．
 条件はどの二列も独立であることを意味する．
 \end{proof}
 
+\begin{proposition}[階数九の点評価の退化と持ち上げ係数]
+\label{sep:septic-hankel-rank-nine-fixed-evaluation-drop}
+命題~\ref{sep:septic-hankel-central-stable} の配置で，一方の Hankel 表示を固定する．
+共通評価点を $z=t/s=0$ に取り，中央円錐曲線の交叉因子 $F$ が
+無限遠を含まないとする．$m_{bj}$ を第一 Hankel 汎関数の係数と書く．
+前命題の $A=\mathbb C[z]/(F)$ における中央汎関数を $\bar\lambda_b$，
+その消去直線を $\mathbb C h$ とする．
+
+$h,zh,z^2h$ の消去直線の生成元 $\gamma\in A^*$ を取り，
+$\alpha=z^2\gamma$，$\eta=-z\gamma$ と置く．ここで $z$ は $A^*$ に双対に作用する．
+これらを中央汎関数の基底で $\alpha=\sum_b a_b\bar\lambda_b$，
+$\eta=\sum_b e_b\bar\lambda_b$，$\gamma=\sum_b g_b\bar\lambda_b$ と書く．
+転置次数二核の共通点での評価階数は二または三であり，二になることと
+\[
+ \sum_b (a_b m_{b1}+e_b m_{b2})=0,\qquad
+ \sum_b (e_b m_{b1}+g_b m_{b2})=0
+\]
+は同値である．特に実際に階数九配置を与える点の間では，評価階数は
+第一三矢印への共通評価平方の加算で変わらない．
+\end{proposition}
+\begin{proof}
+旗 $H$ の終点の双対は，三矢印成分を持つ二次形式の組のうち
+$\Lambda(S_4)$ を殺すものとして表せる．
+この埋め込みを用いれば，転置次数二核 $E$ の元は，
+三つの $3\times3$ 行列 $K_b$ により表される．
+次数二核の一方の添字に関する関係式と，終点双対に入るための
+他方の添字に関する関係式を合わせると，両方の添字で
+$\Lambda(S_4)$ を殺す条件となる．
+従って対称な準同型に対応する組 $K_b=VH_b=K_b^{\mathsf T}$ は $E$ に入る．
+実際の階数九配置では $\dim E=\dim\mathcal H=3$
+（命題~\ref{sep:septic-hankel-rank-nine-osculating}）なので，これらが $E$ の全体である．
+点評価は $K_b$ の第一列を取ることに対応する．
+
+評価核の元では対称性から各 $K_b$ の第一行・第一列が零である．
+残る対称二次行列を
+$\begin{psmallmatrix}a_b&e_b\\e_b&g_b\end{psmallmatrix}$ とする．
+両添字の関係は対称性のため同値で，$j=0,\dots,4$ に対する
+\[
+ \sum_b
+ \begin{pmatrix}a_b&e_b\\e_b&g_b\end{pmatrix}
+ \binom{m_{b,j+1}}{m_{b,j+2}}=0
+\]
+である．$j=1,\ldots,4$ の式は中央汎関数だけを使い，
+$1,z,z^2,z^3$ が $A$ を張ることから，
+$\alpha+z\eta=0$ と $\eta+z\gamma=0$ に等しい．
+従って解は $\alpha=z^2\gamma$，$\eta=-z\gamma$ となる．
+三つを中央汎関数の空間に入れる条件は，$\gamma$ が
+$h,zh,z^2h$ を殺すことである．前命題の $\deg\gcd(h,F)\le1$ により，
+これら三元は独立である．実際，次数二以下の非零多項式 $q$ に対し，
+$F$ が $qh$ を割ることはない．従ってここまでの解空間は一次元である．
+
+残りの $j=0$ の式が主張の二等式である．
+それらが成立すれば評価核が一次元，成立しなければ零となる．
+共通評価の平方の加算は $m_{b0}$ だけを変えるので，判定に影響しない．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
