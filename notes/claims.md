@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.304・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.305・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -288,6 +288,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 被約な退化三点における第一評価の階数 | `sep:septic-common-kernel-reduced-triangle` | 階数一分岐の中間三次判別は旗の退化支持点で滑らか。被約三点での第一評価が階数二なら対応する対辺が三次曲線の成分なので、階数二は高々一つ。 |
 | 三つの階数三評価から定まる連結の核超平面 | `sep:septic-common-kernel-triangle-hyperplane` | 左核から作る二平面は相異なり、連結の核超平面は高々三候補。既約三次では高々一つ。固定核での拡大は追加列の非対角成分から復元され、線型次元は高々3。 |
 | 自己拡大類による中間三次式の決定 | `sep:septic-common-kernel-triangle-cubic` | 核超平面を固定すると通常は一意。三巡の零パターンでは候補は二次 Veronese 曲線と真の線型部分空間の交叉なので高々二つ。 |
+| 共通核を含む部分の再構成と固定貼合せの個数上界 | `sep:septic-common-kernel-reconstruction-bound` | 固定中間三次 net で共通核の逆像は高々二次元のアフィン表示。最後の商も固定した射影拡大の末端候補は Segre の次数により高々165。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
 | Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
