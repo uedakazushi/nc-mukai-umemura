@@ -22960,3 +22960,79 @@ $q$ は平面上を動くので高々二次元，
 固定した両者に対して最後の拡大は有限個である．
 従って次元の主張が従う．
 \end{proof}
+
+\begin{proposition}[共通核の逆像を固定した零評価点の有限性]
+\label{sep:septic-common-kernel-moving-point}
+命題~\ref{sep:septic-common-kernel-reconstruction-bound} の分岐で，
+第一 net $N$ と抽象部分 net $F_S$ を固定する．
+最後の商 $J_0$ の零評価点 $q$ も動かすとき，
+末端候補の組 $(q,[e])$ は有限個である．
+従って固定 $N,H$ のもとでこの分岐の末端候補の像は高々二次元である．
+
+具体的に，$Z=Z_{F_S}$ とし，$q\notin Z$ に対して
+$E_q=H^0(\mathcal I_{Z\sqcup\{q\}}(7))$ と置く．
+固定点 $q$ での階数一接条件の写像を
+\[
+ A_q:E_q/\mathbb C e\longrightarrow
+ \operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e)
+\]
+と書くと，末端候補では $A_q$ は単射で余核は五次元である．
+点の変位から誘導される
+\[
+ T_q\mathbb P^2\longrightarrow\operatorname{coker}A_q
+\]
+も単射である．
+\end{proposition}
+\begin{proof}
+まず固定した $\beta$ の中で，固定した抽象 $F_S$ の旗への包含は
+像旗として一意であり，双対数上の定数変位についても同じことを示す．
+抽象 $F_S$ 内の $H$ の包含は一意である．実際，
+$\operatorname{Hom}(H,F_S)\subset\operatorname{Hom}(H,\beta)$ は
+非零であり，右辺は一次元である．
+固定 $\beta$ 内でもこの $H$ は一意に決まる．
+次に $F_S/H\simeq R_S$ の内部の第二の $H$ の包含は，
+$\operatorname{Hom}(H,R_S)\subset\operatorname{Hom}(H,G)$ が
+非零で右辺が一次元であることから決まる．
+$G$ の内部でのその像は $f(H)$ であり，$\beta$ での逆像が自己拡大 $F$ である．
+最後に $\beta/F=J$ 内で $S$ は三矢印の共通核であり，その逆像が $F_S$ である．
+この議論は双対数上でも成り立つ．
+定数な二つの net の Hom は体から双対数への平坦な基底変換で保たれ，
+一次元空間での包含は単元倍を除き一定である．
+共通核も定数な矢印の核なので一定である．
+
+$E_q$ は $\mathbb P^2\setminus Z$ 上で階数二十のベクトル束をなす．
+実際，$H^0(\mathcal I_Z(7))$ の評価はこの開集合で全射であり，
+その核が $E_q$ である（$\mathcal I_Z$ は次数五の極大小行列式で生成される）．
+局所的に $q$ を通る一次式の鉛筆の基底を選ぶと $J_0(q)$ を行列で表せる．
+命題~\ref{sep:septic-common-kernel-residual-cubic} の行列式による同定は
+この基底のもとで代数的であり，$E_q$ は固定 $F_S$ と可変 $J_0(q)$ の拡大空間になる．
+縮約連結 $\mu_e$ は $q$ に関して代数的，$e$ に関して線型である．
+その始点は階数四の核束である．
+実際 $\kappa_{N,J_0(q)}$ は二方向の評価を並べた写像であり，
+第一 net の転置の安定性から全点全射である．
+終点は $\operatorname{coker}\kappa_{N,F_S}$ で固定される．
+
+この射影束内で階数一を保つ接変位は，
+拡大の行列表示に戻せば固定第一 net の全縮約階数二十を保つ変位を与える．
+末端条件が成り立つ点では，命題~\ref{rec:schur-tangent} により
+その変位は第二側の基底変更で消える．
+その同一視の下で抽象 $F_S$ は定数なので，
+上の復元により固定 $\beta$ 内での旗も定数である．
+従って誘導された商は定数であり，その零評価点 $q$ の変位は零である．
+$q$ が固定された後は，命題~\ref{sep:septic-small-flag-extension-test} の
+固定拡大の接検査により射影拡大の変位も零である．
+従って階数一の候補 locus の接空間は零である．
+有限型スキームにおいてこのような点は被約孤立点であり，有限個しかない．
+命題~\ref{sep:septic-common-kernel-reconstruction-bound} の
+高々二次元の $F_S$ の表示と合わせると，像の次元上界が従う．
+
+最後に，階数一行列の法空間は
+$\operatorname{Hom}(\ker\mu_e,\operatorname{coker}\mu_e)$ である．
+$\mu_e$ は四次元から九次元への階数一写像なので，この法空間は二十四次元である．
+固定 $q$ の接空間は十九次元で $A_q$ が単射だから，余核は五次元である．
+点の変位を射影拡大空間の接方向に任意に持ち上げ，
+法空間内の像を $\operatorname{im} A_q$ で割ると，表示した写像が定まる．
+持ち上げの差は固定点の拡大方向であるため，これは独立である．
+もし核があれば固定点の拡大方向による補正で階数一を保つ接変位となるが，
+上でそのような変位は零と示した．よって単射である．
+\end{proof}
