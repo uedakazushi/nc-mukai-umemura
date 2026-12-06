@@ -21740,7 +21740,7 @@ $\dim J'_2\ge21-(35-15)=1$ となる．
 \begin{proposition}[評価退化スキームによる小旗の復元と拡大の末端検査]
 \label{sep:septic-small-flag-extension-test}
 滑らかな七次判別曲線を持つ第二 net $\beta$ の
-$(d,d+1)$ 旗 $H=(D,L)$ を取り，$d=2$ または $3$ とする．
+$(d,d+1)$ 旗 $H=(D,L)$ を取り，$d=1,2,3$ とする．
 $H$ の評価退化スキームを $Z_H$，商を $G=\beta/H$ とする．
 核直線写像 $\gamma$ による $\gamma(Z_H)$ の線型包は $\mathbb P(D)$ である．
 特に固定 $\beta$ の中で抽象部分 net $H$ を固定した旗は一意で，
@@ -21758,7 +21758,7 @@ $\mu_a:\ker\kappa_{N,G}\to\operatorname{coker}\kappa_{N,H}$ を拡大類 $a$ の
 は単射であり，
 \[
  t+u\ge4,\qquad
- (8-t)(8-u)\ge \begin{cases}22&d=2,\\23&d=3.\end{cases}
+ (8-t)(8-u)\ge \begin{cases}19&d=1,\\22&d=2,\\23&d=3.\end{cases}
 \]
 特に $d=2$ では許される $(t,u)$ は
 \[
@@ -21776,7 +21776,8 @@ $Z_H$ の飽和イデアルは次数 $d$ の極大小行列式で生成され，
 $Z_H$ は核直線の $C_0/D$ への合成が消えるスキームである
 （命題~\ref{sep:stable-four-low-rank} の単位小行列式による消去）．
 
-もし $\gamma(Z_H)$ が $\mathbb P(D)$ の超平面 $\mathbb P(D_1)$ に入れば，
+$d=1$ のときは $Z_H$ が非空なので，線型包の主張は明らかである．
+$d\ge2$ のとき，もし $\gamma(Z_H)$ が $\mathbb P(D)$ の超平面 $\mathbb P(D_1)$ に入れば，
 $Z_H$ 上の核直線は $D_1\otimes\mathcal O_{Z_H}$ の局所直和因子となる．
 従って $H(p)|_{D_1}$ の全極大小行列式が $Z_H$ 上で零となる．
 これらは次数 $d-1$ なので恒等的に零となるが，
@@ -21795,7 +21796,7 @@ $G$ の真の始点次元 $c$ の部分 net を逆像に取れば，その終点
 $c$ 以上なので，傾きは $(6-d)/(7-d)$ より大きい．
 全始点の像はそれぞれ全終点を張る．
 従って $\operatorname{Hom}(G,H)=0$ であり，Euler 形式から
-$E=\operatorname{Ext}^1(G,H)$ の次元は $d=2,3$ に対しそれぞれ $23,24$ である．
+$E=\operatorname{Ext}^1(G,H)$ の次元は $d=1,2,3$ に対しそれぞれ $20,23,24$ である．
 拡大類 $e$ は非零である．
 
 $H,G$ を固定した拡大類 $a$ の縮約連結を
@@ -22086,8 +22087,8 @@ $15-h^0(K_C(-Z))=\deg Z-h$ である．
 
 \begin{theorem}[商を固定した変形による余核次元五の排除]
 \label{sep:septic-fixed-quotient-terminal-bound}
-定理~\ref{sep:septic-small-flag-determinant-system} の配置で
-$\rank\kappa_{N,\beta}=20$ とし，$u=\dim\operatorname{coker}\kappa_{N,G}$，
+定理~\ref{sep:septic-small-flag-determinant-system} の配置で $d=2,3$ とし，
+$\rank\kappa_{N,\beta}=20$ とする．$u=\dim\operatorname{coker}\kappa_{N,G}$，
 $h=\dim\operatorname{Hom}(H,G)$ と置く．
 固定第一 net の末端障害は
 \[
@@ -22488,4 +22489,51 @@ $J$ の係数階数を $r$ とすれば，その自己準同型は共通核を�
 商と終点では同じスカラーなので次元は $1+3(3-r)$ となる．
 軌道の接空間は $\ker\Phi$ に含まれるから，
 完全列と $\dim\ker A=1$ を合わせると判定を得る．
+\end{proof}
+
+\begin{proposition}[残余商の共通核と転置側の小旗]
+\label{sep:septic-self-extension-simple-summand}
+命題~\ref{sep:septic-self-extension-filtered-petri} の配置において，
+商 $J$ の係数階数によらず $\dim\operatorname{Hom}(H,J)=3$ である．
+第一の包含 $U\hookrightarrow N$ について $\rank\kappa_{U,J}=3$ であり，
+また $\eta$ による境界写像
+$\operatorname{Hom}(H,J)\to\operatorname{Ext}^1(H,H)$ は単射である．
+
+係数階数二の場合，$J=J_0\oplus S$ と書く．
+ここで $S$ は共通核からなる次元 $(1,0)$ の直和因子，
+$J_0$ は次元 $(2,1)$ である．
+末端条件が成り立つなら，
+全体の縮約連結を $\ker\kappa_{N,S}$ に制限した階数は一または二である．
+従って $S$ の逆像である $(5,6)$ 部分 net の縮約階数は十五または十六である．
+\end{proposition}
+\begin{proof}
+$J$ の終点は一次元なので，$H\to J$ の終点成分を
+$\ell\in L^*$ とする（ここで $L$ は $H$ の終点）．
+係数階数三なら $J$ の始点は一次式全体と同型であり，
+どの $\ell$ についても $\ell H$ を持ち上げる始点成分が一意に存在する．
+係数階数二なら，$\ell H$ の各成分が $J$ の零評価点 $q$ を通る条件は
+$\ell H(q)=0$ である．命題~\ref{sep:septic-self-extension-double-divisor} により
+$q$ は $Z_H$ の外なので，この条件を満たす $\ell$ は一次元を張る．
+始点成分の不定性は $H$ の二次元始点から $S$ への写像の二次元である．
+いずれも $\operatorname{Hom}(H,J)$ は三次元となる．
+$\ker\kappa_{U,J}=\operatorname{Hom}(H,J)$ なので，始点次元六から縮約階数三を得る．
+$\operatorname{Hom}(H,H)\to\operatorname{Hom}(H,G)$ は
+包含 $f$ により非零で，両辺が一次元なので同型である．
+従って $0\to H\to G\to J\to0$ の長完全列から境界写像は単射である．
+
+$S$ の $\beta$ への逆像を $F_S$ とする．
+$(\beta/F_S)^{\mathsf T}=J_0^{\mathsf T}$ は $\beta^{\mathsf T}$ の $(1,2)$ 旗である．
+この旗の縮約は単射である．実際 $J_0$ の独立な二つの係数方向が
+$N$ の一つの共通左核直線を殺すと，$N^{\mathsf T}$ のその直線の全矢印像が
+高々一次元となり安定性に反する．
+全縮約階数と固定第一 net の末端条件は同時転置で保たれる．
+実際，縮約行列を転置すると核と余核の双対が交換され，
+末端接写像と第二側の基底変更方向も転置で同型に移る．
+従って命題~\ref{sep:septic-small-flag-extension-test} を
+同時転置した配置に $d=1,t=0$ で適用でき，
+$8(8-u)\ge19$ から $u\le5$ となる．
+ここで $u=20-\rank\kappa_{N,F_S}$ である．
+$\kappa_{N,S}$ は零なので，
+$\rank\kappa_{N,F_S}=14+\rank(\mu|_{\ker\kappa_{N,S}})$ となる．
+従って制限階数は一以上であり，全体の連結階数二が上界を与える．
 \end{proof}
