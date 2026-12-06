@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.239 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.240 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -343,6 +343,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 共通アポーラー五次式での統一上界 | `sep:septic-hankel-rank-nine-common-quintic-exceptions` | 共通五次式があれば全評価の中央候補は同じ五次式の根。重根も含む。 |
 | 被約共通アポーラー五次式の排除 | `sep:septic-hankel-reduced-apolar-quintic-excluded` | 五評価の縮約階数下界が左右核二平面を強制し、五点の二次式一次元性から第二の正方部分表現を得て矛盾。 |
 | 重根を含む共通アポーラー五次式の排除 | `sep:septic-hankel-apolar-quintic-excluded` | 長さ5の評価スキームの閉埋込みと二次式一次元性から、整第一四次・滑らかな第二七次で共通五次式を全排除。 |
+| 中央核直線の残余と右下の対称化 | `sep:septic-hankel-rank-nine-integral-residual-symmetry` | 整第一四次の残る(9,9)では唯一の中央核直線を除いた左右の残余は同一の長さ3。右下netが対称化される。 |
+| 整第一四次の残余復元空間 | `sep:septic-hankel-rank-nine-integral-residual-linear-kernel` | 右下核が入る復元空間は4次元で、対称条件の双対核は唯一の中央核直線に対応する階数一方向。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |

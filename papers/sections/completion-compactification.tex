@@ -17232,6 +17232,100 @@ $\beta(Y)$ は固定二平面となり，第二 net の真の正方部分表現�
 これは第二判別七次の既約性に反する．
 \end{proof}
 
+\begin{proposition}[中央核直線の残余と右下の対称化]
+\label{sep:septic-hankel-rank-nine-integral-residual-symmetry}
+第一判別四次が整で，第二判別七次曲線が滑らかな非対称 $(9,9)$ の末端候補を考える．
+両側に $(2,3)$ 旗がなく，$(3,4)$ 旗は有限とする．
+このとき右下 net は対称表示を持つ．
+より詳しく，中央三平面 $W_0$ が含む第一の階数二評価の核二平面は一つだけである．
+その射影直線を $L\subset\mathbb P(W_0)$ とすると，
+左右の長さ六の階数二スキームの $L$ に関する残余は，同じ長さ三のスキームである．
+\end{proposition}
+\begin{proof}
+定理~\ref{sep:septic-hankel-apolar-quintic-excluded} により共通アポーラー五次式は存在しない．
+従って定理~\ref{sep:septic-hankel-rank-nine-integral-corank-two-finite} と
+命題~\ref{sep:septic-hankel-rank-nine-corank-two-apolar-exceptions} により，
+$W_0=\ell S_2$ はある階数二評価 $N(c)$ の核 $f_cS_1$ を含み，$\ell\mid f_c$ である．
+別の階数二評価の核も $W_0$ に入るなら，二つの二次形式の最小公倍式は次数三以下である．
+両評価汎関数はこの最小公倍式の六次への倍数を殺すので，
+両評価を結ぶ鉛筆の任意の六次汎関数もそうである．従ってその鉛筆上の全評価が特異となり，
+第一判別四次が直線を含むことになる．これは整性に反する．
+
+$N(c)|_{W_0}$ の像を $\mathbb C a$，核の射影直線を $L$ とする．
+矢印基底を $c,c_1,c_2$ に取り，$N(c)x=l(x)a$ と書く．
+$\mathbb P(W_0)$ 上の三矢印評価が階数二以下となるイデアルは
+$(l) I_Z$ である．ここで $I_Z$ は
+\[
+ 2\mathcal O(-1)\longrightarrow (R^*/\mathbb C a)\otimes\mathcal O,
+ \qquad x\longmapsto [\,N(c_1)x\quad N(c_2)x\,]\pmod{\mathbb C a}
+\]
+の極大小行列式イデアルである．この式は最初の列が $l(x)a$ であることから直接従う．
+
+$Z$ は有限である．$L$ の外で有限であることは
+定理~\ref{sep:septic-hankel-rank-nine-integral-corank-two-finite} の
+随伴行列による議論と，$W_0$ が含む階数二核の一意性から従う．
+$L$ 全体が $Z$ に入るなら，$L$ 上の射影した行列束は階数高々一である．
+階数一以下の行列だけからなる鉛筆は共通像直線または共通核直線を持つ．
+これは二つの階数一行列の像と核がともに異なれば，一般線型結合の階数が二になることから分かる．
+共通像直線を持つ場合は，$\ker N(c)$ の全矢印像が
+$\mathbb C a$ を加えても二次元以下となり，第一 net の安定性に反する．
+共通核直線を持つ場合，$c_1,c_2$ のある非零線型結合は
+$\ker N(c)$ を $\mathbb C a$ に送るので，そこで非零の共通核ベクトルが生じる．
+すると第一判別四次が直線を含む．従って $Z$ は有限で，退化公式により長さ三である．
+
+右または左の階数二スキームを $Z_*$ とする．
+これは中央三平面上の第一旗スキームに閉埋込みされるので，
+残余 $\operatorname{Res}_L Z_*$ は $Z$ に含まれる．
+一方 $Z_*\cap L$ は長さ高々三である．実際，$x\in L$ に対応する第一旗の始点は
+二つの行 $x^{\mathsf T}N(c_1),x^{\mathsf T}N(c_2)$ の共通核であり，
+この二行は全点で独立である．
+従って右または左の三次元縮約核がこの始点に支持される条件は，
+三列を持つ一次行列の階数二以下の条件である．
+この退化スキームは $Z_*\cap L$ に一致し，有限なので非零の三次小行列式を一つ取れば
+その零因子に含まれる．よって長さは高々三である．
+残余の長さは $6-\operatorname{length}(Z_*\cap L)\ge3$ であるから，
+長さ三の $Z$ との包含は等号となる．
+
+従って左右のスキームは $Z$ に属する共通第一旗を持つ．
+共通アポーラー五次式がないので，
+命題~\ref{sep:septic-hankel-rank-nine-corank-two-apolar-exceptions} により，
+その始点を殺す非零第一評価は存在しない．
+系~\ref{sep:septic-hankel-rank-nine-bottom-forced-symmetric} により
+右下 net は対称表示を持つ．
+\end{proof}
+
+\begin{corollary}[整第一四次の残余復元空間]
+\label{sep:septic-hankel-rank-nine-integral-residual-linear-kernel}
+前命題の候補では $K\subset\mathcal A_{M_\ell}$ かつ $M_\ell^{\mathsf T}\in K$ であり，
+$\mathcal A_{M_\ell}$ は四次元である．
+その対称条件の双対核は，唯一の中央核直線を与える階数二評価に対応する
+階数一の外積ベクトル行列で生成される．
+\end{corollary}
+\begin{proof}
+右下は対称化できたので，非対角類は独立である．
+命題~\ref{sep:septic-hankel-rank-nine-nonsymmetric-fixed-bottom} の証明の
+共通四次元関係空間の議論は，非対角次元の上界と対称化だけを使う．従って
+$c$ の階数二に関係なく，共通核元を $M_\ell^{\mathsf T}$ に規格化できる．
+命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の前半の
+$K\subset\mathcal A_{M_\ell}$ の証明も，整四次での交代解の消滅だけを用いるので適用できる．
+
+対称条件の双対核を外積行列で表す．中央三平面に核二平面を持つ評価から，
+$N(c)M_\ell$ は階数一であり，その核を像とする非零交代行列を取れる．
+これと $c$ の積は双対核の階数一の行列を与える．
+逆に任意の階数一の解は，この形である．中央核直線は一意で，
+三次において与えられた像二平面を持つ交代行列はスカラーを除き一意なので，
+階数一の解は一つの直線をなす．
+階数二の解は二つの第一評価の共通核を生じて第一四次に直線を与えるため存在しない
+（命題~\ref{sep:septic-hankel-rank-nine-bottom-linear-reconstruction} の証明）．
+可逆な解があれば，命題~\ref{sep:septic-hankel-rank-nine-exceptional-normal-form}
+の係数正規形への変換を同じように行える．
+その正規形から命題~\ref{sep:septic-hankel-rank-nine-exceptional-quartic-algebra}
+の四次因子表示が従うが，そこで五列が四次元を張ることには第一の安定性だけを使う．
+従って復元空間は四次元で，双対核は一次元となる．
+既に階数一の解があるため，これと独立な可逆解は存在できない．
+以上から双対核は階数一の一方向だけであり，復元空間は四次元である．
+\end{proof}
+
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
 上の整性と評価階数の仮定は，第一四次の滑らかさより真に弱い．
 例えば，三つの Hankel 係数列を
