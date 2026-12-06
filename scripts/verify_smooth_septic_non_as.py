@@ -2340,6 +2340,28 @@ def check_four_five_quadratic_terminal_petri():
     return result
 
 
+def check_hankel_terminal_overlap():
+    """Verify the generic dimension of the Hankel adjoint-pair space."""
+    moments = (
+        (-2, 0, 0, 1, 1, 2, 1),
+        (-2, -2, 1, 1, -2, 2, -1),
+        (-1, 0, 0, -2, 1, 2, -2),
+    )
+    entries = sp.symbols('adjoint:15')
+    operator = sp.Matrix(5, 3, entries)
+    products = [
+        sp.Matrix([[row[i+j] for j in range(5)] for i in range(3)])*operator
+        for row in moments
+    ]
+    ranks = []
+    for sign in (1, -1):
+        equations = [entry for matrix in products for entry in matrix-sign*matrix.T]
+        system, _ = sp.linear_eq_to_matrix(equations, entries)
+        ranks.append(rank(system))
+    assert ranks == [9, 15]
+    return ranks
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -2837,6 +2859,7 @@ def main(rational=False):
         'four_six_square_cubic_sub_terminal_petri_rank_Q': check_four_six_square_cubic_sub_terminal_petri(),
         'four_six_square_cubic_quotient_terminal_petri_ranks_Q': check_four_six_square_cubic_quotient_terminal_petri(),
         'four_five_quadratic_terminal_petri_rank_Q': check_four_five_quadratic_terminal_petri(),
+        'hankel_terminal_overlap_equation_ranks_Q': check_hankel_terminal_overlap(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),

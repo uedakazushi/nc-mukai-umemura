@@ -14552,6 +14552,64 @@ $w$ が得られる．$h=0$ のときは $a,b\in S_1g$ なので，核は $S_2g$
 命題~\ref{sep:septic-hankel-terminal-factorization} の階数公式から従う．
 \end{proof}
 
+\begin{proposition}[Hankel 二次核条件の重複を第一係数で決定]
+\label{sep:septic-hankel-terminal-overlap-apolar}
+命題~\ref{sep:septic-hankel-terminal-overlap} の仮定と記号を用いる．
+$\mathcal A_\lambda$ を，線型写像 $P,Q:S_2\to S_4$ の組で
+\[
+ \lambda_b(fP(u))=\lambda_b(Q(f)u)
+ \qquad (f,u\in S_2,\ b=0,1,2)
+\]
+を満たすものの空間とする．このとき
+\[
+ m=\dim\mathcal A_\lambda
+   =3+\dim J_2(G)=3+\dim J_2(G')\ge6 .
+\]
+従って両商の二次核はそれぞれ少なくとも三次元であり，$\rank T_2\le24$ である．
+第一の Hankel 係数の非空 Zariski 開集合で $m=6$ となる．
+この開集合上の候補に対する末端条件は，残りの $6\times6$ 双線型写像の階数が
+二十六であることと同値である．
+\end{proposition}
+\begin{proof}
+旗の source $D,D'$ を，それぞれ $g,g'$ の係数を用いて $S_2^*$ と同定する．
+このとき $\ker(B\otimes D\to L)$ と
+$\ker(B\otimes D'\to L')$ はいずれも
+命題~\ref{sep:septic-hankel-terminal-overlap} の
+$\Lambda(S_4)\subset\bigoplus_b S_2^*$ である．
+実際，$sg,tg$ の pencil から得る $\iota$ は
+$S_3\to S_4$ の $s,t$ による乗法であり，
+各矢印成分への射影は Hankel 係数により $u\mapsto\lambda_b(wu)$
+（$w\in S_4$，$u\in S_2$）となる．
+これらの像が五次元空間を張る．同じ説明が $g'$ に対しても成り立つ．
+
+$S_4\otimes D$ の元を $P:S_2\to S_4$ とみなすと，
+それが $J_4$ に属する条件は，任意の $f\in S_2$ について
+$(\lambda_b(fP(-)))_b$ が $\Lambda(S_4)$ に入ることである．
+これは表示した $Q$ が存在することと同値で，$\Lambda$ は単射なので $Q$ は一意である．
+$P,Q$ を交換して $f,u$ を入れ替えると，同じ条件が転置旗側で得られる．
+従って $\mathcal A_\lambda$ は
+$J_4\cap(S_4\otimes D)$ と $J'_4\cap(S_4\otimes D')$ の双方に同型である．
+
+二つの行空間の交わりは命題~\ref{sep:septic-hankel-terminal-overlap} により両支持上にある．
+その支持上で，一方の係数は $\lambda_b(fP(u))$，他方は $\lambda_b(Q(f)u)$ と書けるので，
+一致条件がちょうど $\mathcal A_\lambda$ を定義する．
+各成分の行空間への写像は単射であるため $m=\dim\mathcal A_\lambda$ となり，
+商の二次核との等式は前命題の短完全列から従う．
+
+$P=Q$ と置くと，各 $b$ で三次正方行列 $\lambda_b(fP(u))$ が対称であればよい．
+未知数は十五，独立な条件は高々九なので $m\ge6$ である．
+一方で $P,Q$ の交換は対合であり，解空間は $P=Q$ と $P=-Q$ の部分に分かれる．
+例えば $\lambda_0,\lambda_1,\lambda_2$ の係数を $s^{6-j}t^j$ の順で
+\[
+ (-2,0,0,1,1,2,1),\quad
+ (-2,-2,1,1,-2,2,-1),\quad
+ (-1,0,0,-2,1,2,-2)
+\]
+と取ると，対称条件の階数は九，反対称条件の階数は十五である
+（再現スクリプト参照）．従って一般の係数で $m=6$ となる．
+このとき $\rank T_2=24$ なので，前命題の階数公式から最後の主張が従う．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
