@@ -23172,3 +23172,63 @@ B\otimes U_{\rm source}^*$ とし，その余核を $H$ の終点と取ると，
 各旗 $U$ に対する末端候補は有限個である．旗の候補 locus は局所次元一なので，
 像の次元上界は一となる．
 \end{proof}
+
+\begin{proposition}[固定第二 net の旗の二次持ち上げと三次障害]
+\label{sep:septic-common-kernel-flag-jet}
+命題~\ref{sep:septic-self-extension-simple-contact} の階数一分岐を考える．
+固定 $\beta$ における $H$ の旗スキームの接空間は
+$\operatorname{Hom}(H,G)=\mathbb C f$ である．
+その非零方向は $\mathbb C[t]/(t^3)$ 上の旗に持ち上がる．
+分裂を選んで $\xi=a^*\eta_S$ の代表を $w a$ とし，
+共通核 $S$ に対応する上側の追加列を $v$ とする．
+$v$ の拡大類を $\eta_v\in\operatorname{Ext}^1(S,H)$ とすると，
+この非零方向が $\mathbb C[t]/(t^4)$ 上の旗に持ち上がるための必要十分条件は
+\[
+ a^*\eta_v\in
+ \operatorname{im}\bigl(\operatorname{Hom}(H,J)
+                  \xrightarrow{\ \partial_\eta\ }\operatorname{Ext}^1(H,H)\bigr)
+\]
+である．右辺は三次元である．この条件が成り立たない場合，旗スキームの
+$H$ における完備局所環は $\mathbb C[[t]]/(t^3)$ である．
+\end{proposition}
+\begin{proof}
+固定 $\beta$ を $\begin{psmallmatrix}H&E\\0&G\end{psmallmatrix}$ と表示する．
+両頂点の graph を与える写像を $h_D(t),h_L(t)$ とすると，
+旗であるための各矢印の条件は
+\[
+ G_bh_D-h_L H_b=h_L E_b h_D
+\]
+である．従って一次の条件は $\operatorname{Hom}(H,G)$ であり，
+その任意の非零方向はパラメーターを変えて $f$ とできる．
+
+$a:D\to S_{\rm source}$ を $\xi=a^*\eta_S$ の引き戻し写像とする．
+この等式により $E_b f_D=w_b a$ となるように分裂を選べる．
+実際，二つの代表の差は $H$ の自己拡大の coboundary であり，
+その頂点の写像を $f$ の包含に沿って $G$ 全体へ線型に延長すればよい．
+$S$ の始点生成元を $J$ の分裂で $G$ に持ち上げた写像を $s$ とすると，
+$G_bs=f_L w_b$ であり，$v_b=E_b s$ である．
+ここで $w_b$ は $G$ の $S$ 列の上側成分である．
+従って
+\[
+ h_D=t f_D+t^2s a,\qquad h_L=t f_L
+\]
+は $t^3$ を法として旗の条件を満たす．
+
+この二次の持ち上げに三次係数を加える条件は，
+三次項 $b\mapsto f_L v_b a$ が
+$\operatorname{Hom}(H,G)$ を計算する矢印複体の coboundary であることである．
+その類は $f_*(a^*\eta_v)\in\operatorname{Ext}^1(H,G)$ である．
+別の二次の持ち上げとの差は $\operatorname{Hom}(H,G)=\mathbb C f$ に属し，
+三次の右辺に加わるのは $f_L E_b f_D$ の定数倍である．
+この項はすでに二次の持ち上げで coboundary と示したため，
+三次障害の消滅は二次の選択に依存しない．
+最後に $0\to H\xrightarrow f G\to J\to0$ に
+$\operatorname{Hom}(H,-)$ を適用すると，
+$f_*:\operatorname{Ext}^1(H,H)\to\operatorname{Ext}^1(H,G)$ の核は
+$\partial_\eta$ の像に一致する．
+境界の単射性と次元三は命題~\ref{sep:septic-self-extension-simple-summand}
+で証明した通りである．
+完備局所環の埋め込み次元は一なので $\mathbb C[[t]]$ の商である．
+非零接方向が $t^3$ を法として持ち上がり，$t^4$ を法として持ち上がらないなら，
+その定義イデアルは $(t^3)$ に等しい．
+\end{proof}
