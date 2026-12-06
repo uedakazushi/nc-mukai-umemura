@@ -23886,3 +23886,63 @@ $\dim L=2$ で全ての評価の階数は二以上だから $L=\ker N(p)$ とな
 階数二評価点は存在しないこと
 （命題~\ref{sep:septic-five-linear-columns} の証明）から最後の主張が従う．
 \end{proof}
+
+\begin{proposition}[転置小旗による四列型の排除]
+\label{sep:septic-four-linear-columns-transpose}
+命題~\ref{sep:septic-four-linear-columns} の配置で，末端条件は
+各座標列について $\rank N(\alpha_i)\le r+1$ を要する．
+また余階数二の座標列は高々一本である．
+従って $(0,4)$ の四列型は全て排除され，
+$(1,3)$ 型では余階数列 $(2,1,1,1)$ と $(1,1,1,1)$ のみが残る．
+\end{proposition}
+\begin{proof}
+商の第 $i$ 行は，二列に独立な一次式 $\alpha_i,\ell_i$ を持ち，
+他の列で消える．これは第二 net の $(2,1)$ 商 $J_i$ を定める．
+その核 $F_i$ は，元の旗 $H$ と，残余列も第 $i$ 列も除いた
+三つの $(1,1)$ 部分の直和 $D_i$ との拡大である．
+従って $F_i$ の次元型は $(5,6)$ である．
+
+$D_i\subset G$ からの引き戻しにより，$F_i$ の連結は
+$G$ と $H$ の連結を $\ker\kappa_{N,D_i}$ に制限したものである．
+実際，この核は $\ker\kappa_{N,G}$ に入り，上右の拡大ブロックも制限で得られる．
+両方の型で元の連結は零であるから，$F_i$ の連結も零であり，
+\[
+ \rank\kappa_{N,F_i}
+   =8-t+\sum_{j\ne i}\rank N(\alpha_j)
+   =16+r-\rank N(\alpha_i).
+\]
+最後の等式は $r=8-t-\sum_j(4-\rank N(\alpha_j))$ による．
+
+同時転置は全縮約階数と固定第一 net の末端条件を保つ
+（命題~\ref{sep:septic-self-extension-simple-summand} の証明）．
+$J_i^{\mathsf T}$ は $(1,2)$ 旗であり，
+その縮約は $[N(\alpha_i)\ N(\ell_i)]$ の転置である．
+二評価の像の和が第一終点全体となるので階数は四であり，$t'=0$ である．
+転置側の商 $F_i^{\mathsf T}$ の縮約終点は二十次元であるから
+\[
+ u'=4+\rank N(\alpha_i)-r.
+\]
+命題~\ref{sep:septic-small-flag-extension-test} の $d=1$ の不等式
+$8(8-u')\ge19$ により $u'\le5$ となる．
+従って $\rank N(\alpha_i)\le r+1$ である．
+命題~\ref{sep:septic-four-linear-columns} で余階数零を含む二組はいずれも
+$r=2$ なので，この上界に反する．
+
+最後に余階数二の二列 $i,j$ があるとする．
+対応する二行への商 $J_{ij}$ は始点が第 $i,j$ 列と残余列，
+終点が第 $i,j$ 行であり，その転置は $(2,3)$ 旗となる．
+$\kappa_{N,J_{ij}}$ の像を二つの座標評価像で割ると，
+残余列からの誘導写像は
+\[
+ b\longmapsto\bigl([N(\ell_i)b],[N(\ell_j)b]\bigr)
+       \quad\text{in } (A/A_i)\oplus(A/A_j)
+\]
+である（$A$ は第一終点）．
+両成分の核はともに残余列の射影 $L$ である．
+実際，各成分は余階数二の余核に全射で，二次元の $L$ を殺す．
+従って商の縮約階数は $2+2+(4-\dim L)=6$ である．
+転置旗では始点の縮約次元が八なので $t'=2$ となるが，
+命題~\ref{sep:septic-fixed-quotient-terminal-bound} の
+$(2,3)$ 旗の必要型は $t'\le1$ を要する．
+これで余階数二を二つ以上持つ組も排除される．
+\end{proof}
