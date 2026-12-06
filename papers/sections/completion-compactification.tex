@@ -14954,6 +14954,42 @@ $q\ne0$ なので，$E_{11}$ に対する左基底変更 $\dot E_{11,b}=X E_{11,
 従って固定旗の変位写像の階数は高々十八であり，必要な二十四に達しない．
 \end{proof}
 
+\begin{proposition}[中央成分の末端検査と縮約階数七の排除]
+\label{sep:septic-hankel-central-entry}
+命題~\ref{sep:septic-hankel-one-line-reduction} の記号を用い，
+$W=W_0\oplus W_1$ と書く．ここで $W_0$ は中央の四座標の中にあり，
+$W_1$ は最後の十二座標である．$M$ の右核と左核を $W_0$ に射影した像を
+$P_R,P_L$ とする．末端条件が成り立つなら，
+\[
+ \mathbb C^3\longrightarrow\operatorname{Bil}(P_L,P_R),\qquad
+ (c_b)_b\longmapsto \left.\sum_b c_b N_b\right|_{P_L\times P_R}
+\]
+は単射である．特に $a=7$ は排除される．$a=8$ の場合は
+$P_L=P_R=W_0$ であり，$\rank\kappa_{N,E_{11}}=8$，
+かつ $N_b|_{W_0\times W_0}$ は $\operatorname{Sym}^2W_0^*$ の基底となる．
+\end{proposition}
+\begin{proof}
+$E_{00,b}$ だけを $c_b$ だけ変位させ，対応する一次形式を $\ell$ とする．
+命題~\ref{sep:septic-hankel-two-cubics} の判別式公式から，
+判別式の一次変位は $pq\ell$ である．
+一方，基底変更による判別式の一次変位は $\det\beta$ のスカラー倍である．
+$p,q$ は非零であり，既約七次式 $\det\beta$ が $pq\ell$ を割るのは $\ell=0$
+の場合だけなので，この三次元の中央変位空間と軌道接空間の交わりは零である．
+末端条件の下では縮約階数層の接空間が軌道接空間に一致するから，
+中央変位は固定旗の変位写像において単射でなければならない．
+その写像は中央への射影を通って上記の双線型写像に一致する．
+
+$B_0$ の像は中央四座標に含まれ，その階数は $10-a$ なので
+$\dim W_0=a-6$ である．$a=7$ なら双線型写像の標的次元は高々一であり矛盾する．
+$a=8$ なら $\dim W_0=2$ で，単射性から $P_L=P_R=W_0$ である．
+この場合，第一の三つの対称形式の制限は三次元の対称形式空間の基底となる．
+
+$P_R=W_0$ は，$M$ の任意の中央列が最後の十二列の張る空間に入ることを意味する．
+同様に $P_L=W_0$ なら，任意の中央行が最後の十二行の張る空間に入る．
+従って $M$ の階数は最後の十二行十二列の小行列の階数と一致する．
+この小行列は $\kappa_{N,E_{11}}$ であるから，その階数は八である．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
