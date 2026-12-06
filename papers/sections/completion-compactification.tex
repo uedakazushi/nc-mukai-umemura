@@ -14431,6 +14431,60 @@ $7-t^2-6t^3-6t^5-t^6+7t^8$
 残りの自由項の次数と多重度が従う．
 \end{proof}
 
+\begin{proposition}[Hankel 二次核による末端接写像の分解]
+\label{sep:septic-hankel-terminal-factorization}
+命題~\ref{sep:septic-hankel-kernel-resolution} の仮定を課し，
+$J_2=\mathbb C g$，$J'_2=\mathbb C g'$ と書く．
+第一 Hankel net を固定し，第二矢印の全変位空間を $V_\beta$ とする．
+変位 $\dot\beta$ が定める次数の和が六の双線型対の変位を $\dot b$ と書く．
+二次核の条件を検査する線型写像を
+\[
+ T_2:V_\beta\longrightarrow (J'_4)^*\oplus(J_4)^*,\qquad
+ \dot\beta\longmapsto
+ \left(\dot b(g,-)|_{J'_4},\ \dot b(-,g')|_{J_4}\right)
+\]
+とする．$\ker T_2$ 上では末端 Petri 写像は
+\[
+ T_3^{\mathrm{red}}:\ker T_2
+ \longrightarrow
+ \operatorname{Bil}(J_3/S_1g,J'_3/S_1g'),\qquad
+ \dot\beta\longmapsto \dot b
+\]
+によって検査できる．
+$r=\rank T_2$ とすると，末端 Petri 階数は
+$r+\rank T_3^{\mathrm{red}}$ である．
+特に $r\le27$ であり，末端条件が成り立つには $14\le r\le27$ が必要である．
+\end{proposition}
+\begin{proof}
+縮約の核と双対余核は $J_3,J'_3$ であり，
+末端 Petri 写像は $\dot b$ のこれらへの制限 $T_3$ である．
+命題~\ref{sep:septic-hankel-kernel-resolution} を両側に適用すると
+$J_4=sJ_3+tJ_3$ および $J'_4=sJ'_3+tJ'_3$ である．
+$\dot b$ は積で定まるので，例えば $h'\in J'_3$ について
+$\dot b(g,sh')=\dot b(sg,h')$ である．
+従って $T_2$ は $T_3$ のうち
+$S_1g\otimes J'_3$ と $J_3\otimes S_1g'$ 上の値を集めたものであり，
+これらの値が零であることと $T_2=0$ は同値である．
+このため $\ker T_2$ 上では両商を取った双線型対だけが残り，
+階数の加法性から主張の階数公式を得る．
+両商はそれぞれ六次元である．
+
+$r$ の上界のため，次数六の任意のモーメント変位を
+$S_6\otimes C_0\otimes F_0^*$ 上の汎関数とみなす．
+$T_2$ はこれを $gJ'_4$ と $J_4g'$ に制限したものである．
+これらはともに十五次元で，共通部分は $S_2 gg'$ である．
+一方の包含は $J_4,J'_4$ がそれぞれ $S_2g,S_2g'$ を含むためである．
+逆に $g\otimes h'=h\otimes g'$ なら，有理関数体上で
+$h=qg$，$h'=qg'$ となる．
+$g,g'$ の係数はそれぞれ三次元を張るので，その成分には共通因子がない．
+従って $q$ は多項式で，次数の差から二次形式となる．
+これで共通部分が三次元であり，$r\le15+15-3=27$ が従う．
+
+$T_3^{\mathrm{red}}$ の階数は高々三十六である．
+固定第一関係での末端条件は，三矢印の全変位からの Petri 階数五十を強制する
+（\eqref{rec:terminal-gate}）．従って $r\ge50-36=14$ である．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

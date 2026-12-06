@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.160 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.161 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -261,6 +261,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 小旗の双対制約と Hankel 表示 | `sep:septic-dual-small-flags-hankel` | 第二とその転置に (2,3) 旗がないなら、各 (3,4) 旗と商の縮約階数はともに10。支持上の核の二次元束から第一矢印は同時に Hankel。 |
 | Hankel 表示から二次形式で旗を復元 | `sep:septic-hankel-quadratic-kernel` | 二次核 J₂ は1–4次元、sJ₂ と tJ₂ は直和。射影二次核から(3,4)旗を点・接空間で単射に復元、有限旗なら J₂ は一次元。 |
 | 有限旗の Hankel 核の双対性と最小自由分解 | `sep:septic-hankel-kernel-resolution` | 同じ Hankel 座標で双対側にも一次元の二次核。両有限旗なら商加群の Hilbert 関数は (7,14,20,20,20,14,7)、socle は次数6のみで最小分解を決定。 |
+| Hankel 二次核による末端接写像の分解 | `sep:septic-hankel-terminal-factorization` | 二次核の二条件を課した後の末端写像は6×6の双線型対。二次核条件の階数は最大27、末端階数50には14以上が必要。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
