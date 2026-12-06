@@ -2756,6 +2756,9 @@ def check_rank_nine_common_point_gluing():
         linear_test = quartic.subs(t, 0)*(a0*a2-a1*a1)+a2/h.subs(t, 0)
         assert quartic.subs(t, 0)*(b0*b2-b1*b1) == linear_test
         assert (linear_test == 0) == (quartic == g)
+        if quartic == g:
+            assert b1 or b2
+            assert b0 == 0 or g.subs(t, b1/b0) != 0
 
     coordinates = sp.symbols('x y z')
     determinant = sum((x*n for x, n in zip(coordinates, first)), sp.zeros(4)).det()

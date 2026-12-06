@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.216 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.217 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -317,6 +317,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 分岐正規形での四次元旗と対称準同型 | `sep:septic-hankel-ramified-pairing-normal-form` | 分岐条件の下で四次元旗の九列を表示し、対称準同型の復元を行列式が混合係数の積となる三変数系に還元。 |
 | 分岐正規形での点評価と補正の留数表示 | `sep:septic-hankel-ramified-correction-residue` | 混合係数の積が非零なら点評価は階数三。交叉四次式上の補正値は四根での一つの留数和。 |
 | 分岐正規形での補正消滅と非退化分岐の排除 | `sep:septic-hankel-ramified-correction-vanishes`, `sep:septic-hankel-ramification-open-exclusion` | 一般係数の多項式恒等式で留数分子が交叉四次式で割れる。非退化な分岐範囲の対称(9,9)末端候補を排除。 |
+| 四単点を持ち両接線が基点を避ける対称階数九配置の排除 | `sep:septic-hankel-reduced-four-point-exclusion` | 補正と分岐の一次式の比例を係数空間に延長。分岐方向が基点の場合も同時階数低下で排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
