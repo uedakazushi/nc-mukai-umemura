@@ -21892,3 +21892,80 @@ $a_i\ge1$，$\sum a_i=14$ となる．
 一方，一次捻りの大域切断上の写像は $\kappa_{N,\beta}$ であり，
 核次元は八でなければならない．この矛盾で $t=2$ を排除する．
 \end{proof}
+
+\begin{proposition}[一次元の旗上縮約核と第一拡大の連結条件]
+\label{sep:septic-two-three-single-kernel}
+定理~\ref{sep:septic-two-three-double-kernel-excluded} の配置で $t=1$ とする．
+$W=\ker(B\otimes D\to L)$ とし，$U:D^*\to W^*$ を同定した第一の部分 net とする．
+商 $P=N/U$ は次元 $(2,1)$ で，その独立な二つの係数方向が張る直線を
+$\ell\subset\mathbb P(B)$ とする．
+$h=\dim\operatorname{Hom}(H,G)$，$\varepsilon=3-\rank\kappa_{P,H}$ と置くと
+\[
+ \varepsilon\in\{0,1\},\qquad
+ h\ge1+\varepsilon,\qquad
+ 0\le 2+h-u\le\varepsilon .
+\]
+さらに $\varepsilon=1$ は $Z_H\cap\ell$ の長さが二であることと同値である．
+従って $h=0$ の場合は排除され，$h=1$ の末端候補は
+$(t,u)=(1,3)$ かつ $\varepsilon=0$ に限られる．
+
+$\alpha\in\operatorname{Ext}^1(P,U)$ を第一の拡大類とする．
+この十一次元空間からの線型写像
+\[
+ \operatorname{Ext}^1(P,U)\longrightarrow
+ \operatorname{Hom}(\ker\kappa_{P,\beta},\operatorname{coker}\kappa_{U,\beta}),
+ \qquad a\longmapsto\delta_{\beta,a}
+\]
+の核は $\alpha$ を含む．始点条件も成り立つなら，核はちょうど $\mathbb C\alpha$ である．
+\end{proposition}
+\begin{proof}
+核テンソルは $U$ の包含を与える．$H$ の安定性から $U$ も安定である．
+実際，$D^*$ の直線の全矢印像の次元は
+$W\to B\otimes(D/D_1)$ の階数に等しい．ただし $D_1$ はその直線の消去空間である．
+$\dim(W\cap(B\otimes D_1))\le1$ なので，この階数は二以上である．
+全始点の像は全終点を張る．$P$ の係数方向が従属なら $N$ の転置に
+$(1,1)$ 以下の部分 net が生じるので，独立であり $P$ は安定である．
+安定性により $\operatorname{Hom}(P,U)=0$ で，Euler 形式は $-11$ となる．
+拡大は非分裂である．
+
+$J=H,\beta,G$ に対して第一の拡大の縮約連結を
+$\delta_J:\ker\kappa_{P,J}\to\operatorname{coker}\kappa_{U,J}$ と書く．
+$\ker\kappa_{U,J}=\operatorname{Hom}(H,J)$ は
+$W$ が $H$ の関係空間であることによる．
+$\dim\operatorname{Hom}(H,\beta)=1$ は
+定理~\ref{sep:septic-two-three-double-kernel-excluded} の証明と同じである．
+従って $\rank\kappa_{U,\beta}=13$ である．
+$\ell$ は七次判別に含まれないので，$\ell$ 上のある評価で $\beta$ は可逆，
+その商 $G$ は全射である．従って $\kappa_{P,\beta}$ と $\kappa_{P,G}$ は
+それぞれ階数七と四を持つ．全縮約階数二十から $\delta_\beta=0$ が従う．
+
+$\kappa_{P,H}$ の余核が二次元以上なら，$\ell$ 上で $H$ の像が
+固定した一次元空間に入るため，$Z_H$ が直線を含む．従って $\varepsilon\le1$ である．
+$\varepsilon=1$ なら $\ell$ 上で $H$ の像は固定二平面に入り，
+階数低下はその二次正方行列式で切り出した長さ二のスキームである．
+逆に $Z_H\cap\ell$ の長さが二なら，$\ell$ に制限した三つの極大小行列式は
+同じ二次式の定数倍である．従って一般点での像を消す左核直線は一定であり，
+$\ell$ の全評価の共通左核を与える．
+
+$0\to H\to\beta\to G\to0$ を $\kappa_U$ に適用した長完全列により，
+$\operatorname{coker}\kappa_{U,H}\to\operatorname{coker}\kappa_{U,\beta}$
+の核次元は $h$ である．連結写像の自然性と $\delta_\beta=0$ により，
+$\operatorname{im}\delta_H$ はこの核に入る．一方で
+$\rank\kappa_{N,H}=7$，$\rank\kappa_{U,H}=3$ なので
+$\rank\delta_H=7-3-(3-\varepsilon)=1+\varepsilon$ となる．
+同じ短完全列を $\kappa_P$ に適用すると，
+$\ker\kappa_{P,\beta}\to\ker\kappa_{P,G}$ の余核は
+$\operatorname{coker}\kappa_{P,H}$ に同型である．
+従って $\delta_G$ は高々階数 $\varepsilon$ であり，
+$16-u=(10-h)+4+\rank\delta_G$ から $\rank\delta_G=2+h-u$ を得る．
+
+最後に，$H$ と $\beta$ を固定すると
+$\operatorname{Hom}(U,N)\simeq\ker\kappa_{N,H}$ も一次元である．
+第一拡大の変位 $a$ が $\delta_{\beta,a}=0$ を満たせば縮約階数二十を保つ．
+始点条件によりこれは第一 net の基底変更の接方向である
+（命題~\ref{rec:initial-schur-tangent}）．
+その同一視で $U$ の包含は定数空間 $\operatorname{Hom}(U,N)$ の
+双対数への基底変換に属するので，像旗は動かない．
+従って基底変更は部分と商を保ち，両者の自己準同型はそれぞれスカラーである．
+分裂変更を割ると拡大変位は $\mathbb C\alpha$ に入る．
+\end{proof}
