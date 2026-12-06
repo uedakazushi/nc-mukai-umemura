@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.248 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.249 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -355,6 +355,8 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 階数十の中央補正と三つのHankel空間 | `sep:septic-hankel-ten-three-hankel-corrections` | 第二の対称性なしに右下補正は上側・左右下側の全Hankel空間に属す。交わりは4次元以上。 |
 | 同じ下側Hankel空間での対称化 | `sep:septic-hankel-ten-same-bottom-hankel-symmetry` | 左右の評価三次曲線が一致すれば抽象旗も一致し、第二net全体を対称化。 |
 | 共通滑らかな二次曲面上の評価三次曲線 | `sep:septic-hankel-ten-common-quadric-rulings` | 異なるruling型は長さ5の共通アポーラー因子を生じ排除。三曲線が載る場合は同じruling型の一つの鉛筆。 |
+| 共通特異二次曲面の排除 | `sep:septic-hankel-ten-common-quadric-cone-excluded` | 円錐面解消上の交叉長4に頂点の寄与1を加えると共通アポーラー五次式が生じる。 |
+| 二評価曲線の交叉長の二分 | `sep:septic-hankel-ten-evaluation-curve-intersection-dichotomy` | 共通二次式がなければ交叉長≤1。あれば一意な滑らかな二次曲面上で同ruling型、交叉長4。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
