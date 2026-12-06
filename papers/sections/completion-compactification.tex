@@ -25169,3 +25169,75 @@ $\rank\kappa_{N,F_p}\ge15$ を要する．
 $\rank\kappa_{N,F_p}\le16$ である．これで階数の範囲が従う．
 この階数は $F_p$ とその商の縮約から決まるので，分裂の選択によらない．
 \end{proof}
+
+\begin{proposition}[七次曲線全体での転置小旗の縮約核束]
+\label{sep:septic-opposite-kernel-bundle}
+滑らかな七次判別曲線 $C\subset\mathbb P(V)$ を持つ第二 net $\beta$ と，
+安定第一 net $N:V^*\to\operatorname{Hom}(R,A)$ を取る．
+$\rank\kappa_{N,\beta}=20$ とし，$K_\beta=\ker\kappa_{N,\beta}$ とする．
+$\beta$ の評価余核直線束を $M$ とする．
+$\mathbb P(V)$ 上で
+\[
+ \mathcal M_N=\ker\bigl(R\otimes\Omega^1_{\mathbb P(V)}(1)
+                         \xrightarrow{N}A\otimes\mathcal O\bigr)
+\]
+と置くと，これは階数四のベクトル束であり，
+$C$ 上に自然な写像
+\[
+              \Phi:K_\beta\otimes\mathcal O_C
+                  \longrightarrow M\otimes\mathcal M_N|_C
+\]
+がある．値域の階数は四，次数は五十六である．
+末端条件は $C$ の全点で $\rank\Phi(p)\ge3$ を要求する．
+命題~\ref{sep:septic-opposite-row-splitting} の開集合上では，
+この階数は同命題の分裂差の階数と一致する．
+
+$\Phi$ が一般に階数四で末端条件が成り立つなら，
+その余核は階数三となる点に支持された局所巡回な捩れ層であり，
+その長さは零以上五十六以下である．
+\end{proposition}
+\begin{proof}
+$\Lambda=M^*\subset C_{\beta,\rm target}^*\otimes\mathcal O_C$
+を評価左核直線とする．
+$p\in C$ において $\Lambda_p$ の非零元 $\lambda$ から得られる
+矢印行 $v\mapsto\lambda\beta(v)$ は係数 $p$ で零である．
+この行の係数写像は階数二である．もし階数一以下なら，
+少なくとも一つの係数直線に沿って行全体が零になり，
+七次判別に直線成分が生じるからである．
+従って全曲線上で矢印行の像は階数二の部分束
+\[
+ \mathcal S\simeq\Lambda\otimes
+      \bigl((V\otimes\mathcal O_C)/\mathcal O_C(-1)\bigr)
+    \subset C_{\beta,\rm source}^*\otimes\mathcal O_C
+\]
+となる．双対により各点の $(2,1)$ 商は始点 $\mathcal S_p^*$，
+終点 $\Lambda_p^*$ であり，その核を $F_p$ とする．
+
+Euler 列より $\mathcal S^*=M\otimes\Omega^1(1)|_C$ である．
+その商の縮約は $M$ で捻った $N$ の制限である．
+各点で $\Omega^1(1)$ の係数二平面から独立な二評価を取れば，
+それらの像の和は第一終点全体である．
+従って制限縮約は全射であり，核は $M\otimes\mathcal M_N|_C$ である．
+$K_\beta$ をこの商縮約核へ射影したものが $\Phi$ である．
+Euler 列と上の全射から $c_1(\mathcal M_N)=-4h$ を得る．
+評価余核の平面上での解消から $\chi(M(n))=7(n+1)$，
+七次曲線の種数は十五なので $\deg M=21$ である．
+よって値域の次数は $4\cdot21-4\cdot7=56$ となる．
+
+$\ker\Phi(p)=\ker\kappa_{N,F_p}$ であり，
+$\rank\kappa_{N,F_p}=12+\rank\Phi(p)$ である．
+転置 $(1,2)$ 旗の縮約は単射なので，
+命題~\ref{sep:septic-small-flag-extension-test} の末端不等式は
+$\rank\kappa_{N,F_p}\ge15$ を要する．
+これで退化点を含む全点での階数下界が従う．
+分裂差表示との一致は，同じ $\ker\kappa_{N,F_p}$ を
+命題~\ref{sep:septic-opposite-row-splitting} で計算したことによる．
+
+一般階数四なら余核は捩れ層であり，
+階数が落ちる点の階数は末端条件により三である．
+曲線の局所環上の Smith 標準形では三つの単位があるため，
+余核は局所巡回である．
+像は $K_\beta\otimes\mathcal O_C$ の商として大域生成された
+階数四のベクトル束なので，行列式の次数は非負である．
+余核の長さは値域の次数と像の次数の差であり，五十六以下となる．
+\end{proof}
