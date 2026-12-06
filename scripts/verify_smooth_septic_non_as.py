@@ -2641,7 +2641,7 @@ def check_rank_nine_common_point_gluing():
     assert common.degree() == 1 and common.eval(0) == 0
     assert any(curve_equations(change.T*sp.Matrix([0, 0, 0, 1])))
 
-    def correction(rows):
+    def correction(rows, coordinate_basis):
         relations = sp.Matrix([[m[i+j] for j in range(5)] for m in rows for i in range(3)])
         quotient = sp.Matrix.vstack(*(v.T for v in relations.T.nullspace()))
         assert quotient.shape == (4, 9)
@@ -2649,7 +2649,8 @@ def check_rank_nine_common_point_gluing():
         catalecticants = [sp.Matrix([[m[i+j] for j in range(3)] for i in range(5)]) for m in rows]
         degree_two = sum((sp.kronecker_product(a, h.T) for a, h in zip(catalecticants, flag)),
                          sp.zeros(15, 12))
-        evaluated = sp.Matrix.vstack(*(v[:4, :].T for v in degree_two.nullspace()))
+        degree_two_kernel = degree_two.nullspace()
+        evaluated = sp.Matrix.vstack(*(v[:4, :].T for v in degree_two_kernel))
         assert evaluated.shape == (3, 4) and rank(evaluated) == 3
         line, = evaluated.nullspace()
 
@@ -2671,10 +2672,27 @@ def check_rank_nine_common_point_gluing():
         assert len(pivots) == 9 and rank(diagonal.col_join(border)) == 10
         assert border[1:, :]*sp.Matrix.hstack(*diagonal.nullspace()) == sp.zeros(3, 3)
         reduced_border = border[1:, pivots]
-        return reduced_border*diagonal.extract(pivots, pivots).inv()*reduced_border.T
+        inverse_correction = reduced_border*diagonal.extract(pivots, pivots).inv()*reduced_border.T
 
-    left = correction(moments)
-    right = correction(other_moments)
+        coordinate_change = pairing.col_join(row).inv()
+        lifts = [sp.Matrix(3, 4, list(v))*coordinate_change for v in degree_two_kernel]
+        central = sp.Matrix.hstack(*(v[:, 3] for v in lifts))
+        assert central[0, :] == sp.zeros(1, 3)
+        selected = list(central.rref()[1])
+        lift_basis = sp.Matrix.hstack(*(lifts[j][:, :3].reshape(9, 1) for j in selected))
+        lifted = lift_basis*central[1:, selected].inv()
+        v0, v1 = lifted[:, 0], lifted[:, 1]
+        zero = sp.zeros(3, 1)
+        cubic = v0.col_join(zero).row_join(zero.col_join(v0)).row_join(zero.col_join(v1))
+        first_side = sp.kronecker_product(coordinate_basis, sp.eye(3))
+        central_side = coordinate_basis[1:, 1:]
+        assert -central_side.T*border[1:, :]*first_side*cubic == (
+            central_side.T*inverse_correction*central_side
+        )
+        return inverse_correction
+
+    left = correction(moments, sp.eye(4))
+    right = correction(other_moments, change)
     central_change = change[1:, 1:]
     left_in_other = central_change.T*left*central_change
     assert left_in_other[0, 2] != left_in_other[1, 1]

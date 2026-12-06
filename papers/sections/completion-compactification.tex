@@ -16306,6 +16306,33 @@ $T^{\mathsf T}e_0=e_0$ なので両表示で Hankel である．
 末端条件は成立しない．
 \end{proof}
 
+\begin{proposition}[階数九の中央補正の次数二持ち上げ公式]
+\label{sep:septic-hankel-rank-nine-lift-formula}
+命題~\ref{sep:septic-hankel-rank-nine-osculating} の階数九の配置とし，
+$H=\binom K r$，$B_*=\kappa_{N,r}$ と置く．
+二変数を取り直して中央三平面を $tS_2$ とする．
+転置旗の次数二核から，中央成分 $st,t^2$ の持ち上げ
+$(v_0,st),(v_1,t^2)$ を取る．
+このとき中央補正は，$tS_2$ の基底 $s^2t,st^2,t^3$ に関して
+\[
+ S=-\left.B_*\begin{bmatrix}s v_0&t v_0&t v_1\end{bmatrix}\right|_{tS_2}
+\]
+である．特に九次主小行列を反転することなく，転置次数二核で補正を計算できる．
+\end{proposition}
+\begin{proof}
+次数二核の中央射影は $tS_1$ なので，表示した二つの持ち上げを取れる．
+次数三へ移して $A=\kappa_{N,K}$ とすると，
+\[
+ A(sv_0)=-B_*^{\mathsf T}(s^2t),\qquad
+ A(tv_0)=-B_*^{\mathsf T}(st^2),\qquad
+ A(tv_1)=-B_*^{\mathsf T}(t^3).
+\]
+従って右辺は $-A^{-}$ をこれらに作用させた解を与える．
+$A^{-}$ の選択や持ち上げの違いは $\ker A$ に入るが，
+$B_*$ の中央三平面への制限はこの核を殺す．
+従って表示式は一意に定まり，Schur 補正と一致する．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
