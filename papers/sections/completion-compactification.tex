@@ -17045,6 +17045,63 @@ $\xi(x)=0$ がスキーム上で成立する．この段階では第一の余核
 階数二評価点は特異点であり，整平面四次の算術種数は三なので $r\le3$ である．
 \end{proof}
 
+\begin{proposition}[階数二評価からの例外点の二変数形式による記述]
+\label{sep:septic-hankel-rank-nine-corank-two-apolar-exceptions}
+定理~\ref{sep:septic-hankel-rank-nine-integral-corank-two-finite} の仮定を課し，
+上側の Hankel 表示 $R=S_3$ を固定する．階数二評価 $N(c)$ の核は
+一意な二次形式の直線 $\mathbb C f_c\subset S_2$ による $f_c S_1$ である．
+$\lambda_b\in S_6^*$ を第一の Hankel 汎関数とし，
+\[
+ J_5^\lambda=\{g\in S_5\mid \lambda_b(gS_1)=0\text{ for all }b\}
+\]
+と置く．$J_5^\lambda\cap f_c S_3$ は高々一次元である．
+この交わりが零なら，$c$ による例外中央評価点は $f_c$ の根に限られる．
+交わりが一次元なら，その生成元 $g_c$ の根に限られる．
+従って階数二評価一点につき高々五点で，整第一四次では全体で高々十五点である．
+\end{proposition}
+\begin{proof}
+$N(c)$ の核の基底を二つの三次形式 $u,v$ とし，
+$f=\gcd(u,v)$ と置く．評価汎関数 $\lambda_c$ は $uS_3+vS_3$ を殺す．
+$d=\deg f$ とすると，$uS_3\cap vS_3$ は最小公倍式の倍数から成るので次元 $d+1$ であり，
+$uS_3+vS_3$ の次元は $7-d$ である．
+$d=0$ なら $\lambda_c=0$ となる．
+$d=1$ ならこの和は $fS_5$ であるから，評価 Hankel 形式は $S_3/fS_2$ 上の形式を経由し，
+階数は高々一となる．いずれも階数二に反する．
+従って $d=2$ であり，$u,v$ の一次商は $S_1$ を張るので，核は $fS_1$ となる．
+
+中央三平面が $\ell S_2$ のとき，$fS_1\subset\ell S_2$ は $\ell\mid f$ と同値である．
+これが定理~\ref{sep:septic-hankel-rank-nine-integral-corank-two-finite} の第一条件である．
+また $x\in S_3$ が $\sum_bN_b(fS_1)$ を殺す条件は，$fx\in J_5^\lambda$ と同値である．
+第一の安定性によりこの矢印像の和は次元三以上なので，その消去空間は高々一次元である．
+非零の消去元があれば，$fS_1$ は第一の $(2,3)$ 旗を定め，
+第二の例外条件は $\ell\mid x$ である．
+第一条件と合わせると許されるのは $g_c=fx$ の根である．
+階数二評価点の個数は整平面四次の算術種数三以下なので，最後の上界を得る．
+\end{proof}
+
+\begin{corollary}[共通アポーラー五次式がある場合の統一上界]
+\label{sep:septic-hankel-rank-nine-common-quintic-exceptions}
+前命題の仮定の下で $J_5^\lambda$ に非零元 $g$ があれば，
+すべての例外中央評価点は $g$ の根に含まれる．従って全評価を合わせても高々五点である．
+$g$ が重根を持つ場合にも成り立つ．
+一方 $J_5^\lambda=0$ なら，整第一四次では全評価を合わせて高々六点である．
+\end{corollary}
+\begin{proof}
+$g$ の根でない点を無限遠に選び，$A=\mathbb C[z]/(g(1,z))$ と置く．
+各第一汎関数は $gS_1$ を殺すため $A$ 上の汎関数となり，
+評価 $N(c)$ は対応する汎関数 $\lambda_c$ による積の対を
+三次以下の多項式の四次元部分空間に制限したものである．
+積の対の根基を $I_c=\{x\in A\mid\lambda_c(xA)=0\}$ とすると，
+これはイデアルであり，$A/I_c\simeq\mathbb C[z]/(f)$ となる．ここで $f$ は $g(1,z)$ の因子である．
+商で積の対は非退化である．$\deg f\le4$ なら三次以下の多項式が商を張るため，
+$N(c)$ の階数は $\deg f$ である．$\deg f=5$ なら，
+五次元の非退化対を四次元の超平面に制限しても階数は三以上である．
+従って階数二の場合は $\deg f=2$ で，評価核を与える二次形式 $f_c$ は $g$ を割る．
+このとき $g\in J_5^\lambda\cap f_cS_3$ なので，
+前命題により $c$ に由来する例外中央評価点は $g$ の根に含まれる．
+$J_5^\lambda=0$ の場合は，各評価に由来する候補が高々二点で，階数二評価は高々三点である．
+\end{proof}
+
 \begin{remark}[節点を持つ第一 Hankel 四次の例]
 上の整性と評価階数の仮定は，第一四次の滑らかさより真に弱い．
 例えば，三つの Hankel 係数列を
