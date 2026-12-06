@@ -22083,3 +22083,77 @@ $Z_H$ と $Z_G$ に制限する写像である．
 互いに素なのでその核は $H^0(K_C(-Z))$ であり，階数は
 $15-h^0(K_C(-Z))=\deg Z-h$ である．
 \end{proof}
+
+\begin{theorem}[商を固定した変形による余核次元五の排除]
+\label{sep:septic-fixed-quotient-terminal-bound}
+定理~\ref{sep:septic-small-flag-determinant-system} の配置で
+$\rank\kappa_{N,\beta}=20$ とし，$u=\dim\operatorname{coker}\kappa_{N,G}$，
+$h=\dim\operatorname{Hom}(H,G)$ と置く．
+固定第一 net の末端障害は
+\[
+ \dim\operatorname{Ext}^2_\Lambda(I_3,P_3)
+ \ \ge\ m_d-h-8(8-u),
+ \qquad m_2=28,\quad m_3=35
+\]
+を満たす．また $h\le d(d+1)/2-1$ であり，$d=2$ なら $h\le1$ である．
+従って末端条件は $u\le4$ を強制し，$(2,3)$ 旗の残る必要型は
+$(t,u)=(0,4),(1,3)$ の二組である．
+\end{theorem}
+\begin{proof}
+$g=6-d$ とし，ブロック表示 $\beta=\begin{psmallmatrix}H&E\\0&G\end{psmallmatrix}$
+を固定する．商の矢印を動かさず，
+上左の $H$ と上右の $E$ を任意に変位させる線型空間を $V$ とする．
+その次元は $3(d+1)(d+g+1)=21(d+1)$ である．
+$K=\ker\kappa_{N,\beta}$，$Q=\operatorname{coker}\kappa_{N,\beta}$ とすると，
+末端接写像 $V\to\operatorname{Hom}(K,Q)$ は
+$Q\to\operatorname{coker}\kappa_{N,G}$ の核に値を取る．
+実際，全変位の矢印像は旗の終点に入る．
+後者の射影は全射なので，接写像の階数は高々 $8(8-u)$ である．
+
+基底変更による変位のうち $V$ に入るものを考える．
+始点と終点での基底変位の左下成分は，固定した $\beta$ の中での旗の接変位である．
+左下ブロックを変えない条件は，この二成分が $H\to G$ の準同型であることに等しい．
+従って基底変位の空間から左下二成分への射影の階数は高々 $h$ である．
+その核にある基底変位は旗を保ち，商の自己準同型は安定性からスカラーである．
+この空間の次元は
+\[
+ d^2+(d+1)^2+1+d(g+1)+(d+1)g .
+\]
+さらに全体のスカラーは自明な変位を与える．
+よって $V$ に含まれる基底変更方向の次元は
+$d^2+(d+1)^2+d(g+1)+(d+1)g+h$ 以下である．
+縮約の階数二十を保つ接方向を基底変更で割った空間は
+末端の $\operatorname{Ext}^2$ に入る
+（命題~\ref{rec:schur-tangent} とその前の縮約による接表示）．
+以上を差し引くと $m_d-h-8(8-u)$ が得られる．
+
+次に $C$ 上で $h^0(\mathcal O_C(Z_G))=1$ である．
+実際，$Z_G$ の Hilbert--Burch 解消を次数四で捻ると，
+$g=4,3$ に対して $h^0(\mathcal I_{Z_G}(4))$ はそれぞれ $5,9$ となる．
+これと $K_C=\mathcal O_C(4)$，$\deg Z_G=10,6$ を
+Riemann--Roch に代入すればよい．
+$Z_H$ の台の一点 $p$ は $Z_G$ の外にある．
+$\mathcal I_{Z_G}(4)$ は極大小行列式とその次数調整で大域生成されるので，
+$p$ を加えると $H^0(K_C(-Z_G))$ の次元は一つ下がる．
+従って $h^0(\mathcal O_C(Z_G+p))=1$ のままである．
+残る有効因子 $Z_H-p$ を加えると切断数はその次数までしか増えない．
+系~\ref{sep:septic-small-flag-difference-petri} の
+$h^0(\mathcal O_C(Z_H+Z_G))=1+h$ により $h\le\deg Z_H-1$ を得る．
+$u\ge5$ なら $8(8-u)\le24$ であるから，末端障害の下界は
+$d=2$ で $28-2-24=2$，$d=3$ で $35-5-24=6$ 以上である．
+$d=2$ の場合はさらに，$G$ の五つの四次極大小行列式を $Z_H$ に制限する
+写像の階数が
+$h^0(\mathcal I_{Z_G}(4))-h^0(\mathcal I_{Z_H\sqcup Z_G}(4))=3-h$
+である．これが一次元なら，$Z_H$ 上で符号付き極大小行列式のベクトルは
+一つの固定ベクトル $v$ の倍数である．共通零点がないので，
+その倍数は $\mathcal O_{Z_H}(4)$ を生成し，$G(p)v=0$ が $Z_H$ 上で成り立つ．
+ところが $Z_H$ は長さ三の非共線スキームである
+（命題~\ref{sep:stable-four-low-rank} の Hilbert--Burch の議論）．
+$G(p)v$ の成分は一次式なので全て恒等的に零となり，
+$G$ の安定性に反する．従って制限の階数は二以上で，$h\le1$ となる．
+
+定理~\ref{sep:septic-two-three-double-kernel-excluded} の四組から
+商固定の変形で $(0,5)$ が落ちる．また命題~\ref{sep:septic-two-three-single-kernel}
+の $u\le2+h$ により $(1,4)$ も排除される．$(1,3)$ では $h=1$，
+第一の商の係数直線の欠損 $\varepsilon$ は零である．
+\end{proof}
