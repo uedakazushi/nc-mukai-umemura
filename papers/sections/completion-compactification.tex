@@ -21015,3 +21015,56 @@ $L$ が同型なら共通補正方向の逆像はこの核二平面に限られ�
 一方が階数二以下なら他方も三以下である限り，
 いずれも命題~\ref{sep:septic-hankel-ten-symmetric-cubic-line} の次元条件に反する．
 \end{proof}
+
+\begin{proposition}[階数十の対称商の階数低下の零次元性]
+\label{sep:septic-hankel-ten-symmetric-rank-drop-finite}
+命題~\ref{sep:septic-hankel-ten-kernel-cubic} の抽象旗 $H$ について，
+三次元の対称準同型空間 $\mathcal H$ が全射を含むとする．
+$\mathbb P(\mathcal H)$ 上の階数低下スキームは零次元で長さ六である．
+従って一線交叉の $(10,10)$ では上側補正は常に核直線に関して線型である．
+対称第二 net で，上下二表示が相異なる共通滑らかな二次曲面を持つ場合は
+末端条件を満たさない．
+\end{proposition}
+\begin{proof}
+階数一の準同型は存在しない
+（命題~\ref{sep:septic-hankel-ten-linear-correction-nonreduced} の証明）．
+階数二の $V$ の像を $U\subset S_2$ とする．
+$K_b=VH_b$ は $\operatorname{Sym}^2 U$ に属し，
+まとめた写像 $B\otimes U^*\to U$ は全射である．
+実際，$H_b$ の矢印像が $T$ を張るためである．
+この写像は関係写像 $\Lambda:S_4\to B\otimes D$ を
+$B\otimes U^*$ へ射影した像を殺す．
+射影先の次元は六なので，その関係像の次元は高々四である．
+従って非零 $g\in S_4$ が存在して $\lambda_b(gU)=0$ が全 $b$ で成り立つ．
+もし $U$ が基点を持てば $U=\ell S_1$ であり，
+$g\ell$ が禁止された共通アポーラー五次式となる．
+よって $U$ は基点を持たない．
+
+射影関係写像の核が二次元以上なら，その像は高々三次元である．
+その像を殺す三つの対称二次行列の空間は
+九変数に対して高々六条件なので三次元以上となる．
+各組は $\Lambda$ を殺すため，$T$ から $U$ への対称準同型として復元される．
+従って三次元の $\mathcal H$ の全てが $U$ に値を取り，
+全射が存在するという仮定に反する．
+従って射影関係写像の核は一次元，その余核
+$(B\otimes U^*)/\im(S_4)$ は二次元である．
+像が $U$ に含まれる対称準同型は，この二次元余核から $U$ への写像で表される．
+非零なら階数一は許されないので全て可逆である．
+二つの独立な写像があれば，その射影直線上の二次行列式が零点を持ち，
+非零の階数一以下の写像を与える．従って各 $U$ の逆像は高々一点である．
+
+階数低下スキームの被約部分では像 $U$ を取る写像は正則である．
+その像は $\operatorname{Gr}(2,S_2)$ における基点なし鉛筆の開部分に入る．
+基点を持つ鉛筆は $\ell S_1$ と表される滑らかな二次曲線なので，
+その補集合はアフィンである．
+各既約成分は射影的であり，アフィンへの写像は定数だから，
+各成分は高々一点である．よって階数低下は零次元である．
+極大小行列式の高さは高々二なので空集合にはならず，
+Hilbert--Burch 分解
+$0\to\mathcal O(-4)^3\to\mathcal O(-3)^4\to\mathcal I\to0$
+から長さは六となる．
+上側には階数十の全射があり，対称第二 net の下側にも同様に全射がある．
+従って線型性は命題~\ref{sep:septic-hankel-ten-linear-correction-nonreduced} に，
+対称共通二次曲面の排除は
+命題~\ref{sep:septic-hankel-ten-common-quadric-nonreduced} に従う．
+\end{proof}
