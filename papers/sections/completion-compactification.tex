@@ -15437,6 +15437,60 @@ $lX\operatorname{adj}(Q)r_1$ は $q=\det Q$ で割り切れるので，
 互いに逆のスカラー変位の一次元空間であり，右下自己同型の軌道接空間に一致する．
 \end{proof}
 
+\begin{proposition}[階数九の非対角空間に対する Hankel 線型検査]
+\label{sep:septic-hankel-nine-border-linear-test}
+命題~\ref{sep:septic-hankel-bottom-kernel-border} の $a=9$ の場合を考え，
+上側の実際の旗の核 pencil に適合する Hankel 基底を選ぶ．
+$M_s,M_t:S_2\to S_3$ を $s,t$ による乗法とする．
+第一係数に次の条件を課す．
+\begin{enumerate}
+\item 任意の非零一次形式 $\ell$ について，$F N_b M_\ell$ が全 $b$ で
+交代となる $3\times4$ 行列 $F$ は零である．
+\item $F N_b M_s$ と $F N_b M_t$ が全 $b$ で対称となる $F$ の空間は二次元である．
+\end{enumerate}
+このとき $\dim\mathcal U_L\le2$ である．転置側にも同じ判定を適用できる．
+この二条件は Hankel 係数の非空開条件である．
+\end{proposition}
+\begin{proof}
+$\mathcal U_L$ が三次元なら，前命題の単射は
+$\mathcal U_L\simeq(\ker D_1)^*$ を与える．
+従って三次元空間 $K=\ker D_1$ の任意の二平面 $\Pi'$ が，
+許容行を付けた縮約の核として現れる．
+その行と $Q$ は独立なので，関係空間は五次元である．
+異なる二平面は異なる関係空間を与える．実際，その関係空間は
+$Q$ の関係空間内で追加行の核であり，同じ関係空間を持つ行は
+スカラーと $yQ$ を除いて一致する．
+
+実際の旗の pencil を $\Pi=\langle k_s,k_t\rangle$ とし，
+$k_\ell=M_\ell^{\mathsf T}$ と書く．$k_0=k_\ell$ をその任意の非零元，
+$k_1$ を $\Pi$ の補元，$k_2$ を $K$ の補元とする．
+$Q$ の六次元関係空間を $\operatorname{im}\iota_{k_0}$ で割ると二次元空間を得る．
+$k_1$ と $k_2$ の二つの誘導写像はそれぞれ階数一で，像は異なる直線である．
+$k_1$ については旗の関係空間を張ることから従う．
+$k_2$ の像がその直線に含まれれば，$k_1+ck_2$ の像は一般の $c$ で同じ非零直線となり，
+異なる二平面が同じ関係空間を持つことになる．
+すべての線型結合の像が高々一次元なので，誘導写像の核は一致する．
+実際，異なる像直線への階数一写像で共通核を持たなければ，和の階数は二となる．
+
+Hankel の標準形では $\iota_{k_0},\iota_{k_1}$ は $S_3\to S_4$ の一次形式による乗法である．
+従って $\iota_{k_1}$ の誘導写像の核は $\ell S_2$ であり，
+$\iota_{k_2}$ は $\ell S_2$ を $\operatorname{im}\iota_{k_0}$ に送る．
+これはある $4\times3$ 行列 $T$ を用いて
+$k_2 N_b M_\ell=M_\ell^{\mathsf T} N_b T$ と書ける．
+転置した式を引くと $(k_2-T^{\mathsf T})N_bM_\ell$ は全 $b$ で交代となり，
+第一条件から $T=k_2^{\mathsf T}$ となる．
+従って $k_2N_bM_\ell$ は対称である．同じ $k_2$ を固定して $\ell=s,t$ を取ると，
+$k_2$ は第二条件の二次元空間に入る．
+その空間には $k_s,k_t$ が含まれるので，$k_2\notin\Pi$ に反する．
+
+第一条件は $\mathbb P^1$ 上の階数低下の不存在なので，射影の固有性により開条件である．
+第二条件も，既知の二解を除いた最大階数条件なので開である．
+命題~\ref{sep:septic-hankel-terminal-overlap-apolar} の整数係数で，
+第一条件は標数百一の二つの極大小行列式の最大公約式が定数であることと無限遠の階数十二から従う．
+これは固有性により標数零の同じ係数にも成立する．
+第二条件は有理数上の階数十で確認できる（再現スクリプト参照）．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，

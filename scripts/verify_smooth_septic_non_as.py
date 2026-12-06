@@ -2456,6 +2456,56 @@ def check_hankel_central_correction():
     return [rank(a0), rank(span.row_join(correction.reshape(16, 1))), polynomial.degree()]
 
 
+def check_hankel_nine_border_linear_test():
+    """Check the open pencil conditions used for the rank-nine borders."""
+    from sympy.polys.matrices import DomainMatrix
+
+    moments = (
+        (-2, 0, 0, 1, 1, 2, 1),
+        (-2, -2, 1, 1, -2, 2, -1),
+        (-1, 0, 0, -2, 1, 2, -2),
+    )
+    first = [sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)]) for row in moments]
+    entries = sp.symbols('border:12')
+    operator = sp.Matrix(3, 4, entries)
+    x, y = sp.symbols('x y')
+    multiplication = sp.Matrix([[x, 0, 0], [y, x, 0], [0, y, x], [0, 0, y]])
+    products = [operator*n*multiplication for n in first]
+    symmetric, skew = [
+        sp.linear_eq_to_matrix(
+            [entry for matrix in products for entry in matrix-sign*matrix.T], entries
+        )[0] for sign in (1, -1)
+    ]
+    stacked = symmetric.subs({x: 1, y: 0}).col_join(symmetric.subs({x: 0, y: 1}))
+    assert rank(stacked) == 10
+
+    prime = 101
+    field = sp.GF(prime)
+
+    def reduce(matrix):
+        return DomainMatrix.from_Matrix(matrix).convert_to(field)
+
+    pivot_rows = list(reduce(skew.subs({x: 1, y: 0})).transpose().rref()[1])
+    assert len(pivot_rows) == 12 and 18 not in pivot_rows
+    alternate_rows = [18, *pivot_rows[1:]]
+
+    def minor_polynomial(rows):
+        minor = skew[rows, :]
+        polynomial = sp.Poly(0, y, modulus=prime)
+        basis = sp.Poly(1, y, modulus=prime)
+        for point in range(13):
+            value = int(reduce(minor.subs({x: 1, y: point})).det())
+            weight = (value-int(polynomial.eval(point)))*pow(int(basis.eval(point)) % prime, -1, prime)
+            polynomial += basis*(weight % prime)
+            basis *= sp.Poly(y-point, y, modulus=prime)
+        return polynomial
+
+    common = sp.gcd(minor_polynomial(pivot_rows), minor_polynomial(alternate_rows))
+    assert common.degree() == 0
+    assert reduce(skew.subs({x: 0, y: 1})).rank() == 12
+    return [rank(stacked), common.degree(), 12]
+
+
 def terminal_petri_rank(first, second):
     from sympy.polys.matrices import DomainMatrix
 
@@ -2956,6 +3006,7 @@ def main(rational=False):
         'hankel_terminal_overlap_equation_ranks_Q': check_hankel_terminal_overlap(),
         'hankel_symmetric_connection_and_skew_hom_equation_ranks_Q': check_hankel_flag_symmetry_ranks(),
         'hankel_correction_and_rank_pencil_Q': check_hankel_central_correction(),
+        'hankel_nine_border_linear_test': check_hankel_nine_border_linear_test(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),
