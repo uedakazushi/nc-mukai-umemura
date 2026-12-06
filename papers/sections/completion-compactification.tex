@@ -20798,3 +20798,69 @@ $L$ は局所的に正則であり，同型条件と最後の非零条件は開�
 命題~\ref{sep:septic-hankel-ten-disjoint-pair-no-third} により
 上側曲線はその片方と一致する．この場合も同じ排除が適用される．
 \end{proof}
+
+\begin{proposition}[共通二次曲面の補正直線と階数二準同型]
+\label{sep:septic-hankel-ten-common-quadric-rank-two-excluded}
+上・下の相異なる二つの評価三次曲線が共通の滑らかな二次曲面に載るとする．
+上側準同型 $V$ の階数低下スキームが被約零次元で，
+命題~\ref{sep:septic-hankel-ten-linear-kernel-correction} の上側補正写像
+$L:T\to\mathcal M_0/\mathcal N$ が同型なら，$(10,10)$ 貼合せは存在しない．
+下側の反対側の Hankel 表示の一致は仮定しない．
+\end{proposition}
+\begin{proof}
+上側の表示で基点の四次式を $g$ とし，第一 ruling の基点なし二次鉛筆を
+$U\subset S_2$ と置く．命題~\ref{sep:septic-hankel-ten-quadric-base-first-pencil} より，
+全ての $b$ で $\lambda_b(gU)=0$ である．
+$U$ の消去直線を $\mathbb C d\subset D=S_2^*$ と取る．
+関係写像 $\Lambda$ を $\bigoplus_b U^*$ へ射影すると $g$ が核に入るので，
+射影像は高々四次元である．
+三つの $K_b\in \operatorname{Sym}^2 U$ がこの像を殺す条件は，
+九変数に対し高々八個の線型条件である．従って非零解が存在する．
+対称条件と商表示により $K_b=V_*H_b$ と書け，
+$\im V_*\subset U$ となる．
+階数低下スキームが被約零次元なので，極大小行列式が二次以上で消える
+階数一以下の点はなく，$V_*$ の階数は二である．
+
+この点で固定十次商行列の階数は高々六である
+（命題~\ref{sep:septic-hankel-ten-linear-kernel-correction} の証明）．
+実際には六である．もし五以下なら随伴行列は極大イデアルの四乗に入り，
+一次で消える補行の行列式の平方を除いても，補正三次式は二次以上で消える．
+しかしこの三次式は同型 $L$ で符号付き極大小行列式を写したものであり，
+被約性により後者は極大イデアルを生成するから矛盾する．
+
+固定十次元商の中で $S_3\otimes\mathbb C d$ は四次元の部分空間として入る．
+固定核 pencil の非零元はテンソル階数三なので，この部分には交わらない．
+$V_*H_b$ は $d$ を殺すから，この部分は階数六の商行列の核全体である．
+また $H_b d$ は $\ker V_*$ 内の二次元を張る．
+下界は旗の安定性，上界は $V_*H_b d=0$ による．
+$\Lambda(g)=(\alpha_b d)_b$ と書くと
+$\sum_b\alpha_b H_b d=0$ である．
+$\Lambda$ は単射なので $(\alpha_b)_b$ は非零であり，
+$\sum_b u_b N_b$ が $W_Z$ に属する条件は $\sum_b u_b\alpha_b=0$ に等しい．
+従って任意の補行 $r$ に対する縮約の核部分への制限
+$B_c=\sum_b (rH_b d)N_b$ は $\mathcal N\cap W_Z$ に入る．
+また $V=V_*+\epsilon\dot V$ としたとき核部分の一次変位
+$A_c=\sum_b(d^{\mathsf T}\dot V H_b d)N_b$ も同じ部分鉛筆に属する．
+
+被約性により，$\dot V$ の $\ker V_*$ から $\operatorname{coker}V_*$ への
+変位は二次元全体を動く．従って $A_c$ はこの部分鉛筆全体を動く．
+同鉛筆は $W_Z$ の乗法表示で可逆元を持つため，一般の変位で $A_c$ は可逆である．
+六次可逆ブロックを消去すると，
+中央補正の $\epsilon^{-1}$ の係数は $B_c A_c^{-1} B_c^{\mathsf T}$ である．
+これは長さ四代数の乗法による形式の積と逆元で表されるので $W_Z$ に属する．
+同じ変位に対し十次商行列の行列式は四次で消え，一般の補行の
+行列式は一次で消える．従って三次補正分子の一次係数も
+商において $W_Z$ に属する．
+符号付き極大小行列式の一次係数は，その点の接方向を動かすと
+$\ker V_*$ を張る．実際，可逆な二次小行列式を消去すると，
+残りの二成分が階数低下点の局所座標となり，極大小行列式の一次項は
+それらを核二平面に同型で写す．
+よって $L(\ker V_*)\subset (W_Z+\mathcal N)/\mathcal N$ である．
+
+両空間とも二次元であり，$W_Z+\mathcal N$ は共通 Hankel 五空間 $W$ に等しいので，
+共通補正方向の逆像は $\mathbb P(\ker V_*)$ となる．
+そこで各 $v$ に対して $\rho_v$ は $V_*$ を殺す．
+階数十を与える核直線ではその評価核は一次元で全射な準同型が生成する
+（命題~\ref{sep:septic-hankel-ten-kernel-cubic}）．
+しかし $V_*$ の階数は二なので，この直線に階数十の核直線は存在しない．
+\end{proof}
