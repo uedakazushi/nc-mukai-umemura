@@ -14774,6 +14774,77 @@ $Z$ の点における $\mathcal O_{C,p}$ でその局所方程式を $z$ とす
 行列式の各項は従って $z^2$ で割り切れる．これが $C$ 上の $2Z$ の包含を与える．
 \end{proof}
 
+\begin{proposition}[交わり $(0,1)$ の縮約と固定旗の末端検査]
+\label{sep:septic-hankel-one-line-reduction}
+命題~\ref{sep:septic-hankel-noncomplementary-contact} の仮定を課す．
+第二矢印は共通のブロック寸法 $(3,1,3)$ で
+\[
+ \beta_b=\begin{pmatrix}
+ K_b&r_b^{\mathsf T}&0\\
+ r_b&E_{00,b}&E_{01,b}\\
+ 0&E_{10,b}&E_{11,b}
+ \end{pmatrix},
+ \qquad K_b=K_b^{\mathsf T}
+\]
+と書ける．下右四次ブロックを $E_b$ とし，
+$A=\sum_b N_b\otimes K_b$，$B=\sum_b N_b\otimes\binom{r_b}{0}$，
+$F=\sum_b N_b\otimes E_b$ とする．
+$A$ の非退化部分を $A_1$，その階数を $a$ とし，対応して
+$B=[B_1\ B_0]$ と分ける．
+$W=\ker B_0^{\mathsf T}$ と置くと $6\le a\le10$，$\dim W=6+a$ で，
+縮約階数二十は
+\[
+ \rank M=a,\qquad
+ M=\left.(F-B_1A_1^{-1}B_1^{\mathsf T})\right|_{W\times W}
+\]
+と同値である．このとき末端条件が成り立つなら，
+$E_b$ だけを変位させたときの
+\[
+ (\dot E_b)_b\longmapsto
+ \left.\Bigl(\sum_b N_b\otimes\dot E_b\Bigr)\right|_{\ker M^{\mathsf T}\times\ker M}
+\]
+は階数二十四である．
+\end{proposition}
+\begin{proof}
+$H'$ を $H$ と同定する．前命題で準同型は対称で，その target 写像
+$V$ は全射である．$H$ の終点で $V$ を最初の三座標への射影とし，
+$\ker V$ を最後の座標とする．$H$ の始点を全体の最初の三座標に延長し，
+右側の四座標を選ぶとき，$H'$ の終点の双対射影が最初の四座標であるように取れる．
+実際，その制限は階数三であり，$H$ の始点の像の補直線を持ち上げた後は
+射影の核を基底で補えばよい．終点側も $H'$ の始点への双対射影を最初の三座標とし，
+$\ker V$ を第四座標に取って残りを補う．これで両旗の三矢印は互いに転置となり，
+$K_b$ の対称性から表示を得る．
+
+縮約は $\begin{psmallmatrix}A&B^{\mathsf T}\\B&F\end{psmallmatrix}$ で，
+旗の縮約 $\binom{A}{B}$ の階数は十である．対称行列 $A$ を合同変換で
+$A_1\oplus0$ にすると $b=\rank B_0=10-a$，かつ $b\le4$ である．
+まず $A_1$ をピボットに取る．続いて $B_0$ とその転置の非退化な $b$ 次部分を
+ピボットに取ると，階数への寄与は $2b$ で，残りは $W$ 上の $M$ となる．
+従って全階数は $a+2b+\rank M$ である．
+同じ消去で $E$ からの一次変位は，核と双対余核上では表示した六次双線型写像に一致する．
+残る二次元ずつの零方向は $\ker\binom{A}{B}$ とその転置で，
+$E$ の変位と対を作らない．
+
+末端条件の下では縮約階数層の接空間は基底変更軌道の接空間に一致する
+（\eqref{rec:terminal-gate}）．そこで $E$ だけを変位する四十八次元の線型空間との
+軌道接空間の交わりを数える．基底変位を source で $X$，target で $Y$ と書き，
+$\dot\beta_b=Y\beta_b-\beta_bX$ とする．
+$E$ だけの変位は両側の二次核の生成元 $g,g'$ を固定する．
+両二次核は一次元なので，基底変位の作用を微分すると
+$X$ が $g$ の係数空間 $D$ 上でスカラー $x$，
+$Y^{\mathsf T}$ が $g'$ の係数空間 $D'$ 上でスカラー $y$ であることが分かる．
+矢印の制限が固定され，その像が旗の終点を張るので，
+$Y|_L=xI$ および $X^{\mathsf T}|_{L'}=yI$ でもある．
+$D'$ と $L$ の評価対は階数三なので $x=y$ となる．
+共通スカラーを引くと $X$ は $C_0/D$ から $(L')^\perp$ への写像，
+$Y$ は $F_0/L$ から $(D')^\perp$ への写像で，逆にこれらはすべて $E$ だけを変位する．
+その次元は $4\cdot3+3\cdot4=24$ であり，
+滑らかな判別曲線を持つ $\beta$ は安定で自己準同型がスカラーに限るため，
+軌道接空間への写像はこの空間上で単射である．
+従って末端条件が成り立てば $E$ 変位の接空間は二十四次元で，
+表示した六次双線型写像の階数は $48-24=24$ となる．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
