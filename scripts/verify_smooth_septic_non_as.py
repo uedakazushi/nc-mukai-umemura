@@ -2362,8 +2362,8 @@ def check_hankel_terminal_overlap():
     return ranks
 
 
-def check_hankel_complementary_symmetric_connection():
-    """Verify the symmetric connecting rank for complementary Hankel flags."""
+def check_hankel_flag_symmetry_ranks():
+    """Verify the symmetric connecting rank and the skew Hom equation rank."""
     moments = (
         (-2, 0, 0, 1, 1, 2, 1),
         (-2, -2, 1, 1, -2, 2, -1),
@@ -2375,6 +2375,14 @@ def check_hankel_complementary_symmetric_connection():
     assert rank(relations) == 5
     quotient = sp.Matrix.vstack(*(v.T for v in relations.T.nullspace()))
     partial = [quotient[:, 3*b:3*b+3] for b in range(3)]
+    entries = sp.symbols('alternating:12')
+    operator = sp.Matrix(4, 3, entries)
+    products = [arrow.T*operator for arrow in partial]
+    equations = [entry for matrix in products for entry in matrix+matrix.T]
+    system, _ = sp.linear_eq_to_matrix(equations, entries)
+    alternating_rank = rank(system)
+    assert alternating_rank == 12
+
     first = [sp.Matrix([[row[i+j] for j in range(4)] for i in range(4)]) for row in moments]
     contraction = sum(
         (sp.kronecker_product(a, b) for a, b in zip(first, partial)), sp.zeros(16, 12)
@@ -2392,7 +2400,7 @@ def check_hankel_complementary_symmetric_connection():
                 )
     result = rank(sp.Matrix.hstack(*columns))
     assert result == 18
-    return result
+    return result, alternating_rank
 
 
 def terminal_petri_rank(first, second):
@@ -2893,7 +2901,7 @@ def main(rational=False):
         'four_six_square_cubic_quotient_terminal_petri_ranks_Q': check_four_six_square_cubic_quotient_terminal_petri(),
         'four_five_quadratic_terminal_petri_rank_Q': check_four_five_quadratic_terminal_petri(),
         'hankel_terminal_overlap_equation_ranks_Q': check_hankel_terminal_overlap(),
-        'hankel_complementary_symmetric_connection_rank_Q': check_hankel_complementary_symmetric_connection(),
+        'hankel_symmetric_connection_and_skew_hom_equation_ranks_Q': check_hankel_flag_symmetry_ranks(),
         'rank_three_quadratic_system_first_Q': check_rank_three_quadratic_system_first(),
         'rank_three_quadratic_five_row_ranks_Q': check_rank_three_quadratic_five_rows(),
         'rank_three_higher_system_left_quadratic_Q': check_rank_three_higher_system_left_quadratic(),

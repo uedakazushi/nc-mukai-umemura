@@ -422,6 +422,8 @@ python3 scripts/compute_hochschild.py --check-certificate certificates/hochschil
 | `verify_classical_net_boundaries.py` | 対称例のsymmetrizer次元1、apolar cubic rank19。交代例の六例外点でrank6、Jacobian rank8、Hessian det−4をQ上で確認。全非零parameterのrank6は四つのminorと本文の有限ケース分けによる。 |
 | `verify_cartan_nilpotence.py` | 1155×1755整数Cartan行列のrank1155 mod1009、選んだminorの独立determinant再計算411。標数零の全射性と本文のNakayamaからN³=0。N²≠0は225−117の証明による。 |
 
+Hankel 旗の対称性に用いる `check_hankel_flag_symmetry_ranks()` を単独実行し、対称連結階数18と交代 Hom 方程式の階数12を有理数上で確認した。三次接触は主稿の局所代数による。
+
 4-jet還元と高次係数を含むfiltered argumentを独立監査して本文へ統合した。`verify_schouten_module.py`、`verify_schouten_nilradical.py`、`verify_cartan_nilpotence.py` の入力階数の再実行結果を保持している。とくに欠損する315×351行列は全重みblockをQ上で消去しrank294を確定しており、有限体の欠損を標数零へ推測していない。接錐への移行、N²長さ699とH⁰_n(N)長さ779も論理点検した。古典的netのBBW復元は独立点検と再現コードの整備を終え、主稿の `clr:section` に統合した。
 
 `compute_hochschild.py` は41次元の積を有理数で生成し、二つのファイバーの全84個の非自明な結合律、全1681組の H/E 導分性を確認する。正規化相対 Hochschild 微分を構成し、mod1009 の階数を計算する。可換点では `(3,245,658)`、非零点では `(3,247,668)` が得られる。
