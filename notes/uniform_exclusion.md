@@ -275,3 +275,5 @@ Beauville, *Determinantal hypersurfaces*, Michigan Math. J.48 (2000),39–64, [a
 - 非横断でも第一商の階数低下スキームは不変二平面スキームの閉部分。モニック因数分解の長さは21なので，転置射影の捩れ長は28以下。局所長は固有値成分ごとの二項係数の積で抑えられる（`sep:septic-first-quotient-rank-drop-length`）。
 
 - 第一商の階数低下の局所環は一変数なので，局所長は不変二平面が選ぶ固有値の最大重複度以下。同じ二重固有値の成分全体を選ぶ場合は長さ一。三重点の小旗退化は係数直線の三次以上の接触を必要とする（`sep:septic-first-quotient-curvilinear-bound`）。
+
+- 第一商の係数直線の三次以上の接触点は第一商の階数低下スキームの外。二次接触点で階数が落ちるなら被約。従って (1,3) 型の小旗三重点が要求する高次接触は三重点とは異なる点で起こる（`sep:septic-first-quotient-contact-separation`）。

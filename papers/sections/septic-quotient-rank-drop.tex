@@ -106,3 +106,41 @@ $h_n(1,\beta/\alpha^2)$ がともに零でなければならない．
 最後に固有値の重複度は係数直線と七次曲線との交叉重複度であり，
 $Z_H\le T_Q$ なので，接触についての主張が従う．
 \end{proof}
+
+\begin{corollary}[係数直線上の接触点と小旗退化の分離]
+\label{sep:septic-first-quotient-contact-separation}
+命題~\ref{sep:septic-first-quotient-rank-drop-planes} の配置で，
+第一商の係数直線 $\ell=\mathbb P\langle a,b\rangle$ 上の
+$p\in C$ における交叉重複度を $n_p$ とする．
+$n_p\ge3$ なら $p\notin T_Q$ であり，特に $p\notin Z_H$ である．
+$n_p=2$ で $p\in T_Q$ なら，その点に対応する不変二平面は
+$p$ に対応する固有値の一般化固有空間全体であり，
+$T_Q$ は $p$ で被約である．
+従って小旗退化の三重点に必要な三次以上の接触は，
+その三重点とは異なる点で起こる．
+\end{corollary}
+\begin{proof}
+$\beta(a)=I$，$\beta(b)=T_0$，$\beta(c)=S_0$ とする．
+$p\in\ell\cap C$ には $T_0$ の固有値 $t$ が対応し，
+その代数的重複度は $n_p$ である．
+$p$ での左核行を $\lambda$，右核の非零ベクトルを $r$ とする．
+$n_p\ge2$ なら $\lambda r=0$ である．実際，巡回行列の長さ
+$n_p$ の Jordan ブロックで，右固有ベクトルは $T_0-t$ の像にある．
+また $\lambda T_0r=t\lambda r=0$ なので，行列式の $a,b$ 方向の
+微分はいずれも零である．七次曲線の滑らかさと余階数一の
+余因子公式より，残る方向では $\lambda S_0r\ne0$ が必要である．
+
+一方 $p\in T_Q$ なら
+$W=\langle\lambda,\lambda T_0,\lambda S_0\rangle$ は
+$T_0$ 不変二平面である．右固有ベクトル $r$ との対は，
+他の固有値成分では零であり，固有値 $t$ の左一般化固有空間では
+長さ $n_p$ 未満の任意の不変部分空間上で零である．
+後者は単一 Jordan ブロックの真の不変部分空間が
+左からの $T_0-t$ の像に含まれることによる．
+従って $\lambda S_0r\ne0$ のためには，$W$ は $t$ の
+一般化固有空間全体を含まなければならない．
+$W$ は二次元なので $n_p\ge3$ は不可能であり，
+$n_p=2$ なら $W$ はその成分全体と等しい．
+この場合の局所長は系~\ref{sep:septic-first-quotient-curvilinear-bound}
+により一である．最後の主張は同系と $Z_H\le T_Q$ による．
+\end{proof}
