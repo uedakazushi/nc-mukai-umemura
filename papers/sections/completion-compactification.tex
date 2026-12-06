@@ -24644,3 +24644,51 @@ $\delta=0$ では階数は六または七である．
 全評価の階数下界二と合わせ，列挙した組が従う．
 射影次元は $8-(16-\rank\kappa_{N,J}-r)$ である．
 \end{proof}
+
+\begin{proposition}[転置二行旗による混合型の排除]
+\label{sep:septic-reflected-mixed-excluded}
+命題~\ref{sep:septic-reflected-mixed-ranks} の混合型は
+末端条件に反する．
+従って三行検査で残る反射退化の組は，二つの二重点型
+$2p+q,2p'+q$ と，一つの被約退化三角形に限られる．
+被約三角形の三辺は，共通割線 $\overline{pp'}$ と
+二つの接線 $T_pC,T_{p'}C$ である．
+\end{proposition}
+\begin{proof}
+三重点の $(3,3)$ 部分 $J$ の下二行への商を $Q$ とする．
+この商は $J$ の第二・第三列と残余一列に支持されるので，
+同時転置により $(2,3)$ 旗となる．その転置側の商は $F^{\mathsf T}$ で，
+$F$ は元の旗 $H$ と $J$ の第一列および二重点の接線部分の直和との拡大である．
+この拡大の縮約連結は元の零連結の制限である．
+$k=\rank\kappa_{N,J}$ とし，二重点の接線における評価階数を $r$ とすると，
+$\rank\kappa_{N,F}=8+2+r$ である．
+従って転置側の商縮約余核次元は $u'=6-r$ である．
+命題~\ref{sep:septic-fixed-quotient-terminal-bound} の必要型
+$(0,4),(1,3)$ により，転置旗の核次元は $t'=r-2$ であり，
+$\rank\kappa_{N,Q}=10-r$ でなければならない．
+
+一方，残余列を除いた $Q$ は
+$\left(\begin{smallmatrix}z&-y\\0&z\end{smallmatrix}\right)$
+であり，縮約階数は $4+\delta$ である．
+元の商縮約核の残余列への射影は $k+r-8$ 次元である．
+この射影は $Q$ の縮約でも残余列から他の二列で補正できる方向に含まれる．
+従って $Q$ で残余列を加えたときの階数増加は
+高々 $4-(k+r-8)$ であり，
+\[
+        10-r\le \rank\kappa_{N,Q}
+              \le 4+\delta+4-(k+r-8).
+\]
+従って $k\le6+\delta$ となるが，
+命題~\ref{sep:septic-reflected-mixed-ranks} の三組はいずれも
+$k=7+\delta$ である．よって混合型は排除される．
+
+三行のうち被約退化が高々一つであることは系
+\ref{sep:septic-three-linear-columns-rank-two} による．
+曲線的三重点も高々一つで混合型が排除されたので，
+非被約退化はすべて二重点と単点からなる．
+命題~\ref{sep:septic-reflected-distinct-secants-excluded}
+によりこの型は共通割線・単点を持ち高々二つである．
+よってちょうど二つあり，残る一つは被約である．
+命題~\ref{sep:septic-reflected-tangent-secant} の三本の制約により，
+被約三角形の三辺は既に得られた割線と二接線で尽くされる．
+\end{proof}
