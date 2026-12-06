@@ -512,4 +512,6 @@ v1.75では命題14.147で両三次核の非零双対式における指定点の
 
 `check_rank_nine_common_point_gluing()` は、共通評価点の一意性、両対角縮約階数9、中央補正を加えた階数5と次数二持ち上げ公式の一致を有理数上で確認し、第一判別四次の滑らかさを標数101の三 Jacobian chart で確認する。
 
+`python3 scripts/verify_rank_nine_lift_fiber.py` は SymPy と python-flint 0.9.0 を用い、三つの評価平方係数を独立に変えた族で両補正の商座標がそれぞれ固定直線に入ることを有理係数多項式の恒等式として検証する。
+
 `check_rank_nine_lift_line()` は同じ共通評価点で第一の $s^6$ 係数一つを変え，補正の二つの商方向が $\mathbb Q(u)$ 上で相異なる固定方向であることを確認する。
