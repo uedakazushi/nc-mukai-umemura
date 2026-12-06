@@ -1,8 +1,14 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-05 / v0.17
+2026-12-06 / v0.18
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
+
+## 統一的な排除原理で用いる比較
+
+Hitching–Hoff–Newstead, *Nonemptiness and smoothness of twisted Brill–Noether loci*, Ann. Mat. Pura Appl.200 (2021),685–709（`HHN21`）、[DOI](https://doi.org/10.1007/s10231-020-01009-x)、[arXiv:1804.01260v2](https://arxiv.org/pdf/1804.01260) の§3.3、Proposition3.5、Corollary3.6を一次本文で確認した。cup productの双対がPetri traceであることは既知であり、本稿の新しい一般原理として扱わない。同論文の一般曲線・一般束の単射性を、本研究の特殊な束の全射性へ流用しない。
+
+Beauville00, Propositions3.1,3.3の線型行列式表示と曲線上の線束の対応を照合した。本稿 `uni:spectral-bundle` は全閉点で余階数一という明示的仮定から可逆層を直接構成し、特異・非被約曲線を含めて必要な比較を証明する。`uni:picard-petri` の本数値型の端点Extへの適用、対称性によるMU認識、障害の完全列の独立した先行性は未確認。ample twistに閉じた例外部分圏からの生成・滑らかさは標準的議論の帰結とする。
 
 ## 1. 研究の位置を決める既知結果
 

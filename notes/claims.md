@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.268 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.268・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -14,6 +14,11 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 
 | 主張 | 入力・証明所在 | 現在の状態 |
 | --- | --- | --- |
+| 対称性の一致・非可解対称性のMU認識 | `uni:symmetry-mismatch`, `uni:block-sl2-excluded`, `uni:nonsolvable-recognition`；既存 `mug:schur-sl2`, `rev:projective-mu` | 追加証明と依存補題を独立点検。Yかつ第一判別式非零が仮定。可解群や有限成分群の分類は含まない。全ASへの帰結は既存の第一判別式非零性を使う |
+| 両端PetriによるHH縮約と上界 | `uni:hochschild-reduction`, `uni:hochschild-bounds` | 本文に証明。MU/JordanianをQ上で再構成しh=(3,12,14),(1,0,4)と照合。AS十分条件ではない |
+| 行列式固定・支持変形による端点障害の完全列 | `uni:determinant-fixed-bound`, `uni:both-determinant-bounds`, `uni:picard-insufficient` | Schur条件下の一般線型代数。可逆層等の追加仮定は不要。固定部分0・支持変形12の非AS対照例を厳密検算 |
+| 曲線上のPicard–Petriと共通基点による排除 | `uni:steiner-bundle`–`uni:dual-quartic`；Beauville00, HHN21 §3.3 | 全点余階数一と反射Steiner局所自由性の下で証明。特異・非被約曲線も含む。残余Hankel全体での非全射性は未証明。適用の新規性未確認 |
+| 特異側の幾何的Serre比較 | `uni:ample-serre-closure`, `uni:serre-defects` | ample twistに閉じた例外部分圏から滑らかさを証明。標準的生成論の帰結。ASから束実現・比較欠損消滅を導く部分は未証明 |
 | すべての非零 Poisson 構造が `H∧E` | LPT13、BFT21、主稿 `alg:udf` 前の計算 | 既知結果の明示化 |
 | C[t] 上の平坦・strong Noether 量子化 | 主稿 `alg:udf`, `alg:finiteness` | 本文に証明、論理点検済み。一般 UDF の帰結 |
 | Euler 補正と Zhang twist | 主稿 `alg:zhang`, `alg:unimodular` | 本文に証明。Serre 偏極との一致は含まない |
@@ -34,7 +39,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | K3剛性による全域一意性・有限AS判定・族 | `rev:rigid-geometric-recognition`, `rev:constant-beta-all-as-unique`, `rev:classical-finite-as-gate`, `rev:constant-beta-family-isomorphism` | 全smooth定階数6βでExt²Λ(I0,P0)=0 ⇔ F_N剛性 ⇔ 全点中央完全性 ⇔ 幾何N ⇔ AS。K3上の剛cohomology、端Mukai vector、有限不良点の別切断での排除を複数AIで独立点検。始点商Q_in×T≅Tを任意base change込みで証明。全射影rank locusの非AS成分は別。 |
 | MUのZariski局所分類と逆向き像 | `loc:a1-invariant-ideal`–`loc:reverse-zariski-image` | 古典77次元族のétale被覆とPGL2不変境界排除でI8のMU開近傍全幾何学的点を既知二族で覆う。逆像R[[102]]、被約成分111/104・交差102・接114。本文証明とAI独立点検。全域分類ではない。 |
 | 既知全領域の開性と閉残余 | `loc:nonmu-classical-open`, `loc:known-locus-open`, `loc:residual-generic-reduction` | 非MU古典点のI8_redはsmooth77次元、実際の古典AS開近傍を持つ。K=全古典族∪Jordanian軌道は開。Y=W_in∩Wの閉残余の全幾何genericが非ASなら、一つの有限Serre段で全排除できるという条件付き同値。一般点判定と全成分同定は未完了。 |
-| Jordanian境界の自己同型制限 | `loc:jordanian-boundary-symmetry` | 境界ASでdim HH¹≥2。両端Schurからstabilizer→PGL(B)単射。smooth第一quartic・第二septicはこの境界外。高対称ASをMUへ限定する証明は未完成。 |
+| Jordanian境界の自己同型制限 | `loc:jordanian-boundary-symmetry` | 境界ASでdim HH¹≥2。両端Schurからstabilizer→PGL(B)単射。smooth第一quartic・第二septicはこの境界外。非可解な連結対称群は `uni:nonsolvable-recognition` でMUへ帰着。可解な高対称ASの排除は未完成。 |
 | Jordanian境界のGaと非零判別式 | `loc:jordanian-boundary-nilpotent`–`loc:jordanian-boundary-dual-discriminants` | Gaの極限はB上J3またはJ2+J1。非零の判別式は同一点を通る直線積または所定の滑らかな二次因子型。両方非零で二次因子があれば双対的な三組に限り、連結stabilizerはBorelまたはPGL₂。 |
 | Jordanian境界の滑らかな二重conicの認識 | `loc:jordanian-boundary-smooth-double` | 矢印の印付きconicと接線平方の極限を既知の量子化族のt→0と照合し、第一netの半安定商の分離性とMU固定fiber一意性を適用。第一detが滑らかな平方ならMU、第二detのLQ³型は排除。 |
 | Jordanian境界の接線平方が支配する場合 | `loc:jordanian-boundary-tangent-dominant` | 第二L⁵Qは排除。第一L²Qなら第二netは不安定・det≡0。第一のS同値類は安定二次因子と同型一次因子二つ。反対側の一矢印だけが可逆な極限と半安定商を用いる。 |

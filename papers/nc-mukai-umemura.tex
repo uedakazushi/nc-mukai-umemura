@@ -46,8 +46,8 @@
 \newcommand{\Ga}{\mathbb G_a}
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
-\newcommand{\PaperDate}{2026年12月5日}
-\newcommand{\PaperVersion}{0.17}
+\newcommand{\PaperDate}{2026年12月6日}
+\newcommand{\PaperVersion}{0.18}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -89,6 +89,13 @@ MU の三対二因子空間を二重 twisted cubic，四対三因子空間を MU
 canonical 構成の開集合では，束条件の二境界を末端 Ext の非消滅で排除し，
 canonical AS 性に対する束条件の必要性を示す．
 有限 incidence，全巡回四次条件，Frobenius 二次双対だけでは AS 性を保証しない反例も示す．
+
+型を列挙しない認識として，両端条件から第一・第二 net の連結対称性の一致を導き，
+第一判別式非零の候補では非可解な連結対称群を持つ点を MU に限る．
+また端点の障害を行列式固定方向と支持変形方向に分離し，
+可逆層と反射 Steiner 束の仮定下で固定方向を判別曲線上の Picard--Petri 写像の核に同定する．
+共通基点による排除条件と，固定方向だけでは障害を検出できない例を与える．
+特異な古典側の幾何的 Serre 比較は条件付き原理であり，AS からの橋渡しは残る．
 
 量子化と局所変形の構造を，この分類の入力として併せて記述する．
 既知の Jordanian 量子化の非零点は Hochschild 次元 $(1,1,0,4)$ を持つ剛的な
@@ -174,6 +181,19 @@ Theorem~\ref{rec:finite-first-relations} は始点ブロックを直接計算し
 第二関係を固定した第一関係にも準有限・非分岐な候補商を与える．
 Corollary~\ref{rec:first-net-semistable} により，全 AS 対象の第一 net は
 判別曲線の仮定なしで半安定となる．
+Theorem~\ref{uni:nonsolvable-recognition} は，両端条件のもとで第一判別式が非零なら，
+非可解な連結対称群を持つ候補は MU に限ることを示す．
+Proposition~\ref{uni:hochschild-reduction} は両端の Petri 像の交わりから
+全 Hochschild 複体を縮約する．
+判別式の変形については Proposition~\ref{uni:determinant-fixed-bound} で
+端点障害を固定行列式方向と支持変形方向に分離する．
+曲線上の cup product と Petri trace の双対性は既知である
+\cite[\S3.3, Proposition 3.5, Corollary 3.6]{HHN21}．
+本稿では線型行列式表示\cite{Beauville00}の解消から端点複体への写像を直接構成し，
+全点余階数一と反射 Steiner 束の局所自由性を仮定して
+Theorem~\ref{uni:picard-petri} の全射必要条件を得る．
+この適用の独立した先行性は未確認であり，残余候補での非全射性も未証明である．
+一般の Petri 理論を新規成果とせず，固定支持の条件だけで全 AS 性を判定しない．
 Theorem~\ref{rev:projective-mu} は四次元以下の Borel 固定因子だけを用いて，
 MU の第二 net を固定した射影的候補空間全体を被約一点と決定する．
 Corollary~\ref{rev:open-at-most-one} では，その相対射が MU の第二 net の

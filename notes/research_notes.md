@@ -1,6 +1,6 @@
 # 主題別研究ノート（索引）
 
-2026-12-06 / 数学 v1.268・構成 v1
+2026-12-06 / 数学 v1.268・統一原理 v1・構成 v1
 
 必読ではない。[課題別入口](task_map.md) で選んだ課題だけ参照する。以下は旧来の節番号に対応する現行の正本であり、詳細本文は一か所だけに置く。
 
@@ -19,6 +19,8 @@
 ## 5. 全域の分類模型と局所環
 [有限thread・逆Serre・既知開集合・閉残余・被約hull](classification_framework.md)、[第一net・古典幾何・端因子](classification_geometry.md)。
 詳しい拡大は [completion_extensions.md](completion_extensions.md)、束・conormalは [apolar_geometry.md](apolar_geometry.md)、Jordanianは [jordanian-completions.md](jordanian-completions.md)。
+
+統一的な対称性・Picard–Petri・支持変形・Serre比較は [uniform_exclusion.md](uniform_exclusion.md) に整理する。本文 `uni:` 群が証明の正本であり、同ノートは適用条件と未解決の橋渡しを扱う。
 
 ## 6. 混合高次障害の具体的な課題
 [混合障害と有限ジェット](local_obstructions.md)、[quartic gauge](quartic-gauge.md)。

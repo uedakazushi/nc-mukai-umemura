@@ -1,0 +1,709 @@
+% !TeX root = ../nc-mukai-umemura.tex
+% 2026-12-06 / unified principles v1
+\subsection{両端の対称性の一致と非可解対称性による認識}
+\label{uni:symmetry-section}
+
+以下では $G=\operatorname{PGL}(A)\times\operatorname{PGL}(B)
+\times\operatorname{PGL}(C)$ とする．$u=(R,S)\in\mathcal I_8$ に対し，
+第一関係だけ，第二関係だけ，両関係の stabilizer をそれぞれ
+\[
+ H_R=\operatorname{Stab}_{\operatorname{PGL}(A)\times\operatorname{PGL}(B)}(R),
+ \quad
+ H_S=\operatorname{Stab}_{\operatorname{PGL}(B)\times\operatorname{PGL}(C)}(S),
+ \quad H_u=\operatorname{Stab}_G(u)
+\]
+と書く．両 net が Schur なら，$H_R,H_S,H_u$ の $\operatorname{PGL}(B)$
+への射は単射である．以下ではこれらを同群の閉部分群と同一視する．
+第一 net の判別式は $\mathbb P(B^*)$，第二 net の判別式は
+双対側に現れるが，この stabilizer の比較は共通の $B$ の作用について行う．
+
+\begin{proposition}[対称性の不一致が与える両端障害]
+\label{uni:symmetry-mismatch}
+$u\in\mathcal I_8$ で第一・第二 net がともに Schur とする．
+$\mathfrak h_R,\mathfrak h_S\subset\mathfrak{sl}(B)$ を上の stabilizer の
+Lie algebra とすると，自然な単射
+\begin{align*}
+ \mathfrak h_R/(\mathfrak h_R\cap\mathfrak h_S)
+   &\hookrightarrow\operatorname{Ext}^2_\Lambda(I_3,P_3),\\
+ \mathfrak h_S/(\mathfrak h_R\cap\mathfrak h_S)
+   &\hookrightarrow\operatorname{Ext}^2_\Lambda(I_0,P_0)
+\end{align*}
+がある．特に $u\in Y:=W_{\mathrm{in}}\cap W$ なら
+\[
+                   H_R^\circ=H_S^\circ=H_u^\circ
+                   \quad\text{inside }\operatorname{PGL}(B).
+\]
+従って片方の net だけに存在する連結な対称性は，AS completion の
+存在を妨げる．ここで比較するのは判別曲線だけの自己同型群ではなく，
+行列 net 自身の左右同値による stabilizer である．
+\end{proposition}
+\begin{proof}
+$X\in\mathfrak h_R$ の第一関係への作用を，$\mathfrak{pgl}(A)$ の
+補正により相殺する．この補正は第一の Schur 性から一意である．
+$X$ による第二関係の変位は，第一関係を固定した incidence fiber
+$Y_R$ の接ベクトルになる．これを $\operatorname{PGL}(C)$ の軌道接空間で
+割り，Proposition~\ref{rec:schur-tangent} を用いる．得られる写像の核は，
+同じ $B$ の変位を $C$ の基底変更によっても相殺できるもの，すなわち
+$\mathfrak h_R\cap\mathfrak h_S$ である．これが第一の単射である．
+第二の単射も始点の Proposition~\ref{rec:initial-schur-tangent} により同様に得られる．
+
+$u\in Y$ では両 Ext が零なので，二つの Lie algebra が一致する．
+標数零の代数群は滑らかであり，共通 ambient group 内の連結閉部分群は
+Lie algebra によって決まる．よって単位成分の等式を得る．
+同じ等式は，Theorems~\ref{rec:finite-completions},
+\ref{rec:finite-first-relations} の有限個の開軌道を連結群が保つことからも従う．
+\end{proof}
+
+\begin{lemma}[標準二次元作用を持つ四対四 Schur net の不存在]
+\label{uni:block-sl2-excluded}
+$N:R_4\to A_4\otimes(V_1\oplus V_0)$ を $\operatorname{SL}_2$ 同変な
+四対四 net とする．$N$ の判別式が恒等的に零でなければ，$N$ は Schur ではない．
+\end{lemma}
+\begin{proof}
+$z$ を $V_0$ の座標，$v\in V_1$ とし，評価行列を $N(z,v)$ と書く．
+$\operatorname{SL}_2$ は非自明な指標を持たないので，$\det N(z,v)$ は
+不変多項式である．$V_1$ 上の不変多項式は定数だけだから
+\[
+                   \det N(z,v)=c z^4,\qquad c\ne0.
+\]
+従って $N(1,0)$ は同変な同型であり，これを使って
+$R_4=A_4=U$，$N(z,v)=z1_U+M(v)$ としてよい．
+$M:V_1\to\operatorname{End}(U)$ は同変である．
+
+四次元の $\operatorname{SL}_2$ 表現の型は
+\[
+ V_3,\quad V_2\oplus V_0,\quad2V_1,\quad
+ V_1\oplus2V_0,\quad4V_0
+\]
+である．Clebsch--Gordan 則から，$\operatorname{End}(U)$ が $V_1$ を含むのは
+$U=V_1\oplus T$，$T\simeq2V_0$ の場合だけである．他の型では $M=0$ となり，
+明らかに Schur ではない．残る場合，$\varepsilon$ を $V_1$ の交代形式とすると
+\[
+ M(v)=\begin{pmatrix}0&v a\\ b\varepsilon(v,-)&0\end{pmatrix},
+ \qquad a\in T^*,\quad b\in T
+\]
+と書ける．$aZ=0$，$Zb=0$ を満たす非零な $Z\in\operatorname{End}(T)$ が存在する．
+実際，$0\ne w\in\ker a$ と $0\ne\ell\in T^*$，$\ell(b)=0$ を取り，
+$Z=w\otimes\ell$ とすればよい．すると
+$\operatorname{diag}(0_{V_1},Z)$ はすべての $M(v)$ と可換し，
+$1_U$ のスカラー倍ではない．これは Kronecker net の非スカラー自己準同型となり，
+結論を得る．
+\end{proof}
+
+\begin{theorem}[非可解な連結対称性を持つ候補の認識]
+\label{uni:nonsolvable-recognition}
+$u=(R,S)\in Y$ とし，第一判別式が恒等的に零でないとする．
+次の三つの条件は同値である．
+\begin{enumerate}
+ \item $H_u^\circ$ が可解群でない．
+ \item $H_R^\circ$ または $H_S^\circ$ が可解群でない．
+ \item $u$ は canonical MU completion と $G$ 同値である．
+\end{enumerate}
+従って MU 以外のすべての Faenzi 型 AS 対象では，両 net の連結な stabilizer
+および四頂点代数の外部自己同型群の単位成分は可解である．
+この帰結は Jordanian 軌道閉包への所属を仮定しない．
+\end{theorem}
+\begin{proof}
+条件1と2の同値は Proposition~\ref{uni:symmetry-mismatch} による．
+条件1を仮定する．標数零の Levi 分解により，$H_u^\circ$ は非自明な半単純部分群を持ち，
+その中には $\operatorname{SL}_2$ の有限核を持つ像が存在する．
+$H_u\hookrightarrow\operatorname{PGL}(B)$ は単射なので，この $\operatorname{SL}_2$ の
+$B$ 上の射影作用は非自明である．単連結な $\operatorname{SL}_2$ の射影表現は
+真の線型表現へ持ち上がる．従って三次元の $B$ は
+$V_2$ または $V_1\oplus V_0$ である．
+
+$A$ 上の射影作用も同様に持ち上げ，$R\subset A\otimes B$ に誘導作用を入れる．
+$B=V_1\oplus V_0$ なら Lemma~\ref{uni:block-sl2-excluded} が第一の Schur 性に反する．
+従って $B=V_2$ である．$C$ 上にも線型作用を持ち上げると，
+$F=(B\otimes C)/S$ は商表現となり，第二 net
+$\beta:V_2\otimes C\to F$ は同変である．
+末端の Schur 条件と Lemma~\ref{mug:schur-sl2} により
+\[
+                 C\simeq F\simeq V_6,
+                 \qquad\beta\in\mathbb C^*\mathsf T_1.
+\]
+すなわち第二 net は MU の第二 net と同型である．
+第一 net は Corollary~\ref{rec:first-net-semistable} により半安定で，
+incidence 条件から縮約階数は二十である．
+Theorem~\ref{rev:projective-mu} を適用すると，第一 net も canonical MU のものに限る．
+これで条件3を得る．条件3から条件1は既知の MU の $\operatorname{PGL}_2$ 作用による．
+
+最後に，四頂点代数の自己同型は，内部自己同型で補正すれば各頂点冪等元を固定する．
+頂点を固定する自己同型は隣接する三つの矢印空間上の線型写像で決まり，
+その条件は $R,S$ の保存である．頂点も固定する内部自己同型は対角単元から生じ，
+矢印空間の三つの独立なスカラー倍をちょうど与える．従って
+$\operatorname{Out}(\Lambda)^\circ\simeq H_u^\circ$ である．
+AS 対象は $Y$ に属し，Corollary~\ref{sep:first-discriminant-nonzero} により
+第一判別式は非零であるから，最後の帰結が従う．
+\end{proof}
+
+\begin{remark}[残る可解対称性と無対称の候補]
+この定理は，$\dim\HH^1\ge2$ の AS 対象が MU に限るという主張を含まない．
+正次元の可解群や有限な stabilizer を持つ未知候補はなお残る．
+とくに滑らかな七次判別曲線の候補では $\HH^1=0$ であり，
+本定理だけからは排除されない．一方，未知候補の対称性を扱う際には，
+半単純部分を持つ群を新たな境界場合分けとして列挙する必要がなくなる．
+\end{remark}
+
+\subsection{両端 Petri 像による Hochschild 複体の縮約}
+\label{uni:hochschild-section}
+
+$u\in Y$ とし，$V=\operatorname{Hom}(K,Q)$ と置く．
+始点と末端の Petri 像を
+\[
+ P_{\mathrm{in}}=\operatorname{im}\epsilon^2\subset V,
+ \qquad P_{\mathrm{out}}=\operatorname{im}\delta^2\subset V,
+ \qquad J=P_{\mathrm{in}}\cap P_{\mathrm{out}}
+\]
+と書く．両端条件により，それぞれの次元は十七，五十であり，$\dim V=64$ である．
+
+\begin{proposition}[共通の矢印空間に残る変形複体]
+\label{uni:hochschild-reduction}
+自然な完全列と同型
+\[
+ 0\longrightarrow\HH^1(\Lambda)
+ \longrightarrow\mathfrak{sl}(B)
+ \xrightarrow{\tau}J
+ \longrightarrow\HH^2(\Lambda)\longrightarrow0,
+ \qquad
+ \HH^3(\Lambda)\simeq V/(P_{\mathrm{in}}+P_{\mathrm{out}})
+\]
+が成り立つ．特に $d=\dim J$，$h_i=\dim\HH^i(\Lambda)$ とすると
+\[
+          h_3=d-3,\qquad h_2=d-8+h_1,
+          \qquad h_2-h_1=h_3-5,
+          \qquad 0\le h_3\le14.
+\]
+ここで $\tau$ は，共通の矢印空間 $B$ の基底変更が生む第一関係の変位を
+始点 Petri 写像に入れる写像である．
+\end{proposition}
+\begin{proof}
+Proposition~\ref{cla:koszul-thread} の Koszul 両側加群解消に
+$\operatorname{Hom}_{\Lambda^e}(-,\Lambda)$ を施すと，Hochschild cochain 複体は
+\[
+ \mathbb C^4\longrightarrow
+ \operatorname{End}(A)\oplus\operatorname{End}(B)\oplus\operatorname{End}(C)
+ \xrightarrow{D^1}
+ \operatorname{Hom}(R,E)\oplus\operatorname{Hom}(S,F)
+ \xrightarrow{D^2}V
+\]
+となり，各項の次元は $(4,74,130,64)$ である．
+最初の微分の像は三つの隣接矢印空間のスカラー基底変更で，階数は三である．
+$D^1$ は基底変更による関係の変位，$D^2(v,w)=\epsilon^2(v)+\delta^2(w)$ である．
+従って最後の余核は表示した $\HH^3$ になる．
+
+両端条件は
+$\ker\epsilon^2=\operatorname{im}\epsilon^1$ と
+$\ker\delta^2=\operatorname{im}\delta^1$ を与える．
+これらはそれぞれ $A,C$ の射影的基底変更の接空間である．
+従って $D^2$ の核から両端の基底変更を割ると，
+\[
+ (v,w)\longmapsto\epsilon^2(v)=-\delta^2(w)
+\]
+により $J$ と同型になる．残る基底変更は $\mathfrak{sl}(B)$ であり，
+その写像が $\tau$ である．その核は両 net を保存する $B$ の無限小作用で，
+正規化導分を頂点内的導分で割った $\HH^1(\Lambda)$ に一致する．
+余核は全基底変更を割った $\HH^2(\Lambda)$ である．
+これで完全列を得る．最後に
+$\dim(P_{\mathrm{in}}+P_{\mathrm{out}})=17+50-d=67-d$ と
+$\dim\mathfrak{sl}(B)=8$ を用いれば，すべての数値式が従う．
+\end{proof}
+
+\begin{remark}
+この縮約は両端条件を課した後の一次変形と三次 Hochschild コホモロジーを記述する．
+$\HH^2=0$ や Petri 像の交わりの次元だけを AS 性の十分条件とするものではなく，
+高次障害や全逆 Serre 反復は別に検査する必要がある．
+\end{remark}
+
+\begin{corollary}[AS 対象の一様な Hochschild 次元上界]
+\label{uni:hochschild-bounds}
+Faenzi 型 AS 対象では
+\[
+ \dim\HH^1(\Lambda)\le5,\qquad
+ \dim\HH^2(\Lambda)\le14,\qquad
+ \dim\HH^3(\Lambda)\le14.
+\]
+\end{corollary}
+\begin{proof}
+MU 以外では Theorem~\ref{uni:nonsolvable-recognition} により
+$H_u^\circ$ は可解である．連結可解部分群は $\operatorname{PGL}_3$ の
+Borel 部分群に含まれ，その次元は五である．
+MU では $H_u^\circ\simeq\operatorname{PGL}_2$ なので次元は三である．
+従って $h_1\le5$ であり，前命題の $h_3\le14$ と
+$h_2=h_1+h_3-5$ から残りが従う．
+\end{proof}
+
+\subsection{行列式を固定する変形と行列式を動かす変形}
+\label{uni:determinant-section}
+
+$H_\beta=\Hom(B\otimes C,F)$ とし，二つの線型写像
+\begin{align*}
+ D_\beta:H_\beta&\longrightarrow H^0(\PP(B),\OO(7)),&
+ \dot\beta&\longmapsto
+ \Tr\bigl(\operatorname{adj}(\beta(x))\dot\beta(x)\bigr),\\
+ L_\kappa:H_\beta&\longrightarrow\Hom(K,Q),&
+ \dot\beta&\longmapsto
+ \left[\sum_bN_b\otimes\dot\beta_b\right]_{K\to Q}
+\end{align*}
+を定める．$D_\beta$ は行列式のアフィン微分であり，座標変換やスカラー倍を
+先に割った微分ではない．
+
+\begin{proposition}[行列式変位による末端障害の分離]
+\label{uni:determinant-fixed-bound}
+$u\in\mathcal I_8$，$T_\beta$ は Schur，$f=\det\beta\ne0$ とする．
+$G_\beta=\{h\beta-\beta g\}$，$G_{\beta,0}=G_\beta\cap\ker D_\beta$ と置く．
+行列式を固定する障害部分
+\[
+ \mathcal P_\beta=
+ \frac{\ker D_\beta\cap\ker L_\kappa}{G_{\beta,0}}
+\]
+と，$\ker\Phi_R$ の行列式微分の像
+$\mathcal N_\beta\subset H^0(\PP(B),\OO(7))/\kk f$ に対し，完全列
+\[
+ 0\longrightarrow\mathcal P_\beta
+ \longrightarrow\Ext^2_\Lambda(I_3,P_3)
+ \longrightarrow\mathcal N_\beta\longrightarrow0
+\]
+が成り立つ．$r=\rank L_\kappa$，$j=\rank(D_\beta,L_\kappa)$ とすると
+\[
+ \dim\mathcal P_\beta=51-j,\qquad
+ \dim\mathcal N_\beta=j-r-1,\qquad
+ \dim\Ext^2_\Lambda(I_3,P_3)=50-r.
+\]
+特に $j<51$ なら AS completion は存在しない．
+この命題は判別曲線の滑らかさ，その上での一定余階数，第一の安定性を要求しない．
+\end{proposition}
+\begin{proof}
+Schur 性から $\dim G_\beta=97$ であり，基底変更の微分について
+\[
+ L_\kappa(G_\beta)=0,\qquad
+ D_\beta(h\beta-\beta g)=(\Tr h-\Tr g)f
+\]
+が成り立つ．従って $\dim G_{\beta,0}=96$ であり，
+行列式微分は $\ker L_\kappa/G_\beta$ から
+$H^0(\OO(7))/\kk f$ への写像を誘導する．その核の代表は
+基底変更を引いて $D_\beta=0$ にできるので，核は $\mathcal P_\beta$ に等しい．
+Lemma~\ref{ptd:petri} の核の同定から表示した完全列を得る．
+共通核の次元は $147-j$ なので第一の次元式が従う．
+また $D_\beta|_{\ker L_\kappa}$ の階数は $j-r$ であり，
+基底変更がちょうど $\kk f$ を与えるため第二の次元式を得る．
+最後の式は $\ker L_\kappa/G_\beta$ の次元そのものである．
+\end{proof}
+
+\begin{remark}[両端と恒等零の判別式]
+\label{uni:both-determinant-bounds}
+第一 net が Schur で $\det N\ne0$ なら，同じ議論は四十八次元の変位と
+三十一次元の基底変更像に適用でき，行列式固定の障害次元は
+$18-\rank(D_N,L_N)$ となる．
+第二判別式が恒等零の場合にも行列式の微分は定義され，
+$D_\beta(G_\beta)=0$ なので，Schur 条件下の同じ障害次元は
+$50-\rank(D_\beta,L_\kappa)$ となる．ただしこの場合に Picard 空間や
+非零の判別曲線の支持の変形として解釈することはしない．
+これらは既存の端点障害の一部を取り出す条件であり，元の端点 gate より強い条件ではない．
+\end{remark}
+
+\subsection{判別曲線の Picard 変形による統一的排除}
+\label{uni:picard-section}
+
+本項では，第二判別曲線上の可逆層の変形を末端の Petri 写像へ埋め込む．
+因子や pencil の標準形によらず，共通基点から末端
+$\Ext^2$ の非消滅を導くことが目的である．
+Brill--Noether 接空間の cup product による記述と Petri trace との双対性は
+既知である\cite[\S3.3, Proposition 3.5, Corollary 3.6]{HHN21}．
+線型行列式表示と曲線上の層の対応は\cite[\S1]{Beauville00}も参照されたい．
+以下では必要な比較を解消から直接行い，特異・非被約な平面曲線にも適用できる仮定を明記する．
+本数値型の端点条件へのこの適用の独立した先行性は未確認である．
+
+Proposition~\ref{cmp:kronecker} の記号を用い，
+$\eta:A^*\hookrightarrow R^*\otimes B$，
+$E_R=\operatorname{coker}\eta$，$j_b:R^*\to E_R$ とする．
+$P=\PP(B)$ 上で
+\[
+ j(x)=\sum_bx_bj_b,
+ \qquad \beta(x)=\sum_bx_b\beta_b
+\]
+と書く．基底に関するこの表示を以下では固定する．
+
+\begin{lemma}[第一 net からの Steiner 束]
+\label{uni:steiner-bundle}
+第一 net $T_N=(R,A;(N_b))$ が安定ならば，$\eta$ は単射であり，
+$j(x):R^*\otimes\OO_P(-1)\to E_R\otimes\OO_P$ は全点で階数四である．
+従って
+\begin{equation}\label{uni:steiner-resolution}
+ 0\longrightarrow R^*\otimes\OO_P(-1)
+ \xrightarrow{j(x)}E_R\otimes\OO_P
+ \longrightarrow\mathcal E\longrightarrow0
+\end{equation}
+は階数四，$c_1(\mathcal E)=4H$，$c_2(\mathcal E)=10H^2$
+のベクトル束を定める．
+\end{lemma}
+\begin{proof}
+$\eta$ に非零の核 $a$ があれば，全 $N_b$ の像は
+$\ker a\subsetneq A$ に入り，半安定性に反する．
+ある $[x]\in P$ で $j(x)$ に非零の核 $r\in R^*$ があれば，
+ある $a\ne0$ に対して
+\[
+ \eta(a)=r\otimes x,\qquad N_b^*(a)=x_br
+\]
+となる．従って全 $b$ で $N_b(\ker r)\subset\ker a$ である．
+これは次元 $(3,3)$ の真部分表現なので安定性に反する．
+Chern 類は式\eqref{uni:steiner-resolution}から計算する．
+\end{proof}
+
+以後は，$\mathcal E$ が式\eqref{uni:steiner-resolution}で与えられる
+ベクトル束であることだけを仮定する．従ってこの仮定を直接確認できる場合には
+第一 net の安定性を追加する必要はない．
+また $f=\det\beta(x)\ne0$ とし，平面七次曲線
+$D=(f=0)$ のすべての閉点で $\rank\beta(x)=6$ と仮定する．
+$D$ の滑らかさ，被約性，既約性は仮定しない．
+
+\begin{lemma}[曲線上の階数四束]
+\label{uni:spectral-bundle}
+上の仮定の下で，$i:D\hookrightarrow P$ とすると
+\begin{equation}\label{uni:spectral-resolution}
+ 0\longrightarrow C\otimes\OO_P(-1)
+ \xrightarrow{\beta(x)}F\otimes\OO_P
+ \longrightarrow i_*\mathcal M\longrightarrow0
+\end{equation}
+は $D$ 上の可逆層 $\mathcal M$ を定める．
+$\deg\mathcal M=21$ であり，
+\[
+ \mathcal V=\mathcal E^*|_D\otimes\mathcal M
+\]
+は階数四，次数五十六，Euler 数零のベクトル束である．
+さらに $\rank\kappa_{R,\beta}=20$ ならば自然な同型
+\[
+ K\simeq H^0(D,\mathcal V),\qquad
+ Q\simeq H^1(D,\mathcal V)
+\]
+があり，両者は八次元である．
+\end{lemma}
+\begin{proof}
+$f$ は非零なので式\eqref{uni:spectral-resolution}の左の写像は単射である．
+$D$ の各点で可逆な六次小行列式を用いて消去すると，$\beta$ は局所的に
+$\operatorname{diag}(I_6,f)$ と可逆因子を除いて同値となる．
+従って余核は $D$ 上の階数一自由加群である．この議論は非被約な $D$ にも成立する．
+平面七次曲線は Gorenstein であり，
+\[
+ p_a(D)=15,\quad \omega_D=\OO_D(4),\quad
+ H^0(D,\OO_D)=\kk,\quad h^1(D,\OO_D)=15.
+\]
+式\eqref{uni:spectral-resolution}から
+$\chi(\mathcal M(t))=7(t+1)$，従って $\deg\mathcal M=21$ となる．
+式\eqref{uni:steiner-resolution}を双対化して $\mathcal M$ を tensor すると
+$\chi(\mathcal V)=8\cdot7-4\cdot14=0$ を得る．
+階数は四なので次数は $4(15-1)=56$ である．
+
+最後の同型も解消から確認する．
+$\OO_P(-1),\OO_P$ の間の高次 Ext は零であるから，
+二つの表示の derived Hom は
+\[
+ \Hom(R^*,C)\oplus\Hom(E_R,F)
+ \longrightarrow\Hom(R^*\otimes B,F),\qquad
+ (u,v)\longmapsto(\beta_bu-vj_b)_b
+\]
+で計算できる．$R^*\otimes B\twoheadrightarrow E_R$ の全射性を用いて
+$v$ を消去すると，この二項複体は
+\[
+ \Hom(R^*,C)\longrightarrow\Hom(A^*,F),\qquad
+ u\longmapsto\sum_b\beta_buN_b^*
+\]
+と擬同型である．これは $\kappa_{R,\beta}$ の複体である．
+$\mathcal E$ がベクトル束であることから，その Hom と Ext はそれぞれ
+$H^0(D,\mathcal V)$ と $H^1(D,\mathcal V)$ となる．
+\end{proof}
+
+\begin{theorem}[Picard--Petri の必要条件]
+\label{uni:picard-petri}
+Lemma~\ref{uni:spectral-bundle} の仮定の下で，積
+\begin{equation}\label{uni:trace-petri}
+ \mu_{\mathcal V}:
+ H^0(D,\mathcal V)\otimes
+ H^0(D,\mathcal V^*\otimes\omega_D)
+ \longrightarrow H^0(D,\omega_D),\qquad s\otimes t\longmapsto t(s)
+\end{equation}
+を考える．このとき
+\begin{equation}\label{uni:petri-lower-bound}
+ \dim\Ext^2_\Lambda(I_3,P_3)
+ \ \ge\ 15-\rank\mu_{\mathcal V}.
+\end{equation}
+従って末端 gate $W$ を満たす候補，特にすべての AS completion では，
+$\mu_{\mathcal V}$ は全射である．
+\end{theorem}
+\begin{proof}
+$D$ を固定した $\mathcal M$ の一次変形空間は $H^1(D,\OO_D)$ である．
+$\mathcal M$ が可逆層であるため，閉埋め込み $i$ に対する
+局所大域 Ext 完全列の端射は単射
+\[
+ H^1(D,\OO_D)\hookrightarrow
+ \Ext^1_P(i_*\mathcal M,i_*\mathcal M)
+\]
+を与える．式\eqref{uni:spectral-resolution}の derived Hom は
+\[
+ \End(C)\oplus\End(F)\longrightarrow\Hom(B\otimes C,F),
+ \qquad(g,h)\longmapsto h\beta-\beta g
+\]
+なので，右辺は $\Ext^1_{\mathrm{Kr}_3}(T_\beta,T_\beta)$ と自然に同型である．
+ここで $\Hom(\OO_P,\OO_P(-1))$ と関連する高次コホモロジーは零である．
+従って Picard の一次変形を Kronecker の一次変形へ単射で移せる．
+
+この単射に Lemma~\ref{ptd:petri} の $\Phi_R$ を合成すると
+\[
+ c:H^1(D,\OO_D)\longrightarrow
+ \Hom(H^0(D,\mathcal V),H^1(D,\mathcal V)),\qquad
+ \xi\longmapsto(s\longmapsto\xi\mathbin{\cup}s)
+\]
+となる．実際，両者は $\Hom_P(\mathcal E,-)$ に関する
+Yoneda product，すなわち切断の一次持上げの障害である．
+行列表示ではこの障害は
+$[\sum_bN_b\otimes\dot\beta_b]_{K\to Q}$ となり，既存の Petri 写像と一致する．
+
+$D$ は Gorenstein で $\mathcal V$ は局所自由なので Serre 双対性が使え，
+$c$ の双対は式\eqref{uni:trace-petri}である．
+Proposition~\ref{rec:schur-tangent}より
+$\ker\Phi_R=\Ext^2_\Lambda(I_3,P_3)$ であり，
+$\ker c$ はこの核へ単射で入る．その次元は
+$h^1(\OO_D)-\rank c=15-\rank\mu_{\mathcal V}$ である．
+\end{proof}
+
+\begin{corollary}[共通基点スキームによる排除]
+\label{uni:petri-base-scheme}
+有限部分スキーム $Z\subset D$ に対し
+\[
+ \im\mu_{\mathcal V}\subset
+ H^0(D,\omega_D\otimes\mathcal I_Z)
+\]
+ならば
+\[
+ \dim\Ext^2_\Lambda(I_3,P_3)
+ \ge h^0(\omega_D)-h^0(\omega_D\otimes\mathcal I_Z)
+ =h_Z(4),
+\]
+ここで $h_Z(4)$ は $H^0(P,\OO_P(4))$ の $Z$ への評価の階数である．
+特に，ある閉点 $p\in D$ で二つの評価像
+\[
+ U_p=\im\bigl(H^0(\mathcal V)\to\mathcal V_p\bigr),\qquad
+ W_p=\im\bigl(H^0(\mathcal V^*\omega_D)
+                      \to\mathcal V_p^*\otimes\omega_{D,p}\bigr)
+\]
+が $W_p\subset U_p^\perp$ を満たすならば，AS completion は存在しない．
+一方の全切断が $p$ で消える場合はこの条件を満たす．
+相異なる $m\le5$ 点で全積が消えるならば上の Ext 次元は $m$ 以上である．
+\end{corollary}
+\begin{proof}
+最初の不等式は Theorem~\ref{uni:picard-petri}から従う．
+$D$ の次数が七なので
+$H^0(P,\OO_P(4))\simeq H^0(D,\omega_D)$ である．
+$\OO_D(4)$ はすべての閉点で生成されるため，一点での消滅でも
+$h_Z(4)=1$ となる．最後に $m\le5$ 個の相異なる点について，
+他の $m-1$ 点をそれぞれ通り指定点を通らない直線の積を取り，
+指定点を通らない直線で次数四に補えば，評価の独立性を得る．
+\end{proof}
+
+\begin{corollary}[百行百四十七列の行列による検査]
+\label{uni:determinant-joint-rank}
+Proposition~\ref{uni:determinant-fixed-bound} の二つの写像を用いる．
+$D_\beta$ は階数三十六であり，
+\begin{equation}\label{uni:joint-rank-formula}
+ 15-\rank\mu_{\mathcal V}
+ =51-\rank(D_\beta,L_\kappa).
+\end{equation}
+従って結合した $100\times147$ 行列の階数が五十一未満ならば，
+当該候補に AS 延長はない．階数五十一はこの必要条件への合格だけを意味する．
+\end{corollary}
+\begin{proof}
+可逆層 $\mathcal M$ と Cartier divisor $D\subset P$ について，
+局所大域 Ext 完全列は
+\[
+ 0\longrightarrow H^1(D,\OO_D)
+ \longrightarrow\Ext^1_P(i_*\mathcal M,i_*\mathcal M)
+ \longrightarrow H^0(D,\OO_D(7))
+ \longrightarrow H^2(D,\OO_D)=0
+\]
+を与える．最後の非零写像は支持の一次変形である．
+式\eqref{uni:spectral-resolution}の Hom 計算により全 Ext 方向は
+$\beta$ の線型行列の変位で表され，その支持の変位は Fitting ideal の生成元
+$\det(\beta+\varepsilon\dot\beta)$ の一次項である．
+従って $D_\beta$ は $\kk f$ を法として三十五次元の
+$H^0(D,\OO_D(7))$ へ全射となる．
+$\dot\beta=\beta$ では $D_\beta(\beta)=7f$ なので，全階数は三十六である．
+
+$\End_P(i_*\mathcal M)=H^0(D,\OO_D)=\kk$ なので $T_\beta$ は Schur である．
+支持の変位が零の Kronecker 変形は $H^1(D,\OO_D)$ に一致する．
+行列式のスカラー倍は基底変更で除けるため，
+Proposition~\ref{uni:determinant-fixed-bound} の $\mathcal P_\beta$ は
+Theorem~\ref{uni:picard-petri} の cup product の核そのものである．
+従って同命題の次元式と Serre 双対性から式\eqref{uni:joint-rank-formula}を得る．
+\end{proof}
+
+\begin{example}[行列式を固定した剛性だけでは足りない]
+\label{uni:picard-insufficient}
+$D_0=\operatorname{diag}(0,1,2,3,4,5,6)$，
+$u=(1,1,1,1,1,1,1)^t$，$v=(1,2,3,5,7,11,13)^t$ とし，
+\[
+ \beta=(I_7,D_0,D_0^2+uv^t),\qquad
+ T_0=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+ T_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ T_2=\begin{pmatrix}0&0\\0&1\end{pmatrix}
+\]
+と置く．$p=(0,-1,1)$，$q=(2,-3,1)$ として
+$N_b=T_b\oplus p_b\oplus q_b$ を取ると，
+\[
+ \rank\kappa=20,\qquad \End_{\mathrm{Kr}_3}(T_\beta)=\kk,
+ \qquad
+ (\rank L_\kappa,\rank D_\beta,\rank(D_\beta,L_\kappa))=(38,36,51).
+\]
+従って
+\[
+ \dim\mathcal P_\beta=0,\qquad
+ \dim\mathcal N_\beta=
+ \dim\Ext^2_\Lambda(I_3,P_3)=12.
+\]
+この例は Picard 方向の剛性を満たしても末端 gate には失敗する．
+\end{example}
+\begin{proof}[計算機補助証明]
+表示した整数入力は \path{scripts/verify_smooth_septic_non_as.py} の
+\texttt{data()} と共通である．
+\path{scripts/verify_uniform_obstructions.py} はこの入力から
+$\kappa$ の核・余核，$D_\beta,L_\kappa$ および基底変更の行列を再構成し，
+すべての階数を有理数上の厳密消去により確認する．
+第二の基底変更像は九十七次元なので Schur 性が従い，
+Proposition~\ref{uni:determinant-fixed-bound} から障害の二つの次元を得る．
+$\beta_0=I_7$ なので行列式は非零である．
+$D_\beta$ の階数三十六は，全七次式が微分像に入ることを意味する．
+もしある閉点で $\rank\beta\le5$ なら全余因子がそこで消え，
+微分像の全七次式もそこで消えることになって矛盾する．
+従って判別曲線上の余階数は全点で一であり，
+$\mathcal P_\beta$ は実際に Picard 接空間上の末端 Petri の核である．
+この解釈に曲線の滑らかさの再検査は必要ない．
+\end{proof}
+
+\begin{remark}
+この例の第一 net は安定な次元二，一，一の因子の直和であり，
+その自己準同型環の次元は三である．従って始点の Schur 条件にも失敗する．
+本例は Picard 条件だけによる一般的な十分性を否定するものであり，
+残る安定な第一 net の範囲に特有の追加条件を否定するものではない．
+\end{remark}
+
+\begin{remark}[両端への適用と限界]
+\label{uni:dual-quartic}
+第一と第二を交換した同じ証明も成立する．具体的には $\beta$ から
+双対平面 $P^*=\PP(B^*)$ 上で
+\[
+ \eta_\beta:F^*\longrightarrow C^*\otimes B^*,\qquad
+ f\longmapsto\sum_b\beta_b^*(f)\otimes b^b,
+ \qquad U_\beta=\operatorname{coker}\eta_\beta
+\]
+から七対十四の反射表現を作る．その解消
+$0\to C^*\otimes\OO_{P^*}(-1)\to U_\beta\otimes\OO_{P^*}
+\to\mathcal E_\beta\to0$ で階数七の Steiner 束を定め，
+それが局所自由であると仮定する．第二 net の安定性はこの十分条件である．
+さらに第一判別式 $\det N$ が非零で，その四次曲線 $D_4$ 上の全点で
+$N$ の階数が三なら，その余核は次数六の可逆層 $\mathcal M_4$ である．
+このとき
+$\mathcal E_\beta^*|_{D_4}\otimes\mathcal M_4$ は階数七，次数十四，
+$h^0=h^1=8$ を持ち，始点の $\Ext^2_\Lambda(I_0,P_0)$ は
+三次元の Picard 接空間上の cup product の核を含む．
+従って $64\to3$ の Petri trace 写像の全射性が必要となる．
+実際，二つの解消の Hom 複体は
+$u\mapsto\sum_bN_bu\beta_b^*$，
+$\Hom(C^*,R)\to\Hom(F^*,A)$ に縮約され，これも元の $\kappa$ である．
+第一の全四十八変位に対する行列式微分は標的十五次元で，
+行列式を保つ基底変更は三十次元であるから，対応する
+$79\times48$ 結合行列の必要階数は十八である．
+
+これらは両端条件の幾何的な必要条件であり，一様な AS 十分条件ではない．
+第二の階数が五以下に落ちて余核が可逆層でなくなる場合や
+$\det\beta\equiv0$ の場合は本項の適用範囲に入らない．
+また $64\to15$ という次元だけから非全射性は従わず，
+一般曲線上の Petri 一般性もこの特殊な束へ無条件に適用できない．
+残存候補で共通基点，評価像の直交性，または結合行列の階数不足を証明することが，
+この原理を実際の一括排除へ進めるための課題である．
+\end{remark}
+
+\subsection{幾何的 Serre 関手との比較による条件付き排除}
+\label{uni:serre-comparison-section}
+
+特異な古典的第二 net を一括して扱うため，必要な幾何的認識を切り分ける．
+以下の生成の議論自体は標準的であり，新しい一般定理としての先行性は主張しない．
+AS 条件から比較写像の同型性を導く部分が未解決である．
+
+\begin{proposition}[反標準 twist に閉じた例外部分圏]
+\label{uni:ample-serre-closure}
+$X$ を複素数体上の純次元 $d$ の射影 Gorenstein スキームとし，
+$\omega_X\simeq\OO_X(-H)$，$H$ は ample Cartier divisor とする．
+有限強例外ベクトル束列 $(E_0,\ldots,E_r)$ が生成する厚い部分圏を
+$\mathcal C\subset\Db\coh X$ とし，$\OO_X\in\mathcal C$ と仮定する．
+もし全 $i$ に対して $E_i(-H)\in\mathcal C$，または全 $i$ に対して
+$E_i(H)\in\mathcal C$ ならば
+\[
+ \mathcal C=\Db\coh X=\Perf X
+\]
+であり，$X$ は滑らかである．
+\end{proposition}
+\begin{proof}
+$T=\bigoplus_iE_i$，$A_T=\End_X(T)$ と置く．
+$A_T$ は有限次元の directed algebra なので大域次元は有限である．
+従って任意の $F\in\Db\coh X$ に対して
+\[
+ P(F)=\operatorname{RHom}_X(T,F)\otimes^{\mathbf L}_{A_T}T
+\]
+は $\mathcal C$ の対象であり，評価射 $P(F)\to F$ の錐は
+$\mathcal C^\perp$ に入る．特に $\mathcal C$ は右許容的である．
+
+まず負の twist の仮定を用いる．twist は完全関手なので
+$\mathcal C(-H)\subset\mathcal C$ となり，帰納的に
+$\OO_X(-mH)\in\mathcal C$ がすべての $m\ge0$ で成り立つ．
+$F\in\mathcal C^\perp$ なら，全 $m\ge0$ で
+$R\Gamma(X,F(mH))=0$ である．十分大きい $m$ では
+有限個のコホモロジー層 $\mathcal H^j(F)(mH)$ に Serre 消滅と大域生成性が
+適用できる．従ってこれらの層はすべて零であり，$F=0$ となる．
+評価三角により $\mathcal C=\Db\coh X$ である．
+生成元は perfect なので $\Db\coh X=\Perf X$．各閉点の剰余体が有限射影次元を
+持つため $X$ の局所環は正則であり，複素数体上では滑らかである．
+
+正の twist の仮定の場合には，逆順双対の強例外ベクトル束列
+$(E_r^*,\ldots,E_0^*)$ の生成する部分圏 $\mathcal C^\vee$ を取る．
+perfect 複体の双対性により $\OO_X\in\mathcal C^\vee$，
+$\mathcal C^\vee(-H)\subset\mathcal C^\vee$ なので前半を適用できる．
+これで $X$ は滑らかとなり，双対性を戻して $\mathcal C=\Perf X$ も得る．
+\end{proof}
+
+\begin{corollary}[有限個の Serre 比較欠損]
+\label{uni:serre-defects}
+前命題の $X,\mathcal C$ について，包含を $i:\mathcal C\to\Perf X$，
+その左右随伴を $l,r$ とする．
+$S_X=(-)\otimes\omega_X[d]$ および $\mathcal C$ の Serre 関手 $S_{\mathcal C}$ は
+\[
+ S_{\mathcal C}\simeq rS_Xi,\qquad
+ S_{\mathcal C}^{-1}\simeq lS_X^{-1}i
+\]
+を満たす．随伴の counit と unit から比較欠損
+\begin{align*}
+ \Delta^+(E)&=\operatorname{Cone}\bigl(iS_{\mathcal C}(E)\to S_Xi(E)\bigr),\\
+ \Delta^-(E)&=\operatorname{Cone}\bigl(S_X^{-1}i(E)\to iS_{\mathcal C}^{-1}(E)\bigr)[-1]
+\end{align*}
+を定めると，それぞれ $\mathcal C^\perp$，${}^\perp\mathcal C$ に属する．
+$X$ が特異なら，$\{\Delta^+(E_i)\}_i$ に非零対象があり，
+$\{\Delta^-(E_i)\}_i$ にも非零対象がある．
+\end{corollary}
+\begin{proof}
+有限次元の有限大域次元代数の圏 $\mathcal C$ は Serre 関手を持ち，
+Gorenstein 性から $\Perf X$ にも表示した Serre 関手がある．
+右随伴と Serre 双対性は左随伴の存在も与え，表示した二つの同型が従う．
+随伴の比較三角の直交性は定義から従う．
+全 $\Delta^+(E_i)$ が零なら $\mathcal C(-H)\subset\mathcal C$，
+全 $\Delta^-(E_i)$ が零なら $\mathcal C(H)\subset\mathcal C$ である．
+いずれも前命題により $X$ は滑らかとなるので，対偶を取ればよい．
+\end{proof}
+
+\begin{remark}[AS 条件へ接続する未解決箇所]
+この系を特異な定階数六の第二 net の排除に使うには，抽象的な四頂点 thread を
+$X_\beta$ 上の強例外ベクトル束列として実現した上で，四つの生成元について
+$\Delta^-(E_i)=0$ を AS 条件から導く必要がある．
+内在的な逆 Serre 関手が幾何的な逆 Serre 関手の\emph{射影}であることは自動だが，
+射影前の対象との一致は自動ではない．
+また有限 thread の smooth proper 性は全 incidence で成立するので，
+それだけで特異な幾何を排除することもできない．
+これらの追加条件は，本稿では証明済みの AS の帰結として扱わない．
+\end{remark}
