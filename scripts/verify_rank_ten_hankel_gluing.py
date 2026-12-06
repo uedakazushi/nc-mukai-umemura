@@ -77,7 +77,32 @@ def check_direction(arrows, moments, change):
     eliminant = sp.Poly(ideal[1], z, domain=sp.QQ)
     assert eliminant.degree() == 6 and sp.gcd(eliminant, eliminant.diff()).degree() == 0
     assert ideal.reduce(det.subs(x, 1))[1] == 0
-    return {'reduced_projective_points': 6, 'rank_ten_points': 0}
+    assert all(ideal.reduce(f.subs(x, 1))[1] == 0 for f in minors)
+
+    monomials = [(i, j, 3-i-j) for i in range(4) for j in range(4-i)]
+
+    def coefficients(polynomial):
+        poly = sp.Poly(polynomial, *variables)
+        return [poly.coeff_monomial(powers) for powers in monomials]
+
+    minor_span = sp.Matrix([coefficients(f) for f in minors])
+    assert rank(minor_span) == 4
+    first_span = sp.Matrix.hstack(*[(change.T*a*change).reshape(16, 1) for a in arrows])
+    reduced_correction = [
+        sp.Poly(f.dot(correction.reshape(16, 1)), *variables).exquo(complement_square).as_expr()
+        for f in first_span.T.nullspace()
+    ]
+    correction_span = sp.Matrix([coefficients(f) for f in reduced_correction])
+    assert rank(correction_span) == rank(minor_span.col_join(correction_span)) == 4
+    coefficients_on_minors = sp.Matrix.vstack(*[
+        minor_span.T.gauss_jordan_solve(sp.Matrix(coefficients(f)))[0].T for f in cubics
+    ])
+    assert rank(coefficients_on_minors) == 3
+    v = sp.diag(1, -1, 1, -1) * coefficients_on_minors.nullspace()[0]
+    assert rank(sp.Matrix.hstack(*(b*v for b in basis))) == 3
+    return {'reduced_projective_points': 6, 'rank_two_points': 6,
+            'rank_ten_points': 0, 'excluded_kernel_evaluation_rank': 3}
+
 
 
 if __name__ == '__main__':
