@@ -21969,3 +21969,117 @@ $\operatorname{Hom}(U,N)\simeq\ker\kappa_{N,H}$ も一次元である．
 従って基底変更は部分と商を保ち，両者の自己準同型はそれぞれスカラーである．
 分裂変更を割ると拡大変位は $\mathbb C\alpha$ に入る．
 \end{proof}
+
+\begin{theorem}[小旗の拡大空間と七次判別の線型系]
+\label{sep:septic-small-flag-determinant-system}
+命題~\ref{sep:septic-small-flag-extension-test} の旗 $H$ と商 $G$ を固定する．
+$H$ と $G$ の極大小行列式で定める退化スキームを $Z_H,Z_G\subset\mathbb P^2$ とすると，
+これらは互いに素で，長さはそれぞれ $d(d+1)/2$，$(6-d)(7-d)/2$ である．
+判別式は拡大類に線型で，基底選択による共通スカラーを除き同型
+\[
+ \operatorname{Ext}^1(G,H)
+ \xrightarrow{\ \det\ }
+ H^0\bigl(\mathcal I_{Z_H\sqcup Z_G}(7)\bigr)
+\]
+を与える．従って固定した部分と商の射影拡大方向はすべて判別の支持変形として検出される．
+また $C=\{\det\beta=0\}$，$i:C\hookrightarrow\mathbb P^2$ とし，
+$i_*M=\operatorname{coker}\bigl(\beta:\mathcal O(-1)^7\to\mathcal O^7\bigr)$ とすると，
+$M\simeq\mathcal O_C(d)(Z_G-Z_H)$ である．
+\end{theorem}
+\begin{proof}
+$g=6-d$ と置く．分裂を選ぶと $\beta$ のブロックは
+$\begin{psmallmatrix}H&E\\0&G\end{psmallmatrix}$ であり，
+対角の大きさは $(d+1)\times d$，$g\times(g+1)$ である．
+$\det\beta$ の展開では上右ブロックからちょうど一成分が現れ，
+その係数は $H$ と $G$ の符号付き極大小行列式の積である．
+従って行列式は退化イデアルの積に入り，両退化に共通の点があれば
+そこで二次以上に消え，滑らかさに反する．
+各退化イデアルは $\det\beta$ を含み，より低い次数の非零生成元を持つので，
+七次曲線の既約性により退化は有限である．
+両者の Hilbert--Burch 解消は
+\[
+ 0\to\mathcal O(-d-1)^d\to\mathcal O(-d)^{d+1}\to\mathcal I_{Z_H}\to0,
+ \qquad
+ 0\to\mathcal O(-g-1)^g\to\mathcal O(-g)^{g+1}\to\mathcal I_{Z_G}\to0
+\]
+であり，長さが従う．
+
+互いに素なので両解消のテンソル積は和集合のイデアルを解消する．
+実際，各点の近傍で少なくとも一方のイデアルは構造層であり，
+積とテンソル積が一致して高次 Tor は零である．
+$d+g=6$ により七次捻りの解消は
+\[
+ 0\to \mathcal O(-1)^{dg}\to\mathcal O^{d(g+1)+(d+1)g}
+ \to\mathcal O(1)^{(d+1)(g+1)}\to
+ \mathcal I_{Z_H\sqcup Z_G}(7)\to0 .
+\]
+大域切断の列は完全であり，第三項の切断は上右ブロック $E$ の成分に一致する．
+行列式展開の符号を吸収すると，写像は積生成元に一次式を掛けて足し合わせる写像そのものである．
+左右の基底変更で生じる拡大の coboundary は行列式を変えない．
+その次元は $d(g+1)+(d+1)g$ である
+（$\operatorname{Hom}(G,H)=0$ による）．
+これは解消で求めた核次元と同じであり，欲しい同型が従う．
+
+蛇の補題を行列 $\beta$ の束の列に適用する．
+$\operatorname{coker}H=\mathcal I_{Z_H}(d)$，
+$\ker G=\mathcal O(-g-1)$ は極大小行列式で与えられる．
+その間の連結写像は，上右ブロックを両側の極大小行列式で挟む写像なので，
+上と同じ展開により $\det\beta$ の乗法である．
+従って $i_*M$ は $i_*\mathcal O_C(d)(-Z_H)$ を含み，
+商は $\operatorname{coker}G$ である．
+$\beta$ の評価余階数が高々一であることから，$G$ も終点における余階数は高々一である
+（商への全射が評価余核の全射を誘導する）．
+ゆえに $G$ の余核は $Z_G$ 上で局所的に $\mathcal O_{Z_G}$ と同型である．
+実際，単位小行列式を消去すれば，残る一行の成分が $Z_G$ のイデアルを生成する．
+滑らかな $C$ の可逆層の包含でこの商を持つものは
+$\mathcal O_C(d)(-Z_H)$ を $Z_G$ で捻ったものなので，主張を得る．
+\end{proof}
+
+\begin{corollary}[旗上の縮約核が零の場合の線型系内の末端検査]
+\label{sep:septic-two-three-zero-kernel-system}
+$d=2$，$t=0$ とし，固定第一 net の縮約連結
+$a\mapsto\mu_a$ を定理~\ref{sep:septic-small-flag-determinant-system} の
+二十三次元線型系上の写像とみなす．
+$(t,u)=(0,4)$ の末端候補では，この線型写像の核は候補の判別式直線に等しい．
+$(t,u)=(0,5)$ の末端候補では，線型写像自体が単射で，
+その射影像と階数一行列の Segre 多様体 $\mathbb P^3\times\mathbb P^8$
+との交叉において候補は被約孤立点である．
+\end{corollary}
+\begin{proof}
+$(0,4)$ では $\rank\mu_e=0$ で，末端検査はそのまま線型写像の核を
+拡大類直線に制限する条件である．
+$(0,5)$ では $\rank\mu_e=1$ であり，
+線型写像の核は $e$ と独立なので，末端検査の単射性から零である．
+階数一 locus の射影接空間は $\ker\mu_e$ から $\operatorname{coker}\mu_e$ への
+誘導変位が零となる条件で定まる．
+従って同じ末端検査により交叉の接空間は零である．
+\end{proof}
+
+\begin{corollary}[固定七次曲線上の二つの退化因子の差写像]
+\label{sep:septic-small-flag-difference-petri}
+定理~\ref{sep:septic-small-flag-determinant-system} の記号で
+$Z=Z_H+Z_G$ を $C$ 上の有効因子とし，$h=\dim\operatorname{Hom}(H,G)$ と置く．
+$h^0(C,\mathcal O_C(Z))=1+h$ である．
+従って二つの有効因子を $C$ 上で動かす差写像
+$(Z_H,Z_G)\mapsto\mathcal O_C(d)(Z_G-Z_H)$ の微分は階数 $\deg Z-h$ である．
+\end{corollary}
+\begin{proof}
+前定理のテンソル積解消を次数四で捻ると自由項は
+$\mathcal O(-4)^{dg}$，$\mathcal O(-3)^{d(g+1)+(d+1)g}$，
+$\mathcal O(-2)^{(d+1)(g+1)}$ になる．
+従って $H^0(\mathcal I_Z(4))$ は最初の二項の $H^2$ の間の写像の核である．
+Serre 双対でその写像を転置すると，定数行列の組
+$(a:D\to G_{\rm source},\,b:L\to G_{\rm target})$ を
+一次式行列 $Ga-bH$ に送る写像を得る．
+これはテンソル積解消の二成分が $H$ と $G^{\mathsf T}$ からなるためである．
+従って余核次元は $3dg-d(g+1)-(d+1)g+h=dg-d-g+h$ である．
+$K_C=\mathcal O_C(4)$ であり，平面から次数四の切断を制限すると
+$H^0(\mathcal I_Z(4))=H^0(K_C(-Z))$ となる．
+$\deg Z=d(d+1)/2+g(g+1)/2=21-dg$ と $g(C)=15$ を
+Riemann--Roch に代入すると $h^0(\mathcal O_C(Z))=1+h$ を得る．
+
+差写像の微分の双対は，正負の符号を除けば，標準束の切断を
+$Z_H$ と $Z_G$ に制限する写像である．
+互いに素なのでその核は $H^0(K_C(-Z))$ であり，階数は
+$15-h^0(K_C(-Z))=\deg Z-h$ である．
+\end{proof}
