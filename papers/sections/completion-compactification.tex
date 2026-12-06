@@ -17871,6 +17871,131 @@ $u_1-(s_0-1/(h(0)f_1))$ と $u_2-s_1$ である．
 滑らかさに反する．
 \end{proof}
 
+\begin{theorem}[対称階数九分岐の末端条件による排除]
+\label{sep:septic-hankel-symmetric-nine-fully-excluded}
+第二判別七次曲線が滑らかで，両側に $(2,3)$ 旗がなく，
+$(3,4)$ 旗が有限な安定第一 net の分岐において，
+第二 net が対称で，対角縮約階数対が $(9,9)$ なら末端条件は成立しない．
+\end{theorem}
+\begin{proof}
+定理~\ref{sep:septic-hankel-nonunit-four-point-exclusion} と
+定理~\ref{sep:septic-hankel-unit-tangent-base-exclusion} により，
+消去多項式 $h$ が非単元で，少なくとも一方の接線方向が
+中央交叉 $Z$ の台に属する場合を扱えばよい．
+交叉因子を $F$，$A=\mathbb C[z]/(F)$ とし，
+$\gcd(h,F)$ の唯一の根を $r$ とする．
+この根は両表示に共通である．実際，$\mathbb C h$ は中央汎関数の消去直線で，
+表示変更では局所座標変更と単元の積だけが生じる．
+$\bar\lambda:A\to B$ を中央汎関数の組とし，
+$\gamma\bar\lambda(a)=a(r)$ で $\gamma:B\to\mathbb C$ を定める．
+これは両表示で非零スカラー倍を除いて同じである．
+
+台に属する一方の接線方向を $q_0=q(0)$ とし，
+$q(z)=(1,z,z^2)^{\mathsf T}$，無限遠は台から外す．
+$m_{b1}=\bar\lambda_b(u)$ と書けば，第一矢印の混合成分は
+$b=(\bar\lambda(u),\bar\lambda(1),\bar\lambda(z))$ である．
+従って $\gamma(b)=(u(r),1,r)$ である．$r\ne0$ のとき，
+これは $q_0,q(r)$ の張る直線にあり，$q(r)$ には比例しない．
+比例すれば $ru(r)=1$ となり，
+系~\ref{sep:septic-hankel-rank-nine-two-common-points-excluded} に反する．
+$r=0$ のときは，$\gamma(b)$ は $q_0$ における第一円錐曲線の
+接線上にあり，やはり $q(r)$ に比例しない．
+混合成分の補座標を変更すると $\gamma(b)$ に加わるのは $q(r)$ の倍だけなので，
+$\gamma(b)$ と $q(r)$ の張る直線は共通である．
+
+もし両接線方向が $Z$ の台にあれば，$r$ がどちらの接線方向とも異なる場合，
+この直線に第一円錐曲線の相異なる三点が載ることになり，矛盾する．
+$r$ が一方の接線方向と一致する場合，この直線はその円錐曲線の
+$r$ における接線でありながら，相手の接線方向という別の交叉点を含む．
+これも矛盾する．
+
+従って相手側の接線 $q'$ は台を避ける．
+前定理の共通混合空間を $\mathcal D=\{\bar\lambda(aq):a\in A\}$ とすると，
+相手の混合成分表示は
+\[
+                    b=\bar\lambda(aq)+w'\otimes q'
+\]
+となる．$\gamma(b)$ が $q(r)$ に比例しないので $\gamma(w')\ne0$ であり，
+$\gamma(w')=1$ と規格化する．
+相手の補正が $F$ を殺すため，定理~\ref{sep:septic-hankel-nonunit-four-point-exclusion}
+の有理恒等式の特殊化を，相手の表示を基準に適用する．
+従って $w'\otimes q'$ の Segre 接空間は $\mathcal D$ と非零に交わる．
+ここで $\mathcal D$ の定義は二表示で共通であり，
+相手側の接線は台を避けるので，特殊化に用いる射影が定義される．
+
+まず $r\ne0$ とする．$q'=s q_0+tq(r)$ と書け，
+$s\ne0$，接線が異なるため $t\ne0$ である．
+混合成分の第二・第三列から $k=1-az$ は
+\[
+    (z-r)k\in\mathbb C h,\qquad \bar\lambda(k)=trw',\qquad k(0)=1
+\]
+を満たす．$g=h/(z-r)$，$s_r=F/(z-r)$ と置けば，
+$k=\nu g+\delta s_r$ と書け，$s_r(0)=0$，$g(0)\ne0$ より $\nu\ne0$ である．
+
+接空間の交叉の元は
+$\dot w\otimes q'+w'\otimes\dot q=\bar\lambda(dq)$ と書ける．
+$\gamma(\dot w)=0$ に規格化すれば $\dot q$ は $q(r)$ の倍である．
+第二・第三列から $z(z-r)d\in\mathbb C h$ であり，
+原点で評価すると $h(0)\ne0$ なので $z(z-r)d=0$ である．
+従って $d$ は $s_0=F/z$ と $s_r$ の張る空間に属する．
+第一列から第二列の $1/r$ 倍を引けば，
+$s\dot w$ は $\bar\lambda(s_0)$ の倍である．
+$\bar\lambda(s_0),\bar\lambda(s_r)$ は独立である．
+実際，その従属性は $z(z-r)h=0$ を含意するが，
+$F/\gcd(F,h)$ は三次である．
+これと第二列を見れば，$\dot q=0$ の場合は交叉の元が零となる．
+従って $\dot q=q(r)$ に規格化でき，第二列から
+$w'\in\langle\bar\lambda(s_0),\bar\lambda(s_r)\rangle$ を得る．
+よって先の $k$ の式と $\nu\ne0$ により
+$g\in\langle h,s_0,s_r\rangle$ である．
+この関係に $z(z-r)$ を掛けると，ある $a\in\mathbb C$ について
+$z(1-a(z-r))h=0$ となるが，これも三次式 $F/\gcd(F,h)$ が
+非零な二次以下の多項式を割ることを要求する．矛盾である．
+
+残る $r=0$ の場合，$q'=(x,1,0)^{\mathsf T}$ と規格化できる．
+第三列の条件は $z(1-az)\in\mathbb C h$ である．
+$k=1-az$，$h_1=h/z$，$F_1=F/z$ と置けば
+\[
+              k=\nu h_1+\delta F_1,\quad k(0)=1,\quad
+              w'=\bar\lambda(k),\quad u-a-xk\in\mathbb C h .
+\]
+接空間条件を同様に規格化し，$\dot q=tq_0$ と書くと，
+\[
+             z^2d\in\mathbb C h,\qquad
+             t=d(0),\qquad (1-xz)d-tk\in\mathbb C h .
+\]
+$0$ の $F$ における重複度を $m$ とする．
+$m\ge2$ なら $h$ は $0$ で単根なので $z^2d=0$ である．
+$m\ge3$ なら $d(0)=0$ であり，
+$(1-xz)d\in\mathbb C h$ と $d$ の支持から $d=0$ となる．
+実際，$m=3$ なら他の根で $h$ が非零であり，$m=4$ なら
+$d$ の $0$ での消滅位数が二以上である．
+$m=2$ では $0$ 以外の長さ二の因子上で $d=0$，
+$k=\nu h_1$，$\nu\ne0$ なので，
+$t k$ が $h=zh_1$ に比例するためには $t=0$ が必要である．
+従ってこの場合も $d=0$ となり，接条件に反する．
+
+$m=1$ なら，$0$ 以外の長さ三の因子上で
+$d=\mu h_1/z$，$k=\nu h_1$ である．
+そこで $(1-xz)d-tk\in\mathbb C h$ は，ある $c$ について
+\[
+             \mu-(\mu x+t\nu)z-cz^2=0\pmod{F_1}
+\]
+となる．次数から $\mu=c=t\nu=0$ である．
+$\nu\ne0$ なら $t=0$，従って $d=0$ で矛盾する．
+$\nu=0$ なら $k$ は $0$ の成分だけに支持され，$w'$ は
+その点の中央評価係数の倍となる．
+他の成分上で $a=z^{-1}$ で，
+$u-a-xk\in\mathbb C h$ なので，
+第一表示での $p$ の一次ジェット係数も同じ評価係数の倍である．
+第一表示の全アポーラー因子は $p$ に長さ三を持ち，
+その最高次係数と一次ジェット係数は同方向である．
+従って最高次と一次の留数関係から第一旗はこの矢印で核を持つ．
+相手側では $p$ の一次ジェットと，異なる中央評価点の係数が同方向なので，
+同じ留数関係から相手旗も核を持つ．
+第二判別七次曲線が特異となり，最後の矛盾を得る．
+\end{proof}
+
 \begin{proposition}[復元部分を固定した拡大と始点検査]
 \label{sep:septic-extension-initial-gate}
 第一 net $N$ を安定な次元 $(4,4)$ の三矢印 Kronecker 表現とし，
