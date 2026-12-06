@@ -541,3 +541,5 @@ v1.75では命題14.147で両三次核の非零双対式における指定点の
 同じ `verify_rank_nine_lift_fiber.py` の `check_first_moment_ramification()` は、中央三矢印を固定し (s^5t) の三係数を独立変数とした族で、留数による分岐一次式と次数二持ち上げによる補正値が、四次式の鉛筆上で同じ零点を持つことを標数零の多項式演算で検証する。
 
 `python3 scripts/verify_rank_nine_ramified_identity.py` は SymPy と python-flint 0.9.0 を用い，分岐正規形の十一個の独立係数について三つの多項式恒等式を標数零で検証する。併せて交叉四次式の根で二次行列多項式が可逆となる有理数例を確認する。
+
+`python3 scripts/verify_septic_off_pencil_triple.py` は SymPy で命題 `sep:septic-off-pencil-triple-example` の行列式を計算する。法101の三アフィン開集合で偏微分イデアルが単位イデアルとなることと，標数零で小旗の三重点・階数低下の三次未満のジェット恒等式を検証する。局所長の上界と標数零への滑らかさの移行は主稿の証明による。併せて対角縮約階数十・四を確認する。
