@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.201 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.202 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -300,6 +300,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 共通点を保つ三次元持ち上げ族の補正障害 | `sep:septic-hankel-common-point-lift-fiber` | 三矢印の評価平方係数を独立に変えても補正商類は異なる固定直線に入り、復元チャートで対称(9,9)を排除。 |
 | 中央 Hankel 空間が一致する二表示の標準形 | `sep:septic-hankel-equal-central-normal-form` | 接線の一致・不一致で二標準形。四次Hankel空間の交わりはともに五次元で、中央制限の像は三次元または四次元。追加の共通点は三次式または四次式。 |
 | 中央 Hankel 空間が一致する対称階数九配置の排除 | `sep:septic-hankel-equal-central-excluded` | 相異なる評価曲線では、共通の最高次ジェットから両旗が同じ矢印で核を持ち、第二判別七次曲線が特異。評価曲線が一致する場合も同型旗の階数低下で排除。 |
+| 評価三次曲線の長さ五の交叉による排除 | `sep:septic-hankel-five-common-scheme-excluded` | 共通長さ五因子が両旗の同時階数低下を強制。共通二次錐と、滑らかな共通二次曲面上の異双次数を排除。共通接線と独立中央三矢印から共通二次曲面の一意性。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
 | 古典的netの認識・復元 | `clr:section`、BKM Models Theorem 1.1 / Proposition B.6、Bundles Theorem 1.1 | S29のP29開集合表示、滑らかな交代netとV22の同型類の全単射、幾何的有限判定を証明・独立点検。BBW表を整数列挙で確認。既知分類の具体化。 |
