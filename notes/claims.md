@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.251 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.252 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -359,6 +359,7 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 二評価曲線の交叉長の二分 | `sep:septic-hankel-ten-evaluation-curve-intersection-dichotomy` | 共通二次式がなければ交叉長≤1。あれば一意な滑らかな二次曲面上で同ruling型、交叉長4。 |
 | 互いに素な二評価曲線と第三表示 | `sep:septic-hankel-ten-disjoint-pair-no-third` | 共通四空間に三次逆系はなく、一次シジジーを二曲線に分解すると第三曲線は片方と一致。 |
 | 共通二次曲面の基点と第一部分鉛筆 | `sep:septic-hankel-ten-quadric-base-first-pencil` | 長さ4の基点から第一の二次元部分鉛筆。鉛筆の判別因子は重複度込みで基点と同型、残る共通Hankel方向は階数2の二次汎関数。 |
+| 共通二次曲面のruling低階数曲線 | `sep:septic-hankel-ten-quadric-ruling-low-rank` | 繊維制限の二次式の外積から階数≤2の有理正規曲線。中央補正直線への射は次数2–4。 |
 | 対称階数九分岐の末端条件による排除 | `sep:septic-hankel-symmetric-nine-fully-excluded` | 非単元で接線が交叉の台に当たる最後の分岐を、共通根での混合係数と接空間の方程式で排除。対称(9,9)は全排除。 |
 | 不安定Schur候補のPetri制限 | `ptd:three-types`, `ptd:rank-reduction` | conciseを仮定せず三型へ限定し、Wでは(a,b,r)が三組。手証明と整数列挙を点検。候補の不存在は未証明。 |
 | Borel固定点の全分類 | `bfb:section`, `bfb:five-six-ranks`, `bfb:unique-fixed-point` | n=5,6の全17/55型で安定ならκrank≥16,18。n=7の全373型の非canonical部分を普遍支持、開軌道、多項式End、Schur補行列、gauge正規形で排除。零係数の枝も含めQ上で恒等式を確認。 |
