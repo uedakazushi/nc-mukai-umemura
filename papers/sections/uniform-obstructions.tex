@@ -1,5 +1,5 @@
 % !TeX root = ../nc-mukai-umemura.tex
-% 2026-12-06 / unified principles v1
+% 2026-12-06 / unified principles v2
 \subsection{両端の対称性の一致と非可解対称性による認識}
 \label{uni:symmetry-section}
 
@@ -585,6 +585,75 @@ $\mathcal P_\beta$ は実際に Picard 接空間上の末端 Petri の核であ�
 残る安定な第一 net の範囲に特有の追加条件を否定するものではない．
 \end{remark}
 
+\begin{proposition}[支持が十二次元動く対照例の局所構造]
+\label{uni:support-family-negative-control}
+Example~\ref{uni:picard-insufficient} の第一 net を固定する．
+その第二 net の近傍では，階数二十の縮約を持つ第二 net の左右同値商は
+滑らかな十二次元であり，行列式の射影類への写像の微分は単射である．
+従って同例の $\mathcal P_\beta=0$ と $\dim\mathcal N_\beta=12$ は，
+実際の局所族の幾何からも従う．
+\end{proposition}
+\begin{proof}
+第二 net の第一矢印が可逆な近傍でそれを $I_7$ に正規化し，
+残る二矢印を $X,Y$ と書く．固定した第一 net による縮約は
+\[
+ \begin{pmatrix}I_7&X\\X&Y\end{pmatrix}
+ \oplus(Y-X)\oplus(Y-3X+2I_7)
+\]
+である．対照点で三つの階数は $8,6,6$ なので，これらを下回らない開近傍を取る．
+この近傍で全階数二十という条件は
+\[
+ \rank(Y-X^2)=1,\qquad
+ \det(Y-X)=\det(Y-3X+2I_7)=0
+\]
+と同値である．
+
+$X$ の固有値は対照点で相異なる．固有値の順序を選ぶ有限 \'etale 被覆上で
+$X=\operatorname{diag}(d_0,\ldots,d_6)$ と対角化する．
+階数一の $Y-X^2$ を $uv^t$ と書き，$u$ の全成分が非零な開集合で
+残る対角共役を用いて $u=(1,\ldots,1)^t$ にする．
+この正規化の残余は作用しないスカラーだけであり，第二 net は
+\[
+ \beta=(I_7,D,D^2+\mathbf 1w^t),\qquad D=\operatorname{diag}(d_i)
+\]
+という十四変数 $(d_i,w_i)$ で表される．各 $w_i$ も非零なら
+$D$ と $\mathbf1w^t$ の共通中心化環はスカラーである．
+従ってこの表示は Schur な左右同値商の \'etale 局所座標を与える．
+
+$p=(0,-1,1)$，$q=(2,-3,1)$ とし，
+\[
+ \ell_i=x+d_i y+d_i^2z,\qquad
+ f_{d,w}(x,y,z)=\prod_i\ell_i+
+            z\sum_i w_i\prod_{j\ne i}\ell_j
+\]
+と置く．行列式の階数一更新公式より $f_{d,w}=\det\beta(x,y,z)$ である．
+上の二つの条件は $f_{d,w}(p)=f_{d,w}(q)=0$ となる．
+対照点 $d_i=i$ では，この二方程式の微分は非零定数倍を除き
+\[
+ -w_1\dot d_0+w_0\dot d_1,
+ \qquad -w_2\dot d_1+w_1\dot d_2
+\]
+である．これらは独立なので，局所族は滑らかな十二次元である．
+
+行列式の写像の微分を確認する．$x^7$ の係数は常に一だから，
+射影的に零な行列式変位は実際に零である．
+$z=0$ への制限は $\prod_i(x+d_i y)$ であり，
+$d_i$ が相異なることから，その一次変位が零なら全ての $\dot d_i$ が零となる．
+残る変位は $z\sum_i\dot w_i\prod_{j\ne i}\ell_j$ である．
+各直線 $\ell_i=0$ の，$z$ と他の $\ell_j$ が消えない点に制限すれば
+$\dot w_i=0$ となる．従って十四変数全体で既に行列式微分は単射であり，
+十二次元局所族上でも単射である．
+
+この族の全点余階数一も直接確認できる．相異なる三つの $d_i$ の
+Vandermonde 行列は可逆なので，三本の $\ell_i$ が同時に消える点はない．
+全ての $\ell_i$ が非零なら，可逆な対角行列への階数一補正の余階数は高々一である．
+$z\ne0$ で一つ又は二つの $\ell_i$ が零の場合，核の方程式
+$\ell_i v_i+z\sum_jw_jv_j=0$ は，零でない $\ell_i$ の座標を零にし，
+残る一つ又は二つの座標に非零な線型方程式を課す．その核は高々一次元である．
+$z=0$ では零となる $\ell_i$ は高々一本である．従って全ての点で余階数は高々一，
+判別曲線上ではちょうど一であり，可逆スペクトル層の条件も成立する．
+\end{proof}
+
 \begin{remark}[両端への適用と限界]
 \label{uni:dual-quartic}
 第一と第二を交換した同じ証明も成立する．具体的には $\beta$ から
@@ -619,6 +688,686 @@ $\det\beta\equiv0$ の場合は本項の適用範囲に入らない．
 一般曲線上の Petri 一般性もこの特殊な束へ無条件に適用できない．
 残存候補で共通基点，評価像の直交性，または結合行列の階数不足を証明することが，
 この原理を実際の一括排除へ進めるための課題である．
+\end{remark}
+
+\subsection{支持変形を含む完全な Yoneda--Petri 写像}
+
+以下では $u=(R,S)\in\mathcal I_8$ とし，$\eta:A^*\to R^*\otimes B$ が単射，
+$E_R=\operatorname{coker}\eta$ が八次元であるとし，
+\[
+ \mathcal E^\bullet=
+ [R^*\otimes\OO_P(-1)\xrightarrow{j}E_R\otimes\OO_P]
+\]
+を次数 $-1,0$ の perfect complex として用いる．
+$j$ の各点での単射性や余核の局所自由性は要求しない．
+また $f=\det\beta\ne0$ とし，$D=(f=0)$ の全閉点で
+$\rank\beta=6$ とする．このとき $\mathcal F=i_*\mathcal M$ は
+式\eqref{uni:spectral-resolution}で与えられ，$\mathcal M$ は可逆層である．
+本節の主張は $D$ が特異，可約，非被約な場合も含む．
+
+\begin{theorem}[支持変形の双対 Petri 写像]
+\label{uni:complete-yoneda-petri}
+$\rank\kappa=20$ とする．自然な同型
+\[
+ K=\Hom_P(\mathcal E^\bullet,\mathcal F),\qquad
+ Q=\Ext^1_P(\mathcal E^\bullet,\mathcal F),\qquad
+ Q^*=\Ext^1_P(\mathcal F,\mathcal E^\bullet(-3))
+\]
+の下で，写像
+\begin{equation}\label{uni:full-yoneda-map}
+ \Psi:K\otimes Q^*\longrightarrow
+ \Ext^1_P(\mathcal F,\mathcal F(-3)),\qquad
+ s\otimes t\longmapsto s(-3)[1]\circ t
+\end{equation}
+は末端 Petri 写像 $\Phi_R$ の Serre 双対である．
+特に
+\[
+ \operatorname{coker}\Psi
+ \simeq\Ext^2_\Lambda(I_3,P_3)^*.
+\]
+右辺を五十次元の空間の商として計算できる．
+
+さらに自然な完全列
+\begin{equation}\label{uni:dual-support-sequence}
+ 0\longrightarrow H^1(D,\OO_D(-3))
+ \xrightarrow{a}\Ext^1_P(\mathcal F,\mathcal F(-3))
+ \xrightarrow{\pi}H^0(D,\omega_D)\longrightarrow0
+\end{equation}
+があり，三項の次元は順に $35,50,15$ である．
+$\mu=\pi\Psi$ と置くと，$\Psi|_{\ker\mu}$ は $a$ を通して一意に
+\begin{equation}\label{uni:secondary-support-map}
+ \nu:\ker\mu\longrightarrow H^1(D,\OO_D(-3))
+\end{equation}
+へ因子化する．自然な完全列
+\[
+ 0\longrightarrow\operatorname{coker}\nu
+ \longrightarrow\operatorname{coker}\Psi
+ \longrightarrow\operatorname{coker}\mu\longrightarrow0
+\]
+の双対は Proposition~\ref{uni:determinant-fixed-bound} の
+$0\to\mathcal P_\beta\to\Ext^2_\Lambda(I_3,P_3)
+\to\mathcal N_\beta\to0$ と一致し，
+\begin{equation}\label{uni:normal-petri-dimensions}
+ \dim\mathcal P_\beta=15-\rank\mu,\qquad
+ \dim\mathcal N_\beta=35-\rank\nu.
+\end{equation}
+従って末端 gate は，$\mu$ と $\nu$ の両方の全射性と同値である．
+\end{theorem}
+\begin{proof}
+二項解消の derived Hom から，
+Lemma~\ref{uni:spectral-bundle} の証明と同じ消去により
+\[
+ \operatorname{RHom}_P(\mathcal E^\bullet,\mathcal F)
+ \simeq [R\otimes C\xrightarrow{\kappa}A\otimes F]
+\]
+を得る．この計算では二項 complex 自体を用いるため，
+$\mathcal E^\bullet$ の余核の局所自由性は使わない．
+$P=\mathbb P^2$ 上の Serre 双対性から $Q^*$ の表示を得る．
+$\Phi_R(\xi)(s)=\xi\circ s$ であり，Serre pairing の
+Yoneda 積に関する自然性から
+\[
+ \langle\Phi_R(\xi)(s),t\rangle
+ =\langle\xi,s(-3)[1]\circ t\rangle
+\]
+となる．従って $\Psi=\Phi_R^*$ である．
+$\mathcal M$ は可逆層で $H^0(\OO_D)=\kk$ なので第二 net は Schur である．
+$\Ext^1_P(\mathcal F,\mathcal F)$ は九十七次元の基底変更像を
+百四十七次元の行列変位から除いた五十次元空間であり，
+Proposition~\ref{rec:schur-tangent} が $\ker\Phi_R$ を同定する．
+
+Cartier divisor に対する双対性
+\cite[Tag 0AA4]{StacksProject} は
+\[
+ i^!(\mathcal G)=Li^*\mathcal G\otimes\OO_D(7)[-1]
+\]
+を与える．従って
+\[
+ \Ext^1_P(\mathcal F,\mathcal F(-3))
+ =\Hom_D(\mathcal M,Li^*\mathcal F\otimes\omega_D).
+\]
+$Li^*\mathcal F$ の切断三角形は
+\[
+ \mathcal M(-7)[1]\longrightarrow Li^*\mathcal F
+ \longrightarrow\mathcal M\longrightarrow\mathcal M(-7)[2]
+\]
+である．$\Hom_D(\mathcal M,-\otimes\omega_D)$ を適用し，
+$H^2(D,\OO_D(-3))=0$ を用いると
+式\eqref{uni:dual-support-sequence}を得る．
+$D$ 上の Serre 双対性より
+\[
+ h^1(\OO_D(-3))=h^0(\OO_D(7))=36-1=35,
+ \qquad h^0(\omega_D)=15.
+\]
+三角形や完全列の分裂を選ぶ必要はない．
+
+式\eqref{uni:dual-support-sequence}は支持変形を与える
+\[
+ 0\longrightarrow H^1(\OO_D)
+ \longrightarrow\Ext^1_P(\mathcal F,\mathcal F)
+ \longrightarrow H^0(\OO_D(7))\longrightarrow0
+\]
+の Serre 双対である．$\mu=\pi\Psi$ とすれば
+$\Psi(\ker\mu)\subset\operatorname{im}a$ であるから $\nu$ が一意に定まる．
+さらに
+$\operatorname{im}\Psi\cap\operatorname{im}a
+=a(\operatorname{im}\nu)$ である．これにより余核の完全列を得る．
+その双対の左項は $\ker\Phi_R$ の Picard 接空間との共通部分，
+右項は支持変形への像であるため，既存の $\mathcal P_\beta,
+\mathcal N_\beta$ と一致する．これで次元式と必要十分性が従う．
+\end{proof}
+
+\begin{remark}[導来 trace と具体的な支持変形の判定]
+\label{uni:derived-trace-normal-petri}
+上の仮定で
+\[
+ Q^*=\Hom_D(\mathcal M,Li^*\mathcal E^\bullet\otimes\omega_D),
+ \quad
+ K=\Hom_D(Li^*\mathcal E^\bullet,\mathcal M)
+\]
+であり，$\mu(s,t)=(s\otimes\omega_D)\circ t$ である．
+$\mathcal E$ がベクトル束のときは，これは
+Theorem~\ref{uni:picard-petri} の通常の trace と一致する．
+局所自由性がないときも上の導来合成が定義を与える．
+特に Example~\ref{uni:picard-insufficient} のような第一 net にも適用できる．
+
+$n\in H^0(D,\OO_D(7))$ を取り，その持上げ
+$\widetilde n\in\Ext^1_P(\mathcal F,\mathcal F)$ を一つ選ぶ．
+$u=\sum_i s_i\otimes t_i\in\ker\mu$ に対して
+\[
+ \langle\nu(u),n\rangle
+ =\sum_i\langle\Phi_R(\widetilde n)(s_i),t_i\rangle.
+\]
+二つの持上げの差は Picard 方向であり，$\mu(u)=0$ なので右辺は持上げに依らない．
+従って $\nu$ は行列式を動かす変位を全 Picard 方向で補正した後の
+持上げ障害を，双対側で一括して測る写像である．
+全射性が Picard 方向だけで決まるとする議論は，この写像を捨てている．
+本定理は既存の末端 gate の幾何的な分離を完成させるが，
+残る全候補で $\mu$ または $\nu$ が自動的に非全射になるとは主張しない．
+\end{remark}
+
+\begin{corollary}[双対平面上の始点条件]
+\label{uni:complete-initial-petri}
+第一判別四次曲線 $D_4\subset\mathbb P(B^*)$ は非零で，
+その全閉点で $\rank N=3$ とする．
+第二 net の反射を二項 perfect complex
+$[\OO(-1)^7\to\OO^{14}]$ として用いると，始点にも同じ構成が適用できる．
+完全写像 $\Psi_{\mathrm{in}}$ の始域は六十四次元，終域は十七次元で，
+その終域の完全列は
+\[
+ 0\to H^1(D_4,\OO_{D_4}(-3))
+ \to\Ext^1_{\mathbb P(B^*)}(i_*\mathcal M_4,i_*\mathcal M_4(-3))
+ \to H^0(D_4,\omega_{D_4})\to0
+\]
+となる．三項の次元は $14,17,3$ である．
+$\mu_{\mathrm{in}}$ と $\nu_{\mathrm{in}}$ を対応する二つの写像とすると，
+始点の行列式固定部分と支持変形部分の次元はそれぞれ
+\[
+ 3-\rank\mu_{\mathrm{in}},\qquad
+ 14-\rank\nu_{\mathrm{in}}
+\]
+である．始点 gate は両方の全射性と同値である．
+\end{corollary}
+\begin{proof}
+上の証明を二つの net を交換した双対表示に適用する．
+$\omega_{D_4}=\OO_{D_4}(1)$ と
+$h^0(\OO_{D_4}(4))=15-1=14$ が数値の変更を与える．
+\end{proof}
+
+\subsection{Picard--Petri 積の直接計算と一点での排除}
+
+\begin{proposition}[Picard--Petri 四次式の余因子による直接表示]
+\label{uni:explicit-adjugate-petri}
+$\beta(x)=x_0\beta_0+x_1\beta_1+x_2\beta_2$ を $n$ 次線型正方行列とし，
+$n\ge3$ とする．$W_i:F\to C$ は
+\begin{equation}\label{uni:cotangent-gauge-annihilator}
+       \sum_i\beta_iW_i=0,\qquad\sum_iW_i\beta_i=0
+\end{equation}
+を満たすものとする．$(i,j,k)$ が $(0,1,2)$ の巡回置換であるとき
+\[
+ I_i(W;x)=\operatorname{tr}\!\left(
+ \operatorname{adj}\beta(x)
+ (\beta_jW_i\beta_k-\beta_kW_i\beta_j)\right)
+\]
+と置く．三つの $I_i$ はそれぞれ $x_i^2$ で割り切れ，商は一致する．
+従って次数 $n-3$ の斉次式
+\begin{equation}\label{uni:adjugate-petri-polynomial}
+        h_W(x)=\frac{I_i(W;x)}{x_i^2}
+\end{equation}
+が定まる．これは多項式としての等式であり，$\det\beta\ne0$ や
+曲線上の余階数の条件をこの部分には必要としない．
+
+さらに $f=\det\beta\ne0$ とし，$D=(f=0)$ の全閉点で
+$\rank\beta=n-1$ とする．$\mathcal F=i_*\mathcal M$ を線型解消の余核とする．
+以下の Cech 代表で，式\eqref{uni:cotangent-gauge-annihilator}の空間を
+$\Ext^1_P(\mathcal F,\mathcal F(-3))$ と同一視すると，
+$W\mapsto h_W|_D$ は自然な局所大域 edge 写像
+\[
+ \pi:\Ext^1_P(\mathcal F,\mathcal F(-3))
+                   \longrightarrow H^0(D,\omega_D)
+\]
+である．ここでは座標順を $(0,1,2)$，
+$H^2(P,\OO_P(-3))$ の trace を $1/(x_0x_1x_2)\mapsto1$ とする．
+従って $n=7$ で $W=\Psi(s\otimes t)$ とすれば，
+式\eqref{uni:adjugate-petri-polynomial}は $\mu(s\otimes t)$ の四次式を，
+Serre 双対と行列変位の規約に依る全体符号を除いて与える．
+以下ではこの $W$ に依らない符号を $\pm$ と記す．
+像・核・階数および点での消滅には影響しない．
+\end{proposition}
+\begin{proof}
+まず多項式恒等式を証明する．
+\[
+ T_{ab}(W)=\operatorname{tr}\!\left(
+ \operatorname{adj}\beta(x)(\beta_aW\beta_b-\beta_bW\beta_a)\right)
+\]
+と置く．余因子の恒等式と trace の巡回性から
+$\sum_a x_aT_{ab}(W)=0$ であり，
+式\eqref{uni:cotangent-gauge-annihilator}から
+$\sum_aT_{ab}(W_a)=0$ である．従って
+\[
+ x_1I_0=-x_0T_{02}(W_0)=x_0T_{12}(W_1),\qquad
+ x_1T_{12}(W_1)=x_0I_1.
+\]
+これより $x_1^2I_0=x_0^2I_1$ を得る．巡回置換でも同じ等式が成り立つ．
+相異なる座標変数が互いに素であることから $x_i^2\mid I_i$ であり，
+商が一致する．分子の次数は $n-1$ なので商の次数は $n-3$ である．
+
+次に自然な $\pi$ との一致を解消から計算する．
+$\mathcal F$ の線型解消とその $(-3)$ twist の間の sheaf Hom complex は
+次数 $-1,0,1$ に
+\[
+ \Hom(F,C)\otimes\OO_P(-4)
+ \longrightarrow
+ (\End C\oplus\End F)\otimes\OO_P(-3)
+ \longrightarrow
+ \Hom(C,F)\otimes\OO_P(-2)
+\]
+を持ち，微分は
+$d(W)=(W\beta,\beta W)$，$d(g,h)=\beta g-h\beta$ である．
+$\mathbb P^2$ 上の直線束のコホモロジーにより，その第一超コホモロジーは
+$H^2$ における最初の微分の核である．
+標準被覆 $U_i=(x_i\ne0)$ を用いれば，$W$ は三重交叉上の Cech cocycle
+\[
+       c=\sum_{i=0}^2\frac{W_i}{x_i x_0x_1x_2}
+\]
+で表され，その核条件が式\eqref{uni:cotangent-gauge-annihilator}である．
+
+$j<k$，$\{i,j,k\}=\{0,1,2\}$ として，$U_j\cap U_k$ 上に
+\[
+ b_{jk}=(-1)^{i+1}\left(
+ \frac{(W_j\beta_i,\beta_iW_j)}{x_j^2x_k}
+ +\frac{(W_k\beta_i,\beta_iW_k)}{x_jx_k^2}\right)
+\]
+を取ると $\delta b=-dc$ となる．さらに，巡回順の $(i,j,k)$ に対して
+\[
+       a_i=\frac{\beta_jW_i\beta_k-\beta_kW_i\beta_j}{x_i^2}
+\]
+と置く．式\eqref{uni:cotangent-gauge-annihilator}により
+$db_{jk}=a_k-a_j$ である．実際，$db_{jk}$ の分母 $x_jx_k$ の項が
+二つの零和条件で相殺され，残りが表示した二つの項になる．
+従って $c+b+a$ は全微分 $\delta+(-1)^p d$ に関する cocycle で，
+局所的な $\mathcal E xt^1$ への像は $a_i$ によって表される．
+
+全点余階数一の仮定では，$\mathcal E xt^1_P(\mathcal F,\mathcal F(-3))
+=i_*\OO_D(n-3)$ である．その同定は局所的な行列変位 $a$ を
+$\operatorname{tr}(\operatorname{adj}\beta\,a)|_D$ に送るものである．
+これは局所表示 $\operatorname{diag}(I_{n-1},f)$ で直接確認でき，
+$a=\beta g-h\beta$ の像は $f\operatorname{tr}(g-h)$ なので $D$ 上で零になる．
+従って $a_i$ の像は $h_W|_D$ であり，$\pi$ との一致が従う．
+また $\deg h_W=n-3<n$ なので
+$H^0(P,\OO_P(n-3))\to H^0(D,\omega_D)$ は同型であり，
+この式は曲線上の切断を一意な平面多項式として表示している．
+\end{proof}
+
+\begin{corollary}[既存の Petri 行列からの点評価]
+\label{uni:explicit-petri-evaluation}
+Theorem~\ref{uni:complete-yoneda-petri} の仮定の下で，末端の生の Petri 行列を $L_\kappa$ とし，行列変位の座標には
+各 $\dot\beta_i$ の行優先順を用いる．$a\in\Hom(K,Q)^*$ に対し
+$w=L_\kappa^{\mathsf T}a$ と置き，$W_i$ は $w$ の第 $i$ 正方ブロックを
+行列に戻したものの転置とする．このとき $W_i$ は
+式\eqref{uni:cotangent-gauge-annihilator}を満たす．
+$x_i(p)\ne0$ の点 $p$ では
+\[
+ \mu(a)(p)=\pm\frac{1}{x_i(p)^2}
+ \left\langle a,L_\kappa(\dot\beta)\right\rangle,
+ \quad
+ \dot\beta_i=\beta_k\operatorname{adj}\beta(p)\beta_j
+                  -\beta_j\operatorname{adj}\beta(p)\beta_k,
+ \quad \dot\beta_b=0\ (b\ne i),
+\]
+ただし $(i,j,k)$ は巡回順とする．従って $p\in D$ でこの
+$L_\kappa(\dot\beta)$ が零なら，全ての Petri 積が $p$ で消え，
+末端 $\Ext^2$ は非零となる．$\beta(p)^{-1}$ は用いないため，
+判別曲線上でそのまま評価できる．
+\end{corollary}
+\begin{proof}
+$L_\kappa$ は基底変更像を零に送るため，その双対像は基底変更の消滅域に入る．
+$\langle w,\dot\beta\rangle=\sum_i\operatorname{tr}(W_i\dot\beta_i)$
+が行優先の双対座標で転置を要する理由である．
+命題の trace を巡回させれば表示した式を得る．
+最後に，$\omega_D=\OO_D(4)$ は各点で生成されるため，一点での
+全積の消滅は $\mu$ の非全射性を意味する．
+式\eqref{uni:normal-petri-dimensions}から末端 $\Ext^2\ne0$ が従う．
+\end{proof}
+
+
+\begin{corollary}[点評価の交換子への帰着]
+\label{uni:petri-point-commutator}
+上の仮定の下で点を $p=[0:0:1]\in D$ と取り，
+$\operatorname{adj}\beta(p)=k\ell$，$k\in C$，$\ell\in F^*$ と書く．
+核の包含と余核への射影の行列をそれぞれ $\mathbf K,\mathbf Q$ とし，
+\[
+ r_b=(1_R\otimes\ell\beta_b)\mathbf K:K\to R,
+ \qquad q_b=\mathbf Q(1_A\otimes\beta_bk):A\to Q
+\]
+と置く．全 Petri 積の点評価に双対な $K\to Q$ の写像は，全体符号を除いて
+\[
+ q_1N_2r_0-q_0N_2r_1
+\]
+である．さらに $N_0$ が可逆なら，これは
+\begin{equation}\label{uni:petri-commutator-evaluation}
+ q_1\bigl(N_1N_0^{-1}N_2-N_2N_0^{-1}N_1\bigr)r_1
+\end{equation}
+となる．従ってこの合成が零なら末端条件は成立しない．
+\end{corollary}
+\begin{proof}
+$\beta_2k=0$，$\ell\beta_2=0$ と
+$\kappa\mathbf K=0$，$\mathbf Q\kappa=0$ から
+\[
+ N_0r_0+N_1r_1=0,\qquad q_0N_0+q_1N_1=0
+\]
+を得る．前系の変位を
+$L_\kappa(\dot\beta)=\mathbf Q(N_2\otimes\dot\beta_2)\mathbf K$
+へ代入すると第一の表示を得る．$N_0$ が可逆なとき上の二式で
+$r_0,q_0$ を消去すれば式\eqref{uni:petri-commutator-evaluation}となる．
+\end{proof}
+
+この判定は，後述の二旗の共通残余での消滅を調べるための具体的な式を与える．
+残余上でこの交換子合成が自動的に零になることまでは主張しない．
+
+\subsection{複数の旗から生じる階数低下と次数の制約}
+
+\begin{proposition}[独立な始点の交叉が強制する高余階数]
+\label{uni:independent-flags-minor-ideal}
+$\beta$ を $n\times n$ 行列とし，その係数環を可換環とする．
+始点に非零自由直和因子 $U_1,\ldots,U_m$ があり，
+$\bigoplus_i U_i$ が始点の直和因子であるとする．
+$a_i=\rank U_i$ とし，$I_i=I_{a_i}(\beta|_{U_i})$ を
+\emph{全終点への}列部分行列の極大小行列式イデアルとする．このとき
+\[
+       I_{n-m+1}(\beta)\subset I_1+\cdots+I_m.
+\]
+従って，全ての旗の階数低下スキームの共通部分は，
+$\beta$ の余階数が $m$ 以上となるスキームに含まれる．
+終点の自由直和因子 $W_i$ への部分 net $U_i\to W_i$ が与えられている場合，$I_i$ は
+その $\dim W_i\times a_i$ 表示の極大小行列式イデアルに等しい．
+
+さらに複素数体上の線型正方 net とし，$f=\det\beta$ とする．
+$f$ の $m-1$ 次以下の全偏微分が生成するイデアルを
+$J_{<m}(f)$ と書けば
+\[
+       J_{<m}(f)\subset I_{n-m+1}(\beta)
+                         \subset I_1+\cdots+I_m.
+\]
+特に共通台の各点で $f$ の重複度は少なくとも $m$ である．
+$m=2$ の場合，有限な共通部分 $Z$ は判別曲線の
+Jacobian スキームに含まれる．判別曲線の特異点が孤立していれば，
+\[
+       \sum_{p\in\operatorname{Supp}Z}\tau_p(f)
+                        \ge \operatorname{length}Z
+\]
+である．ここで $\tau_p$ は局所 Tjurina 数である．
+\end{proposition}
+\begin{proof}
+イデアルの包含は局所化して確かめればよいので，局所化後に
+始点の基底を $U_i$ に適合させる．任意の $n-m+1$ 列は全 $n$ 列のうち
+$m-1$ 列だけを除くので，少なくとも一つの $U_i$ に対応する列群を
+全て含む．その列群による Laplace 展開で，対応する任意の
+$n-m+1$ 次小行列式は $I_i$ に入る．これで最初の包含を得る．
+終点を $W_i$ に適合する基底で表示すれば，残る行は零であるため
+部分 net の極大小行列式による表示と一致する．この議論は各 $i$
+について独立に行えばよく，全ての $W_i$ に同時に適合する基底は不要である．
+
+線型行列の行列式の $k$ 次偏微分は，$n-k$ 次小行列式の定数係数線型結合である．
+$0\le k\le m-1$ について
+$I_{n-k}(\beta)\subset I_{n-m+1}(\beta)$ だから，微分の包含が従う．
+標数零では $m-1$ 次までの微分の消滅は重複度 $m$ 以上を意味する．
+$m=2$ では Jacobian イデアルが $I_1+I_2$ に含まれるので，
+局所 Tjurina 代数から $\mathcal O_Z$ への全射がある．
+局所長さを足せば最後の不等式を得る．
+\end{proof}
+
+\begin{remark}
+上の $m$ 本の一般化は $\bigoplus_iU_i$ が直和であることを仮定する．
+二つずつの交わりが零であることだけでは，$m\ge3$ の場合には足りない．
+また，余階数二以上の点の存在は判別曲線の滑らかさを排除するが，
+それだけから両端 $\operatorname{Ext}^2$ の非消滅を結論してはいけない．
+\end{remark}
+
+\begin{lemma}[旗の階数低下スキームと核直線]
+\label{uni:flag-kernel-scheme}
+$\beta:C\otimes\mathcal O_{\mathbb P^2}(-1)
+\to F\otimes\mathcal O_{\mathbb P^2}$ は $\dim C=\dim F=n$ の線型正方 net とする．
+$D=(\det\beta=0)$ は整な次数 $n$ の平面曲線で，
+$D$ の全閉点で $\rank\beta=n-1$ と仮定する．
+核直線束を
+\[
+ \mathcal L=\ker\bigl(C\otimes\mathcal O_D
+                 \xrightarrow{\beta}F\otimes\mathcal O_D(1)\bigr)
+\]
+とし，それが定める写像を $\gamma:D\to\mathbb P(C)$ とする．
+すると $\gamma$ は非退化で
+\[
+       \deg\gamma^*\mathcal O_{\mathbb P(C)}(1)
+           =\deg\mathcal L^*=\frac{n(n-1)}2.
+\]
+さらに $U\subset C$, $W\subset F$ が
+$\dim U=a$, $\dim W=a+1$, $1\le a\le n-1$ および
+$\beta(B\otimes U)\subset W$ を満たすとする．
+この旗の階数低下スキーム $Z_U$ は有限で，スキームとして
+\[
+       Z_U=\gamma^{-1}\mathbb P(U)\subset D,
+       \qquad \operatorname{length}Z_U=\frac{a(a+1)}2
+\]
+が成り立つ．$D$ の滑らかさは必要ない．
+\end{lemma}
+\begin{proof}
+全点余階数一なので，局所可逆行列による消去で
+$\beta$ は $\operatorname{diag}(1,\ldots,1,f)$ に移り，
+$\operatorname{coker}\beta=i_*M$ は $D$ 上の可逆層の押し出しとなる．
+その線型解消と Euler 標数の比較により
+$\deg M=n(n-1)/2$ である．曲線への制限の $\operatorname{Tor}_1$，
+または同じ局所表示から
+$\mathcal L=M(1-n)$ を得る．転置行列の線型解消は
+\[
+ 0\longrightarrow F^*\otimes\mathcal O_{\mathbb P^2}(-1)
+  \xrightarrow{\beta^{\mathsf T}}C^*\otimes\mathcal O_{\mathbb P^2}
+  \longrightarrow i_*\mathcal L^*\longrightarrow0
+\]
+である．従って $C^*\simeq H^0(D,\mathcal L^*)$，
+$\deg\mathcal L^*=n(n-1)/2$ であり，核直線写像は非退化である．
+
+$H$ を旗の $(a+1)\times a$ 行列とする．
+Laplace 展開により $f\in I_a(H)$ なので，その退化スキームは
+スキームとして $D$ に含まれる．$D$ の外では $H$ の階数は $a$ である．
+非零な $a$ 次小行列式は次数 $a<n$ だから，整な $D$ 全体で消えない．
+従って退化スキームは有限である．各退化点で $H$ の階数はちょうど $a-1$ である．
+実際，$\beta$ の核は一次元であり，その $U$ への制限の核も高々一次元だからである．
+
+スキームの一致を局所的に確かめる．$H$ の可逆な $a-1$ 次小行列式を消去し，
+始点の最初の $a$ 座標を $U$ とする表示を保つ．
+残る $n-a+1$ 次正方ブロックでは，第一列以外の $n-a$ 列が退化点でも独立である．
+これらを消去すると，このブロックは
+\[
+          \begin{pmatrix} f'&0\\ v&I_{n-a}\end{pmatrix},
+          \qquad f'=u f\quad(u\text{ は単元})
+\]
+と書ける．旗の極大小行列式イデアルは $(f',v_1,\ldots,v_{n-a})$ となる．
+他方，$D$ 上の核直線は残る座標で $(1,-v)$ によって生成され，
+その $C/U$ への射影の成分は $-v$ である．
+従って $(f',v)$ は $\gamma^{-1}\mathbb P(U)$ の平面内のイデアルに等しい．
+
+長さも局所的な階数 $a-1$ から計算できる．$H$ の $a-1$ 次単位小行列式を
+消去すれば，残りは二行一列 $(u_1,u_2)^{\mathsf T}$ である．
+その零点は有限なので，平面の二次元正則局所環で $u_1,u_2$ は正則列となる．
+その Koszul 完全性を使えば，極大小行列式による列は全ての点で完全であり，
+\[
+ 0\longrightarrow\mathcal O_{\mathbb P^2}(-1)^a
+  \xrightarrow{H}\mathcal O_{\mathbb P^2}^{a+1}
+  \longrightarrow\mathcal I_{Z_U}(a)\longrightarrow0
+\]
+を得る．これはこの場合の Hilbert--Burch 解消である．
+Euler 標数を取ると $\chi(\mathcal I_{Z_U}(a))=a+1$ だから
+\[
+ \operatorname{length}Z_U
+     =\chi(\mathcal O_{\mathbb P^2}(a))-(a+1)
+     =\frac{a(a+1)}2.
+\]
+これにより有限性・余次元二・局所完全交叉性を確認した上で長さを得た．
+\end{proof}
+
+\begin{theorem}[真部分空間に収まる旗の次数障害]
+\label{uni:flag-degree-budget}
+Lemma~\ref{uni:flag-kernel-scheme} の仮定で，
+$(a_i,a_i+1)$ 旗の始点 $U_i$ ($1\le i\le r$) が
+全て一つの真部分空間 $U_\circ\subsetneq C$ に含まれるとする．
+対応する退化スキームのスキーム論的合併 $Z=\bigcup_i Z_{U_i}$ は
+\[
+                   \operatorname{length}Z\le\frac{n(n-1)}2
+\]
+を満たす．特に二つずつの始点の交わりが零なら
+\[
+                   \sum_{i=1}^r\frac{a_i(a_i+1)}2
+                          \le\frac{n(n-1)}2.
+\]
+同じ主張は転置 net にも成立する．
+\end{theorem}
+\begin{proof}
+$U_\circ$ を消す非零線型形式 $\ell\in C^*$ を取る．
+前補題の非退化性により，$\gamma^*\ell$ は
+$\mathcal L^*$ の非零切断である．$D$ が整なのでこの切断は非零因子であり，
+その零スキームは長さ $\deg\mathcal L^*=n(n-1)/2$ の有効 Cartier 因子である．
+各 $Z_{U_i}=\gamma^{-1}\mathbb P(U_i)$ はスキームとしてこの零因子に含まれるので，
+合併について最初の不等式を得る．
+$U_i\cap U_j=0$ なら $\mathbb P(U_i)\cap\mathbb P(U_j)=\varnothing$ である．
+従って $Z_{U_i}$ は互いに素で，合併の長さは各長さの和となる．
+\end{proof}
+
+\begin{corollary}[七次判別における四旗の排除]
+\label{uni:four-flags-excluded}
+七次判別曲線が整で全点において第二 net の階数が六であるとする．
+始点が二つずつ交わらず，全て一つの六次元部分空間に含まれる
+$(3,4)$ 旗は高々三つである．
+\end{corollary}
+\begin{proof}
+四旗なら前定理の左辺は $4\cdot6=24$，右辺は $7\cdot6/2=21$ となる．
+\end{proof}
+
+\begin{remark}
+この次数障害には判別曲線の滑らかさ，第一 net の標準形，
+末端の微分計算を必要としない．一方，旗の始点が全 $C$ を張る場合には
+共通の超平面切断を作れないので，旗数だけによる上界にはならない．
+また可約曲線では，共通の超平面が核直線像の一成分を含む可能性がある．
+その場合に同じ有限長さの議論を適用してはいけない．
+\end{remark}
+
+\begin{corollary}[二旗の残余因子]
+\label{uni:two-flag-residual}
+Lemma~\ref{uni:flag-kernel-scheme} の状況で $n=7$ とし，$D$ は滑らかとする．
+二つの $(3,4)$ 旗の始点 $U_+,U_-$ が交わらないとする．
+$W=U_+\oplus U_-$ を消す非零線型形式の核直線写像による零因子を $H_W$ とする．
+このとき一意な次数九の有効因子 $R_W$ が存在して
+\[
+                    H_W=Z_{U_+}+Z_{U_-}+R_W
+\]
+となる．ここでは退化因子の重複度も含めている．
+\end{corollary}
+\begin{proof}
+$Z_{U_+}$ と $Z_{U_-}$ は長さ六で互いに素であり，両方とも
+次数二十一の $H_W$ に含まれる．滑らかな曲線上なのでこれらは有効 Cartier 因子であり，
+差は次数九の有効因子となる．
+\end{proof}
+
+\begin{proposition}[中央座標の残余は二つの対角行列式の完全交叉]
+\label{uni:two-flag-common-residual}
+$a,b\ge1$, $n=a+1+b$ とし，線型正方 net が
+\[
+ \beta=\begin{pmatrix}
+              P&u&0\\
+              v&\ell&w\\
+              0&z&Q
+             \end{pmatrix}
+\]
+と表示されているとする．$P,Q$ はそれぞれ $a,b$ 次正方行列，
+$u,z$ は列，$v,w$ は行，$\ell$ は一次形式である．
+判別曲線 $D=(\det\beta=0)$ は滑らかと仮定する．
+$p=\det P$, $q=\det Q$ とし，$Z_P^+,Z_Q^+$ を
+\[
+          \binom P v,\qquad \binom w Q
+\]
+の極大小行列式の零スキーム，$Z_P^-,Z_Q^-$ を
+\[
+          \binom{P^{\mathsf T}}{u^{\mathsf T}},\qquad
+          \binom{z^{\mathsf T}}{Q^{\mathsf T}}
+\]
+の零スキームとする．これらはそれぞれ始点側と転置側の二旗の退化因子である．
+始点の中央座標を零とする核直線の超平面因子を $H_+$，
+転置側の中央座標について同様の因子を $H_-$ とする．
+
+このとき $p,q$ は非零かつ互いに素であり，
+$T=(p=q=0)$ は $D$ 上の長さ $ab$ の有効因子を定める．さらに
+\[
+ \begin{split}
+       H_+&=Z_P^++Z_Q^++T,\\
+       H_-&=Z_P^-+Z_Q^-+T.
+ \end{split}
+\]
+従って $a=b=3$ では，Corollary~\ref{uni:two-flag-residual} の
+二つの側の次数九の残余は，同じ完全交叉 $T$ に一致する．
+被約性や二つの対角曲線の横断性は要求しない．
+\end{proposition}
+\begin{proof}
+行列式の恒等式は
+\[
+  f:=\det\beta
+     =\ell pq-qv\operatorname{adj}(P)u
+                   -pw\operatorname{adj}(Q)z.
+\]
+滑らかな平面曲線 $D$ は既約である．もし $p=0$ なら
+$f=-qv\operatorname{adj}(P)u$ となり，$f\ne0$ の下で正次数の二因子に分かれる．
+これは既約性に反する．$q=0$ も同様に排除される．
+$p,q$ の共通因子は $f$ を割るが，その次数は $n$ 未満なので非定数ではあり得ない．
+従って $T$ は平面内の次数 $(a,b)$ の完全交叉であり，
+$f\in(p,q)$ だからスキームとして $D$ に含まれる．
+長さは $ab$ であり，$D$ が滑らかなので有効 Cartier 因子として扱える．
+
+Lemma~\ref{uni:flag-kernel-scheme} を各旗に適用できる．
+まず $q$ が単元である点では，核ベクトルの下側成分は中央成分の
+$-Q^{-1}z$ 倍である．従って中央成分が零となるスキームは
+上側の始点の射影空間への逆像に等しい．この開集合では
+$H_+=Z_P^+$，$Z_Q^+=T=0$ である．転置側も同じ議論により
+$H_-=Z_P^-$ となる．$p$ が単元の開集合では上下を交換すればよい．
+
+残る $x\in T$ を調べる．$\beta(x)$ の階数は $n-1$ である．
+中央行と中央列を取り除いた行列の階数を用いると
+\[
+       \rank\beta(x)\le\rank P(x)+\rank Q(x)+2.
+\]
+$p(x)=q(x)=0$ だから，これは $\rank P(x)=a-1$，
+$\rank Q(x)=b-1$ を強制する．両可逆部分を局所的に消去すると，
+中央成分を保った残りの三次正方行列は
+\[
+              M=\begin{pmatrix}
+                      k&l&0\\
+                      r&d&t\\
+                      0&u_0&h
+                   \end{pmatrix}
+\]
+となる．単元倍を除いて $p=k$, $q=h$ であり，
+$D$ の方程式は
+\[
+                   g=kdh-lrh-ktu_0=0
+\]
+である．同じ消去で四旗の退化イデアルはそれぞれ
+\[
+ (k,r),\quad(h,t),\quad(k,l),\quad(h,u_0)
+\]
+となる．$k,h$ は $x$ で消えるので，$D$ の滑らかさは
+$lr$ または $tu_0$ が単元であることを強制する．
+実際，両方が剰余体で零なら $g$ の一次部分は零である．
+上下を交換すれば同じ議論になるので，$tu_0$ が単元の場合を扱う．
+
+離散付値環 $A=\mathcal O_{D,x}$ で，$hd-tu_0$ は単元であり，
+\[
+                    k=\frac{hlr}{hd-tu_0}.
+\]
+$h$ は $A$ の非零元である．また $p|_D$ も非零なので，$l,r$ も非零である．
+$\nu$ をこの離散付値とする．
+従って $T$ の重複度は $\nu(h)$，
+$Z_P^+$ の重複度は $\nu(r)$，$Z_Q^+$ の重複度は零である．
+同様に $Z_P^-$ の重複度は $\nu(l)$，$Z_Q^-$ の重複度は零である．
+
+$M$ の右核は第一成分を単元として生成でき，その中央成分は
+\[
+                     \frac{hr}{tu_0-hd}
+\]
+の単元倍である．従って $H_+$ の重複度は
+$\nu(h)+\nu(r)$ となる．左核では同じ計算で中央成分が
+$hl/(tu_0-hd)$ の単元倍となり，$H_-$ の重複度は
+$\nu(h)+\nu(l)$ である．これで二つの因子の等式を全ての点で示した．
+$lr$ が単元の場合は上下を交換して同じ証明が適用される．
+
+なお中央余因子は $pq$ である．従ってこれらの式は
+核直線と余核直線の積による
+$(pq|_D)_0=H_++H_-$ とも整合する．
+\end{proof}
+
+\begin{remark}
+この配置で現れる「四旗」は，始点側の二旗と転置側の二旗である．
+四つ全てが同じ七次元始点に存在するわけではなく，
+Corollary~\ref{uni:four-flags-excluded} に直接代入できない．
+また上の残余同定には滑らかな曲線の離散付値環を使った．
+整な特異曲線でも全点余階数一なら核直線写像と次数障害は有効だが，
+同じ Cartier 因子の差と残余同定を追加検討なしに用いない．
 \end{remark}
 
 \subsection{幾何的 Serre 関手との比較による条件付き排除}
@@ -706,4 +1455,389 @@ $\Delta^-(E_i)=0$ を AS 条件から導く必要がある．
 また有限 thread の smooth proper 性は全 incidence で成立するので，
 それだけで特異な幾何を排除することもできない．
 これらの追加条件は，本稿では証明済みの AS の帰結として扱わない．
+\end{remark}
+
+\begin{proposition}[$3$RI から Serre 比較の同型性は従わない]
+\label{uni:serre-3ri-counterexample}
+射影 Gorenstein Fano 三様体 $X$ と，$\OO_X$ を含む四項の
+強例外直線束列 $(T_0,T_1,T_2,T_3)$ で，次を同時に満たすものがある．
+\begin{enumerate}
+ \item $X$ は一つの ordinary double point を持つ．
+ \item $\End_X(\bigoplus_jT_j)$ は $3$-representation-infinite である．
+ \item $\mathcal C=\langle T_0,T_1,T_2,T_3\rangle$ とすると，
+       全ての $j$ について $\Delta^-(T_j)\ne0$ である．
+\end{enumerate}
+この例の隣接 Hom 次元は $(4,4,4)$ であり，Faenzi 型 $(4,3,7)$ の
+反例ではない．同じ次元の Gorenstein Fano 上に強例外束列として実現されることと
+内在的な $3$RI 条件だけでは，幾何的 Serre 関手との一致を導けないことを示す．
+\end{proposition}
+\begin{proof}
+$Y=\mathbf P^3$ の座標を $[x_0:x_1:x_2:x_3]$ とし，
+\[
+ Z=V(x_0,x_1x_2),\qquad \pi:X=\operatorname{Bl}_Z Y\longrightarrow Y
+\]
+と置く．$Z$ は二本の交わる直線の和であり，型 $(1,2)$ の完全交叉である．
+$L=\pi^*\OO_Y(1)$ とし，例外 Cartier 因子を $D$ と書く．
+
+まず $X$ の幾何を直接確認する．$Z$ の唯一の特異点
+$p=[0:0:0:1]$ の近傍で $(x,y,z)=(x_0,x_1,x_2)/x_3$ とすると，
+中心のイデアルは $(x,yz)$ である．blow-up の二つのチャートは
+\[
+ \operatorname{Spec}\mathbf C[x,y,z,t]/(yz-xt),\qquad
+ \operatorname{Spec}\mathbf C[y,z,s]\quad(x=syz)
+\]
+となる．第一チャートの Jacobian は $(-t,z,y,-x)$ であり，
+唯一の特異点は原点で，その非退化二次式 $yz-xt$ は ordinary double point を定める．
+第二チャートは滑らかである．$p$ 以外では中心が滑らかな余次元二部分多様体なので，
+$X$ は他に特異点を持たない．特に $X$ は正規かつ Gorenstein である．
+
+大域的な双対化層と直像も，射影束で計算できる．
+$\mathcal V=\OO_Y(-1)\oplus\OO_Y(-2)$ とし，
+$q:P=\mathbf P_Y(\mathcal V)\to Y$ を一次元商をパラメータとする射影束とする．
+$Z$ のイデアル $\mathcal I_Z$ は完全交叉なので，その Rees 代数は
+\[
+ 0\longrightarrow\OO_Y(-3)
+ \xrightarrow{(x_1x_2,-x_0)}\mathcal V
+ \longrightarrow\mathcal I_Z\longrightarrow0
+\]
+の一次関係で表示される．従って $X\subset P$ は
+$\OO_P(1)\otimes q^*\OO_Y(3)$ の切断の零因子であり，
+$\OO_P(1)|_X=\OO_X(-D)$ である．
+射影束の公式と随伴公式から
+\[
+ \omega_P=\OO_P(-2)\otimes q^*\OO_Y(-7),\qquad
+ \omega_X=\OO_X(D-4L).
+\]
+また $\mathcal I_Z(2)$ は
+$x_0^2,x_0x_1,x_0x_2,x_0x_3,x_1x_2$ で生成されるので，
+blow-up は閉埋め込み
+\[
+ X\hookrightarrow Y\times\mathbf P^4
+\]
+を持ち，二つの因子の超平面束は $L$ と $2L-D$ に制限される．
+従って $-K_X=4L-D=2L+(2L-D)$ は
+$\OO_{Y\times\mathbf P^4}(2,1)$ の制限であり，very ample である．
+これで $X$ が Fano であることも従った．
+
+上の超曲面表示の完全列
+\[
+ 0\longrightarrow\OO_P(-1)\otimes q^*\OO_Y(-3)
+ \longrightarrow\OO_P\longrightarrow\OO_X\longrightarrow0
+\]
+に $Rq_*$ を施す．射影直線束上で
+$Rq_*\OO_P=\OO_Y$，$Rq_*\OO_P(-1)=0$ なので
+\[
+ R\pi_*\OO_X=\OO_Y.
+\]
+射影公式から $\pi^*:\Perf Y\to\Perf X$ は fully faithful である．
+特に $T_j=\OO_X(jL)$，$0\le j\le3$ は強例外列をなし，その End は
+$\mathbf P^3$ の Beilinson 代数である．この代数の $3$RI 性は
+\cite[Example~2.15]{HIO14} の既知の例である．実際，
+$T_Y=\bigoplus_{j=0}^3\OO_Y(j)$ とすると，
+$\nu_3^{-m}$ は $(-)\otimes\OO_Y(4m)$ に対応し，
+\[
+ \Ext_Y^k(T_Y,T_Y(4m))=0\qquad(m\ge0,\ k>0)
+\]
+が射影空間上の直線束のコホモロジーから従う．
+$\mathcal C$ は $\pi^*\Perf Y$ に一致する．
+
+最後に比較射自体を計算する．$i=\pi^*$ と見なし，
+$\mathcal C\simeq\Perf Y$ と同一視する．$i$ の右随伴は $R\pi_*$ で，
+Serre 双対性から左随伴は
+\[
+ l= S_Y^{-1}R\pi_*S_X=R\pi_*((-)\otimes\OO_X(D))
+\]
+である．$D\to Z$ は正則埋め込みの例外射影直線束であり，
+$\OO_D(D)$ の各ファイバーへの制限は $\OO_{\mathbf P^1}(-1)$ なので
+$R\pi_*\OO_D(D)=0$．従って
+$\OO_X\to\OO_X(D)$ は直像で同型になる．
+これを用いると，随伴の unit による逆 Serre 比較は
+\[
+ S_X^{-1}(T_j)=\OO_X((j+4)L-D)[-3]
+ \longrightarrow
+ iS_{\mathcal C}^{-1}(T_j)=\OO_X((j+4)L)[-3]
+\]
+という自然包含である．実際，この包含に $l$ を施すと同型になり，
+標的は $i(\Perf Y)$ に属する．
+さらに商 $\OO_D((j+4)L)$ は $i(\Perf Y)$ の左直交に入る：
+Cartier 因子の双対化と $R\pi_*\OO_D(D)=0$ により
+任意の $A\in\Perf Y$ に対して
+\[
+ R\operatorname{Hom}_X(\OO_D((j+4)L),\pi^*A)=0.
+\]
+従ってこれは左射影の unit と同一視される．
+Corollary~\ref{uni:serre-defects} の定義の shift を保つと
+\[
+ \Delta^-(T_j)=\OO_D((j+4)L)[-4]\ne0
+ \qquad(0\le j\le3).
+\]
+これで全ての主張が従う．
+\end{proof}
+
+\begin{remark}
+この構成では，内在的な全ての逆 Serre 反復は
+$\OO_X((j+4m)L)[-3m]$ であり，$3$RI 条件は全段で成立する．
+にもかかわらず第一段で既に四つの比較欠損が非零である．
+従って有限段の検査を増やすだけでは，この一般的な橋渡しを修復できない．
+Faenzi 型の Euler 形式，束の構成，$X_\beta$ の特殊幾何のいずれかを
+比較射の同型性の証明に本質的に使う必要がある．
+この例自体の独立した新規性は主張しない．
+\end{remark}
+
+\begin{proposition}[束と行列式による Serre 比較の有限判定]
+\label{uni:serre-determinant-criterion}
+Proposition~\ref{uni:ample-serre-closure} の $X$ が整であると仮定し，
+$\omega_X=\OO_X(-H)$ とする．各生成元 $E_j$ について
+\[
+ F_j=E_j(H),\qquad G_j=iS_{\mathcal C}^{-1}(E_j)[d]
+\]
+と置く．$G_j$ がベクトル束で，
+\[
+ \operatorname{rk}G_j=\operatorname{rk}F_j,\qquad
+ c_1(G_j)\cdot H^{d-1}=c_1(F_j)\cdot H^{d-1}
+\]
+を満たし，逆 Serre 比較 $F_j\to G_j$ が少なくとも一つの点で全階数を持つとする．
+この三条件が全ての $j$ で成立すれば，$X$ は滑らかで
+$\mathcal C=\Db\coh X$ である．
+\end{proposition}
+\begin{proof}
+比較射の行列式は $\det G_j\otimes(\det F_j)^{-1}$ の非零大域切断である．
+$X$ は整なので，その零スキームは有効 Cartier 因子を定める．
+この因子と $H^{d-1}$ の交点数は仮定により零であるが，
+ample 束の次数は非零な有効因子上で正である．従って零因子は空であり，
+比較射は全域同型となる．全ての $\Delta^-(E_j)$ が零なので
+Proposition~\ref{uni:ample-serre-closure} を適用する．
+\end{proof}
+
+\begin{remark}
+束性，数値行列式の一致，一点での全階数は独立に確認すべき仮定である．
+これらを抽象的 $3$RI 条件の帰結とは主張しない．
+Proposition~\ref{uni:serre-3ri-counterexample} では比較射の行列式の零因子が
+まさに $D$ であり，数値行列式の一致が成立しない．
+\end{remark}
+
+\begin{lemma}[Picard 数一の lci 三様体の数値 Grothendieck 群]
+\label{uni:numerical-k-four}
+$X$ を整な射影局所完全交叉三様体とし，$H$ を ample Cartier 因子とする．
+$N^1(X)_{\mathbf Q}=\mathbf QH$ ならば
+\[
+ \dim_{\mathbf Q}K_{\mathrm{num}}(\Perf X)_{\mathbf Q}=4.
+\]
+ここで $K_{\mathrm{num}}$ は Euler 形式の radical による商である．
+従って四項の例外列の数値類はこの空間の基底をなす．
+\end{lemma}
+\begin{proof}
+射影 lci に対する Riemann--Roch
+\cite[Introduction, Corollary; Chapter~IV, Proposition~1.4]{BFM75} は
+\[
+ \chi(E,F)=\int_X\operatorname{ch}(E^*)\operatorname{ch}(F)
+                  \operatorname{td}(T_X^{\mathrm{vir}})
+\]
+を与える．Chern 作用素を $[X]$ に作用させて次数を取る意味で積分を用いる．
+任意の perfect 複体 $E$ に対して
+\[
+ r_E=\operatorname{rk}E,\quad c_1(E)\equiv a_EH,\quad
+ b_E=\int_XH\operatorname{ch}_2(E),\quad
+ c_E=\int_X\operatorname{ch}_3(E)
+\]
+と置く．$v=H^3>0$，$\operatorname{td}_1(T_X^{\mathrm{vir}})\equiv tH$，
+$u=\int_XH\operatorname{td}_2(T_X^{\mathrm{vir}})$，
+$w=\int_X\operatorname{td}_3(T_X^{\mathrm{vir}})$ と書くと，上式は
+\[
+ \chi(E,F)=
+ \begin{pmatrix}r_E&a_E&b_E&c_E\end{pmatrix}
+ \begin{pmatrix}
+ w&u&t&1\\
+ -u&-tv&-1&0\\
+ t&1&0&0\\
+ -1&0&0&0
+ \end{pmatrix}
+ \begin{pmatrix}r_F\\a_F\\b_F\\c_F\end{pmatrix}.
+\]
+実際，$c_1(E)$ を含む各積は一次元 cycle に Cartier 因子を交叉させるものなので，
+数値同値 $c_1(E)\equiv a_EH$ による置換が許される．
+表示した行列の行列式は一である．また $\OO_X(mH)$，$m=0,1,2,3$ の四座標は
+\[
+ \left(1,m,\frac{vm^2}{2},\frac{vm^3}{6}\right)
+\]
+であり，これらを行とする行列の行列式は $v^2\ne0$ である．
+従って四座標写像は全射で，その核は Euler radical と一致する．
+これで数値群の次元が四と分かる．例外列の Gram 行列は対角成分一の
+三角行列なので，その四つの数値類は独立であり，基底をなす．
+\end{proof}
+
+\begin{proposition}[数値生成と層性による Serre 比較]
+\label{uni:serre-numerical-sheaf-criterion}
+Proposition~\ref{uni:ample-serre-closure} の $X$ が整であり，
+例外列の類 $[E_0],\ldots,[E_r]$ が
+$K_{\mathrm{num}}(\Perf X)_{\mathbf Q}$ を生成すると仮定する．
+全ての $j$ について
+\[
+ G_j=iS_{\mathcal C}^{-1}(E_j)[d]
+\]
+が通常の coherent sheaf であり，shift した比較射
+\[
+ \alpha_j:E_j(H)\longrightarrow G_j
+\]
+が $X$ の一般点で同型であるとする．このとき全ての $\alpha_j$ は全域同型であり，
+$X$ は滑らかで $\mathcal C=\Db\coh X$ である．
+特に $X$ が Picard 数一の整な射影 lci Fano 三様体で，例外列が四項なら，
+数値生成の仮定は Lemma~\ref{uni:numerical-k-four} により自動的に満たされる．
+\end{proposition}
+\begin{proof}
+$F_j=E_j(H)$ と置く．$\Delta^-(E_j)$ は $\mathcal C$ の左直交に属するので，
+全 $k$ で $\chi(\Delta^-(E_j),E_k)=0$ である．
+数値生成の仮定から $[\Delta^-(E_j)]=0$，従って
+$[G_j]=[F_j]$ が数値群で成り立つ．Gorenstein 性により $\Perf X$ は Serre 関手を
+持つので Euler 形式の左右 radical は一致し，左右いずれの引数でも
+この数値同値を用いることができる．
+
+$\alpha_j$ は一般点で同型であり，$F_j$ は整スキーム上のベクトル束なので，
+その核は零である．従って coherent sheaf の完全列
+\[
+ 0\longrightarrow F_j\xrightarrow{\alpha_j}G_j\longrightarrow Q_j\longrightarrow0
+\]
+を得る．$F_j,G_j$ は perfect なので $Q_j$ も perfect であり，数値類は零である．
+特に全 $m\in\mathbf Z$ について
+\[
+ \chi(X,Q_j(mH))=\chi(\OO_X(-mH),Q_j)=0.
+\]
+十分大きい $m$ では Serre 消滅と大域生成により
+$H^{>0}(X,Q_j(mH))=0$，$Q_j(mH)$ は大域切断で生成される．
+上の Euler 特性の消滅は $H^0(X,Q_j(mH))=0$ を与えるので，$Q_j=0$ である．
+従って全ての比較射は同型であり，Proposition~\ref{uni:ample-serre-closure} を適用できる．
+\end{proof}
+
+\begin{remark}[数値条件の射影と本対象への適用範囲]
+前命題の数値生成の下では，$G_j$ が層である場合の rank は $F_j$ と等しい．
+実際，$G_j$ が局所自由である滑らかな点 $x$ を一般に選べば，
+$k(x)$ は perfect であり，$\chi(G_j-F_j,k(x))=0$ が rank の一致を与える．
+$G_j$ がベクトル束なら $c_1(G_j)\cdot H^{d-1}=c_1(F_j)\cdot H^{d-1}$ も従う．
+これは $mH$ の一般超平面切断を $d-1$ 回取り，得られる完全交叉曲線 $C$ に対して
+$\chi(G_j-F_j,\OO_C)=0$ と曲線上の Riemann--Roch を用いればよい
+\cite[Tag 0B5B, equations 53.5.0.1--53.5.0.3]{StacksProject}．
+この議論では $C$ の滑らかさを要求しない．
+
+定階数六の古典的 $X_\beta$ について，lci，$\omega_{X_\beta}=\OO(-1)$，
+次数二十二は既存入力 \cite[Proposition~B.6]{BKMModels26} である．
+しかし，この Proposition~B.6 だけで全ての特異 fiber の Picard 群を決定することはできない．
+整な fiber についての Picard 数一は以下の系で補う．整性，
+四項の強例外束列としての実現，四つの $G_j$ の層性，
+比較射の一般点での同型性は，それぞれ適用時に確認する必要がある．
+これらを全ての抽象 AS 候補について証明済みとは扱わない．
+\end{remark}
+
+\begin{lemma}[整な特殊 fiber の Picard 群を平滑化から求める]
+\label{uni:picard-smoothing}
+$R=\mathbf C[[t]]$ とし，$f:\mathcal X\to\operatorname{Spec}R$ を射影平坦射とする．
+$\mathcal X$ は整かつ正規，特殊 fiber $X_0$ は整と仮定する．
+さらに $H^2(X_0,\OO_{X_0})=0$ であり，$\mathcal X$ 上の可逆層
+$\mathcal H$ に対して
+\[
+ \operatorname{Pic}(X_{\bar\eta})=\mathbf Z[\mathcal H_{\bar\eta}]
+\]
+が成り立ち，$X_{\bar\eta}$ は整であるとする．
+このとき $\operatorname{Pic}(X_0)$ は $\mathcal H_0$ で生成される．
+特に $\mathcal H_0$ が ample で $\dim X_0>0$ なら
+$\operatorname{Pic}(X_0)=\mathbf Z[\mathcal H_0]$ である．
+\end{lemma}
+\begin{proof}
+$X_n=\mathcal X\times_R R/(t^{n+1})$ と書く．
+平坦性により $X_n\subset X_{n+1}$ の square-zero ideal は
+$\OO_{X_0}$ と同型である．従って可逆層の延長の障害は
+$H^2(X_0,\OO_{X_0})$ に入り，零である
+\cite[Tag 0C6Q, Lemma~37.4.1]{StacksProject}．
+任意の可逆層 $M_0$ は，帰納的に互換な可逆層 $M_n$ の系へ延長される．
+Grothendieck の存在定理
+\cite[Tag 0886, Proposition~30.25.4]{StacksProject} により，この系は
+$\mathcal X$ 上の coherent sheaf $M$ に代数化される．
+形式的完備化が階数一の局所自由層なので，$M$ は $X_0$ の近傍で可逆である．
+非局所自由 locus は閉で，射影性から，非空なら特殊 fiber と交わる．
+従ってその locus は空であり，$M$ は可逆層である．
+
+一般 fiber 上で $M_{\bar\eta}\simeq\mathcal H_{\bar\eta}^{\otimes n}$ となる
+整数 $n$ を取る．この同型は $\eta$ 上でも成り立つ．実際，
+$M_\eta\otimes\mathcal H_\eta^{-n}$ は幾何的に自明なので，体拡大に対する
+$H^0$ の base change により一次元の切断空間を持ち，その非零切断は
+忠実平坦な体拡大後に生成元となるため，元の体上でも全域で生成元となる．
+
+$M\otimes\mathcal H^{-n}$ の有理切断を，一般 fiber では至る所非零となるように取る．
+その Weil 因子は特殊 fiber に支持される．$X_0$ は整であり，
+$\mathcal X$ は正規なので，その因子は $a[X_0]$ である．
+特殊 fiber は被約な Cartier 因子 $\operatorname{div}(t)$ であるから，
+$a[X_0]=\operatorname{div}(t^a)$ は主因子である．
+正規整スキームでは Cartier 因子から Weil 因子への写像は単射なので，
+$M\otimes\mathcal H^{-n}\simeq\OO_{\mathcal X}$ となる．
+特殊 fiber に制限して $M_0\simeq\mathcal H_0^{\otimes n}$ を得る．
+正次元スキーム上の ample 可逆層は捩れを持たないので最後の主張も従う．
+\end{proof}
+
+\begin{corollary}[整な古典的三様体の数値生成]
+\label{uni:integral-classical-picard}
+$\beta$ を全ての非零成分が階数六である交代 net とし，
+$X_\beta\subset\operatorname{Gr}(3,7)$ が整であると仮定する．
+$H=\OO_{X_\beta}(1)$ とすると
+\[
+ \operatorname{Pic}(X_\beta)=\mathbf ZH,\qquad
+ \dim_{\mathbf Q}K_{\mathrm{num}}(\Perf X_\beta)_{\mathbf Q}=4.
+\]
+従って，$X_\beta$ 上に $\OO_{X_\beta}$ を含む四項の強例外ベクトル束列として
+thread を実現できる場合，その数値類は全数値群を生成する．
+その際，全ての内在逆 Serre 像 $G_j$ が通常の層であり，
+四つの比較射が一般点で同型ならば $X_\beta$ は滑らかである．
+\end{corollary}
+\begin{proof}
+三つの交代形式の順序付き基底を選び，対応する束
+$\mathcal E=(\bigwedge^2\mathcal U^*)^{\oplus3}$ の切断を $s_0$ と書く．
+非退化 net の条件は開であり，その中で零点スキームが滑らかな部分も
+非空開である（Lemma~\ref{clr:smooth-prime-image}）．
+従って $s_0$ を通る一般の affine pencil $s_0+ts_1$ を取り，
+$R=\mathbf C[[t]]$ 上に制限すると，特殊 fiber は $X_\beta$，
+幾何的一般 fiber は滑らかな prime $V_{22}$ となる．
+特にその Picard 群は Pl\"ucker 束で生成される．
+
+幾何的一般 fiber の Picard 群についても，
+Lemma~\ref{clr:smooth-prime-image} の複素閉 fiber の結論から従う．
+実際，その任意の可逆層は，滑らかな pencil の開部分へ射を持つ
+整な有限型 $\mathbf C$ スキーム $T$ 上の相対可逆層 $M$ に下降する．
+必要なら $T$ を縮め，その関数体から幾何的一般点の体への埋め込みで
+元の可逆層が得られるようにする．
+平坦な射影族における Euler 多項式の一定性から，
+$c_1(M_s)H_s^2/22$ は一定の整数 $n$ である．
+すべての閉点 $s\in T$ で $M_s\simeq\OO(nH_s)$ なので，
+上半連続性と $T$ の Jacobson 性により，
+$M(-nH)$ とその逆は $T$ の一般 fiber 上でも非零切断を持つ．
+幾何的に整な射影一般 fiber では，これらの積は非零定数であるから
+$M(-nH)$ は自明である．元の体へ戻して所望の生成を得る．
+
+この pencil の零点スキームを $\mathcal X$ とする．
+\cite[Proposition~B.6]{BKMModels26} により，全ての非退化 fiber は
+十二次元 Grassmann 多様体内で余次元九の正則切断の零点である．
+特殊 fiber の各点で，九つの局所方程式を $t$ と併せた列は
+滑らかな ambient scheme の局所環における正則列をなす．
+その順序を交換しても正則性は保たれるので，九方程式の商で $t$ は非零因子となる．
+従って $\mathcal X$ は $R$ 上平坦で，局所完全交叉，特に Cohen--Macaulay である．
+
+一般 fiber は整であり，平坦性によって $\mathcal X$ の各 affine 座標環は
+$t$ を逆にした座標環へ単射で入るので，$\mathcal X$ も整である．
+また $S_2$ 性は Cohen--Macaulay 性から従う．
+余次元一の点が一般 fiber 上にあれば，その局所環は一般 fiber の滑らかさにより正則である．
+特殊 fiber 上にある余次元一の点は，その整性から $X_\beta$ の一般点に限る．
+そこでの局所環 $A$ は一次元で，$A/(t)$ は体なので最大イデアルが $(t)$ で生成され，
+$A$ は正則である．よって $R_1$ 性も成立し，$\mathcal X$ は正規である．
+
+\cite[Proposition~B.6]{BKMModels26} は
+$H^2(X_\beta,\OO_{X_\beta})=0$ も与える．
+従って相対 Pl\"ucker 束に Lemma~\ref{uni:picard-smoothing} を適用し，
+$\operatorname{Pic}(X_\beta)=\mathbf ZH$ を得る．
+$X_\beta$ は lci なので Lemma~\ref{uni:numerical-k-four} が適用できる．
+最後に Proposition~\ref{uni:serre-numerical-sheaf-criterion} を用いればよい．
+\end{proof}
+
+\begin{remark}
+整性はこの系の明示的な仮定である．被約性や既約性を，
+定階数六，純次元三，あるいは $H^0(\OO_{X_\beta})=\mathbf C$ だけから推論しない．
+特異点を通る滑らかな K3 切断はこの議論に使っていない．
+残る幾何的橋渡しは，強例外束列の実現，四つの逆 Serre 像の層性，
+比較射の一般点での同型性である．
 \end{remark}

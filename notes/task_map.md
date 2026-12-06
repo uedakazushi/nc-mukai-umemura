@@ -1,10 +1,10 @@
 # 課題別入口
 
-2026-12-06 / 数学 v1.289・統一原理 v1・構成 v1。定理ラベルで該当範囲を検索し、必要な依存結果を追う。詳細は [主張索引](claims.md) で個別検索。課題は現行化する。
+2026-12-06 / 数学 v1.289・統一原理 v2・構成 v1。定理ラベルで該当範囲を検索し、必要な依存結果を追う。詳細は [主張索引](claims.md) で個別検索。課題は現行化する。
 
 | 課題 | 最初に読む範囲（主稿は papers/sections/） | 検査・終了条件 |
 | --- | --- | --- |
-| U：統一的排除 | [uniform-obstructions.tex](../papers/sections/uniform-obstructions.tex) `uni:symmetry-mismatch`, `uni:nonsolvable-recognition`, `uni:determinant-fixed-bound`, `uni:picard-petri`, `uni:serre-defects`；[統一排除ノート](uniform_exclusion.md) | 残余族で行列式固定部分または支持変形部分の非零性を示す。Picard共通基点・評価の直交性、幾何的Serre比較を調べる。[有限検算](../scripts/verify_uniform_obstructions.py) |
+| U：統一的排除（Chat） | [uniform-obstructions.tex](../papers/sections/uniform-obstructions.tex) `uni:complete-yoneda-petri`, `uni:explicit-adjugate-petri`, `uni:flag-degree-budget`, `uni:two-flag-common-residual`, `uni:integral-classical-picard`, `uni:serre-numerical-sheaf-criterion`；[統一排除ノート§7・9](uniform_exclusion.md) | (2,3)小旗の退化スキーム上で余因子公式・交換子からPetri積を評価し、二旗の共通残余Tも補助に使う。μが全射ならνの非全射性。整な古典側の第一逆Serre四複体の層性・generic rank。現行の四旗は左右2+2で同一側四旗ではない。[有限検算](../scripts/verify_uniform_obstructions.py) |
 | A：閉残余（最優先） | [local-poisson.tex](../papers/sections/local-poisson.tex) `loc:known-locus-open`, `loc:residual-generic-reduction`；[recognition.tex](../papers/sections/recognition.tex) `rec:initial-schur-tangent`, `rec:terminal-gate`；[枠組みノート](classification_framework.md) の閉残余節 | 両端gateを保った成分・層の一般点を表示し、失敗段または新AS族を決定 |
 | A1：smooth septicの安定N4 | [completion-compactification.tex](../papers/sections/completion-compactification.tex) `sep:septic-small-flag-necessary`, `sep:generic-two-three-excluded`, `sep:septic-small-flag-extension-test`；[拡大ノート§11](completion_extensions.md) | 厳密半安定分割は全排除。安定N4の候補β像は余次元≥9。第二 net と転置の双方に (2,3) 旗がない場合を全排除。(2,3) 旗の例外 locus の一般点も排除済み。二重埋め込みの排除と拡大の末端条件から対角縮約階数は四組（`sep:septic-two-three-double-kernel-excluded`）。固定拡大空間の縮約連結を具体化し、その射影変位の核と反対側の旗を調べる。 |
 | B：Jordanian境界 | [local-poisson.tex](../papers/sections/local-poisson.tex) `loc:jordanian-boundary-symmetry`–`loc:jordanian-boundary-three-lines-j31-four-excluded`；[Jordanianノート](jordanian-completions.md) | 極限Ga・判別式制限を使用。第一L²Q、第一四直線・第二非零、第一三直線・第二七重直線は排除済み。少数直線型と第二判別式零が残る。非可解な連結群は新しい統一認識でMUへ帰着する。可解な群を次に調べる。 |

@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.289・統一原理 v1 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.289・統一原理 v2 / 2026-12-06。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -19,6 +19,13 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 行列式固定・支持変形による端点障害の完全列 | `uni:determinant-fixed-bound`, `uni:both-determinant-bounds`, `uni:picard-insufficient` | Schur条件下の一般線型代数。可逆層等の追加仮定は不要。固定部分0・支持変形12の非AS対照例を厳密検算 |
 | 曲線上のPicard–Petriと共通基点による排除 | `uni:steiner-bundle`–`uni:dual-quartic`；Beauville00, HHN21 §3.3 | 全点余階数一と反射Steiner局所自由性の下で証明。特異・非被約曲線も含む。残余Hankel全体での非全射性は未証明。適用の新規性未確認 |
 | 特異側の幾何的Serre比較 | `uni:ample-serre-closure`, `uni:serre-defects` | ample twistに閉じた例外部分圏から滑らかさを証明。標準的生成論の帰結。ASから束実現・比較欠損消滅を導く部分は未証明 |
+| 完全Yoneda–Petriと両端の支持障害 | `uni:complete-yoneda-petri`, `uni:derived-trace-normal-petri`, `uni:complete-initial-petri` | 全点余階数一、反射η単射、rankκ20の下で本文証明。perfect二項複体により局所自由性不要。七次35–50–15、四次14–17–3。gateとの同値であり全AS条件との同値ではない |
+| Petri四次式の余因子表示と一点での排除 | `uni:explicit-adjugate-petri`, `uni:explicit-petri-evaluation`, `uni:petri-point-commutator` | 多項式可除性・Čech同定・交換子因子化を証明。15×64行列と28点の恒等式証明書をQ上検算。残余T上の全積消滅は未証明 |
+| 支持が十二次元動く局所族 | `uni:support-family-negative-control` | 14変数・独立2方程式のsmooth局所族、支持微分単射を解析的に証明。μrank15・νrank23・局所接12をQ上検算。第一End3で安定N4の反例ではない |
+| 独立旗のminor idealと核直線の次数障害 | `uni:independent-flags-minor-ideal`, `uni:flag-kernel-scheme`, `uni:flag-degree-budget`, `uni:four-flags-excluded` | Laplace・局所消去・Hilbert–Burchで本文証明。整な判別曲線・全点余階数一。七次の同じ6次元始点内の4旗を排除。左右の旗を合算しない |
+| 二旗の左右に共通する完全交叉残余 | `uni:two-flag-common-residual` | smooth判別と中央一次元表示が仮定。残余T=(detP,detQ)は長さab、3+1+3では9。非被約TもDVRで証明。T上のPetri積消滅は未証明 |
+| 整な古典側のPicard・数値群と有限Serre比較 | `uni:numerical-k-four`, `uni:picard-smoothing`, `uni:integral-classical-picard`, `uni:serre-numerical-sheaf-criterion` | BKM B.6・BFM75・形式GAGAを入力に本文証明。整なXβでPic=ZH・K_num rank4。束列実現・四像の層性・generic比較は未解決 |
+| 3RIと幾何的Serreの自動一致への反例 | `uni:serre-3ri-counterexample` | nodal Fano blow-up上のBeilinson列を直接構成し全四欠損を計算。Hom型(4,4,4)でFaenzi型の反例ではない。新規性は主張しない |
 | すべての非零 Poisson 構造が `H∧E` | LPT13、BFT21、主稿 `alg:udf` 前の計算 | 既知結果の明示化 |
 | C[t] 上の平坦・strong Noether 量子化 | 主稿 `alg:udf`, `alg:finiteness` | 本文に証明、論理点検済み。一般 UDF の帰結 |
 | Euler 補正と Zhang twist | 主稿 `alg:zhang`, `alg:unimodular` | 本文に証明。Serre 偏極との一致は含まない |

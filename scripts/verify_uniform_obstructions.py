@@ -6,7 +6,8 @@ table.  All kernels, Petri ranks, gauge ranks, and zero products below are
 computed over Q; there is no reduction modulo a prime or numerical sampling.
 This checks the new linear-algebra formulas, not all AS conditions.
 
-The reusable determinant_differential and joint_kernel_ranks functions are
+The reusable explicit_petri_quartics, determinant_differential, and
+joint_kernel_ranks functions are
 also exact.  Evaluations at (i,j,1), i+j<=n, represent a homogeneous degree-n
 polynomial faithfully.  The determinant-fixed matrix obstruction requires a
 Schur net, nonzero determinant, and contraction rank 20.  Corank one at EVERY
@@ -133,6 +134,65 @@ def unisolvent_points(degree):
                  for j in range(degree+1-i))
 
 
+def adjugate_q(matrix, coefficients=None):
+    """Cayley--Hamilton adjugate, valid also at singular matrices."""
+    n = matrix.rows
+    if coefficients is None:
+        coefficients = matrix.charpoly().all_coeffs()
+    result = sp.eye(n)
+    for coefficient in coefficients[1:n]:
+        result = matrix * result + coefficient * sp.eye(n)
+    return (-1)**(n-1) * result
+
+
+def explicit_petri_numerators(net, cotangent, point):
+    """Return I_i(W)=tr(adj(beta)(beta_j W_i beta_k-beta_k W_i beta_j)).
+
+For each cyclic (i,j,k), I_i=x_i^2 mu(W), identically as polynomials.
+No inverse of beta is used, so this works on the determinant curve too.
+"""
+    n = net[0].rows
+    assert cotangent.rows == 3*n*n
+    matrix = sum((point[i] * net[i] for i in range(3)), sp.zeros(n))
+    adj = adjugate_q(matrix)
+    rows = []
+    for i,j,k in ((0,1,2),(1,2,0),(2,0,1)):
+        # trace(adj beta_j W_i beta_k-adj beta_k W_i beta_j)
+        # = trace((beta_k adj beta_j-beta_j adj beta_k) W_i).
+        h = net[k]*adj*net[j] - net[j]*adj*net[k]
+        rows.append(sp.Matrix(1,n*n,list(h))*cotangent[i*n*n:(i+1)*n*n,:])
+    return rows
+
+
+def explicit_petri_quartics(net, cotangent):
+    """Compute the 15 x dim(cotangent) coefficient matrix for n=7.
+
+The coefficient basis is x^a y^b z^(4-a-b), with a ascending and then b
+ascending.  Twenty-eight degree-six unisolvent evaluations establish the
+polynomial degree bound and all three chart identities, not just samples.
+"""
+    assert net[0].rows == 7
+    points = unisolvent_points(6)
+    mon6 = [(a,b) for a in range(7) for b in range(7-a)]
+    mon4 = [(a,b) for a in range(5) for b in range(5-a)]
+    vandermonde = sp.Matrix([[x**a*y**b for a,b in mon6] for x,y,z in points])
+    all_numerators = [explicit_petri_numerators(net,cotangent,p) for p in points]
+    zchart = sp.Matrix.vstack(*[rows[2] for rows in all_numerators])
+    coeff6 = vandermonde.inv()*zchart
+    for row,(a,b) in enumerate(mon6):
+        if a+b > 4:
+            assert coeff6[row,:] == sp.zeros(1,cotangent.cols)
+    coeff4 = sp.Matrix.vstack(*[coeff6[mon6.index(exponent),:] for exponent in mon4])
+    # Each side is homogeneous of degree six.  This unisolvent check is
+    # therefore a complete polynomial identity certificate over Q.
+    for point, rows in zip(points,all_numerators):
+        x,y,z=point
+        mu = sp.Matrix([[x**a*y**b for a,b in mon4]])*coeff4
+        for i in range(3):
+            assert rows[i] == point[i]**2*mu
+    return coeff4, mon4
+
+
 def determinant_differential(net):
     """Return (D, determinant_values, points) in exact evaluation coordinates.
 
@@ -148,17 +208,13 @@ def determinant_differential(net):
         raise ValueError('the three positive matrix sizes must agree')
     rows, values = [], []
     points = unisolvent_points(n)
-    identity = sp.eye(n)
     for point in points:
         matrix = sum((point[b]*net[b] for b in range(3)), sp.zeros(n))
         coefficients = matrix.charpoly().all_coeffs()
         # Cayley-Hamilton gives the adjugate without an inverse; this also
         # handles singular evaluations, where differentiating by inversion
         # would be invalid.
-        adjugate = identity
-        for coefficient in coefficients[1:n]:
-            adjugate = matrix*adjugate + coefficient*identity
-        adjugate *= (-1)**(n-1)
+        adjugate = adjugate_q(matrix, coefficients)
         values.append((-1)**n*coefficients[n])
         rows.append([point[b]*adjugate[c, r]
                      for b in range(3) for r in range(n) for c in range(n)])
@@ -178,6 +234,38 @@ def joint_kernel_ranks(petri, determinant):
             'petri_rank_on_determinant_kernel': joint-rd,
             'determinant_rank_on_petri_kernel': joint-rp,
             'common_kernel_dimension': petri.cols-joint}
+
+
+def dual_support_petri(petri, determinant, determinant_values):
+    """Construct the full dual support map, without choosing a Picard split.
+
+    The determinant differential must be onto the full affine polynomial
+    space.  Solve L^t w = D^t a.  Projection to w identifies this solution
+    space with ker(mu); projection to a is the secondary map nu.  Geometric
+    applicability (Schur, nonzero det, rank kappa) is checked by the caller.
+    The equation a(det)=0 is verified, not imposed by deleting a coordinate.
+    """
+    if petri.cols != determinant.cols:
+        raise ValueError('the two maps must have the same raw domain')
+    if determinant_values.shape != (determinant.rows, 1):
+        raise ValueError('determinant values must use the differential coordinates')
+    if rank_q(determinant) != determinant.rows:
+        raise ValueError('the affine determinant differential must be onto')
+    relation = petri.T.row_join(-determinant.T)
+    graph = cl.kernel(relation)
+    w, nu = graph[:petri.rows, :], graph[petri.rows:, :]
+    assert cl.product_is_zero(relation, graph)
+    assert rank_q(w) == graph.cols
+    assert cl.product_is_zero(determinant_values.T, nu)
+    rank_mu = petri.rows-graph.cols
+    rank_nu = rank_q(nu)
+    assert rank_q(petri) == rank_mu+rank_nu
+    return {'trace_rank': rank_mu,
+            'trace_kernel_dimension': graph.cols,
+            'secondary_support_rank': rank_nu,
+            'secondary_target_dimension': determinant.rows-1,
+            'secondary_support_cokernel_dimension': determinant.rows-1-rank_nu,
+            'annihilates_determinant_line': True}
 
 
 def verify_fiber(hh, tau):
@@ -277,6 +365,48 @@ def verify_septic_negative_control():
     projective_support_motion = stats['joint_rank']-ro-1
     assert projective_support_motion == 12
     assert terminal_ext2 == fixed_tangent_mod_gauge+projective_support_motion
+    dual_support = dual_support_petri(outgoing, determinant, values)
+    assert dual_support['trace_rank'] == 15
+    assert dual_support['trace_kernel_dimension'] == 49
+    assert dual_support['secondary_support_rank'] == 23
+    assert dual_support['secondary_support_cokernel_dimension'] == 12
+    # Direct quartic representatives independently recover the abstract
+    # Picard kernel.  Degree-six unisolvent interpolation certifies the
+    # three chart identities and polynomial divisibility exactly.
+    cotangent = outgoing.T
+    for col in range(cotangent.cols):
+        ws = [sp.Matrix(7, 7, list(cotangent[i*49:(i+1)*49, col])).T
+              for i in range(3)]
+        assert sum((second[i]*ws[i] for i in range(3)), sp.zeros(7)) == sp.zeros(7)
+        assert sum((ws[i]*second[i] for i in range(3)), sp.zeros(7)) == sp.zeros(7)
+    quartics, monomials = explicit_petri_quartics(second, cotangent)
+    assert quartics.shape == (15, 64) and rank_q(quartics) == 15
+    graph = cl.kernel(outgoing.T.row_join(-determinant.T))
+    assert graph.cols == 49 and rank_q(graph[:64, :]) == 49
+    assert cl.product_is_zero(quartics, graph[:64, :])
+    explicit_trace = {'matrix_shape': [15, 64], 'rank': 15,
+                      'kernel_dimension': 49, 'all_gauge_annihilators': True,
+                      'degree_six_identity_certificate_points': 28,
+                      'three_chart_formulas_and_divisibility': True,
+                      'kernel_agrees_with_dual_support_graph': True}
+    # The geometric 14-parameter slice (d_i,w_i) has a two-equation smooth
+    # incidence fiber.  Check its tangent and determinant immersion using
+    # the full raw maps, independently of the dimension bookkeeping above.
+    slice_columns = []
+    for i in range(7):
+        diagonal = cl.elementary(7, 7, i*7+i)
+        slice_columns.append(flat_net([sp.zeros(7), diagonal, 2*i*diagonal]))
+    for i in range(7):
+        row = sp.zeros(1, 7)
+        row[0, i] = 1
+        slice_columns.append(flat_net([sp.zeros(7), sp.zeros(7), sp.ones(7, 1)*row]))
+    slice_tangent = sp.Matrix.hstack(*slice_columns)
+    slice_equations = outgoing*slice_tangent
+    assert rank_q(slice_equations) == 2
+    assert rank_q(determinant*slice_tangent) == 14
+    slice_fiber = cl.kernel(slice_equations)
+    assert slice_fiber.cols == 12
+    assert rank_q(determinant*slice_tangent*slice_fiber) == 12
     return {'source': 'verify_smooth_septic_non_as.data()',
             'contraction_rank': 20, 'incoming_Petri_rank': ri,
             'outgoing_Petri_rank': ro, 'first_net_End_dimension': first_end,
@@ -290,6 +420,10 @@ def verify_septic_negative_control():
             'common_kernel_dimension': stats['common_kernel_dimension'],
             'determinant_fixed_tangent_mod_gauge_dimension': fixed_tangent_mod_gauge,
             'projective_support_deformation_dimension': projective_support_motion,
+            'dual_support_Petri': dual_support,
+            'explicit_adjugate_Petri_quartics': explicit_trace,
+            'geometric_slice_dimensions': {'parameters': 14, 'independent_equations': 2,
+                                           'smooth_fiber': 12, 'support_differential_rank': 12},
             'smoothness_scope': 'existing three F_101 Jacobian charts in source; not rerun here',
             'conclusion': 'zero determinant-fixed kernel does not imply terminal rigidity'}
 

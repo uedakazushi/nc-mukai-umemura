@@ -1,14 +1,27 @@
 # 非可換 Mukai–Umemura 三様体：先行研究と適用範囲
 
-2026-12-06 / v0.18
+2026-12-06 / v0.19
 
 研究方針は [00_research_plan.md](../00_research_plan.md)、証明の正本は [主原稿](../papers/nc-mukai-umemura.tex)、書誌情報は [references.bib](../papers/references.bib) に置く。本書の引用キーは BibTeX と共通である。以下の節・定理番号は、特記しない限りリンク先で確認した版による。文献PDFの生成日、arXiv投稿日、オンライン公開日、巻号の刊行年を区別する。
+
+## 層性判定に使う既知補題
+
+Stacks Project, Tag 00N0, Lemma 10.102.8（Acyclicity lemma）を一次本文で確認。CM次元3・長さ3以下の自由複体・負コホモロジー有限長という特別な場合を統一排除ノート§6で使用する。既知結果の適用であり、ASから有限支持が従うとはしていない。[原文](https://stacks.math.columbia.edu/tag/00N0)。
 
 ## 統一的な排除原理で用いる比較
 
 Hitching–Hoff–Newstead, *Nonemptiness and smoothness of twisted Brill–Noether loci*, Ann. Mat. Pura Appl.200 (2021),685–709（`HHN21`）、[DOI](https://doi.org/10.1007/s10231-020-01009-x)、[arXiv:1804.01260v2](https://arxiv.org/pdf/1804.01260) の§3.3、Proposition3.5、Corollary3.6を一次本文で確認した。cup productの双対がPetri traceであることは既知であり、本稿の新しい一般原理として扱わない。同論文の一般曲線・一般束の単射性を、本研究の特殊な束の全射性へ流用しない。
 
 Beauville00, Propositions3.1,3.3の線型行列式表示と曲線上の線束の対応を照合した。本稿 `uni:spectral-bundle` は全閉点で余階数一という明示的仮定から可逆層を直接構成し、特異・非被約曲線を含めて必要な比較を証明する。`uni:picard-petri` の本数値型の端点Extへの適用、対称性によるMU認識、障害の完全列の独立した先行性は未確認。ample twistに閉じた例外部分圏からの生成・滑らかさは標準的議論の帰結とする。
+
+
+完全Yoneda–Petri・余因子四次式の双対性には Stacks [Tag 0AA4](https://stacks.math.columbia.edu/tag/0AA4)（Cartier divisorの右随伴）と [0FY7](https://stacks.math.columbia.edu/tag/0FY7)（proper GorensteinのPerf上のSerre関手）を用いる。2026-12-06に一次本文を確認した。反射側のperfect複体化、35–50–15および14–17–3の端点障害への適用を本文で直接証明する。曲線Petri理論一般の新規性は主張しない。
+
+数値群の四座標計算には Baum–Fulton–MacPherson, *Riemann–Roch for singular varieties*, Publ. Math. IHÉS45 (1975),101–145（BFM75、[DOI](https://doi.org/10.1007/BF02684299)）のIntroduction Corollary p.103とChapter IV Proposition1.4 p.132を[一次PDF](https://www.numdam.org/article/PMIHES_1975__45__101_0.pdf)で確認した。lciではTodd classがvirtual tangentのTodd classとなることが入力である。Picard平滑化には Stacks [0C6Q](https://stacks.math.columbia.edu/tag/0C6Q), Lemma37.4.1と [0886](https://stacks.math.columbia.edu/tag/0886), Proposition30.25.4を使い、rank・degreeの補足は[0B5B](https://stacks.math.columbia.edu/tag/0B5B)の一般曲線RRで確認した。
+
+BKMModels26 Proposition B.6のlci・反標準・次数22・H^{>0}(O)=0を再確認した。同命題の「projectively normal」の証明は制限写像の全射性を示しており、それだけから全fiberの整性を追加してはならない。本稿は整なfiberに限定し、平滑化からPic=ZHを別に証明する。Serre自動一致への反例に用いるBeilinson代数の3RI性は[HIO14一次PDF](https://opperman.folk.ntnu.no/n-repinf.pdf), Example2.15, pp.8–9の既知の例である。blow-up例と条件付き比較判定の独立した先行性は未確認。
+
+旗のminor ideal・Hilbert–Burch長さ・核直線の次数は標準的な行列式と曲線の計算を入力とし、本稿では必要部分を直接証明する。二旗の左右の共通完全交叉残余の同定と、本型への統一排除としての独立した新規性は未確認である。
 
 ## 1. 研究の位置を決める既知結果
 

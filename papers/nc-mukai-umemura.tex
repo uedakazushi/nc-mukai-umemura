@@ -47,7 +47,7 @@
 \newcommand{\PP}{\mathbb P}
 \newcommand{\slg}{\mathfrak{sl}_2}
 \newcommand{\PaperDate}{2026年12月6日}
-\newcommand{\PaperVersion}{0.18}
+\newcommand{\PaperVersion}{0.19}
 \title{種数12型 AS-regular \texorpdfstring{$\mathbb Z$}{Z} 代数：\texorpdfstring{\\}{ }固定関係式の分類と Mukai--Umemura 点の局所構造}
 \author{}
 \date{\PaperDate\quad v\PaperVersion\quad 公表用研究草稿}
@@ -94,8 +94,12 @@ canonical AS 性に対する束条件の必要性を示す．
 第一判別式非零の候補では非可解な連結対称群を持つ点を MU に限る．
 また端点の障害を行列式固定方向と支持変形方向に分離し，
 可逆層と反射 Steiner 束の仮定下で固定方向を判別曲線上の Picard--Petri 写像の核に同定する．
-共通基点による排除条件と，固定方向だけでは障害を検出できない例を与える．
-特異な古典側の幾何的 Serre 比較は条件付き原理であり，AS からの橋渡しは残る．
+反射を二項 perfect 複体として扱えば局所自由性を要求せず，支持変形も含めた
+完全 Yoneda--Petri 写像を得る．核直線の次数から同じ真部分空間に収まる旗の数を制限し，
+中央一次元を持つ二旗配置では，両側の残余を同じ完全交叉に同定する．
+特異な古典側では，整な定階数六の三様体の Picard 群と数値 Grothendieck 群を決定し，
+Serre 比較を四つの対象の層性と一般点での同型性へ還元する．
+これらは条件付きの排除基準であり，全残余への適用は未完である．
 
 量子化と局所変形の構造を，この分類の入力として併せて記述する．
 既知の Jordanian 量子化の非零点は Hochschild 次元 $(1,1,0,4)$ を持つ剛的な
@@ -194,6 +198,23 @@ Proposition~\ref{uni:hochschild-reduction} は両端の Petri 像の交わりか
 Theorem~\ref{uni:picard-petri} の全射必要条件を得る．
 この適用の独立した先行性は未確認であり，残余候補での非全射性も未証明である．
 一般の Petri 理論を新規成果とせず，固定支持の条件だけで全 AS 性を判定しない．
+Theorem~\ref{uni:complete-yoneda-petri} は Cartier divisor の双対性と
+Serre 双対性\cite[Tags 0AA4, 0FY7]{StacksProject}を用い，支持を動かす障害も
+一つの Yoneda 積の余核として記述する．反射側を perfect 複体とすることで，
+この完全な記述には Steiner 束の局所自由性を要求しない．
+Theorem~\ref{uni:flag-degree-budget} は核直線の次数から旗の配置を制限し，
+Proposition~\ref{uni:two-flag-common-residual} は二旗の左右に共通する完全交叉を与える．
+Proposition~\ref{uni:explicit-adjugate-petri} は Picard--Petri 積を余因子から直接計算し，
+Corollary~\ref{uni:petri-point-commutator} は一点での全積の消滅を第一 net の
+交換子と二つの評価像へ帰着する．共通完全交叉上での消滅は未証明である．
+この完全交叉上での Petri 積の消滅は別の未解決問題である．
+また lci Riemann--Roch\cite{BFM75}と線束の平滑化を使う
+Corollary~\ref{uni:integral-classical-picard} により，整な古典側の数値生成を確認する．
+Proposition~\ref{uni:serre-numerical-sheaf-criterion} は第一逆 Serre の四つの像が
+通常の層で，比較が一般点で同型なら全域で同型となることを示す．
+一般の $3$RI 条件からこの幾何的一致が従うという議論には
+Proposition~\ref{uni:serre-3ri-counterexample} の反例があり，
+本研究では Faenzi 型への具体的な橋渡しを未証明として区別する．
 Theorem~\ref{rev:projective-mu} は四次元以下の Borel 固定因子だけを用いて，
 MU の第二 net を固定した射影的候補空間全体を被約一点と決定する．
 Corollary~\ref{rev:open-at-most-one} では，その相対射が MU の第二 net の
