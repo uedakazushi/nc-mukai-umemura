@@ -1,5 +1,7 @@
 # 種数12型 AS-regular Z 代数と Mukai–Umemura 三様体
 
+本研究は大川新之介と植田一石の共同研究です。個々の論文の著者は別途決定します。
+
 2026-12-12 / 数学 v1.372・統一原理 v2・構成 v1
 
 Faenzi/genus12型AS-regular Z代数の完全分類を目指す。正本はmain、主原稿は日本語LuaLaTeXの公開研究草稿。全分類は未完、未投稿。
@@ -23,7 +25,7 @@ MU局所hull、canonical束境界・D3/D4、剛性、中心などの有効成果
 - [主原稿](papers/nc-mukai-umemura.tex)（本文・証明の正本）
 - [ノート索引](notes/research_notes.md)、[主張索引](notes/claims.md)、[文献比較](notes/literature.md)
 - [再現手順](docs/reproduction.md)（計算の範囲・環境・組版）
-- [research-hub](https://github.com/uedakazushi/research-hub)（概要・研究間の関係）
+- 共同研究の入口は [research-hub-okawa](https://github.com/uedakazushi/research-hub-okawa)（非公開）。本研究の方針と証明の正本はこのリポジトリの main。
 
 指数2のnc-del-pezzo、Euler degree40のnc-v5とは数値型が異なる。他repoの未公表定理には依存しない。
 

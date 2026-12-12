@@ -6,7 +6,7 @@
 Faenzi/genus12型AS-regular Z代数を全分類する。C上、正向き局所有限、両側大域次元4・AS-Gorenstein index4、各頂点単純の有限生成射影による有限最小分解、指定全Hilbert型、整数添字を保つ同型。定義とEuler行列は主稿 `cls:as-type`。Noether性・添字平行移動・mutation・導来同値による追加分類は別問題。全構成、AS必要十分条件、同型、成分と交差、網羅性が達成基準。MU近傍や既知二族に限定しない。
 
 ## 再開
-research-hubの該当項目 → 本書と [AGENTS.md](AGENTS.md) のみ必読。[課題別入口](notes/task_map.md) の該当行を選び、定理ラベル・ノート見出し・必要コードへ直接進む。正本main、主原稿 [papers/nc-mukai-umemura.tex](papers/nc-mukai-umemura.tex)。
+[共同研究hub](https://github.com/uedakazushi/research-hub-okawa)の該当項目 → 本書と [AGENTS.md](AGENTS.md) のみ必読。[課題別入口](notes/task_map.md) の該当行を選び、定理ラベル・ノート見出し・必要コードへ直接進む。正本main、主原稿 [papers/nc-mukai-umemura.tex](papers/nc-mukai-umemura.tex)。
 
 ## 現在地
 - 全対象を四頂点3RI・incidence I8へ復元。両端の階数条件(15,17),(48,50)により固定相手の候補商は準有限・非分岐。第一netは半安定で、全ASでは第一判別式非零（既存 `sep:first-discriminant-nonzero`）。
@@ -26,4 +26,4 @@ research-hubの該当項目 → 本書と [AGENTS.md](AGENTS.md) のみ必読。
 ## 研究一般の原則と保存許可（研究固有計画とは別）
 価値・正確性・実現可能性を総合し方針を現行化。変更理由と元目標の達成・残存範囲を示す。証明済み・条件付き・未完成・予想・計算観察、既知と新規、論理点検・形式証明を区別。誤りは依存先も訂正する。一次資料・定理番号・仮定を確認しIntroductionで比較。日本語LuaLaTeX主稿へ有効成果と十分な証明を統合し、ノートは着想・反例・障害・文献比較を保持する。日誌・旧版・重複・中間生成物を現行一式に含めない。数学内容・再現性は削らない。
 
-GitHub管理前は区切りごとに現行bundle（PDF込み）をLibrary保存。本研究はmainが正本なので通常コミット・main反映を追加承諾なしで行い、長時間は15〜30分目安に保存。並行変更を保持しforce push・Actionsは禁止。Library二重保存は不要（push失敗時の緊急保存・明示依頼のみ）、既存Libraryを無断削除しない。日付・版・参照・LuaLaTeX/latexmk/VS Code設定・再現手順を整合、PDFはGit非追跡。原稿・ノート・方針・READMEを先に保存し、hub該当項目を実質的変化に応じ更新。生成・検証・計算・組版・対象repo保存・hub反映を別々に確認する。公開範囲を維持し著者・共同研究者・投稿を推測しない。詳細な実行規則はAGENTS.md。
+本研究はmainが正本なので通常コミット・main反映を追加承諾なしで行い、長時間は15〜30分目安に保存。並行変更を保持しforce push・Actionsは禁止。Library二重保存は不要。緊急保存は両者が認めた非公開の保存先に限り、既存資料を無断削除しない。日付・版・参照・LuaLaTeX/latexmk/VS Code設定・再現手順を整合、PDFはGit非追跡。原稿・ノート・方針・READMEを先に保存し、共同研究hubの該当項目を実質的変化に応じ更新。生成・検証・計算・組版・対象repo保存・hub反映を別々に確認する。公開範囲を維持し著者・共同研究者・投稿を推測しない。詳細な実行規則はAGENTS.md。
