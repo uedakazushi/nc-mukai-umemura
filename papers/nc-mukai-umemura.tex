@@ -84,8 +84,8 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 滑らかな古典側では階数二十以下の半安定な四対四第一 net はすべて安定と示す．
 第一の左核の曲線から第二判別上に長さ三の退化スキームの族を構成し，
 その次数から，安定な第一 net と整な七次判別の組を排除する．
-厳密半安定分割の制約と合わせ，滑らかな七次判別を全排除し，
-特異な整七次では第一の一次因子に第二の余階数二以上を強制する．
+さらに安定な第二 net に対して第一の一次の部分と商を排除し，
+二次因子の拡大の計算と合わせて，特異点を許す整な七次判別を全排除する．
 射影的な半安定 MU completion 空間は被約一点である．
 MU の三対二因子空間を二重 twisted cubic，四対三因子空間を MU 三様体として認識し，
 古典開で四対三／三対四型の不安定 Schur 拡大を排除する．
@@ -302,8 +302,12 @@ Hilbert--Burch 解消と曲線上の Riemann--Roch による次数計算で，
 これにより滑らかな七次判別は特殊な小旗も含め全て排除される
 （系~\ref{sep:smooth-septic-excluded}）．
 局所的な旗と貼合せの計算は，仮定を変えたときに使える個別の制約として残す．
-特異な整七次に対しても，命題~\ref{sep:integral-septic-linear-factor}
-により余階数二以上の点に対応する第一の一次因子が必要である．
+特異な整七次では，命題~\ref{sep:integral-septic-linear-factor}
+により余階数二以上の点に対応する第一の一次因子が必要になる．
+定理~\ref{sep:stable-second-no-linear-end} は安定な第二 net に対し，
+核直線に沿う商の変動と一列の変形によって第一の一次の部分と商を排除する．
+従って厳密半安定なら分割は $2+2$ に限られ，これも整七次では生じない．
+定理~\ref{sep:integral-septic-excluded} は第二判別が整な七次の場合を全て閉じる．
 
 Theorem~\ref{rev:fiberwise-mukai-recognition} と
 Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三項束複体の
@@ -548,8 +552,8 @@ $\mathcal K$ は $\mathcal I_8$ の開集合である．
 全一般点の非 AS 性が証明できれば，
 Proposition~\ref{loc:residual-generic-reduction} により一つの有限段で全残余を排除できる．
 ただし残余成分の同定とその一般点の AS 判定は未完了である．
-滑らかな七次判別は系~\ref{sep:smooth-septic-excluded} で排除された．
-整な七次の余階数二以上の点にある一次因子，可約・非被約な判別，
+整な七次判別は定理~\ref{sep:integral-septic-excluded} で排除された．
+可約・非被約な判別，特に低次因子のない $3+4$ の被覆と，
 特異な定階数六境界と他の行列式恒等零の型を区別して扱う．
 第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
 $3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．

@@ -1,6 +1,6 @@
 # 主張・依存・証明の索引
 
-数学 v1.371・統一原理 v2 / 2026-12-12。必読ではない。入口は [研究方針](../00_research_plan.md)。
+数学 v1.372・統一原理 v2 / 2026-12-12。必読ではない。入口は [研究方針](../00_research_plan.md)。
 
 ## 1. 何を既知として扱うか
 
@@ -98,7 +98,9 @@ MU 量子化自体は Pym15 §4 Example 4.4 に明記されている。UDF、各
 | 定階数六の外の判別七次曲線 | [completion_extensions.md](completion_extensions.md) §11 | 既知Jordanianのdetは直線と三conicの積。滑らかなdet βを持つ別の固定βでは二次元の非AS polystable族があり、指定点のκrank20・Petri rank17・End次元3を厳密検算。射影rank条件だけからの排除の障害であり、新しいAS対象ではない。 |
 | 第一の旗曲線の次数公式 | `sep:first-flag-sweep-degree` | 第一が安定、縮約階数≤20、第二判別が非零で一次・二次因子なし。左核 incidence の曲線上で長さ三の退化族の押出し次数は4m−3d。 |
 | 整七次と安定第一の排除、滑らかな七次の全排除 | `sep:integral-septic-stable-excluded`, `sep:smooth-septic-excluded` | 整七次では安定第一の縮約階数≥21。滑らかな場合は全厳密半安定分割の排除と合わせて完了。以下の小旗の個別制約も保持。 |
-| 特異七次の残余 | `sep:septic-three-four-sweep`, `sep:integral-septic-linear-factor` | 3+4 で安定第一の次数4または12の各押出しは一方の成分のみ。整七次の両端条件には第二評価の階数≤5の点に第一の一次因子が必要。 |
+| 可約な3+4と整七次の中間制約 | `sep:septic-three-four-sweep`, `sep:integral-septic-linear-factor` | 3+4 で安定第一の次数4または12の各押出しは一方の成分のみ。整七次に必要な一次因子は次の定理で排除。 |
+| 核直線で割る商と一次商の排除 | `sep:kernel-line-quotient-varies`, `sep:stable-second-no-linear-end` | 第二が安定なら、第一の一次の部分・商は判別型を問わず存在しない。余階数二での商の変動と余階数六での一列変形を使う。 |
+| 安定第二での分割と整七次の全排除 | `sep:stable-second-first-partition`, `sep:integral-septic-excluded` | 厳密半安定第一は2+2のみ。非零で一次・二次因子のない第二判別ではこれも排除。次数公式と合わせ整七次は全排除。 |
 | smooth septicの小さい半安定分割 | `sep:rank-eight-normal-form`–`sep:small-partitions-excluded` | 安定二次因子のκrank≥8、等号の両巡回標準形から一次因子との階数保存拡大が両方向で零。1⁴とSchurな2+1+1を全排除。Γ Ext¹=kerμと反復拡大でp=qも扱う。2+2の排除は下の定理を参照。安定N4は未解決。 |
 | smooth septicの3+1始点必要条件 | `sep:three-one-initial` | 一次因子は曲線上、安定三次因子はκrank14。各拡大方向のμ（3→7）はrank2で、曲線上のrank≤2退化スキームの被約孤立点が必要。末端での全排除は次の定理を参照。 |
 | smooth septicの3+1における特異三次因子の排除と商net | `sep:singular-three-excluded`, `sep:three-one-quotient-net` | det T≡0の安定三次因子は交代標準形となり、κrank≥15。残るrank14ではμのrank≤2退化スキームは(6,5)商netのκrank≤10と同じ。逆方向は転置で計算。 |
