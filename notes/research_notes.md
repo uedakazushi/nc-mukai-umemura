@@ -1,6 +1,6 @@
 # 主題別研究ノート（索引）
 
-2026-12-12 / 数学 v1.372・統一原理 v2・構成 v1
+2026-12-12 / 数学 v1.373・統一原理 v2・構成 v1
 
 必読ではない。[課題別入口](task_map.md) で選んだ課題だけ参照する。以下は旧来の節番号に対応する現行の正本であり、詳細本文は一か所だけに置く。
 
@@ -33,7 +33,7 @@
 
 ## 9. 保存と次の再開
 
-現在の主稿・コード・証明書・文献だけで研究を再開できる。最優先はI8全域のAS条件と全軌道の分類である。全smooth定階数6βではK3剛性から全AS一意性・有限判定・始点商のscheme同型を得た。全古典族とJordanian軌道は開なので、次は両端gateを課した閉残余の各成分の一般点に集中する。整七次は [次数公式と一次商の排除](../papers/sections/septic-flag-degree.tex) で完了。次は可約な3+4の被覆、Jordanian境界の極限Ga・双対的な判別式制限・滑らかな二重conicのMU認識・第一L²Q型の全排除後に残る直線型と判別式零の検査、特異な古典境界が具体的な入口である。conormalだけでは足りない厳密例、固定二平面κ核の次元≤2、4×3定階数二空間の補助分類は [apolar幾何ノート](apolar_geometry.md) §10に保持する。full hullの残る冪零係数、切断環・Serre偏極の比較は全分類への寄与に応じて進める。原稿、論理点検、計算、組版、保存の状態は [再現手順](../docs/reproduction.md) を参照する。
+現在の主稿・コード・証明書・文献だけで研究を再開できる。最優先はI8全域のAS条件と全軌道の分類である。全smooth定階数6βではK3剛性から全AS一意性・有限判定・始点商のscheme同型を得た。全古典族とJordanian軌道は開なので、次は両端gateを課した閉残余の各成分の一般点に集中する。整七次は [次数公式と一次商の排除](../papers/sections/septic-flag-degree.tex) で完了。可約な3+4では [鉛筆の制約](../papers/sections/septic-three-four.tex) と [滑らかな第一の排除](../papers/sections/septic-smooth-first.tex) から、特異な整四次で全点余階数一の場合が残る。次はこの場合の三点対応、Jordanian境界の極限Ga・双対的な判別式制限・滑らかな二重conicのMU認識・第一L²Q型の全排除後に残る直線型と判別式零の検査、特異な古典境界が具体的な入口である。conormalだけでは足りない厳密例、固定二平面κ核の次元≤2、4×3定階数二空間の補助分類は [apolar幾何ノート](apolar_geometry.md) §10に保持する。full hullの残る冪零係数、切断環・Serre偏極の比較は全分類への寄与に応じて進める。原稿、論理点検、計算、組版、保存の状態は [再現手順](../docs/reproduction.md) を参照する。
 
 幾何的threadへの認識は [apolar_geometry.md](apolar_geometry.md) に整理した。束条件からTor定階数6、滑らかさを加えると全点CM twisted cubic対応・基本完全列・full very strong例外列・元のq,βとの積の一致を得て、canonical AS性まで認識する。全ASの網羅と同じ第一関係上の別completion排除は未解決。
 

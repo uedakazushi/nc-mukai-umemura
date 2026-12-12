@@ -86,6 +86,8 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 その次数から，安定な第一 net と整な七次判別の組を排除する．
 さらに安定な第二 net に対して第一の一次の部分と商を排除し，
 二次因子の拡大の計算と合わせて，特異点を許す整な七次判別を全排除する．
+既約三次と既約四次の積では，第一判別は特異な整四次で，
+その全点で第一評価の余階数は一でなければならない．
 射影的な半安定 MU completion 空間は被約一点である．
 MU の三対二因子空間を二重 twisted cubic，四対三因子空間を MU 三様体として認識し，
 古典開で四対三／三対四型の不安定 Schur 拡大を排除する．
@@ -309,6 +311,16 @@ Hilbert--Burch 解消と曲線上の Riemann--Roch による次数計算で，
 従って厳密半安定なら分割は $2+2$ に限られ，これも整七次では生じない．
 定理~\ref{sep:integral-septic-excluded} は第二判別が整な七次の場合を全て閉じる．
 
+一次・二次因子のない可約七次では，厳密半安定な第二 net に対しても
+拡大方向の接条件から第一の安定性が従う（定理~\ref{sep:strict-beta-first-stable}）．
+二つの鉛筆の不変二平面を比較すると三次成分の被覆は起こらず，
+固定退化点による支持の拘束で第一の階数二以下も排除される．
+従って第一判別は整四次で全点余階数一，反射旗は第二判別の四次成分を
+三度覆う（系~\ref{sep:three-four-integral-first}）．
+滑らかな第一四次では二つの曲線上の三点対応と相対双対化から核直線の
+次数を制限し，この被覆を排除する（定理~\ref{sep:quartic-sweep-stable-excluded}）．
+ここで残るのは特異な整四次である．
+
 Theorem~\ref{rev:fiberwise-mukai-recognition} と
 Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三項束複体の
 全点での中央完全性を，幾何的第一関係であることと同値にする．
@@ -527,6 +539,8 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/completion-compactification}
 \input{sections/septic-quotient-rank-drop}
 \input{sections/septic-flag-degree}
+\input{sections/septic-three-four}
+\input{sections/septic-smooth-first}
 
 \part{量子化の構造と MU 点の局所変形}
 \input{sections/algebraization}
@@ -553,7 +567,8 @@ $\mathcal K$ は $\mathcal I_8$ の開集合である．
 Proposition~\ref{loc:residual-generic-reduction} により一つの有限段で全残余を排除できる．
 ただし残余成分の同定とその一般点の AS 判定は未完了である．
 整な七次判別は定理~\ref{sep:integral-septic-excluded} で排除された．
-可約・非被約な判別，特に低次因子のない $3+4$ の被覆と，
+可約な $3+4$ では，特異な整四次からの三点対応が残る．
+これと低次因子を持つ七次判別，
 特異な定階数六境界と他の行列式恒等零の型を区別して扱う．
 第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
 $3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
