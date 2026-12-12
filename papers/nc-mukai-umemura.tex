@@ -82,6 +82,10 @@ Mukai--Umemura（MU）と非零 Jordanian の第一関係を固定した場合�
 第二 net の基底空間とスキームとして同型になる．また，安定な二次元第一因子の縮約階数が
 十以下なら等方三様体の特異点を構成する．三次元因子の縮約階数も十五以上と評価し，
 滑らかな古典側では階数二十以下の半安定な四対四第一 net はすべて安定と示す．
+第一の左核の曲線から第二判別上に長さ三の退化スキームの族を構成し，
+その次数から，安定な第一 net と整な七次判別の組を排除する．
+厳密半安定分割の制約と合わせ，滑らかな七次判別を全排除し，
+特異な整七次では第一の一次因子に第二の余階数二以上を強制する．
 射影的な半安定 MU completion 空間は被約一点である．
 MU の三対二因子空間を二重 twisted cubic，四対三因子空間を MU 三様体として認識し，
 古典開で四対三／三対四型の不安定 Schur 拡大を排除する．
@@ -286,27 +290,20 @@ Proposition~\ref{sep:two-two-polynomial-reduction} は階数十二の条件を
 固定第一 net の末端検査を十四変数に落とす．
 Theorem~\ref{sep:two-two-excluded} では，判別七次曲線が直線を成分に持たないことから
 巡回多項式と二次因子の行列式を互いに素にし，階数加法的な拡大が分裂することを示す．
-これで全ての厳密半安定分割が両端検査で排除され，残るのは安定な四次因子である．
-Proposition~\ref{sep:stable-four-low-rank} はこの安定範囲で階数一以下の矢印を排除し，
-縮約核の階数二テンソルの支持から七次曲線上の長さ三の部分スキームを得る．
-Proposition~\ref{sep:two-three-exceptional-locus} は，この支持を許す第二 net が
-余次元二の既約閉集合をなすことを示す．
-Propositions~\ref{sep:rank-three-reconstruction}, \ref{sep:rank-three-generic-flag} は，
-一般域で階数三の核テンソルから第一部分 net を復元し，
-候補の支持が次元三以上の例外旗族に入ることを示す．
-Proposition~\ref{sep:rank-three-hom-bound} は復元部分 net の縮約階数を
-十八，十九，二十に限定し，部分 net に階数低下点があれば二十であることを示す．
-Theorem~\ref{sep:generic-septic-excluded} は超平面縮約の Chern 類と二重埋め込みの
-次元上界により，滑らかな七次判別曲線を持つ一般の第二 net を排除する．
-Proposition~\ref{sep:septic-hyperplane-degeneracy} は階数低下旗の fiber 次元を用い，
-小さい部分 net のない範囲で候補の第二 net 像の余次元を七以上に改善する．
-Theorem~\ref{sep:generic-three-four-excluded} は，$(3,4)$ 部分 net を持つ
-既約例外集合の一般点も排除する．
-Theorem~\ref{sep:generic-two-three-excluded} は $(2,3)$ 例外の一般点を排除し，
-Corollary~\ref{sep:septic-as-codim-four} により滑らかな七次判別曲線上の
-AS 候補の第二 net 像の閉包は余次元四以上となる．
-Theorem~\ref{sep:septic-as-codim-seven} は小さい旗の有限・無限を分け，
-二重埋め込みの torsion に対する安定性を用いてこの下界を七に改善する．
+以上で滑らかな七次判別の厳密半安定分割が全て排除される．
+
+安定な第一 net には命題~\ref{sep:first-flag-sweep-degree} の大域的な障害がある．
+従来の低階数テンソルからの旗の復元（命題~\ref{sep:stable-four-low-rank}）を
+第一の全ての左核に適用できることが要点である．
+Hilbert--Burch 解消と曲線上の Riemann--Roch による次数計算で，
+第二判別上に射影される一次元サイクルの次数は四または総計十二となる．
+いずれも七で割り切れず，整な七次判別では縮約階数二十以下が不可能である
+（定理~\ref{sep:integral-septic-stable-excluded}）．
+これにより滑らかな七次判別は特殊な小旗も含め全て排除される
+（系~\ref{sep:smooth-septic-excluded}）．
+局所的な旗と貼合せの計算は，仮定を変えたときに使える個別の制約として残す．
+特異な整七次に対しても，命題~\ref{sep:integral-septic-linear-factor}
+により余階数二以上の点に対応する第一の一次因子が必要である．
 
 Theorem~\ref{rev:fiberwise-mukai-recognition} と
 Corollary~\ref{rev:fiber-middle-gate} は，未知の第一関係から作る三項束複体の
@@ -525,6 +522,7 @@ $d_2:V_8\to V_{12}$ は非零の Cartan 積である．
 \input{sections/apolar-geometric-thread}
 \input{sections/completion-compactification}
 \input{sections/septic-quotient-rank-drop}
+\input{sections/septic-flag-degree}
 
 \part{量子化の構造と MU 点の局所変形}
 \input{sections/algebraization}
@@ -550,7 +548,9 @@ $\mathcal K$ は $\mathcal I_8$ の開集合である．
 全一般点の非 AS 性が証明できれば，
 Proposition~\ref{loc:residual-generic-reduction} により一つの有限段で全残余を排除できる．
 ただし残余成分の同定とその一般点の AS 判定は未完了である．
-特異な定階数六境界，滑らかな七次判別曲線上で残る安定な四次因子，および他の判別曲線型を区別して扱う．
+滑らかな七次判別は系~\ref{sep:smooth-septic-excluded} で排除された．
+整な七次の余階数二以上の点にある一次因子，可約・非被約な判別，
+特異な定階数六境界と他の行列式恒等零の型を区別して扱う．
 第\ref{cls:section}節の復元により対象の全域は有限 thread へ移ったが，
 $3$-representation-infinite 性はすべての逆 Serre 反復に関する条件として残る．
 第\ref{rec:section}節により，第一関係を固定すれば AS completion は有限個で，

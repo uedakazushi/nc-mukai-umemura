@@ -1,0 +1,216 @@
+\subsection{第一の旗を動かす次数障害と滑らかな七次判別の全排除}
+\label{sep:flag-degree-section}
+
+ここでは滑らかさの仮定を外す．三次元の係数空間を $B$ とし，
+$N:B^*\to\Hom(R,A)$ と $\beta:B\to\Hom(C_0,F_0)$ のサイズを
+それぞれ四と七とする．$C_\beta=V(\det\beta)\subset\mathbb P(B)$ と書く．
+一つの第二の旗の局所解析を，第一の左核から得る旗の族の計算で補う．
+
+\begin{proposition}[第一の旗曲線から第二判別への次数公式]
+\label{sep:first-flag-sweep-degree}
+$N$ は安定，$\rank\kappa_{N,\beta}\le20$ とし，
+$\det\beta$ は非零で次数一，二の因子を持たないとする．
+第一の左核の incidence を
+\[
+ X_N=\{(p,[\lambda])\in\mathbb P(B^*)\times\mathbb P(A^*)
+                  \mid \lambda N(p)=0\}
+\]
+とする．滑らかな射影整曲線 $D$ から $X_N$ への射を取り，
+二つの超平面束の引き戻しを順に $P,M$，次数を $d,m$ とする．
+このとき $D\times C_\beta$ に，$D$ 上有限平坦で長さ三の
+スキーム $Z$ があり，第二射影を $\pi$ として
+\[
+               \deg \pi_*[Z]=4m-3d .
+\]
+左辺は平面の一次元サイクルの次数であり，点に潰れる成分の寄与は零である．
+特に $4m-3d$ は $C_\beta$ の既約成分の次数の非負整数結合である．
+\end{proposition}
+\begin{proof}
+束は必要な場所に引き戻して書く．$D$ 上で $A'=\ker(A\otimes\OO_D\to M)$，
+$E=\ker(R\otimes\OO_D\xrightarrow{\lambda N} B\otimes M)$ と置く．
+$\lambda N$ の像は $p^\perp\otimes M$ に等しい．実際，そこに含まれ，
+階数一以下なら $N$ の三次元以上の始点の像が $\ker\lambda$ に入り，
+安定性に反する．従って $E$ は階数二で，その全矢印像は
+安定性によりちょうど $A'$ である．
+$W=\ker(E\otimes B^*\to A')$ は階数三であり，
+$0\to p^\perp\to B\otimes\OO_D\to P\to0$ から
+\[
+ e:=\deg E=d-2m,\qquad
+ \deg A'=-m,\qquad w:=\deg W=3e+m .
+\]
+
+$W$ の包含を双対化して，始点 $S=E^*$，終点 $T=W^*$ の
+三矢印の族 $H:B\otimes S\to T$ を作る．これが各点で
+$\beta$ の部分 net と同型になることを示す．
+第一の旗 $(E,A')$ の商と $\beta$ との縮約は，
+$p^\perp$ の基底 $a,b$ に対し $[\beta(a)\ \beta(b)]$ である．
+$C_\beta$ に直線成分がないので階数七である．
+従って旗と $\beta$ との縮約は，ブロック三角表示により
+階数が $20-7=13$ 以下で，始点は十四次元である．
+その核の非零元 $k\in E\otimes C_0$ を一つ取る．
+もし $k=u\otimes c$ なら，$u$ の全矢印像の次元は二以上であり，
+縮約が零なので $\dim\beta(B)c\le1$ である．
+これは $\det\beta$ が零であるか一次因子を持つことを意味する．
+よって $k:S\to C_0$ は単射である．
+
+合成 $B\otimes S\to B\otimes C_0\to F_0$ の双対は
+縮約の核条件により $W\subset B^*\otimes E$ に値を取る．
+従って合成は $H$ を通る．もし $T\to F_0$ が単射でなければ，
+第二の二次元始点の像は二次元以下であり，
+$\det\beta$ は零となるか二次因子を持つ．これで各点での主張を得る．
+$H$ は初めから $D$ 上で定義されており，縮約核の次元が跳んでも
+$k$ を族として選ぶ必要はない．
+
+$D\times\mathbb P(B)$ 上で $H:S(-1)\to T$ の極大小行列式で
+$Z$ を定める．各ファイバーで $\det\beta$ はこのイデアルに属する．
+三つの二次小行列式に共通の曲線成分があればその方程式は
+$\det\beta$ の次数二以下の因子になる．従って各ファイバーで
+Hilbert--Burch 解消により長さ三を得る．
+射影的かつ準有限なので $Z\to D$ は有限であり，滑らかな基底曲線上で
+ファイバー長が一定なので平坦である．一般点でも同じ部分 net の
+議論が成り立ち，$\det\beta$ は $Z$ 上で零になる
+（有限平坦性により一般ファイバーでの消滅で十分）．
+
+次数を直接計算する．$J=\det S\otimes(\det T)^{-1}$ とおく．
+相対的な小行列式の解消は
+\[
+ 0\longrightarrow S\otimes J(-3)\longrightarrow T\otimes J(-2)
+ \longrightarrow\OO\longrightarrow\OO_Z\longrightarrow0 .
+\]
+実際，$\OO$ への写像は符号付き小行列式であり，完全性は
+各ファイバーの解消と平坦性から従う．一般直線で切れば
+$Z$ の成分を含まず，平坦性から埋め込み点もないので完全性は保たれる．
+$\chi(\OO_{\mathbb P^1}(-2))=-1$，$\chi(\OO_{\mathbb P^1}(-3))=-2$ より
+交叉長は
+\[
+ \chi(\OO_D)+\chi(T\otimes J)-2\chi(S\otimes J)
+ =2\deg T-3\deg S=3e-2w=4m-3d .
+\]
+これは射影公式により $\deg\pi_*[Z]$ である．
+\end{proof}
+
+\begin{theorem}[安定第一 net に対する整な七次判別の排除]
+\label{sep:integral-septic-stable-excluded}
+安定な $N$ と整な七次判別曲線を持つ $\beta$ に対し
+$\rank\kappa_{N,\beta}\ge21$ である．
+特異点での $\beta$ の階数も両端の Ext 条件も仮定しない．
+\end{theorem}
+\begin{proof}
+階数二十以下と仮定する．第一評価に階数二以下の点があれば，
+その点を固定して左核の中で射影直線を取ると $d=0,m=1$ である．
+前命題で得る四は七の倍数でない．
+従って第一評価の階数は全点で三以上である．
+$\det N\equiv0$ なら平面上の $\OO(-1)^4\to\OO^4$ の核と余核は
+直線束 $\OO(u),\OO(v)$ である．Chern 指標の比較から
+$v-u=4,\ v^2-u^2=-4$ となり，整数解がない．
+
+従って $X_N$ は第一の四次判別スキームと同型である．
+実際，単位三次小行列式の消去で左核直線を復元でき，残る式は
+単位倍を除き $\det N$ である．ゆえに $X_N$ は
+$\mathbb P^2\times\mathbb P^3$ の双次数 $(1,1)$ の四式の完全交叉である．
+両超平面類を $h_1,h_2$ とするとその類は $(h_1+h_2)^4$ なので，
+各被約既約成分の正規化での $d,m$ を一般点の長さで重み付けして足すと
+それぞれ四と六になる．従って前命題の次数の同じ重み付き和は
+\[
+                        4\cdot6-3\cdot4=12 .
+\]
+各項が七の倍数であることに反する．
+\end{proof}
+
+\begin{corollary}[滑らかな七次判別の全排除]
+\label{sep:smooth-septic-excluded}
+$\mathcal I_8$ の両端検査を満たす点で，第二判別は滑らかな七次曲線にならない．
+特にこの判別型の Faenzi 型 AS-regular $\mathbb Z$ 代数は存在しない．
+\end{corollary}
+\begin{proof}
+系~\ref{rec:first-net-semistable} と定理~\ref{sep:two-two-excluded}
+により第一 net は安定である．滑らかな平面七次曲線は整であり，
+前定理は縮約階数二十に反する．
+\end{proof}
+
+\begin{corollary}[低次因子のない可約な七次判別]
+\label{sep:septic-three-four-sweep}
+命題~\ref{sep:first-flag-sweep-degree} の仮定で $C_\beta$ が可約なら，
+既約な三次曲線と四次曲線の和である．第一評価に階数二以下の点があれば，
+左核の各射影直線で得るサイクルは四次成分を一度覆う．
+全て階数三以上なら，第一の判別スキームの成分から得るサイクルの
+重み付き和は三次成分の四倍または四次成分の三倍である．
+\end{corollary}
+\begin{proof}
+成分の次数は三以上なので分割は $3+4$ しかない．定理
+\ref{sep:integral-septic-stable-excluded} の計算で
+$4=3a+4b$ または $12=3a+4b$ の非負整数解を取ればよい．
+\end{proof}
+
+\begin{proposition}[整な七次判別で一次因子に必要な余階数]
+\label{sep:integral-septic-linear-factor}
+$C_\beta$ が整な七次曲線で，$\mathcal I_8$ の両端検査を満たすとする．
+第一 net は厳密半安定で，その Jordan--H\"older 因子のうち
+少なくとも一つは $\rank\beta(p)\le5$ を満たす一次因子 $S_p$ である．
+従って特異な整七次でも，全点で余階数一の判別表示は排除される．
+\end{proposition}
+\begin{proof}
+第一の半安定性と定理~\ref{sep:integral-septic-stable-excluded} により
+厳密半安定である．また整性により $\beta$ は安定である．
+全ての一次因子で $\rank\beta(p)\ge6$ と仮定する．
+ここで滑らかな場合から再使用できる部分を明記する．
+\begin{enumerate}
+\item 補題~\ref{sep:rank-eight-normal-form} の証明は，
+二次曲線を含まないこと，行列式が一次式の積でないことと
+$\beta$ の安定性しか使わない．補題~\ref{sep:cross-extension-vanishing}
+の多項式計算は巡回性と非零な核ベクトルだけを使う．
+従って一次因子ごとの階数下界六と合わせ，
+命題~\ref{sep:small-partitions-excluded} の証明が適用できる．
+実際，四つの一次因子なら階数は二十四以上，$2+1+1$ なら
+全て等号で階数加法的となり，両方向の拡大の消滅から Schur 性に反する．
+\item $2+2$ では命題~\ref{sep:terminal-filtration-bound} の下で
+二つの余階数の積が十四以下，和が八以上，各々六以下なので
+余階数は二と六である．定理~\ref{sep:two-two-excluded} の証明で
+二つの非同型な安定因子の conic の有限交叉を避ける基底選択には，
+$\beta$ の三成分の独立性，$C_\beta$ に直線と二次曲線が含まれないこと
+だけで足りる．いずれも整性から従う．従って同じ巡回多項式の除法により
+階数加法的な拡大は分裂し，やはり Schur 性に反する．
+\end{enumerate}
+
+残る $3+1$ では同時転置を許して
+$0\to T_3\to N\to S_p\to0$ と書く．
+同時転置は縮約行列を転置し，両側の基底変更も交換するので，
+Schur 性と固定相手に対する階数二十の接剛性を保つ．
+命題~\ref{sep:three-one-initial} の固定 $p$ の議論により
+$\rank\beta(p)=6$ かつ $\rank\kappa_{T_3,\beta}=14$ である．
+実際，可逆な場合，または階数六で連結が非零の場合は，非分裂拡大の
+射影平面の開近傍で階数が一定になる．両因子間の Hom が零なので，
+その接方向は基底変更を割っても残り，始点剛性に反する．
+
+$D_0=\ker\beta(p)$，$L_0=\beta(B)D_0$ と置く．
+$\dim L_0=2$ である．部分 $H=(D_0,L_0)$ と商 $G=\beta/H$ は
+それぞれ $(1,2),(6,5)$ 型であり，系~\ref{sep:three-one-quotient-net}
+の安定性の議論によりともに Schur である．
+ここで $\rank G(p)=5$ は仮定しない．
+$K_{U,V}=\ker\kappa_{U,V}$，$Q_{U,V}=\operatorname{coker}\kappa_{U,V}$
+と書く．任意の $a\in\Ext^1(G,H)$ が誘導する階数の接写像は
+\[
+ K_{N,\beta}\longrightarrow K_{N,G}
+ \xrightarrow{\partial_{N,a}} Q_{N,H}\longrightarrow Q_{N,\beta}
+\]
+である．これは上右ブロックだけを動かした縮約の微分である．
+最初の像は $K_{T_3,G}$ に入る．実際，$K_{N,\beta}$ の
+$S_p$ への射影は $D_0$ に入り，商 $G$ に移すと消える．
+従って自然性から中央の写像の制限は
+$Q_{T_3,H}\to Q_{N,H}$ の像に値を取る．
+この像は二次元である．実際，
+$K_{T_3,H}=K_{N,H}=0$ であるのは，これらがそれぞれ
+$\Hom(S_p,T_3),\Hom(S_p,N)$ に同型で，安定性と非分裂性があるためである．
+よって $Q_{T_3,H}$ は三次元で，そのうち
+$K_{S_p,H}$ からの一次元が消える．
+
+以上より八次元の $K_{N,\beta}$ 上で接条件は高々十六本である．
+Euler 形式から $\dim\Ext^1(G,H)\ge20$ なので，
+射影拡大空間で少なくとも三次元の接方向が残る．
+中間項を自明化できれば，固定 $\beta$ の中で抽象的に一定な $H$
+の埋め込みが動く．しかし始点の像は双対数上でも固定した
+$\ker\beta(p)$ に入り，終点はその全矢印像なので旗は一定である．
+部分と商の自己同型はスカラーだけで，射影拡大類は動かない．
+従って末端の接剛性（命題~\ref{rec:schur-tangent}）に反する．
+この証明は $p$ での判別曲線の接空間の次元に依存しない．
+\end{proof}
